@@ -1,0 +1,4141 @@
+[
+  {
+    "nom": "Clinique Agapē",
+    "ville": "Lyon",
+    "code_postal": "69006",
+    "url_tarifs": "https://www.clinique-agape.fr/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 12,
+    "tarifs": [
+      {
+        "libelle_brut": "45€ Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 45,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "95 € Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 95,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "200€ - 250 € Ovariectomie chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 200,
+        "prix_haut": 250,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "350 € à 450 € Castration chien",
+        "acte_id": "castration-chien",
+        "prix_bas": 350,
+        "prix_haut": 450,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "400 € à 600 € Ovariectomie chienne",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 400,
+        "prix_haut": 600,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "50 € - 90 € Radiographies",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 50,
+        "prix_haut": 90,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "130 € Échographie abdominale",
+        "acte_id": "echographie",
+        "prix_bas": 130,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "60€ - 80€ Consultation vaccinale",
+        "acte_id": null,
+        "prix_bas": 60,
+        "prix_haut": 80,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "60€ - 80€ Consultation vaccinale",
+        "acte_id": null,
+        "prix_bas": 60,
+        "prix_haut": 80,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "60€ - 80€ Consultation vaccinale",
+        "acte_id": null,
+        "prix_bas": 60,
+        "prix_haut": 80,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "60€ - 80€",
+        "acte_id": null,
+        "prix_bas": 60,
+        "prix_haut": 80,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "200€ - 250 €",
+        "acte_id": null,
+        "prix_bas": 200,
+        "prix_haut": 250,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-04-12",
+    "lat": 45.758,
+    "lon": 4.835
+  },
+  {
+    "nom": "Vetovie",
+    "ville": "Rennes",
+    "code_postal": "35000",
+    "url_tarifs": "https://vetovie.com/tarifs-veterinaire-vaccins-chirurgie-chien-chat-nac-rennes/",
+    "statut": "ok",
+    "nb_tarifs": 11,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation Lapin, Lièvre",
+        "acte_id": "consultation",
+        "prix_bas": 50,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Identification électronique Chien, Chat ou Furet avec prise de température interne via le transponde",
+        "acte_id": "puce-electronique",
+        "prix_bas": 91,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Radiographie numérique",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 60,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Echographie : entre",
+        "acte_id": "echographie",
+        "prix_bas": 53,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Bilan sanguin (numération formule, biochimie, ionogramme, hormone thyroïdienne) : à partir de",
+        "acte_id": "bilan-sanguin",
+        "prix_bas": 98,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Consultation vaccinale Typhus Coryza du Chat",
+        "acte_id": "vaccination-chat",
+        "prix_bas": 71,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "de suivi Chien, Chat et furet",
+        "acte_id": null,
+        "prix_bas": 38,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Consultation dermatologique",
+        "acte_id": null,
+        "prix_bas": 76,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Consultation Ophtalmologie",
+        "acte_id": null,
+        "prix_bas": 86,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Évaluation comportementale (chiens catégorisés, mordeurs …)",
+        "acte_id": null,
+        "prix_bas": 198,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Bilan pré-opératoire de base ( prise de sang, hématocrite, hémoglobine, urée, créatinine et albumine",
+        "acte_id": null,
+        "prix_bas": 104,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-04-12",
+    "lat": 48.110899,
+    "lon": -1.68365
+  },
+  {
+    "nom": "Clinique Vétérinaire du Tondu",
+    "ville": "Bordeaux",
+    "code_postal": "33000",
+    "url_tarifs": "https://www.veterinaire-bordeaux.fr/la-clinique/nos-tarifs/",
+    "statut": "ok",
+    "nb_tarifs": 10,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 47,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration de chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 94,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Stérilisation chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 157,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration de chien, à partir de",
+        "acte_id": "castration-chien",
+        "prix_bas": 296,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chienne, à partir de",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 398,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Implantation d'un transpondeur (puce électronique)",
+        "acte_id": "puce-electronique",
+        "prix_bas": 81,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Myxomatose + VHD (lapins)",
+        "acte_id": null,
+        "prix_bas": 74,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Test Felv - Fiv",
+        "acte_id": null,
+        "prix_bas": 41,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration lapin",
+        "acte_id": null,
+        "prix_bas": 159,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Stérilisation lapine",
+        "acte_id": null,
+        "prix_bas": 173,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-04-12",
+    "lat": 44.829953,
+    "lon": -0.586137
+  },
+  {
+    "nom": "Clinique Vétérinaire Fondère",
+    "ville": "Marseille",
+    "code_postal": "13001",
+    "url_tarifs": "https://www.cliniquefondere.fr/nos-tarifs-veterinaire-a-marseille-13001-13002-13003-13004-13005-13006-13007-13008-13009-13010-13011-13012-13013-13014-13015-13016",
+    "statut": "ok",
+    "nb_tarifs": 11,
+    "tarifs": [
+      {
+        "libelle_brut": "Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 71,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chien Entre",
+        "acte_id": "castration-chien",
+        "prix_bas": 160,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie Chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 117,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie Chienne Entre",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 251,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Imagerie Nous réalisons à la clinique vétérinaire Fondère : échographie abdominale et radiographie (",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 50,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Analyses sanguines et urinaires Grâce à notre laboratoire interne , nous réalisons toute sorte d' an",
+        "acte_id": "bilan-sanguin",
+        "prix_bas": 42,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Tarif",
+        "acte_id": null,
+        "prix_bas": 42,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Tarif",
+        "acte_id": null,
+        "prix_bas": 42,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Tarif",
+        "acte_id": null,
+        "prix_bas": 42,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "55€ Carré - hépatite - Parvo Chien",
+        "acte_id": null,
+        "prix_bas": 55,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "55€ Carré - hépatite - Parvo Chien",
+        "acte_id": null,
+        "prix_bas": 55,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-04-12",
+    "lat": 43.3017364,
+    "lon": 5.3987309
+  },
+  {
+    "nom": "Clinique Vétérinaire des Écrins",
+    "ville": "Gap",
+    "code_postal": "05000",
+    "url_tarifs": "https://www.clinique-veterinaire-des-ecrins.fr/nos-tarifs",
+    "statut": "ok",
+    "nb_tarifs": 16,
+    "tarifs": [
+      {
+        "libelle_brut": "CONSULTATION GENERALE",
+        "acte_id": "consultation",
+        "prix_bas": 48,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration de chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 89,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie de chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 159,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration de chien",
+        "acte_id": "castration-chien",
+        "prix_bas": 173,
+        "prix_haut": 221,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie de chienne",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 280,
+        "prix_haut": 390,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Puce électronique lors de la stérilisation",
+        "acte_id": "puce-electronique",
+        "prix_bas": 52,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "vaccin chat typhus coryza",
+        "acte_id": "vaccination-chat",
+        "prix_bas": 14,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "vaccin chien CHHPPiL4",
+        "acte_id": "vaccination-chien",
+        "prix_bas": 18,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Radiographie numérique le cliché",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 53,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Échographie abdominale",
+        "acte_id": "echographie",
+        "prix_bas": 97,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Bilan sanguin biochimique standard (hors prise de sang)",
+        "acte_id": "bilan-sanguin",
+        "prix_bas": 73,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration de lapin et furet",
+        "acte_id": null,
+        "prix_bas": 109,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariohystérectomie de lapine",
+        "acte_id": null,
+        "prix_bas": 173,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "+ Injection vaccinale",
+        "acte_id": null,
+        "prix_bas": 12,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "vaccin rage : 6,",
+        "acte_id": null,
+        "prix_bas": 30,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "vaccin toux du chenil",
+        "acte_id": null,
+        "prix_bas": 17,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-04-12",
+    "lat": 44.538863,
+    "lon": 6.044477
+  },
+  {
+    "nom": "Clinique Vétérinaire Evolia",
+    "ville": "L'Isle-Adam",
+    "code_postal": "95290",
+    "url_tarifs": "https://www.veterinaire-evolia.com/a-propos/nos-tarifs",
+    "statut": "ok",
+    "nb_tarifs": 14,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation Normale",
+        "acte_id": "consultation",
+        "prix_bas": 61,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Consultation Urgences Jour",
+        "acte_id": "consultation-urgence",
+        "prix_bas": 92,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Identification par puce électronique",
+        "acte_id": "puce-electronique",
+        "prix_bas": 117,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Castration CHAT",
+        "acte_id": "castration-chat",
+        "prix_bas": 139,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie CHATTE",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 229,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Castration CHIEN",
+        "acte_id": "castration-chien",
+        "prix_bas": 281,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie CHIENNE",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 488,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Radiographie 1 cliché",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 69,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Echographie",
+        "acte_id": "echographie",
+        "prix_bas": 76,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Supplément Vaccin Rage",
+        "acte_id": null,
+        "prix_bas": 14,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Passeport",
+        "acte_id": null,
+        "prix_bas": 12,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Vaccin Piroplasmose",
+        "acte_id": null,
+        "prix_bas": 106,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Supplément coelioscopie",
+        "acte_id": null,
+        "prix_bas": 264,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Numération Formule",
+        "acte_id": null,
+        "prix_bas": 48,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      }
+    ],
+    "date_collecte": "2026-08-13",
+    "lat": 49.110831,
+    "lon": 2.228778
+  },
+  {
+    "nom": "Espace Vet",
+    "ville": "Avrillé",
+    "code_postal": "49240",
+    "url_tarifs": "https://www.espace-vet.fr/a-propos-de-nous/nos-tarifs/",
+    "statut": "ok",
+    "nb_tarifs": 13,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 42,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Identification électronique par Thermochip**",
+        "acte_id": "puce-electronique",
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Castration Chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 79,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Castration Chien*",
+        "acte_id": "castration-chien",
+        "prix_bas": 250,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie / Stérilisation Chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 150,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie / Stérilisation Chienne*",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 340,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Radiographie*",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 45,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Échographie abdominale",
+        "acte_id": "echographie",
+        "prix_bas": 80,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Vaccination*",
+        "acte_id": null,
+        "prix_bas": 60,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Coupe de griffes Chat",
+        "acte_id": null,
+        "prix_bas": 17,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Coupe de griffes NAC",
+        "acte_id": null,
+        "prix_bas": 17,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Détartrage*",
+        "acte_id": null,
+        "prix_bas": 200,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Passeport",
+        "acte_id": null,
+        "prix_bas": 17,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      }
+    ],
+    "date_collecte": "2026-04-12",
+    "lat": 47.502041,
+    "lon": -0.596317
+  },
+  {
+    "nom": "Clinique Vétérinaire Val d'Arve",
+    "ville": "Reignier-Ésery",
+    "code_postal": "74930",
+    "url_tarifs": "https://www.veterinaire-valdarve.com/tarifs-veterinaires-reignier/",
+    "statut": "ok",
+    "nb_tarifs": 10,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 49,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Identification électronique(puce)",
+        "acte_id": "puce-electronique",
+        "prix_bas": 92,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Radiographie numérique",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 79,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Echographie abdominale",
+        "acte_id": "echographie",
+        "prix_bas": 106,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Bilan sanguin biochimique",
+        "acte_id": "bilan-sanguin",
+        "prix_bas": 68,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Echocardiographie Doppler",
+        "acte_id": null,
+        "prix_bas": 150,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Numération formule sanguine",
+        "acte_id": null,
+        "prix_bas": 48,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Test FIV/FelV",
+        "acte_id": null,
+        "prix_bas": 48,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Visites annuelles de santé Visite annuelle de santé Chien",
+        "acte_id": null,
+        "prix_bas": 76,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Visite annuelle de santé Chien",
+        "acte_id": null,
+        "prix_bas": 76,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-04-12",
+    "lat": 46.131453,
+    "lon": 6.301743
+  },
+  {
+    "nom": "Clinique Vétérinaire Jarlard",
+    "ville": "Albi",
+    "code_postal": "81000",
+    "url_tarifs": "https://www.veterinairejarlard.com/les-tarifs/",
+    "statut": "ok",
+    "nb_tarifs": 12,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation(hors injection de produit)",
+        "acte_id": "consultation",
+        "prix_bas": 40,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Radiographie (hors préparation particulière et/ou anesthésie)",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 49,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Echographie abdominale (sans rédaction de rapport)",
+        "acte_id": "echographie",
+        "prix_bas": 47,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Castration de chat (antibiotiqueet gestion de la douleur compris)",
+        "acte_id": "castration-chat",
+        "prix_bas": 69,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie (stérilisation) de chatte(antibiotique et gestion de la douleur compris)",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 130,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Castration de chien (antibiotiqueet gestion de la douleur compris) selon le poids",
+        "acte_id": "castration-chien",
+        "prix_bas": 165,
+        "prix_haut": 212,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie (stérilisation) de chienne (selon le poids)",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 252,
+        "prix_haut": 357,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Détartrage avec anesthésie (selon poids)",
+        "acte_id": null,
+        "prix_bas": 179,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Numération Formule (toute espèce)",
+        "acte_id": null,
+        "prix_bas": 30,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Bilan préanesthésique",
+        "acte_id": null,
+        "prix_bas": 88,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Bilan biochimique complet (15 paramètres)",
+        "acte_id": null,
+        "prix_bas": 69,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Bilan Thyroïde T4",
+        "acte_id": null,
+        "prix_bas": 41,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      }
+    ],
+    "date_collecte": "2026-04-12",
+    "lat": 43.926466,
+    "lon": 2.162758
+  },
+  {
+    "nom": "Maison des Urgences Vétérinaires Bordeaux",
+    "ville": "Bordeaux",
+    "code_postal": "33000",
+    "url_tarifs": "https://www.maisondesurgences-bordeaux.com/tarif-veterinaire.php",
+    "statut": "vide",
+    "nb_tarifs": 0,
+    "tarifs": [],
+    "date_collecte": "2026-04-12"
+  },
+  {
+    "nom": "Clinique Vétérinaire Colomby",
+    "ville": "Inconnue",
+    "code_postal": "",
+    "url_tarifs": "https://www.vetocolomby.fr/la-clinique/nos-tarifs",
+    "statut": "ok",
+    "nb_tarifs": 6,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation chien & chat",
+        "acte_id": "consultation",
+        "prix_bas": 49,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Chien / Chat",
+        "acte_id": null,
+        "prix_bas": 106,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Vaccin piroplasmose",
+        "acte_id": null,
+        "prix_bas": 108,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Bilan senior",
+        "acte_id": null,
+        "prix_bas": 128,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Bilan senior",
+        "acte_id": null,
+        "prix_bas": 192,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Chienne",
+        "acte_id": null,
+        "prix_bas": 407,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      }
+    ],
+    "date_collecte": "2026-04-12",
+    "lat": null,
+    "lon": null
+  },
+  {
+    "nom": "VetoPenn Ant Bleu",
+    "ville": "Inconnue",
+    "code_postal": "",
+    "url_tarifs": "https://www.vetopennantbleu.com/Tarifs%20-%20CT%20CN.htm",
+    "statut": "vide",
+    "nb_tarifs": 0,
+    "tarifs": [],
+    "date_collecte": "2026-04-12"
+  },
+  {
+    "nom": "Clinique Vétérinaire Paris 20 (Zakine)",
+    "ville": "Paris",
+    "code_postal": "75020",
+    "url_tarifs": "https://cliniqueveterinaireparis.fr/nos-tarifs/",
+    "statut": "ok",
+    "nb_tarifs": 11,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation Bilan de santé",
+        "acte_id": "consultation",
+        "prix_bas": 29,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Bilan sanguin",
+        "acte_id": "bilan-sanguin",
+        "prix_bas": 65,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Puce électronique",
+        "acte_id": "puce-electronique",
+        "prix_bas": 49,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Radiographie (deux clichés)",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 65,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chat (stérilisation mâle)",
+        "acte_id": "castration-chat",
+        "prix_bas": 69,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chatte (stérilisation femelle)",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 125,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Maladie de carré + hepatite de Rubarth + parvovirose + toux du chenil + leptospirose",
+        "acte_id": null,
+        "prix_bas": 39,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Maladie de carre + hépatite + parvovirose + toux du chenil + leptospirose + rage",
+        "acte_id": null,
+        "prix_bas": 44,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Toux du chenil (intranasal ou intrabuccal)",
+        "acte_id": null,
+        "prix_bas": 39,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Leptospirose",
+        "acte_id": null,
+        "prix_bas": 39,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Rage",
+        "acte_id": null,
+        "prix_bas": 39,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "VetinParis",
+    "ville": "Paris",
+    "code_postal": "75011",
+    "url_tarifs": "https://www.vetinparis.com/les-tarifs",
+    "statut": "ok",
+    "nb_tarifs": 11,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 64,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 110,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration Chien",
+        "acte_id": "castration-chien",
+        "prix_bas": 350,
+        "prix_haut": 550,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie Chienne",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 400,
+        "prix_haut": 600,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Radiographie",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 65,
+        "prix_haut": 130,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Echographie abdominale",
+        "acte_id": "echographie",
+        "prix_bas": 215,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin",
+        "acte_id": null,
+        "prix_bas": 75,
+        "prix_haut": 95,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "75€ - 95€",
+        "acte_id": null,
+        "prix_bas": 75,
+        "prix_haut": 95,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "75€ - 95€",
+        "acte_id": null,
+        "prix_bas": 75,
+        "prix_haut": 95,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "350€ - 550€",
+        "acte_id": null,
+        "prix_bas": 350,
+        "prix_haut": 550,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "350€ - 550€",
+        "acte_id": null,
+        "prix_bas": 350,
+        "prix_haut": 550,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-13",
+    "lat": 48.825934,
+    "lon": 2.385106
+  },
+  {
+    "nom": "Les Vétos Parisiens",
+    "ville": "Paris",
+    "code_postal": "75007",
+    "url_tarifs": "https://www.lesvetosparisiens.fr/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 12,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 65,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 150,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 225,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chien",
+        "acte_id": "castration-chien",
+        "prix_bas": 350,
+        "prix_haut": 500,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chienne",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 450,
+        "prix_haut": 650,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Radiographies",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 120,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Echographie abdominale",
+        "acte_id": "echographie",
+        "prix_bas": 170,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Consultation vaccinale à partir de",
+        "acte_id": null,
+        "prix_bas": 86,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Consultation vaccinale à partir de",
+        "acte_id": null,
+        "prix_bas": 86,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Consultation vaccinale à partir de",
+        "acte_id": null,
+        "prix_bas": 86,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "à partir de",
+        "acte_id": null,
+        "prix_bas": 86,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "à partir de",
+        "acte_id": null,
+        "prix_bas": 86,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "Clinique Vétérinaire Paris 15",
+    "ville": "Paris",
+    "code_postal": "75015",
+    "url_tarifs": "https://www.vetoparis15.fr/nos-tarifs",
+    "statut": "erreur",
+    "erreur": "404 Client Error: Not Found for url: https://www.vetoparis15.fr/nos-tarifs",
+    "tarifs": [],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "Clinique Vétérinaire Place des Fêtes",
+    "ville": "Paris",
+    "code_postal": "75019",
+    "url_tarifs": "https://www.cliniqueplacedesfetes.com/nos-tarifs/",
+    "statut": "ok",
+    "nb_tarifs": 17,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 74,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Consultation Urgence Hors-Planning Journée",
+        "acte_id": "consultation-urgence",
+        "prix_bas": 115,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Castration Chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 149,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Castration Chien P< 10kg",
+        "acte_id": "castration-chien",
+        "prix_bas": 448,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie Chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 263,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie Chienne",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 527,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Detartrage Chat (anesthésie incluse)",
+        "acte_id": "detartrage-chat",
+        "prix_bas": 211,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Detartrage Chien P< 10kg (anesthésie incluse)",
+        "acte_id": "detartrage-chien",
+        "prix_bas": 281,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Analyse Sanguine (par paramètre)",
+        "acte_id": "bilan-sanguin",
+        "prix_bas": 17,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Identification électronique + Capteur de Température",
+        "acte_id": "puce-electronique",
+        "prix_bas": 155,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Radiographie",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 95,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Echographie abdominale spécialisée",
+        "acte_id": "echographie",
+        "prix_bas": 280,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Injection (hors injectable)",
+        "acte_id": null,
+        "prix_bas": 23,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Coryza (Rhinotrachéite/Herpesvirose, Calicivirose), Thyphus,Leucose, Rage",
+        "acte_id": null,
+        "prix_bas": 96,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Maladie de Carré, Hépatite de Rubarth, Parvovirose, Parinfluenzae, Adenovirus type 2, Leptospirose, ",
+        "acte_id": null,
+        "prix_bas": 96,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Toux de Chenil (Parainfluenza type 2, Bordetella bronchiseptica)",
+        "acte_id": null,
+        "prix_bas": 105,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Piroplasmose, Maladie de Lyme",
+        "acte_id": null,
+        "prix_bas": 100,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      }
+    ],
+    "date_collecte": "2026-08-13",
+    "lat": 48.877435,
+    "lon": 2.393049
+  },
+  {
+    "nom": "Ma Clinique Vétérinaire Paris",
+    "ville": "Paris",
+    "code_postal": "75000",
+    "url_tarifs": "https://www.macliniqueveterinaire.fr/tarifs/",
+    "statut": "ok",
+    "nb_tarifs": 15,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 40,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Identification électronique *Tarif comprenant la pose de l’implant et l’enregistrement de celui ci",
+        "acte_id": "puce-electronique",
+        "prix_bas": 67,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Visite annuelle de santé et protocole vaccinal chat d’intérieur, valences TC T : typhus, C : coryza ",
+        "acte_id": "vaccination-chat",
+        "prix_bas": 60,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chien Contactez nous pour un devis précis, c’est gratuit de",
+        "acte_id": "castration-chien",
+        "prix_bas": 191,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 77,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chienne Contactez nous pour un devis précis, c’est gratuit de",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 264,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 136,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Bilan sanguin 1 de",
+        "acte_id": "bilan-sanguin",
+        "prix_bas": 81,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Radiographie",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 41,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Echographie abdominale",
+        "acte_id": "echographie",
+        "prix_bas": 82,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Nos tarifs sont en euros (€) et comprennent une TVA de",
+        "acte_id": null,
+        "prix_bas": 20,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Valence BB (Bordetella Bronchiseptica, composante de la toux de chenil) en plus",
+        "acte_id": null,
+        "prix_bas": 24,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Valence Rage en plus 9,",
+        "acte_id": null,
+        "prix_bas": 90,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Passeport",
+        "acte_id": null,
+        "prix_bas": 19,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Valence Rage en plus 9,",
+        "acte_id": null,
+        "prix_bas": 90,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "Vethippodome",
+    "ville": "Paris",
+    "code_postal": "75017",
+    "url_tarifs": "https://www.vethippodome.com/post/nos-tarifs-petits-animaux-2025",
+    "statut": "vide",
+    "nb_tarifs": 0,
+    "tarifs": [],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "Clinique Vétérinaire V24 Levallois",
+    "ville": "Levallois-Perret",
+    "code_postal": "92300",
+    "url_tarifs": "https://cliniquev24.com/tarifs-veterinaire/",
+    "statut": "ok",
+    "nb_tarifs": 8,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation d’urgence journéeConsultation d’urgence 20h-00hConsultation d’urgence 00h-10h",
+        "acte_id": "consultation",
+        "prix_bas": 98,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Radiographie numérique",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 75,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "EchographieThorax ou abdomenThorax et abdomenEchographie de contrôle",
+        "acte_id": "echographie",
+        "prix_bas": 200,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Pose de cathéter",
+        "acte_id": null,
+        "prix_bas": 38,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Injection",
+        "acte_id": null,
+        "prix_bas": 27,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Hospitalisation soins 24h (selon taille de l’animal)",
+        "acte_id": null,
+        "prix_bas": 124,
+        "prix_haut": 214,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Hospitalisation sous perfusion ou oxygénothérapie 24h (selon taille de l’animal)",
+        "acte_id": null,
+        "prix_bas": 182,
+        "prix_haut": 428,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Hospitalisation réanimation 24h / transfusion (selon taille de l’animal)",
+        "acte_id": null,
+        "prix_bas": 265,
+        "prix_haut": 340,
+        "source_extraction": "tableau"
+      }
+    ],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "Clinique Vétérinaire Montgallet",
+    "ville": "Paris",
+    "code_postal": "75012",
+    "url_tarifs": "https://www.cliniqueveterinairemontgallet-paris12.fr/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 17,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 52,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Détartrage simple chat",
+        "acte_id": "detartrage-chat",
+        "prix_bas": 165,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Détartrage simple chien",
+        "acte_id": "detartrage-chien",
+        "prix_bas": 205,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Pose puce électronique",
+        "acte_id": "puce-electronique",
+        "prix_bas": 76,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin chat Entre",
+        "acte_id": "vaccination-chat",
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin chien Hors vaccin Piroplasmose et Toux de chenil intranasal Entre",
+        "acte_id": "vaccination-chien",
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 93,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 170,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chien Entre",
+        "acte_id": "castration-chien",
+        "prix_bas": 210,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chienne Entre",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 320,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Echographie abdominale",
+        "acte_id": "echographie",
+        "prix_bas": 130,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Bilan sanguin À partir de",
+        "acte_id": "bilan-sanguin",
+        "prix_bas": 65,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Entre",
+        "acte_id": null,
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Entre",
+        "acte_id": null,
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Entre",
+        "acte_id": null,
+        "prix_bas": 210,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Entre",
+        "acte_id": null,
+        "prix_bas": 320,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Echocardiographie",
+        "acte_id": null,
+        "prix_bas": 140,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-13",
+    "lat": 48.843464,
+    "lon": 2.387671
+  },
+  {
+    "nom": "Clinique Vétérinaire Belvédère",
+    "ville": "Levallois-Perret",
+    "code_postal": "92300",
+    "url_tarifs": "https://www.veterinaire-belvedere.fr/#section-tarifs",
+    "statut": "ok",
+    "nb_tarifs": 13,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 52,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Identification électronique",
+        "acte_id": "puce-electronique",
+        "prix_bas": 92,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Échographie abdominale Entre",
+        "acte_id": "echographie",
+        "prix_bas": 55,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Chien : Vaccin Piroplasmose",
+        "acte_id": "vaccination-chien",
+        "prix_bas": 116,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 101,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 220,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chien Entre",
+        "acte_id": "castration-chien",
+        "prix_bas": 289,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chienne Entre",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 515,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Bilan biochimique de dépistage",
+        "acte_id": null,
+        "prix_bas": 109,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Établissement d'un passeport",
+        "acte_id": null,
+        "prix_bas": 18,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Radiologie F/P",
+        "acte_id": null,
+        "prix_bas": 105,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Entre",
+        "acte_id": null,
+        "prix_bas": 55,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Hospitalisation Entre",
+        "acte_id": null,
+        "prix_bas": 45,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-13",
+    "lat": 48.8788009,
+    "lon": 2.234693
+  },
+  {
+    "nom": "La Clinique Vétérinaire de Bercy",
+    "ville": "Paris",
+    "code_postal": "75012",
+    "url_tarifs": "https://www.cliniqueveterinairedebercy.fr/nos-tarifs",
+    "statut": "erreur",
+    "erreur": "HTTPSConnectionPool(host='www.cliniqueveterinairedebercy.fr', port=443): Max retries exceeded with url: /nos-tarifs (Caused by NameResolutionError(\"HTTPSConnection(host='www.cliniqueveterinairedebercy.fr', port=443): Failed to resolve 'www.cliniqueveterinairedebercy.fr' ([Errno -2] Name or service not known)\"))",
+    "tarifs": [],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "Clinique Vétérinaire des Pyramides",
+    "ville": "Paris",
+    "code_postal": "75001",
+    "url_tarifs": "https://www.cliniqueveterinairedes pyramides.fr/nos-tarifs",
+    "statut": "erreur",
+    "erreur": "HTTPSConnectionPool(host='www.cliniqueveterinairedes%20pyramides.fr', port=443): Max retries exceeded with url: /nos-tarifs (Caused by NameResolutionError(\"HTTPSConnection(host='www.cliniqueveterinairedes%20pyramides.fr', port=443): Failed to resolve 'www.cliniqueveterinairedes%20pyramides.fr' ([Errno -2] Name or service not known)\"))",
+    "tarifs": [],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "Les Vétérinaires - Versailles",
+    "ville": "Versailles",
+    "code_postal": "78000",
+    "url_tarifs": "https://www.lesvetos.com/nos-tarifs",
+    "statut": "ok",
+    "nb_tarifs": 11,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation générale",
+        "acte_id": "consultation",
+        "prix_bas": 55,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Stérilisations de convenance Castrations Chien à partir de",
+        "acte_id": "castration-chien",
+        "prix_bas": 300,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie Chienne dès",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 395,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Stérilisations de convenance Castration Chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 130,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie Chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 170,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Honoraires Examens complémentaires Radiographie Réalisées à la clinique à partir de",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 59,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "68 à 128 €",
+        "acte_id": null,
+        "prix_bas": 68,
+        "prix_haut": 128,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Hospitalisation A partir de",
+        "acte_id": null,
+        "prix_bas": 20,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Hospitalisation A partir de",
+        "acte_id": null,
+        "prix_bas": 20,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "A partir de",
+        "acte_id": null,
+        "prix_bas": 20,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "A partir de",
+        "acte_id": null,
+        "prix_bas": 20,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-13",
+    "lat": 48.8014,
+    "lon": 2.1301
+  },
+  {
+    "nom": "Clinique Vétérinaire de l'Aqueduc",
+    "ville": "Versailles",
+    "code_postal": "78000",
+    "url_tarifs": "https://www.cliniqueveterinairedelaqueduc.fr/",
+    "statut": "ok",
+    "nb_tarifs": 14,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation chien ou chat",
+        "acte_id": "consultation",
+        "prix_bas": 46,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Détartrage chat Entre",
+        "acte_id": "detartrage-chat",
+        "prix_bas": 135,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Détartrage chien Entre",
+        "acte_id": "detartrage-chien",
+        "prix_bas": 152,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 93,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 180,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chienne Entre",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 410,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chien Entre",
+        "acte_id": "castration-chien",
+        "prix_bas": 300,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Identification électronique À partir de",
+        "acte_id": "puce-electronique",
+        "prix_bas": 89,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Radiographie Cliché À partir de",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 48,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Chat Valence TC",
+        "acte_id": null,
+        "prix_bas": 66,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Chat Valence FelV",
+        "acte_id": null,
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Chat Valence TCL",
+        "acte_id": null,
+        "prix_bas": 89,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Chien Valence Rage",
+        "acte_id": null,
+        "prix_bas": 66,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Chien Valence LR / L4R",
+        "acte_id": null,
+        "prix_bas": 68,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-13",
+    "lat": 48.782831,
+    "lon": 2.116446
+  },
+  {
+    "nom": "Clinique Vétérinaire du Plant",
+    "ville": "Versailles",
+    "code_postal": "78000",
+    "url_tarifs": "https://www.clinique-veterinaire-du-plant.fr/tarifs",
+    "statut": "erreur",
+    "erreur": "HTTPSConnectionPool(host='www.clinique-veterinaire-du-plant.fr', port=443): Max retries exceeded with url: /tarifs (Caused by NameResolutionError(\"HTTPSConnection(host='www.clinique-veterinaire-du-plant.fr', port=443): Failed to resolve 'www.clinique-veterinaire-du-plant.fr' ([Errno -2] Name or service not known)\"))",
+    "tarifs": [],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "Clinique Vétérinaire La Celle-Saint-Cloud",
+    "ville": "La Celle-Saint-Cloud",
+    "code_postal": "78170",
+    "url_tarifs": "https://www.cliniqueveterinaire-lacelle.fr/tarifs",
+    "statut": "erreur",
+    "erreur": "HTTPSConnectionPool(host='www.cliniqueveterinaire-lacelle.fr', port=443): Max retries exceeded with url: /tarifs (Caused by NameResolutionError(\"HTTPSConnection(host='www.cliniqueveterinaire-lacelle.fr', port=443): Failed to resolve 'www.cliniqueveterinaire-lacelle.fr' ([Errno -2] Name or service not known)\"))",
+    "tarifs": [],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "Clinique Vétérinaire des Prés Hauts",
+    "ville": "Verrières-le-Buisson",
+    "code_postal": "91370",
+    "url_tarifs": "https://www.clinique-veterinaire-pres-hauts.fr/tarifs",
+    "statut": "erreur",
+    "erreur": "HTTPSConnectionPool(host='www.clinique-veterinaire-pres-hauts.fr', port=443): Max retries exceeded with url: /tarifs (Caused by NameResolutionError(\"HTTPSConnection(host='www.clinique-veterinaire-pres-hauts.fr', port=443): Failed to resolve 'www.clinique-veterinaire-pres-hauts.fr' ([Errno -2] Name or service not known)\"))",
+    "tarifs": [],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "UNIVET Les Passages - Boulogne-Billancourt",
+    "ville": "Boulogne-Billancourt",
+    "code_postal": "92100",
+    "url_tarifs": "https://www.vetoboulognebillancourt.fr/tarifs-veterinaire/",
+    "statut": "ok",
+    "nb_tarifs": 9,
+    "tarifs": [
+      {
+        "libelle_brut": "Services d’urgences",
+        "acte_id": "consultation-urgence",
+        "prix_bas": 116,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Radiographie : entre",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 56,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Bilan sanguin réalisé à la clinique : entre",
+        "acte_id": "bilan-sanguin",
+        "prix_bas": 35,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Identification par transpondeur Thermochip",
+        "acte_id": "puce-electronique",
+        "prix_bas": 89,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Chien ou chat",
+        "acte_id": null,
+        "prix_bas": 54,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Nouvel animal de compagnie (NAC)",
+        "acte_id": null,
+        "prix_bas": 43,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "À domicile : supplément de",
+        "acte_id": null,
+        "prix_bas": 50,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Chat : de",
+        "acte_id": null,
+        "prix_bas": 80,
+        "prix_haut": 105,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Chien : de",
+        "acte_id": null,
+        "prix_bas": 83,
+        "prix_haut": 150,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "Clinique Vétérinaire Belvédère Suresnes",
+    "ville": "Suresnes",
+    "code_postal": "92150",
+    "url_tarifs": "https://www.clinique-veterinaire-belvedere.fr/tarifs",
+    "statut": "erreur",
+    "erreur": "HTTPSConnectionPool(host='www.clinique-veterinaire-belvedere.fr', port=443): Max retries exceeded with url: /tarifs (Caused by NameResolutionError(\"HTTPSConnection(host='www.clinique-veterinaire-belvedere.fr', port=443): Failed to resolve 'www.clinique-veterinaire-belvedere.fr' ([Errno -2] Name or service not known)\"))",
+    "tarifs": [],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "Valérie Villemin",
+    "ville": "Asnières-sur-Seine",
+    "code_postal": "92600",
+    "url_tarifs": "https://www.veterinaire-asnieres.fr/tarifs",
+    "statut": "erreur",
+    "erreur": "HTTPSConnectionPool(host='www.veterinaire-asnieres.fr', port=443): Max retries exceeded with url: /tarifs (Caused by NameResolutionError(\"HTTPSConnection(host='www.veterinaire-asnieres.fr', port=443): Failed to resolve 'www.veterinaire-asnieres.fr' ([Errno -2] Name or service not known)\"))",
+    "tarifs": [],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "Clinique Vétérinaire Bobigny",
+    "ville": "Bobigny",
+    "code_postal": "93000",
+    "url_tarifs": "https://www.veto-bobigny.com/tarifs",
+    "statut": "erreur",
+    "erreur": "404 Client Error: Not Found for url: https://www.veto-bobigny.com/tarifs",
+    "tarifs": [],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "Cabinet Vétérinaire Saint-Ouen",
+    "ville": "Saint-Ouen-sur-Seine",
+    "code_postal": "93400",
+    "url_tarifs": "https://www.veterinairesainouen.fr/tarifs",
+    "statut": "erreur",
+    "erreur": "HTTPSConnectionPool(host='www.veterinairesainouen.fr', port=443): Max retries exceeded with url: /tarifs (Caused by NameResolutionError(\"HTTPSConnection(host='www.veterinairesainouen.fr', port=443): Failed to resolve 'www.veterinairesainouen.fr' ([Errno -2] Name or service not known)\"))",
+    "tarifs": [],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "Vétos du Centre - Maisons-Alfort",
+    "ville": "Maisons-Alfort",
+    "code_postal": "94700",
+    "url_tarifs": "https://www.vetocentre.fr/clinique/tarifs",
+    "statut": "erreur",
+    "erreur": "404 Client Error: Not Found for url: https://www.vetocentre.fr/clinique/tarifs",
+    "tarifs": [],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "Clinique Vétérinaire du Mesly",
+    "ville": "Créteil",
+    "code_postal": "94000",
+    "url_tarifs": "https://www.vetomesly.com/tarifs-de-la-clinique-veterinaire-du-mesly-a-creteil-dans-le-val-de-marne/",
+    "statut": "erreur",
+    "erreur": "HTTPSConnectionPool(host='www.vetomesly.com', port=443): Max retries exceeded with url: /tarifs-de-la-clinique-veterinaire-du-mesly-a-creteil-dans-le-val-de-marne/ (Caused by NameResolutionError(\"HTTPSConnection(host='www.vetomesly.com', port=443): Failed to resolve 'www.vetomesly.com' ([Errno -2] Name or service not known)\"))",
+    "tarifs": [],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "7vet7",
+    "ville": "Créteil",
+    "code_postal": "94000",
+    "url_tarifs": "https://www.7vet7.fr/nos-tarifs",
+    "statut": "erreur",
+    "erreur": "404 Client Error: Not Found for url: https://www.7vet7.fr/nos-tarifs",
+    "tarifs": [],
+    "date_collecte": "2026-08-13"
+  },
+  {
+    "nom": "Clinique Vétérinaire Les Lions",
+    "ville": "Cergy",
+    "code_postal": "95000",
+    "url_tarifs": "https://www.clinique-veterinaire-les-lions.fr/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 11,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 44,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Identification par puce électronique",
+        "acte_id": "puce-electronique",
+        "prix_bas": 82,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Echographie cardiaque et doppler",
+        "acte_id": "echographie",
+        "prix_bas": 130,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 155,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 95,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Radiographie numérique",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 61,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "CHPL",
+        "acte_id": null,
+        "prix_bas": 73,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "CHPLR",
+        "acte_id": null,
+        "prix_bas": 77,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "TCLR",
+        "acte_id": null,
+        "prix_bas": 89,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie furet",
+        "acte_id": null,
+        "prix_bas": 136,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie lapine",
+        "acte_id": null,
+        "prix_bas": 148,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      }
+    ],
+    "date_collecte": "2026-08-13",
+    "lat": 49.1312128,
+    "lon": 2.3706767
+  },
+  {
+    "nom": "CHV des Cordeliers",
+    "ville": "Meaux",
+    "code_postal": "77100",
+    "url_tarifs": "https://www.chvcordeliers.com/informations-proprietaires/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 8,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation médicale",
+        "acte_id": "consultation",
+        "prix_bas": 109,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Radiographie (une zone)",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 146,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Échographie abdominale (comprenant une sédation non systématique)",
+        "acte_id": "echographie",
+        "prix_bas": 349,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Consultation spécialisée",
+        "acte_id": null,
+        "prix_bas": 109,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Échocardiographie",
+        "acte_id": null,
+        "prix_bas": 280,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Endoscopie",
+        "acte_id": null,
+        "prix_bas": 646,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Scanner (une zone, anesthésie et produits de contraste compris)",
+        "acte_id": null,
+        "prix_bas": 532,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Zone scanner supplémentaire",
+        "acte_id": null,
+        "prix_bas": 150,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      }
+    ],
+    "date_collecte": "2026-08-13",
+    "lat": 48.961615,
+    "lon": 2.886394
+  },
+  {
+    "nom": "Clinique Vétérinaire du Lys",
+    "ville": "Dammarie-les-Lys",
+    "code_postal": "77190",
+    "url_tarifs": "https://www.vetodulys.fr/la-clinique/nos-tarifs",
+    "statut": "ok",
+    "nb_tarifs": 11,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 51,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Radiographie, cliché à partir de",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 63,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Stérilisation chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 158,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Stérilisation chienne à partir de",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 377,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Identification électronique",
+        "acte_id": "puce-electronique",
+        "prix_bas": 79,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Échographie abdominale",
+        "acte_id": "echographie",
+        "prix_bas": 118,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Visite annuelle de santé",
+        "acte_id": null,
+        "prix_bas": 81,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Visite annuelle de santé avec vaccin leucose",
+        "acte_id": null,
+        "prix_bas": 88,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Visite pédiatrique chaton",
+        "acte_id": null,
+        "prix_bas": 73,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Visite annuelle de santé",
+        "acte_id": null,
+        "prix_bas": 81,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Visite pédiatrique chiot",
+        "acte_id": null,
+        "prix_bas": 75,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      }
+    ],
+    "date_collecte": "2026-08-13",
+    "lat": 48.515139,
+    "lon": 2.62042
+  },
+  {
+    "nom": "Agapé",
+    "ville": "Lyon",
+    "code_postal": "69006",
+    "url_tarifs": "https://www.clinique-agape.fr/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 10,
+    "tarifs": [
+      {
+        "libelle_brut": "45€ Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 45,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "95 € Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 95,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "200€ Ovariectomie chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 200,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "350 € à 450 € Castration chien",
+        "acte_id": "castration-chien",
+        "prix_bas": 350,
+        "prix_haut": 450,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "400 € à 600 € Ovariectomie chienne",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 400,
+        "prix_haut": 600,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "50 € - 90 € Radiographies",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 50,
+        "prix_haut": 90,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "130 € Échographie abdominale",
+        "acte_id": "echographie",
+        "prix_bas": 130,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "350 € à 450 €",
+        "acte_id": null,
+        "prix_bas": 350,
+        "prix_haut": 450,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "400 € à 600 €",
+        "acte_id": null,
+        "prix_bas": 400,
+        "prix_haut": 600,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "50 € - 90 €",
+        "acte_id": null,
+        "prix_bas": 50,
+        "prix_haut": 90,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 45.7657901,
+    "lon": 4.8435704
+  },
+  {
+    "nom": "Clinique Vétérinaire du Lac",
+    "ville": "Sevrier",
+    "code_postal": "74320",
+    "url_tarifs": "https://www.veterinairedulac.fr/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 12,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation Chien",
+        "acte_id": "consultation",
+        "prix_bas": 46,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Castration chien",
+        "acte_id": "castration-chien",
+        "prix_bas": 250,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie chienne",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 321,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Echographie de la cavité abdominale",
+        "acte_id": "echographie",
+        "prix_bas": 141,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 86,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 168,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Identification par puce éléctronique",
+        "acte_id": "puce-electronique",
+        "prix_bas": 90,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Consultation vaccinale",
+        "acte_id": null,
+        "prix_bas": 57,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Echocardiographie",
+        "acte_id": null,
+        "prix_bas": 110,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Consultation vaccinale",
+        "acte_id": null,
+        "prix_bas": 66,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Echocardiographie",
+        "acte_id": null,
+        "prix_bas": 110,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Vaccination lapin Myxo-RHD2",
+        "acte_id": null,
+        "prix_bas": 75,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 48.418398,
+    "lon": -0.332785
+  },
+  {
+    "nom": "AzurVet",
+    "ville": "Saint-Laurent-du-Var",
+    "code_postal": "06700",
+    "url_tarifs": "https://www.azurvet.fr/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 7,
+    "tarifs": [
+      {
+        "libelle_brut": "à partir de Consultation Écho-Cardiologie",
+        "acte_id": "consultation",
+        "prix_bas": 275,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Échographie Seule",
+        "acte_id": "echographie",
+        "prix_bas": 212,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Pression Artérielle",
+        "acte_id": null,
+        "prix_bas": 47,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "ECG en Télé-expertise",
+        "acte_id": null,
+        "prix_bas": 50,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Télé-expertise",
+        "acte_id": null,
+        "prix_bas": 101,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Télé-expertise urgent <",
+        "acte_id": null,
+        "prix_bas": 24,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "à partir de Télé-expertise suivi",
+        "acte_id": null,
+        "prix_bas": 115,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 43.6899734,
+    "lon": 7.1850279
+  },
+  {
+    "nom": "Clinique Vétérinaire Daure",
+    "ville": "Béziers",
+    "code_postal": "34500",
+    "url_tarifs": "https://www.cliniqueveterinairebeziers.fr/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 16,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 39,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Puce électronique",
+        "acte_id": "puce-electronique",
+        "prix_bas": 68,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration Chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 59,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Stérilisation Chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 99,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration Chien (selon poids) À partir de",
+        "acte_id": "castration-chien",
+        "prix_bas": 160,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Stérilisation Chienne (selon poids) À partir de",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 220,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Radiographie",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 40,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Échographie",
+        "acte_id": "echographie",
+        "prix_bas": 80,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Bilan sanguin NF",
+        "acte_id": "bilan-sanguin",
+        "prix_bas": 25,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin Chien CHPPIL",
+        "acte_id": "vaccination-chien",
+        "prix_bas": 65,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin Chat TC",
+        "acte_id": "vaccination-chat",
+        "prix_bas": 50,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Passeport",
+        "acte_id": null,
+        "prix_bas": 20,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Passeport",
+        "acte_id": null,
+        "prix_bas": 20,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "À partir de",
+        "acte_id": null,
+        "prix_bas": 160,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "À partir de",
+        "acte_id": null,
+        "prix_bas": 220,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "À partir de",
+        "acte_id": null,
+        "prix_bas": 50,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 43.3527336,
+    "lon": 3.211776
+  },
+  {
+    "nom": "Cabinet vétérinaire",
+    "ville": "Le beausset",
+    "code_postal": "83330",
+    "url_tarifs": "https://www.matouvar.com/nos-tarifs",
+    "statut": "ok",
+    "nb_tarifs": 11,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation de comportement",
+        "acte_id": "consultation",
+        "prix_bas": 89,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Examen annuel de santé chien + vaccins",
+        "acte_id": "vaccination-chien",
+        "prix_bas": 63,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Examen annuel de santé chat (intérieur) + vaccins",
+        "acte_id": "vaccination-chat",
+        "prix_bas": 59,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Puce électronique et enregistrement sur internet",
+        "acte_id": "puce-electronique",
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 76,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 130,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Bilan sanguin pré-anesthésique",
+        "acte_id": "bilan-sanguin",
+        "prix_bas": 54,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Radiographie 1 cliché",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 50,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Échographie un organe",
+        "acte_id": "echographie",
+        "prix_bas": 45,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "45 € TTC",
+        "acte_id": null,
+        "prix_bas": 45,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "45 € TTC",
+        "acte_id": null,
+        "prix_bas": 45,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 48.9242581,
+    "lon": 2.2524784
+  },
+  {
+    "nom": "Clinique Vétérinaire Saint-Pierre",
+    "ville": "Marseille",
+    "code_postal": "13005",
+    "url_tarifs": "https://www.jdefasque.com/tarifs",
+    "statut": "vide",
+    "nb_tarifs": 0,
+    "tarifs": [],
+    "date_collecte": "2026-08-15"
+  },
+  {
+    "nom": "Cabinet vétérinaire des 2 lacs",
+    "ville": "Clairvaux-les-Lacs",
+    "code_postal": "39130",
+    "url_tarifs": "https://www.vetodesdeuxlacs.fr/nos-tarifs",
+    "statut": "ok",
+    "nb_tarifs": 8,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 37,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Identification par puce électronique",
+        "acte_id": "puce-electronique",
+        "prix_bas": 69,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Radiographie x1",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 40,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Passeport europeen",
+        "acte_id": null,
+        "prix_bas": 16,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Détartrage hors anesthésie et extraction dentaire",
+        "acte_id": null,
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Vaccination rage",
+        "acte_id": null,
+        "prix_bas": 48,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Hospitalisation par jour",
+        "acte_id": null,
+        "prix_bas": 21,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Vaccination toux du chenil",
+        "acte_id": null,
+        "prix_bas": 48,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 46.5734779,
+    "lon": 5.7468686
+  },
+  {
+    "nom": "Clinique Vétérinaire du Pré-Seigneur",
+    "ville": "Villennes-sur-Seine",
+    "code_postal": "78670",
+    "url_tarifs": "https://www.clinique-du-pre-seigneur.fr/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 14,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 57,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccination chien CHPPI",
+        "acte_id": "vaccination-chien",
+        "prix_bas": 82,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccination chat TC",
+        "acte_id": "vaccination-chat",
+        "prix_bas": 79,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Echographie",
+        "acte_id": "echographie",
+        "prix_bas": 91,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "radiographie",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 93,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chien <",
+        "acte_id": "castration-chien",
+        "prix_bas": 10,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chienne <",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 10,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chat À partir de",
+        "acte_id": "castration-chat",
+        "prix_bas": 114,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chatte À partir de",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 180,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccination Rage",
+        "acte_id": null,
+        "prix_bas": 75,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccination Rage",
+        "acte_id": null,
+        "prix_bas": 75,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "À partir de",
+        "acte_id": null,
+        "prix_bas": 298,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "À partir de",
+        "acte_id": null,
+        "prix_bas": 358,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "À partir de",
+        "acte_id": null,
+        "prix_bas": 374,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 48.9394377,
+    "lon": 1.9803406
+  },
+  {
+    "nom": "Veto Access",
+    "ville": "Brest",
+    "code_postal": "29200",
+    "url_tarifs": "https://www.veto-access-brest.com/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 8,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 30,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin chat/chien",
+        "acte_id": "vaccination-chien",
+        "prix_bas": 45,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Identification",
+        "acte_id": "puce-electronique",
+        "prix_bas": 35,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin lapin",
+        "acte_id": null,
+        "prix_bas": 36,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin lapin",
+        "acte_id": null,
+        "prix_bas": 36,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin lapin",
+        "acte_id": null,
+        "prix_bas": 36,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin lapin",
+        "acte_id": null,
+        "prix_bas": 36,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin lapin",
+        "acte_id": null,
+        "prix_bas": 36,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 48.4120235,
+    "lon": -4.4693314
+  },
+  {
+    "nom": "Clinique Vétérinaire Vetocare",
+    "ville": "Talence",
+    "code_postal": "33400",
+    "url_tarifs": "https://vetocare.fr/les-tarifs",
+    "statut": "ok",
+    "nb_tarifs": 8,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation chat Consultation chat",
+        "acte_id": "consultation",
+        "prix_bas": 47,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin chien Vaccins chien à partir de",
+        "acte_id": "vaccination-chien",
+        "prix_bas": 75,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin chat Vaccins chat à partir de",
+        "acte_id": "vaccination-chat",
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin lapin Vaccins lapin",
+        "acte_id": null,
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccins lapin",
+        "acte_id": null,
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Stérilisation chien Stérilisation chien mâle à partir de",
+        "acte_id": null,
+        "prix_bas": 285,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Stérilisation chien mâle à partir de",
+        "acte_id": null,
+        "prix_bas": 285,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Stérilisation chien Stérilisation chien femelle à partir de",
+        "acte_id": null,
+        "prix_bas": 380,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 44.8207012,
+    "lon": -0.5953089
+  },
+  {
+    "nom": "Naturavet",
+    "ville": "Bordeaux",
+    "code_postal": "33800",
+    "url_tarifs": "https://www.naturavet.pro/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 13,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation (allopathie)",
+        "acte_id": "consultation",
+        "prix_bas": 48,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Echographie abdominale Pour les échographies d'un seul appareil (prostate, gestation, etc.) ou l'ech",
+        "acte_id": "echographie",
+        "prix_bas": 109,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin chien Entre",
+        "acte_id": "vaccination-chien",
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin chat Entre",
+        "acte_id": "vaccination-chat",
+        "prix_bas": 70,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 162,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chienne Entre",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 371,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 89,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chien Entre",
+        "acte_id": "castration-chien",
+        "prix_bas": 235,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Laser (la séance)",
+        "acte_id": null,
+        "prix_bas": 48,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Laser (la séance)",
+        "acte_id": null,
+        "prix_bas": 48,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Entre",
+        "acte_id": null,
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Entre",
+        "acte_id": null,
+        "prix_bas": 70,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin lapin",
+        "acte_id": null,
+        "prix_bas": 70,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 44.8141544,
+    "lon": -0.5681369
+  },
+  {
+    "nom": "SELARL des Deux-Rives",
+    "ville": "Bruges",
+    "code_postal": "33520",
+    "url_tarifs": "https://www.veto-2-rives.fr/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 13,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultations",
+        "acte_id": "consultation",
+        "prix_bas": 42,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccination chien DAP-L4",
+        "acte_id": "vaccination-chien",
+        "prix_bas": 61,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccination chat RCP FeLV",
+        "acte_id": "vaccination-chat",
+        "prix_bas": 78,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Puce électronique chien / chat",
+        "acte_id": "puce-electronique",
+        "prix_bas": 75,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chienne Entre",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 295,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chien Entre",
+        "acte_id": "castration-chien",
+        "prix_bas": 195,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 156,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 83,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccination lapin Myxomatose + VHD",
+        "acte_id": null,
+        "prix_bas": 64,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccination lapin Myxomatose + VHD",
+        "acte_id": null,
+        "prix_bas": 64,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccination cheval Tetanos-Grippe hors déplacement",
+        "acte_id": null,
+        "prix_bas": 48,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccination cheval Tetanos-Grippe hors déplacement",
+        "acte_id": null,
+        "prix_bas": 48,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccination cheval Tetanos-Grippe-Rhino hors déplacement",
+        "acte_id": null,
+        "prix_bas": 62,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 44.8858535,
+    "lon": -0.5928325
+  },
+  {
+    "nom": "Cabinet Vétérinaire Alphavet",
+    "ville": "Sanguinet",
+    "code_postal": "40460",
+    "url_tarifs": "https://www.alpha-vet.fr/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 8,
+    "tarifs": [
+      {
+        "libelle_brut": "TOUTES ESPÈCES CONSULTATION",
+        "acte_id": "consultation",
+        "prix_bas": 42,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chien",
+        "acte_id": "castration-chien",
+        "prix_bas": 235,
+        "prix_haut": 360,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 85,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "CHPPiL4",
+        "acte_id": null,
+        "prix_bas": 66,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Typhus Coryza (TC)",
+        "acte_id": null,
+        "prix_bas": 54,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "LAPINS CONSULTATION VACCINALE Myxomatose + VHD (1 et 2)",
+        "acte_id": null,
+        "prix_bas": 50,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "LAPINS CONSULTATION VACCINALE Myxomatose + VHD (1 et 2)",
+        "acte_id": null,
+        "prix_bas": 50,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "CONSULTATION VACCINALE Myxomatose + VHD (1 et 2)",
+        "acte_id": null,
+        "prix_bas": 50,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 44.4852247,
+    "lon": -1.0771443
+  },
+  {
+    "nom": "Cabinet Vétérinaire des 5 éléments",
+    "ville": "Saint-Morillon",
+    "code_postal": "33650",
+    "url_tarifs": "https://www.vetles5elements.fr/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 15,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 36,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Identification électronique",
+        "acte_id": "puce-electronique",
+        "prix_bas": 56,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin CHAT TCLR",
+        "acte_id": "vaccination-chat",
+        "prix_bas": 80,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin CHIEN CHPPiLR",
+        "acte_id": "vaccination-chien",
+        "prix_bas": 69,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 79,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie Chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 137,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie PETITE CHIENNE <",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 10,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration PETIT CHIEN <",
+        "acte_id": "castration-chien",
+        "prix_bas": 10,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Détartrage CHAT À partir de",
+        "acte_id": "detartrage-chat",
+        "prix_bas": 117,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Détartrage CHIEN Entre",
+        "acte_id": "detartrage-chien",
+        "prix_bas": 160,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Entre",
+        "acte_id": null,
+        "prix_bas": 245,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Entre",
+        "acte_id": null,
+        "prix_bas": 310,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Entre",
+        "acte_id": null,
+        "prix_bas": 350,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "À partir de",
+        "acte_id": null,
+        "prix_bas": 405,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Entre",
+        "acte_id": null,
+        "prix_bas": 190,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 44.6502193,
+    "lon": -0.506705
+  },
+  {
+    "nom": "Cabinet Vétérinaire Saint-Clément",
+    "ville": "Nantes",
+    "code_postal": "44000",
+    "url_tarifs": "https://www.veterinaire-saint-clement.fr/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 12,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation médicale/préventive",
+        "acte_id": "consultation",
+        "prix_bas": 47,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Identification À partir de",
+        "acte_id": "puce-electronique",
+        "prix_bas": 67,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccins chats : TC chat d'intérieur",
+        "acte_id": "vaccination-chat",
+        "prix_bas": 70,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccins chiens : CHP(Pi)L",
+        "acte_id": "vaccination-chien",
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Échographie À partir de",
+        "acte_id": "echographie",
+        "prix_bas": 20,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Chat : Détartrage - Polissage sous anesthésie",
+        "acte_id": "detartrage-chat",
+        "prix_bas": 170,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Chien : Détartrage - Polissage sous anesthésie À partir de",
+        "acte_id": "detartrage-chien",
+        "prix_bas": 245,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Passeport sanitaire",
+        "acte_id": null,
+        "prix_bas": 20,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Passeport sanitaire",
+        "acte_id": null,
+        "prix_bas": 20,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "À partir de",
+        "acte_id": null,
+        "prix_bas": 67,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Prise de sang À partir de",
+        "acte_id": null,
+        "prix_bas": 12,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Prise de sang À partir de",
+        "acte_id": null,
+        "prix_bas": 12,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 47.2252644,
+    "lon": -1.5479498
+  },
+  {
+    "nom": "EspaceVet",
+    "ville": "Bouchemaine",
+    "code_postal": "49080",
+    "url_tarifs": "https://www.espace-vet.fr/a-propos-de-nous/clinique-veterinaire-bouchemaine/nos-tarifs",
+    "statut": "ok",
+    "nb_tarifs": 13,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 42,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Identification électronique par Thermochip**",
+        "acte_id": "puce-electronique",
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Castration Chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 79,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Castration Chien*",
+        "acte_id": "castration-chien",
+        "prix_bas": 250,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie / Stérilisation Chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 150,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie / Stérilisation Chienne*",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 340,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Radiographie*",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 45,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Échographie abdominale",
+        "acte_id": "echographie",
+        "prix_bas": 80,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Vaccination*",
+        "acte_id": null,
+        "prix_bas": 60,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Coupe de griffes Chat",
+        "acte_id": null,
+        "prix_bas": 17,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Coupe de griffes NAC",
+        "acte_id": null,
+        "prix_bas": 17,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Détartrage*",
+        "acte_id": null,
+        "prix_bas": 200,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Passeport",
+        "acte_id": null,
+        "prix_bas": 17,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 47.4639499,
+    "lon": -0.6682206
+  },
+  {
+    "nom": "EspaceVet",
+    "ville": "Saint Jean de Linières",
+    "code_postal": "49070",
+    "url_tarifs": "https://www.espace-vet.fr/a-propos-de-nous/clinique-veterinaire-st-jean-de-linieres/nos-tarifs",
+    "statut": "ok",
+    "nb_tarifs": 13,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 42,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Identification électronique par Thermochip**",
+        "acte_id": "puce-electronique",
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Castration Chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 79,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Castration Chien*",
+        "acte_id": "castration-chien",
+        "prix_bas": 250,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie / Stérilisation Chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 150,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Ovariectomie / Stérilisation Chienne*",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 340,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Radiographie*",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 45,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Échographie abdominale",
+        "acte_id": "echographie",
+        "prix_bas": 80,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Vaccination*",
+        "acte_id": null,
+        "prix_bas": 60,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Coupe de griffes Chat",
+        "acte_id": null,
+        "prix_bas": 17,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Coupe de griffes NAC",
+        "acte_id": null,
+        "prix_bas": 17,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Détartrage*",
+        "acte_id": null,
+        "prix_bas": 200,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Passeport",
+        "acte_id": null,
+        "prix_bas": 17,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 47.4639499,
+    "lon": -0.6682206
+  },
+  {
+    "nom": "Clinique Vétérinaire V24",
+    "ville": "Levallois-Perret",
+    "code_postal": "92300",
+    "url_tarifs": "https://cliniquev24.com/tarifs",
+    "statut": "ok",
+    "nb_tarifs": 8,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation d’urgence journéeConsultation d’urgence 20h-00hConsultation d’urgence 00h-10h",
+        "acte_id": "consultation",
+        "prix_bas": 98,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Radiographie numérique",
+        "acte_id": "radio-veterinaire",
+        "prix_bas": 75,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "EchographieThorax ou abdomenThorax et abdomenEchographie de contrôle",
+        "acte_id": "echographie",
+        "prix_bas": 200,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Pose de cathéter",
+        "acte_id": null,
+        "prix_bas": 38,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Injection",
+        "acte_id": null,
+        "prix_bas": 27,
+        "prix_haut": null,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Hospitalisation soins 24h (selon taille de l’animal)",
+        "acte_id": null,
+        "prix_bas": 124,
+        "prix_haut": 214,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Hospitalisation sous perfusion ou oxygénothérapie 24h (selon taille de l’animal)",
+        "acte_id": null,
+        "prix_bas": 182,
+        "prix_haut": 428,
+        "source_extraction": "tableau"
+      },
+      {
+        "libelle_brut": "Hospitalisation réanimation 24h / transfusion (selon taille de l’animal)",
+        "acte_id": null,
+        "prix_bas": 265,
+        "prix_haut": 340,
+        "source_extraction": "tableau"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 48.8991724,
+    "lon": 2.2857871
+  },
+  {
+    "nom": "Clinique vétérinaire Montgallet",
+    "ville": "Paris",
+    "code_postal": "75012",
+    "url_tarifs": "https://www.cliniqueveterinairemontgallet-paris12.fr/tarifs/",
+    "statut": "ok",
+    "nb_tarifs": 17,
+    "tarifs": [
+      {
+        "libelle_brut": "Consultation",
+        "acte_id": "consultation",
+        "prix_bas": 52,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Détartrage simple chat",
+        "acte_id": "detartrage-chat",
+        "prix_bas": 165,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Détartrage simple chien",
+        "acte_id": "detartrage-chien",
+        "prix_bas": 205,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Pose puce électronique",
+        "acte_id": "puce-electronique",
+        "prix_bas": 76,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin chat Entre",
+        "acte_id": "vaccination-chat",
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Vaccin chien Hors vaccin Piroplasmose et Toux de chenil intranasal Entre",
+        "acte_id": "vaccination-chien",
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chat",
+        "acte_id": "castration-chat",
+        "prix_bas": 93,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chatte",
+        "acte_id": "sterilisation-chatte",
+        "prix_bas": 170,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Castration chien Entre",
+        "acte_id": "castration-chien",
+        "prix_bas": 210,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Ovariectomie chienne Entre",
+        "acte_id": "sterilisation-chienne",
+        "prix_bas": 320,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Echographie abdominale",
+        "acte_id": "echographie",
+        "prix_bas": 130,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Bilan sanguin À partir de",
+        "acte_id": "bilan-sanguin",
+        "prix_bas": 65,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Entre",
+        "acte_id": null,
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Entre",
+        "acte_id": null,
+        "prix_bas": 72,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Entre",
+        "acte_id": null,
+        "prix_bas": 210,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Entre",
+        "acte_id": null,
+        "prix_bas": 320,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      },
+      {
+        "libelle_brut": "Echocardiographie",
+        "acte_id": null,
+        "prix_bas": 140,
+        "prix_haut": null,
+        "source_extraction": "liste"
+      }
+    ],
+    "date_collecte": "2026-08-15",
+    "lat": 48.8437338,
+    "lon": 2.3880357
+  },
+  {
+    "nom": "VETINPARIS",
+    "ville": "Paris",
+    "code_postal": "75011",
+    "url_tarifs": "https://www.vetinparis.com/nos-tarifs",
+    "statut": "vide",
+    "nb_tarifs": 0,
+    "tarifs": [],
+    "date_collecte": "2026-08-15"
+  }
+]

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titre %}Prix {{ acte.libelle_long|lower }} — Comparatif par ville {{ annee }} | VétoTarifs{% endblock %}
+{% block description %}Prix de {{ acte.libelle_long|lower }} en France{% if st.n %} : de {{ st.min }}€ à {{ st.max }}€{% endif %}. Comparez les tarifs dans {{ nb_villes }} villes.{% endblock %}
+{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/tarifs/{{ acte.id }}/">{% endblock %}
+{% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span><a href="/tarifs/">Actes</a><span>›</span>{{ acte.libelle }}</div></div>{% endblock %}
+{% block contenu %}
+<section class="heros"><div class="heros-centre">
+  <h1>{{ acte.libelle_long }}<br><em>prix par ville</em></h1>
+  <p class="sous-titre">Sélectionnez votre ville pour voir les cliniques à proximité.</p>
+  {% if st.n %}
+  <div class="chiffres">
+    <div class="chiffre"><div class="valeur">{{ st.min }}<small>€</small></div><div class="libelle">Le plus bas</div></div>
+    <div class="chiffre"><div class="valeur">{{ st.med }}<small>€</small></div><div class="libelle">Médiane</div></div>
+    <div class="chiffre"><div class="valeur">{{ st.max }}<small>€</small></div><div class="libelle">Le plus haut</div></div>
+  </div>
+  {% endif %}
+</div></section>
+<div class="conteneur">
+  <div class="colonne-principale">
+    <h2 class="titre-section">Grandes villes</h2>
+    <div class="grille-villes">{% for v in villes_top %}<a class="lien-acte" href="/tarifs/{{ acte.id }}/{{ v.slug }}/">{{ v.nom }}</a>{% endfor %}</div>
+    <h2 class="titre-section">Toutes les villes ({{ villes|length }})</h2>
+    <div class="grille-villes">{% for v in villes %}<a class="lien-acte" href="/tarifs/{{ acte.id }}/{{ v.slug }}/">{{ v.nom }}</a>{% endfor %}</div>
+  </div>
+  <aside class="laterale">
+    <div class="bloc"><div class="bloc-entete">🗂️ Autres actes</div><div class="bloc-corps">
+      <div class="grille-actes">{% for a in actes %}{% if a.id != acte.id %}<a class="lien-acte" href="/tarifs/{{ a.id }}/">{{ a.libelle }}</a>{% endif %}{% endfor %}</div>
+    </div></div>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titre %}VétoTarifs{% endblock %}</title>
+  <meta name="description" content="{% block description %}Comparateur de tarifs vétérinaires en France.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,800;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  {% block meta_extra %}{% endblock %}
+</head>
+<body>
+
+<header>
+  <div class="barre-nav">
+    <a class="logo" href="/">Véto<span>Tarifs</span></a>
+    <nav>
+      <a href="/tarifs/">Tous les actes</a>
+      <a href="/villes/">Villes</a>
+    </nav>
+  </div>
+</header>
+
+{% block fil %}{% endblock %}
+
+{% block contenu %}{% endblock %}
+
+<footer>
+  <div class="pied-grille">
+    <div>
+      <div class="pied-logo">Véto<span>Tarifs</span></div>
+      <p class="pied-description">
+        Transparence tarifaire vétérinaire en France. Données collectées sur les
+        sites publics des cliniques, complétées par les contributions des propriétaires.
+      </p>
+    </div>
+    <div>
+      <div class="pied-titre">Actes courants</div>
+      <ul class="pied-liens">
+        <li><a href="/tarifs/consultation/">Consultation</a></li>
+        <li><a href="/tarifs/castration-chat/">Castration chat</a></li>
+        <li><a href="/tarifs/sterilisation-chatte/">Stérilisation chatte</a></li>
+        <li><a href="/tarifs/castration-chien/">Castration chien</a></li>
+        <li><a href="/tarifs/sterilisation-chienne/">Stérilisation chienne</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="pied-titre">À propos</div>
+      <ul class="pied-liens">
+        <li><a href="/methode/">Notre méthode</a></li>
+        <li><a href="/referencer-votre-clinique/">Référencer sa clinique</a></li>
+        <li><a href="/mentions-legales/">Mentions légales</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="pied-bas">
+    <span>© {{ annee }} VétoTarifs — Données indicatives, non contractuelles.</span>
+    <span>Aucun lien commercial avec les cliniques référencées.</span>
+  </div>
+</footer>
+
+</body>
+</html>

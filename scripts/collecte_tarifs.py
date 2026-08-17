@@ -1,0 +1,336 @@
+"""
+collecte_tarifs.py
+==================
+Collecte les tarifs publiés sur les sites des cliniques vétérinaires.
+
+Stratégie d'extraction (par priorité décroissante) :
+1. Tableaux HTML   → structure la plus fiable
+2. Listes à puces  → présentation courante sur les sites de cliniques
+3. Texte libre     → fallback, qualité moindre
+
+Chaque tarif extrait est normalisé vers un identifiant d'acte connu.
+Les données sont sauvegardées dans data/tarifs.json.
+
+Usage :
+    python scripts/collecte_tarifs.py --source data/sources_cliniques.json
+    python scripts/collecte_tarifs.py --url https://exemple.fr/tarifs --ville Lyon --nom "Ma Clinique"
+"""
+
+import argparse
+import json
+import logging
+import re
+import time
+from datetime import date
+from pathlib import Path
+from typing import Optional
+
+import requests
+from bs4 import BeautifulSoup
+
+# ── Configuration ──────────────────────────────────────────────────────────────
+
+REPERTOIRE_DONNEES = Path(__file__).parent.parent / 'data'
+
+EN_TETE_HTTP = {
+    'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36',
+    'Accept-Language': 'fr-FR,fr;q=0.9',
+    'Accept': 'text/html,application/xhtml+xml',
+}
+
+DELAI_ENTRE_REQUETES = 1.5  # secondes — politesse envers les serveurs
+
+# Correspondance libellé brut → identifiant d'acte normalisé
+PATTERNS_ACTES: dict[str, list[str]] = {
+    'consultation':          [r'consultation(?!\s+(?:vaccin|urgence|spécial|dermato|cardio|ophtalmo))'],
+    'consultation-urgence':  [r'urgence', r'garde.*nuit', r'nuit.*garde', r'consultation.*nuit'],
+    'castration-chat':       [r'castration.*chat', r'chat.*mâle.*castr', r'castr.*chat(?!te)'],
+    'sterilisation-chatte':  [r'ovariectomie.*chat', r'stéril.*chatte', r'steril.*chatte', r'chat.*femelle.*stéril'],
+    'castration-chien':      [r'castration.*chien', r'chien.*mâle.*castr', r'castr.*chien(?!ne)'],
+    'sterilisation-chienne': [r'ovariectomie.*chien', r'stéril.*chienne', r'steril.*chienne', r'ovario.*chien'],
+    'vaccination-chien':     [r'vaccin.*chien', r'chien.*vaccin', r'vaccination.*chien'],
+    'vaccination-chat':      [r'vaccin.*chat', r'chat.*vaccin', r'vaccination.*chat'],
+    'detartrage-chien':      [r'détartrage.*chien', r'detartrage.*chien', r'chien.*détartrage'],
+    'detartrage-chat':       [r'détartrage.*chat', r'detartrage.*chat', r'chat.*détartrage'],
+    'puce-electronique':     [r'puce électronique', r'identification', r'transpondeur', r'tatouage'],
+    'radio-veterinaire':     [r'radiograph', r'radio\b'],
+    'echographie':           [r'échograph', r'echograph'],
+    'bilan-sanguin':         [r'bilan sanguin', r'analyses? sanguine'],
+}
+
+PATTERN_MONTANT = re.compile(
+    r'(\d{2,4})\s*[€]?\s*(?:[àa–\-]\s*(\d{2,4})\s*[€])?'
+)
+
+# ── Journalisation ──────────────────────────────────────────────────────────────
+
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s [%(levelname)s] %(message)s',
+    datefmt='%H:%M:%S',
+)
+logger = logging.getLogger(__name__)
+
+
+# ── Fonctions utilitaires ────────────────────────────────────────────────────────
+
+def detecter_acte(libelle: str) -> Optional[str]:
+    """
+    Associe un libellé brut à un identifiant d'acte normalisé.
+    Retourne None si aucun acte ne correspond.
+    """
+    libelle_norm = libelle.lower()
+    for acte_id, patterns in PATTERNS_ACTES.items():
+        for pattern in patterns:
+            if re.search(pattern, libelle_norm):
+                return acte_id
+    return None
+
+
+def nettoyer_libelle(texte: str) -> str:
+    """Nettoie un libellé brut : supprime ponctuation parasite, normalise espaces."""
+    texte = re.sub(r'^[\s\-–:·•]+', '', texte)
+    texte = re.sub(r'[\s\-–:]+$', '', texte)
+    texte = re.sub(r'\s+', ' ', texte)
+    return texte.strip()[:100]
+
+
+def extraire_prix(texte: str) -> Optional[tuple[int, Optional[int]]]:
+    """
+    Extrait un prix ou une fourchette depuis un texte.
+    Retourne (prix_bas, prix_haut) ou None si aucun prix valide trouvé.
+    """
+    m = PATTERN_MONTANT.search(texte)
+    if not m:
+        return None
+    prix_bas = int(m.group(1))
+    prix_haut = int(m.group(2)) if m.group(2) else None
+
+    # Filtrage : prix hors plage réaliste → rejeté
+    if not (10 <= prix_bas <= 3000):
+        return None
+    if prix_haut and prix_haut < prix_bas:
+        return None
+
+    return prix_bas, prix_haut
+
+
+# ── Extraction principale ────────────────────────────────────────────────────────
+
+def extraire_depuis_tableaux(soup: BeautifulSoup) -> list[dict]:
+    """Stratégie 1 : extraction depuis les tableaux HTML."""
+    tarifs = []
+    for table in soup.find_all('table'):
+        for row in table.find_all('tr'):
+            cellules = row.find_all(['td', 'th'])
+            if len(cellules) < 2:
+                continue
+            libelle_brut = cellules[0].get_text(strip=True)
+            prix_texte = ' '.join(c.get_text(strip=True) for c in cellules[1:])
+
+            if '€' not in prix_texte and not re.search(r'\d{2,4}\s*€', prix_texte):
+                continue
+
+            prix = extraire_prix(prix_texte)
+            if not prix:
+                continue
+
+            libelle = nettoyer_libelle(libelle_brut)
+            if len(libelle) < 4:
+                continue
+
+            tarifs.append({
+                'libelle_brut': libelle,
+                'acte_id': detecter_acte(libelle),
+                'prix_bas': prix[0],
+                'prix_haut': prix[1],
+                'source_extraction': 'tableau',
+            })
+    return tarifs
+
+
+def extraire_depuis_listes(soup: BeautifulSoup) -> list[dict]:
+    """Stratégie 2 : extraction depuis les éléments de liste et paragraphes."""
+    tarifs = []
+    for element in soup.find_all(['li', 'p', 'div']):
+        # Ne traiter que les éléments feuilles (sans enfants complexes)
+        if element.find(['table', 'ul', 'ol']):
+            continue
+
+        texte = element.get_text(separator=' ', strip=True)
+        if '€' not in texte:
+            continue
+        if len(texte) > 250 or len(texte) < 8:
+            continue
+
+        prix = extraire_prix(texte)
+        if not prix:
+            continue
+
+        # Extraire le libellé = tout ce qui précède le montant
+        idx_prix = texte.find(str(prix[0]))
+        libelle_brut = texte[:idx_prix] if idx_prix > 0 else texte
+        libelle = nettoyer_libelle(libelle_brut)
+
+        if len(libelle) < 4:
+            continue
+
+        tarifs.append({
+            'libelle_brut': libelle,
+            'acte_id': detecter_acte(libelle),
+            'prix_bas': prix[0],
+            'prix_haut': prix[1],
+            'source_extraction': 'liste',
+        })
+    return tarifs
+
+
+def dedoublonner(tarifs: list[dict]) -> list[dict]:
+    """
+    Dédoublonne les tarifs : pour chaque acte normalisé, garde
+    l'entrée issue du tableau (plus fiable) ou la première trouvée.
+    Les tarifs sans acte identifié sont conservés (max 5).
+    """
+    actes_vus: dict[str, dict] = {}
+    sans_acte = []
+
+    for t in tarifs:
+        acte = t.get('acte_id')
+        if acte:
+            if acte not in actes_vus:
+                actes_vus[acte] = t
+            elif t['source_extraction'] == 'tableau' and actes_vus[acte]['source_extraction'] != 'tableau':
+                actes_vus[acte] = t
+        else:
+            sans_acte.append(t)
+
+    return list(actes_vus.values()) + sans_acte[:5]
+
+
+def collecter_clinique(
+    url: str,
+    nom: str,
+    ville: str,
+    code_postal: str = '',
+) -> dict:
+    """
+    Collecte les tarifs d'une clinique vétérinaire depuis son URL tarifaire.
+    Retourne un dictionnaire structuré prêt à être intégré dans tarifs.json.
+    """
+    logger.info(f"Collecte : {nom} ({ville}) → {url}")
+
+    try:
+        r = requests.get(url, timeout=20, headers=EN_TETE_HTTP)
+        r.raise_for_status()
+    except requests.RequestException as e:
+        logger.warning(f"  ✗ Erreur HTTP : {e}")
+        return {
+            'nom': nom,
+            'ville': ville,
+            'code_postal': code_postal,
+            'url_tarifs': url,
+            'statut': 'erreur',
+            'erreur': str(e),
+            'tarifs': [],
+            'date_collecte': date.today().isoformat(),
+        }
+
+    soup = BeautifulSoup(r.text, 'lxml')
+
+    # Supprimer le bruit de navigation
+    for tag in soup(['script', 'style', 'nav', 'footer', 'header', 'aside']):
+        tag.decompose()
+
+    # Extraction par priorité
+    tarifs = extraire_depuis_tableaux(soup)
+    if len(tarifs) < 3:
+        tarifs += extraire_depuis_listes(soup)
+
+    tarifs = dedoublonner(tarifs)
+
+    logger.info(f"  ✓ {len(tarifs)} tarifs extraits")
+
+    return {
+        'nom': nom,
+        'ville': ville,
+        'code_postal': code_postal,
+        'url_tarifs': url,
+        'statut': 'ok' if tarifs else 'vide',
+        'nb_tarifs': len(tarifs),
+        'tarifs': tarifs,
+        'date_collecte': date.today().isoformat(),
+    }
+
+
+def charger_sources(chemin: Path) -> list[dict]:
+    """Charge la liste des cliniques à collecter depuis un fichier JSON."""
+    if not chemin.exists():
+        logger.error(f"Fichier sources introuvable : {chemin}")
+        return []
+    with open(chemin, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def sauvegarder_tarifs(resultats: list[dict], chemin: Path) -> None:
+    """Sauvegarde les résultats dans tarifs.json (fusion avec existant)."""
+    existants = {}
+    if chemin.exists():
+        with open(chemin, encoding='utf-8') as f:
+            for r in json.load(f):
+                existants[r['url_tarifs']] = r
+
+    for r in resultats:
+        existants[r['url_tarifs']] = r
+
+    with open(chemin, 'w', encoding='utf-8') as f:
+        json.dump(list(existants.values()), f, ensure_ascii=False, indent=2)
+
+    logger.info(f"Sauvegardé : {len(existants)} cliniques dans {chemin}")
+
+
+# ── Point d'entrée ───────────────────────────────────────────────────────────────
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description='Collecte des tarifs vétérinaires')
+    parser.add_argument('--source', type=Path,
+                        default=REPERTOIRE_DONNEES / 'sources_cliniques.json',
+                        help='Fichier JSON listant les cliniques à collecter')
+    parser.add_argument('--url', type=str, help='URL unique à collecter (mode test)')
+    parser.add_argument('--nom', type=str, default='Clinique test')
+    parser.add_argument('--ville', type=str, default='Inconnue')
+    parser.add_argument('--cp', type=str, default='')
+    args = parser.parse_args()
+
+    sortie = REPERTOIRE_DONNEES / 'tarifs.json'
+
+    if args.url:
+        # Mode test : une seule URL
+        resultat = collecter_clinique(args.url, args.nom, args.ville, args.cp)
+        sauvegarder_tarifs([resultat], sortie)
+        print(json.dumps(resultat, ensure_ascii=False, indent=2))
+    else:
+        # Mode lot : liste de cliniques
+        sources = charger_sources(args.source)
+        if not sources:
+            logger.error("Aucune source à traiter.")
+            return
+
+        resultats = []
+        for i, clinique in enumerate(sources, 1):
+            logger.info(f"[{i}/{len(sources)}]")
+            r = collecter_clinique(
+                url=clinique['url_tarifs'],
+                nom=clinique['nom'],
+                ville=clinique['ville'],
+                code_postal=clinique.get('code_postal', ''),
+            )
+            resultats.append(r)
+            time.sleep(DELAI_ENTRE_REQUETES)
+
+        sauvegarder_tarifs(resultats, sortie)
+        ok = sum(1 for r in resultats if r['statut'] == 'ok')
+        logger.info(f"Terminé : {ok}/{len(resultats)} cliniques collectées avec succès")
+
+
+if __name__ == '__main__':
+    main()

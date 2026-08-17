@@ -1,0 +1,357 @@
+{% extends "base.html" %}
+
+{% block titre %}Prix {{ acte.libelle_long | lower }} à {{ ville.nom }} — {{ nb_total }} cliniques | VétoTarifs{% endblock %}
+
+{% block description %}Comparez les prix de {{ acte.libelle_long | lower }} à {{ ville.nom }} ({{ ville.code_postal }}). {{ nb_total }} cliniques vétérinaires à proximité{% if prix_min %}, tarifs de {{ prix_min }}€ à {{ prix_max }}€{% endif %}. Adresses et téléphones.{% endblock %}
+
+{% block meta_extra %}
+<link rel="canonical" href="https://vetotarifs.fr{{ url_canonique }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Prix {{ acte.libelle_long }} à {{ ville.nom }}",
+  "description": "Comparatif des tarifs sur {{ nb_total }} cliniques vétérinaires à {{ ville.nom }}",
+  "dateModified": "{{ date_maj }}",
+  "inLanguage": "fr-FR"
+}
+</script>
+{% endblock %}
+
+{% block fil %}
+<div class="fil">
+  <div class="fil-centre">
+    <a href="/">Accueil</a><span>›</span>
+    <a href="/tarifs/{{ acte.id }}/">{{ acte.libelle }}</a><span>›</span>
+    {{ ville.nom }}
+  </div>
+</div>
+{% endblock %}
+
+{% block contenu %}
+
+<!-- ── HÉROS ── -->
+<section class="heros">
+  <div class="heros-centre">
+
+    <div class="etiquette-ville">📍 {{ ville.nom }} ({{ ville.code_postal }})</div>
+    <h1>{{ acte.libelle_long }}<br><em>à {{ ville.nom }}</em></h1>
+    <p class="sous-titre">
+      {{ nb_total }} clinique{{ 's' if nb_total > 1 }} vétérinaire{{ 's' if nb_total > 1 }} dans un rayon de 20 km
+      {%- if nb_avec_tarif %} — tarif documenté pour {{ nb_avec_tarif }} d'entre elle{{ 's' if nb_avec_tarif > 1 }}{% endif %}.
+    </p>
+
+    {% if clinique_moins_chere %}
+    <div class="encart-prix">
+      <div class="encart-label">🏆 Clinique la moins chère documentée près de {{ ville.nom }}</div>
+      <div class="encart-corps">
+        <div class="encart-infos">
+          <div class="encart-nom">{{ clinique_moins_chere.nom }}</div>
+          <div class="encart-loc">
+            📍 {{ clinique_moins_chere.ville }}{% if clinique_moins_chere.distance_km %} — {{ clinique_moins_chere.distance_km }} km{% endif %}
+          </div>
+          {% if clinique_moins_chere.telephone %}
+          <a class="encart-tel" href="tel:{{ clinique_moins_chere.telephone | replace(' ', '') }}">📞 {{ clinique_moins_chere.telephone }}</a>
+          {% endif %}
+        </div>
+        <div class="encart-montant-bloc">
+          <div class="encart-montant">{{ clinique_moins_chere.prix_bas }}<span>€</span></div>
+          <div class="encart-acte">{{ acte.libelle | lower }}</div>
+        </div>
+      </div>
+      <a class="encart-cta" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/dir/?api=1&destination={{ clinique_moins_chere.lat }},{{ clinique_moins_chere.lon }}">
+        Voir l'itinéraire →
+      </a>
+    </div>
+
+    <div class="chiffres">
+      <div class="chiffre"><div class="valeur">{{ prix_min }}<small>€</small></div><div class="libelle">Prix le plus bas</div></div>
+      <div class="chiffre"><div class="valeur">{{ prix_median }}<small>€</small></div><div class="libelle">Prix médian</div></div>
+      <div class="chiffre"><div class="valeur">{{ prix_max }}<small>€</small></div><div class="libelle">Prix le plus haut</div></div>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- ── CONTENU ── -->
+<div class="conteneur">
+  <div class="colonne-principale">
+
+    {% if nb_total %}
+
+    <div class="barre-filtres">
+      <span class="filtre-label">Afficher :</span>
+      <button class="filtre-btn on" onclick="filtrer('tous', this)">Toutes ({{ nb_total }})</button>
+      {% if nb_avec_tarif %}
+      <button class="filtre-btn" onclick="filtrer('avec', this)">Avec tarif ({{ nb_avec_tarif }})</button>
+      {% endif %}
+      {% if nb_sans_tarif %}
+      <button class="filtre-btn" onclick="filtrer('sans', this)">Sans tarif ({{ nb_sans_tarif }})</button>
+      {% endif %}
+    </div>
+
+    <div class="legende">
+      <span><i class="pastille verte"></i> Tarif documenté</span>
+      <span><i class="pastille grise"></i> Tarif non renseigné</span>
+    </div>
+
+    <div class="liste-cliniques" id="liste">
+
+      {% for c in cliniques_avec_tarif %}
+      <div class="carte{% if loop.first %} carte-top{% endif %}"{% if loop.index > cartes_par_page %} style="display:none"{% endif %}>
+        <div class="carte-gauche">
+          <div class="carte-nom">{% if loop.first %}🏆 {% endif %}{{ c.nom }}</div>
+          {% if c.adresse or c.ville %}
+          <div class="carte-adresse">{% if c.adresse %}{{ c.adresse }}, {% endif %}{{ c.ville }}{% if c.code_postal %} {{ c.code_postal }}{% endif %}</div>
+          {% endif %}
+          {% if c.telephone %}
+          <a class="carte-tel" href="tel:{{ c.telephone | replace(' ', '') }}">📞 {{ c.telephone }}</a>
+          {% endif %}
+          <div class="carte-note">Aucun avis en ligne</div>
+          <div class="carte-dist">
+            📍 {{ c.distance_km }} km de {{ ville.nom }}
+            · <a class="lien-itineraire" target="_blank" rel="noopener"
+                 href="https://www.google.com/maps/dir/?api=1&destination={{ c.lat }},{{ c.lon }}">Voir l'itinéraire →</a>
+          </div>
+          <div class="badge-prix{% if loop.first %} badge-top{% endif %}">
+            <span>{% if loop.first %}Meilleur prix :{% else %}Tarif documenté :{% endif %}</span>
+            <span class="montant">{{ c.prix_bas }}€</span>
+            {% if c.prix_haut %}<span class="fourchette">– {{ c.prix_haut }}€</span>{% endif %}
+          </div>
+        </div>
+        <div class="carte-actions">
+          {% if c.telephone %}
+          <a class="btn-appeler" href="tel:{{ c.telephone | replace(' ', '') }}">📞 Appeler</a>
+          {% endif %}
+          <a class="btn-itineraire" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/dir/?api=1&destination={{ c.lat }},{{ c.lon }}">Itinéraire</a>
+        </div>
+      </div>
+      {% endfor %}
+
+      {% for c in cliniques_sans_tarif %}
+      <div class="carte sans-tarif"{% if (loop.index + nb_avec_tarif) > cartes_par_page %} style="display:none"{% endif %}>
+        <div class="carte-gauche">
+          <div class="carte-nom">{{ c.nom }}</div>
+          {% if c.adresse or c.ville %}
+          <div class="carte-adresse">{% if c.adresse %}{{ c.adresse }}, {% endif %}{{ c.ville }}{% if c.code_postal %} {{ c.code_postal }}{% endif %}</div>
+          {% endif %}
+          {% if c.telephone %}
+          <a class="carte-tel" href="tel:{{ c.telephone | replace(' ', '') }}">📞 {{ c.telephone }}</a>
+          {% endif %}
+          <div class="carte-note">Aucun avis en ligne</div>
+          <div class="carte-dist">
+            📍 {{ c.distance_km }} km de {{ ville.nom }}
+            · <a class="lien-itineraire" target="_blank" rel="noopener"
+                 href="https://www.google.com/maps/dir/?api=1&destination={{ c.lat }},{{ c.lon }}">Voir l'itinéraire →</a>
+          </div>
+          <div class="badge-vide">⚪ Prix non renseigné</div>
+        </div>
+        <div class="carte-actions">
+          {% if c.telephone %}
+          <a class="btn-appeler" href="tel:{{ c.telephone | replace(' ', '') }}">📞 Appeler</a>
+          {% endif %}
+          <a class="btn-itineraire" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/dir/?api=1&destination={{ c.lat }},{{ c.lon }}">Itinéraire</a>
+          <button class="btn-contrib" onclick="ouvrirModal('{{ c.nom | replace("'", "\\'") }}')">+ Mon prix</button>
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+
+    <div class="pagination">
+      <span id="compteur" class="pagination-compteur"></span>
+      <button id="btn-plus" class="btn-plus" onclick="voirPlus()" style="display:none">
+        Voir les {{ cartes_par_page }} cliniques suivantes →
+      </button>
+    </div>
+
+    {% else %}
+    <div class="bloc-vide">
+      <p>Aucune clinique vétérinaire répertoriée dans un rayon de 20 km autour de {{ ville.nom }}.</p>
+      <p><a href="/referencer-votre-clinique/">Vous êtes vétérinaire ? Référencez votre clinique gratuitement.</a></p>
+    </div>
+    {% endif %}
+
+    <div class="avertissement">
+      <strong>Source des données :</strong> cartographie OpenStreetMap, tarifs extraits des sites
+      publics des cliniques. Les prix sont indicatifs et varient selon l'animal et les examens
+      complémentaires. Demandez toujours un devis écrit avant intervention.
+      Dernière mise à jour : <strong>{{ mois_collecte }} {{ annee }}</strong>.
+    </div>
+
+  </div>
+
+  <!-- ── BARRE LATÉRALE ── -->
+  <aside class="laterale">
+
+    <div class="bloc bloc-alerte">
+      <h3>🔔 M'alerter si les tarifs évoluent</h3>
+      <p>Recevez un courriel si des cliniques près de {{ ville.nom }} renseignent leurs tarifs.</p>
+      <form action="https://formspree.io/f/{{ formspree_alerte }}" method="POST">
+        <input type="hidden" name="acte"  value="{{ acte.id }}">
+        <input type="hidden" name="ville" value="{{ ville.nom }}">
+        <div class="ligne-form">
+          <input type="email" name="email" placeholder="vous@exemple.fr" required>
+          <button type="submit">M'alerter</button>
+        </div>
+      </form>
+      <p class="note">Désabonnement en un clic. Aucun démarchage.</p>
+    </div>
+
+    {% if nb_avec_tarif %}
+    <div class="bloc">
+      <div class="bloc-entete">📊 Récapitulatif — {{ acte.libelle }}</div>
+      <div class="bloc-corps">
+        <div class="stat stat-top"><span>🏆 Prix le plus bas</span><span class="stat-val">{{ prix_min }} €</span></div>
+        <div class="stat"><span>Prix médian</span><span class="stat-val">{{ prix_median }} €</span></div>
+        <div class="stat"><span>Prix le plus haut</span><span class="stat-val">{{ prix_max }} €</span></div>
+        <div class="stat"><span>Cliniques documentées</span><span class="stat-val">{{ nb_avec_tarif }}</span></div>
+        <div class="stat"><span>Cliniques dans la zone</span><span class="stat-val">{{ nb_total }}</span></div>
+        <p class="note">Tarifs publics · {{ mois_collecte | capitalize }} {{ annee }}</p>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="bloc">
+      <div class="bloc-entete">💬 Vous connaissez un tarif ?</div>
+      <div class="bloc-corps">
+        <p class="intro">Partagez le prix que vous avez payé. Anonyme, ça aide les autres propriétaires.</p>
+        <form action="https://formspree.io/f/{{ formspree_contribution }}" method="POST" class="form-contrib">
+          <input type="hidden" name="acte" value="{{ acte.id }}">
+          <div class="grille2">
+            <div>
+              <label>Prix (€)</label>
+              <input type="number" name="prix" placeholder="115" min="5" max="5000" required>
+            </div>
+            <div>
+              <label>Ville</label>
+              <input type="text" name="ville" value="{{ ville.nom }}" required>
+            </div>
+          </div>
+          <label>Année</label>
+          <select name="annee"><option>{{ annee }}</option><option>{{ annee - 1 }}</option><option>{{ annee - 2 }}</option></select>
+          <button type="submit" class="btn-submit">Partager mon prix →</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="bloc bloc-affiliation">
+      <h3>🐾 Mutuelle animale</h3>
+      <p>Certains contrats remboursent castration et stérilisation. Comparez avant d'opérer.</p>
+      <a class="btn-affiliation" href="#">Comparer les mutuelles →</a>
+      <p class="note">Partenaire affilié</p>
+    </div>
+
+    <div class="bloc">
+      <div class="bloc-entete">🗂️ Autres actes à {{ ville.nom }}</div>
+      <div class="bloc-corps">
+        <div class="grille-actes">
+          {% for a in actes_connexes %}
+          <a class="lien-acte" href="/tarifs/{{ a.id }}/{{ ville.slug }}/">{{ a.libelle }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    {% if villes_proches %}
+    <div class="bloc">
+      <div class="bloc-entete">🗺️ Villes proches</div>
+      <div class="bloc-corps">
+        <ul class="liste-liens">
+          {% for v in villes_proches %}
+          <li><a href="/tarifs/{{ acte.id }}/{{ v.slug }}/">{{ v.nom }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+  </aside>
+</div>
+
+<!-- ── MODAL CONTRIBUTION ── -->
+<div id="modal" class="modal-fond">
+  <div class="modal-boite">
+    <button class="modal-fermer" onclick="fermerModal()">✕</button>
+    <h3 id="modal-titre">Renseigner le prix</h3>
+    <p>Vous avez utilisé cette clinique ? Aidez les propriétaires du secteur.</p>
+    <form action="https://formspree.io/f/{{ formspree_contribution }}" method="POST">
+      <input type="hidden" name="acte" value="{{ acte.id }}">
+      <input type="hidden" name="clinique" id="modal-clinique" value="">
+      <label>Prix payé (€)</label>
+      <input type="number" name="prix" placeholder="110" min="5" max="5000" required>
+      <label>Année</label>
+      <select name="annee"><option>{{ annee }}</option><option>{{ annee - 1 }}</option><option>{{ annee - 2 }}</option></select>
+      <label>Courriel (facultatif)</label>
+      <input type="email" name="email" placeholder="vous@exemple.fr">
+      <button type="submit" class="btn-submit">Envoyer →</button>
+    </form>
+    <p class="note">Anonyme. Jamais affiché ni revendu.</p>
+  </div>
+</div>
+
+<script>
+var PAR_PAGE = {{ cartes_par_page }};
+var filtre = 'tous';
+var page = 0;
+
+function cartes() {
+  var t = Array.prototype.slice.call(document.querySelectorAll('.carte'));
+  if (filtre === 'avec') return t.filter(function(c){ return !c.classList.contains('sans-tarif'); });
+  if (filtre === 'sans') return t.filter(function(c){ return c.classList.contains('sans-tarif'); });
+  return t;
+}
+
+function afficher() {
+  var liste = cartes();
+  var fin = (page + 1) * PAR_PAGE;
+
+  document.querySelectorAll('.carte').forEach(function(c){ c.style.display = 'none'; });
+  liste.slice(0, fin).forEach(function(c){ c.style.display = ''; });
+
+  var vues = Math.min(fin, liste.length);
+  var cpt = document.getElementById('compteur');
+  if (cpt) cpt.textContent = vues + ' / ' + liste.length + ' cliniques';
+
+  var btn = document.getElementById('btn-plus');
+  if (btn) {
+    if (vues < liste.length) {
+      btn.style.display = 'block';
+      btn.textContent = 'Voir les ' + Math.min(PAR_PAGE, liste.length - vues) + ' cliniques suivantes \u2192';
+    } else {
+      btn.style.display = 'none';
+    }
+  }
+}
+
+function filtrer(type, btn) {
+  document.querySelectorAll('.filtre-btn').forEach(function(b){ b.classList.remove('on'); });
+  btn.classList.add('on');
+  filtre = type;
+  page = 0;
+  afficher();
+}
+
+function voirPlus() {
+  var suivante = cartes()[(page + 1) * PAR_PAGE];
+  page++;
+  afficher();
+  if (suivante) setTimeout(function(){ suivante.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
+}
+
+function ouvrirModal(nom) {
+  document.getElementById('modal-titre').textContent = 'Prix \u2014 ' + nom;
+  document.getElementById('modal-clinique').value = nom;
+  document.getElementById('modal').style.display = 'flex';
+}
+function fermerModal() { document.getElementById('modal').style.display = 'none'; }
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', afficher);
+else afficher();
+</script>
+
+{% endblock %}

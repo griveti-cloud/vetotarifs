@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block titre %}VétoTarifs — Comparez les prix des vétérinaires en France{% endblock %}
+{% block description %}Comparez les tarifs vétérinaires dans {{ nb_villes }} villes de France. {{ nb_cliniques }} cliniques référencées avec adresse et téléphone. Consultation, castration, stérilisation, vaccination.{% endblock %}
+{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/">{% endblock %}
+
+{% block contenu %}
+<section class="heros">
+  <div class="heros-centre">
+    <div class="etiquette-ville">🇫🇷 France entière</div>
+    <h1>Combien coûte<br><em>votre vétérinaire ?</em></h1>
+    <p class="sous-titre">
+      Comparez les tarifs pratiqués près de chez vous. {{ nb_cliniques }} cliniques
+      référencées dans {{ nb_villes }} villes, avec adresse, téléphone et itinéraire.
+    </p>
+    <div class="chiffres">
+      <div class="chiffre"><div class="valeur">{{ nb_cliniques }}</div><div class="libelle">Cliniques</div></div>
+      <div class="chiffre"><div class="valeur">{{ nb_villes }}</div><div class="libelle">Villes</div></div>
+      <div class="chiffre"><div class="valeur">{{ actes|length }}</div><div class="libelle">Actes</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="conteneur">
+  <div class="colonne-principale">
+
+    <h2 class="titre-section">Prix moyens constatés en France</h2>
+    <div class="liste-cliniques">
+      {% for a in actes %}
+      {% if stats[a.id].n %}
+      <a class="carte carte-acte" href="/tarifs/{{ a.id }}/">
+        <div class="carte-gauche">
+          <div class="carte-nom">{{ a.libelle_long }}</div>
+          <div class="carte-adresse">Constaté sur {{ stats[a.id].n }} clinique{{ 's' if stats[a.id].n > 1 }}</div>
+          <div class="badge-prix">
+            <span>De</span><span class="montant">{{ stats[a.id].min }}€</span>
+            <span>à</span><span class="montant">{{ stats[a.id].max }}€</span>
+            <span class="fourchette">· médiane {{ stats[a.id].med }}€</span>
+          </div>
+        </div>
+        <div class="carte-actions"><span class="btn-itineraire">Comparer →</span></div>
+      </a>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <h2 class="titre-section">Grandes villes</h2>
+    <div class="grille-villes">
+      {% for v in villes_top[:36] %}
+      <a class="lien-acte" href="/tarifs/consultation/{{ v.slug }}/">{{ v.nom }}</a>
+      {% endfor %}
+    </div>
+    <p style="margin-top:12px"><a class="lien-itineraire" href="/villes/">Voir les {{ nb_villes }} villes →</a></p>
+
+    <div class="avertissement">
+      <strong>Comment ça marche.</strong> Nous cartographions les cliniques vétérinaires
+      à partir d'OpenStreetMap et collectons les tarifs publiés sur leurs sites.
+      Les prix affichés sont indicatifs et peuvent varier selon l'animal et les examens
+      complémentaires. Demandez toujours un devis avant intervention.
+      Mise à jour : {{ mois }} {{ annee }}.
+    </div>
+  </div>
+
+  <aside class="laterale">
+    <div class="bloc bloc-alerte">
+      <h3>🔔 Restez informé</h3>
+      <p>Recevez un courriel quand de nouveaux tarifs sont publiés près de chez vous.</p>
+      <form action="https://formspree.io/f/xwlenlkz" method="POST">
+        <input type="hidden" name="source" value="accueil">
+        <div class="ligne-form">
+          <input type="email" name="email" placeholder="vous@exemple.fr" required>
+          <button type="submit">M'alerter</button>
+        </div>
+      </form>
+      <p class="note">Désabonnement en un clic.</p>
+    </div>
+
+    <div class="bloc">
+      <div class="bloc-entete">🗂️ Tous les actes</div>
+      <div class="bloc-corps">
+        <div class="grille-actes">
+          {% for a in actes %}<a class="lien-acte" href="/tarifs/{{ a.id }}/">{{ a.libelle }}</a>{% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="bloc bloc-affiliation">
+      <h3>🐾 Mutuelle animale</h3>
+      <p>Certains contrats remboursent une partie des frais vétérinaires.</p>
+      <a class="btn-affiliation" href="#">Comparer →</a>
+      <p class="note">Partenaire affilié</p>
+    </div>
+  </aside>
+</div>
+{% endblock %}

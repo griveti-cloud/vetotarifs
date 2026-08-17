@@ -1,0 +1,400 @@
+"""
+generation.py — Générateur de pages statiques VétoTarifs
+=========================================================
+Génère les pages ville × acte à partir de :
+  - data/villes.json                 (1038 villes avec lat/lon)
+  - data/actes.json                  (15 actes vétérinaires)
+  - data/tarifs.json                 (cliniques avec tarifs collectés)
+  - data/cliniques_osm_france.json   (1796 cliniques cartographiées)
+
+Usage :
+    python scripts/generation.py                              # toutes les pages
+    python scripts/generation.py --acte castration-chat       # un acte
+    python scripts/generation.py --ville le-vesinet           # une ville
+    python scripts/generation.py --acte X --ville Y           # une page
+"""
+import argparse
+import json
+import logging
+import math
+import os
+import re
+import shutil
+from datetime import date
+from pathlib import Path
+from typing import Optional
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+# ── Configuration ──────────────────────────────────────────────────────────────
+
+REP_PROJET   = Path(__file__).parent.parent
+REP_DONNEES  = REP_PROJET / 'data'
+REP_GABARITS = REP_PROJET / 'gabarits'
+REP_STATIC   = REP_PROJET / 'static'
+REP_SORTIE   = Path(os.environ.get('VETO_SORTIE', REP_PROJET / 'dist'))
+
+RAYON_TARIFS_KM   = 80    # rayon pour chercher des tarifs
+RAYON_CLINIQUES_KM = 20   # rayon pour lister les cliniques proches
+SEUIL_MATCH_KM    = 0.35  # distance max pour associer un tarif à un nœud OSM
+CARTES_PAR_PAGE   = 20
+MAX_SANS_TARIF    = 25    # cliniques sans tarif rendues dans le HTML    # pagination côté client
+
+MOIS_FR = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+           'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+
+FORMSPREE_ALERTE      = 'xwlenlkz'
+FORMSPREE_CONTRIBUTION = 'xnpabpqe'
+
+CSS_INLINE = ''
+
+logging.basicConfig(level=logging.INFO, format='%(asctime)s [%(levelname)s] %(message)s',
+                    datefmt='%H:%M:%S')
+logger = logging.getLogger(__name__)
+
+
+# ── Utilitaires ────────────────────────────────────────────────────────────────
+
+def distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Distance entre deux points GPS (formule de Haversine)."""
+    R = 6371.0
+    lat1, lon1, lat2, lon2 = map(math.radians, [lat1, lon1, lat2, lon2])
+    dlat, dlon = lat2 - lat1, lon2 - lon1
+    a = math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2
+    return R * 2 * math.asin(math.sqrt(a))
+
+
+def normaliser_tel(tel: str) -> str:
+    """Formate un numéro français en 01 23 45 67 89."""
+    if not tel:
+        return ''
+    t = re.sub(r'[\s.\-()]', '', tel)
+    if t.startswith('+33'):
+        t = '0' + t[3:]
+    t = re.sub(r'\D', '', t)
+    if len(t) == 10:
+        return f"{t[0:2]} {t[2:4]} {t[4:6]} {t[6:8]} {t[8:10]}"
+    return tel
+
+
+def mediane(valeurs: list[int]) -> int:
+    if not valeurs:
+        return 0
+    t = sorted(valeurs)
+    n = len(t)
+    return t[n // 2] if n % 2 else (t[n // 2 - 1] + t[n // 2]) // 2
+
+
+# ── Chargement des données ─────────────────────────────────────────────────────
+
+def charger_donnees() -> tuple[list, list, list, list]:
+    """Retourne (villes, actes, cliniques_tarifs, cliniques_osm)."""
+    with open(REP_DONNEES / 'villes.json', encoding='utf-8') as f:
+        villes = json.load(f)
+    with open(REP_DONNEES / 'actes.json', encoding='utf-8') as f:
+        actes = json.load(f)
+
+    cliniques = []
+    p = REP_DONNEES / 'tarifs.json'
+    if p.exists():
+        with open(p, encoding='utf-8') as f:
+            cliniques = json.load(f)
+
+    osm = []
+    p = REP_DONNEES / 'cliniques_osm_france.json'
+    if p.exists():
+        with open(p, encoding='utf-8') as f:
+            osm = json.load(f)
+
+    return villes, actes, cliniques, osm
+
+
+def charger_css() -> str:
+    p = REP_STATIC / 'css' / 'style.css'
+    return p.read_text(encoding='utf-8') if p.exists() else ''
+
+
+# ── Fusion OSM + tarifs ────────────────────────────────────────────────────────
+
+# Cache : acte_id → liste des tarifs de cet acte (toutes cliniques)
+_CACHE_TARIFS: dict[str, list[dict]] = {}
+
+
+def _index_tarifs(acte_id: str, cliniques_tarifs: list[dict]) -> list[dict]:
+    """Liste des cliniques ayant un tarif pour cet acte. Mise en cache."""
+    if acte_id in _CACHE_TARIFS:
+        return _CACHE_TARIFS[acte_id]
+    index = []
+    for c in cliniques_tarifs:
+        if c.get('statut') != 'ok' or not c.get('lat'):
+            continue
+        for t in c.get('tarifs', []):
+            if t.get('acte_id') == acte_id:
+                index.append({
+                    'nom_source':    c['nom'],
+                    'ville_source':  c.get('ville', ''),
+                    'lat':           c['lat'],
+                    'lon':           c['lon'],
+                    'prix_bas':      t['prix_bas'],
+                    'prix_haut':     t.get('prix_haut'),
+                    'date_collecte': c.get('date_collecte', ''),
+                })
+                break
+    _CACHE_TARIFS[acte_id] = index
+    return index
+
+
+# Cache : slug de ville → liste des nœuds OSM dans le rayon, avec distance
+_CACHE_ZONES: dict[str, list[dict]] = {}
+
+
+def zone_osm(ville: dict, cliniques_osm: list[dict]) -> list[dict]:
+    """Nœuds OSM dans RAYON_CLINIQUES_KM autour de la ville. Mis en cache."""
+    slug = ville['slug']
+    if slug in _CACHE_ZONES:
+        return _CACHE_ZONES[slug]
+    lat_v, lon_v = ville.get('lat'), ville.get('lon')
+    zone = []
+    if lat_v and lon_v:
+        for o in cliniques_osm:
+            d = distance_km(lat_v, lon_v, o['lat'], o['lon'])
+            if d <= RAYON_CLINIQUES_KM:
+                zone.append({**o, '_dist': d})
+        zone.sort(key=lambda x: x['_dist'])
+    _CACHE_ZONES[slug] = zone
+    return zone
+
+
+def fusionner_cliniques_zone(
+    acte_id: str,
+    ville: dict,
+    cliniques_tarifs: list[dict],
+    cliniques_osm: list[dict],
+) -> tuple[list[dict], list[dict]]:
+    """
+    Pour chaque clinique ayant un tarif, on attribue ses données au nœud OSM
+    le plus proche (≤ SEUIL_MATCH_KM). Les autres nœuds OSM de la zone
+    deviennent "sans tarif".
+
+    Retourne (avec_tarif triées par prix, sans_tarif triées par distance).
+    """
+    lat_v, lon_v = ville.get('lat'), ville.get('lon')
+    if not lat_v or not lon_v:
+        return [], []
+
+    osm_zone = zone_osm(ville, cliniques_osm)
+
+    # Tarifs de cet acte (index précalculé), filtrés par distance
+    tarifs_acte = [
+        t for t in _index_tarifs(acte_id, cliniques_tarifs)
+        if distance_km(lat_v, lon_v, t['lat'], t['lon']) <= RAYON_TARIFS_KM
+    ]
+
+    # Attribution : un nœud OSM = un tarif maximum
+    attribues: dict[int, dict] = {}
+    orphelins: list[dict] = []
+
+    for tarif in tarifs_acte:
+        candidats = [
+            (distance_km(tarif['lat'], tarif['lon'], o['lat'], o['lon']), i)
+            for i, o in enumerate(osm_zone) if i not in attribues
+        ]
+        if candidats:
+            d_min, idx = min(candidats)
+            if d_min <= SEUIL_MATCH_KM:
+                attribues[idx] = tarif
+                continue
+        orphelins.append(tarif)
+
+    avec_tarif, sans_tarif = [], []
+
+    for i, o in enumerate(osm_zone):
+        fiche = {
+            'nom':         o['nom'],
+            'adresse':     o.get('adresse', ''),
+            'ville':       o.get('ville', ''),
+            'code_postal': o.get('code_postal', ''),
+            'telephone':   normaliser_tel(o.get('telephone', '')),
+            'site':        o.get('site', ''),
+            'lat':         o['lat'],
+            'lon':         o['lon'],
+            'distance_km': round(o['_dist'], 1),
+        }
+        if i in attribues:
+            t = attribues[i]
+            générique = o['nom'].lower() in ('cabinet vétérinaire', 'clinique vétérinaire')
+            fiche['nom']           = t['nom_source'] if générique else o['nom']
+            fiche['prix_bas']      = t['prix_bas']
+            fiche['prix_haut']     = t.get('prix_haut')
+            fiche['date_collecte'] = t['date_collecte']
+            avec_tarif.append(fiche)
+        else:
+            sans_tarif.append(fiche)
+
+    # Cliniques avec tarif hors zone d'affichage mais dans le rayon élargi
+    for t in orphelins:
+        avec_tarif.append({
+            'nom':           t['nom_source'],
+            'adresse':       '',
+            'ville':         t['ville_source'],
+            'code_postal':   '',
+            'telephone':     '',
+            'site':          '',
+            'lat':           t['lat'],
+            'lon':           t['lon'],
+            'distance_km':   round(distance_km(lat_v, lon_v, t['lat'], t['lon']), 1),
+            'prix_bas':      t['prix_bas'],
+            'prix_haut':     t.get('prix_haut'),
+            'date_collecte': t['date_collecte'],
+        })
+
+    avec_tarif.sort(key=lambda x: x['prix_bas'])
+    sans_tarif.sort(key=lambda x: x['distance_km'])
+    # Limiter le poids des pages : on garde tous les tarifs + les 50 cliniques
+    # sans tarif les plus proches (au-delà, l'utilisateur élargirait sa recherche)
+    return avec_tarif, sans_tarif[:MAX_SANS_TARIF]
+
+
+# ── Contexte de page ───────────────────────────────────────────────────────────
+
+_CACHE_PROCHES: dict[str, list[dict]] = {}
+
+
+def villes_proches(ville: dict, villes: list[dict], n: int = 6) -> list[dict]:
+    """Les n villes les plus proches. Mise en cache par ville."""
+    slug = ville['slug']
+    if slug in _CACHE_PROCHES:
+        return _CACHE_PROCHES[slug]
+    lat, lon = ville.get('lat'), ville.get('lon')
+    if not lat:
+        _CACHE_PROCHES[slug] = []
+        return []
+    # On ne garde que le minimum nécessaire au gabarit (nom + slug)
+    dists = []
+    for v in villes:
+        if not v.get('lat') or v['slug'] == slug:
+            continue
+        dists.append((distance_km(lat, lon, v['lat'], v['lon']), v['slug'], v['nom']))
+    dists.sort(key=lambda x: x[0])
+    proches = [{'slug': s, 'nom': nom} for _, s, nom in dists[:n]]
+    _CACHE_PROCHES[slug] = proches
+    return proches
+
+
+def preparer_contexte(
+    acte: dict, ville: dict,
+    cliniques: list[dict], osm: list[dict],
+    actes: list[dict], villes: list[dict],
+) -> dict:
+    aujourd_hui = date.today()
+    avec, sans = fusionner_cliniques_zone(acte['id'], ville, cliniques, osm)
+
+    prix = [c['prix_bas'] for c in avec]
+    actes_connexes = [a for a in actes if a['id'] != acte['id']][:6]
+
+    return {
+        'acte':                  acte,
+        'ville':                 ville,
+        'cliniques_avec_tarif':  avec,
+        'cliniques_sans_tarif':  sans,
+        'clinique_moins_chere':  avec[0] if avec else None,
+        'nb_avec_tarif':         len(avec),
+        'nb_sans_tarif':         len(sans),
+        'nb_total':              len(avec) + len(sans),
+        'prix_min':              min(prix) if prix else 0,
+        'prix_max':              max(prix) if prix else 0,
+        'prix_median':           mediane(prix),
+        'actes_connexes':        actes_connexes,
+        'villes_proches':        villes_proches(ville, villes),
+        'mois_collecte':         MOIS_FR[aujourd_hui.month],
+        'annee':                 aujourd_hui.year,
+        'date_maj':              aujourd_hui.isoformat(),
+        'cartes_par_page':       CARTES_PAR_PAGE,
+        'css_inline':            CSS_INLINE,
+        'formspree_alerte':      FORMSPREE_ALERTE,
+        'formspree_contribution': FORMSPREE_CONTRIBUTION,
+        'url_canonique':         f"/tarifs/{acte['id']}/{ville['slug']}/",
+    }
+
+
+# ── Génération ─────────────────────────────────────────────────────────────────
+
+def minifier(html: str) -> str:
+    """Minification HTML légère : supprime les espaces superflus entre balises."""
+    html = re.sub(r'\n\s+', '\n', html)      # indentation
+    html = re.sub(r'>\s+<', '><', html)      # espaces entre balises
+    html = re.sub(r'\n{2,}', '\n', html)     # lignes vides
+    html = re.sub(r'<!--(?!\[if).*?-->', '', html, flags=re.DOTALL)  # commentaires
+    return html.strip()
+
+
+def generer(
+    env: Environment,
+    villes: list[dict], actes: list[dict],
+    cliniques: list[dict], osm: list[dict],
+    filtre_acte: Optional[str] = None,
+    filtre_ville: Optional[str] = None,
+) -> int:
+    gabarit = env.get_template('page_tarif.html')
+    compteur = 0
+
+    actes_t  = [a for a in actes  if not filtre_acte  or a['id']   == filtre_acte]
+    villes_t = [v for v in villes if not filtre_ville or v['slug'] == filtre_ville]
+    villes_t = [v for v in villes_t if v.get('lat')]  # skip villes sans GPS
+
+    for ville in villes_t:
+        for acte in actes_t:
+            ctx = preparer_contexte(acte, ville, cliniques, osm, actes, villes)
+            html = minifier(gabarit.render(**ctx))
+
+            dossier = REP_SORTIE / 'tarifs' / acte['id'] / ville['slug']
+            dossier.mkdir(parents=True, exist_ok=True)
+            (dossier / 'index.html').write_text(html, encoding='utf-8')
+            compteur += 1
+
+            if compteur % 1000 == 0:
+                logger.info(f"  {compteur} pages générées...")
+
+        _CACHE_ZONES.pop(ville['slug'], None)   # libère la mémoire
+        _CACHE_PROCHES.pop(ville['slug'], None)
+
+    return compteur
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--acte',  type=str, default=None)
+    parser.add_argument('--ville', type=str, default=None)
+    args = parser.parse_args()
+
+    global CSS_INLINE
+    logger.info("=== Générateur VétoTarifs ===")
+
+    CSS_INLINE = charger_css()
+    logger.info(f"CSS chargé : {len(CSS_INLINE)} caractères")
+
+    villes, actes, cliniques, osm = charger_donnees()
+    n_tarifs = sum(1 for c in cliniques if c.get('statut') == 'ok' and c.get('lat'))
+    logger.info(f"Données : {len(villes)} villes, {len(actes)} actes, "
+                f"{n_tarifs} cliniques avec tarifs, {len(osm)} cliniques OSM")
+
+    env = Environment(
+        loader=FileSystemLoader(REP_GABARITS),
+        autoescape=select_autoescape(['html']),
+        trim_blocks=True, lstrip_blocks=True,
+    )
+
+    # Copier les fichiers statiques (CSS, images...) dans dist/
+    if REP_STATIC.exists():
+        dest = REP_SORTIE / 'static'
+        if dest.exists():
+            shutil.rmtree(dest)
+        shutil.copytree(REP_STATIC, dest)
+        logger.info("Fichiers statiques copiés.")
+
+    n = generer(env, villes, actes, cliniques, osm, args.acte, args.ville)
+    logger.info(f"=== {n} pages générées → {REP_SORTIE} ===")
+
+
+if __name__ == '__main__':
+    main()

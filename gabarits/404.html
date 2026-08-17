@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titre %}Page introuvable | VétoTarifs{% endblock %}
+{% block meta_extra %}<meta name="robots" content="noindex">{% endblock %}
+{% block contenu %}
+<section class="heros"><div class="heros-centre">
+  <h1>Page<br><em>introuvable</em></h1>
+  <p class="sous-titre">Cette page n'existe pas ou a été déplacée.</p>
+</div></section>
+<div class="conteneur conteneur-texte">
+  <div class="colonne-principale">
+    <h2 class="titre-section">Que cherchiez-vous ?</h2>
+    <div class="grille-actes">{% for a in actes %}<a class="lien-acte" href="/tarifs/{{ a.id }}/">{{ a.libelle }}</a>{% endfor %}</div>
+    <p style="margin-top:16px"><a class="lien-itineraire" href="/">← Retour à l'accueil</a></p>
+  </div>
+</div>
+{% endblock %}

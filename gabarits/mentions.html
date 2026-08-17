@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block titre %}Mentions légales | VétoTarifs{% endblock %}
+{% block description %}Mentions légales et informations sur l'éditeur du site VétoTarifs.{% endblock %}
+{% block meta_extra %}<meta name="robots" content="noindex,follow"><link rel="canonical" href="{{ domaine }}/mentions-legales/">{% endblock %}
+{% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span>Mentions légales</div></div>{% endblock %}
+{% block contenu %}
+<div class="conteneur conteneur-texte">
+  <div class="colonne-principale">
+    <h1 class="titre-page">Mentions légales</h1>
+
+    <h2 class="titre-section">Éditeur du site</h2>
+    <p>Le site vetotarifs.fr est édité par <strong>[À COMPLÉTER : nom / raison sociale]</strong>.</p>
+    <ul class="liste-texte">
+      <li>Adresse : [À COMPLÉTER]</li>
+      <li>Courriel : contact@vetotarifs.fr</li>
+      <li>Directeur de la publication : [À COMPLÉTER]</li>
+      <li>SIRET : [À COMPLÉTER si applicable]</li>
+    </ul>
+
+    <h2 class="titre-section">Hébergement</h2>
+    <p>Le site est hébergé par <strong>Cloudflare, Inc.</strong>, 101 Townsend St, San Francisco, CA 94107, États-Unis.</p>
+    <p>Le nom de domaine est enregistré auprès d'<strong>OVH SAS</strong>, 2 rue Kellermann, 59100 Roubaix, France.</p>
+
+    <h2 class="titre-section">Nature des informations publiées</h2>
+    <p>VétoTarifs est un comparateur indépendant. Il n'entretient aucun lien commercial
+    avec les cliniques vétérinaires référencées et ne perçoit aucune rémunération de leur part.</p>
+    <p>Les tarifs affichés proviennent des sites internet publics des cliniques ou de
+    contributions d'utilisateurs. Ils sont <strong>indicatifs et non contractuels</strong>.
+    Le prix réel dépend de l'animal, de son état de santé et des examens complémentaires.
+    Demandez toujours un devis écrit avant toute intervention.</p>
+    <p>Les données de localisation des cliniques proviennent d'<strong>OpenStreetMap</strong>,
+    sous licence ODbL. Les coordonnées postales sont enrichies via la Base Adresse Nationale.</p>
+
+    <h2 class="titre-section">Signaler une erreur</h2>
+    <p>Vous êtes vétérinaire et une information vous concernant est inexacte ou obsolète ?
+    Écrivez à <a href="mailto:contact@vetotarifs.fr">contact@vetotarifs.fr</a>, la correction
+    sera effectuée dans les meilleurs délais.</p>
+
+    <h2 class="titre-section">Données personnelles</h2>
+    <p>Les formulaires du site collectent une adresse électronique et, le cas échéant,
+    un tarif et une ville. Ces données servent exclusivement à alimenter le comparateur
+    et à envoyer les alertes demandées. Elles ne sont ni revendues ni cédées à des tiers.</p>
+    <p>Le traitement des formulaires est assuré par <strong>Formspree Inc.</strong></p>
+    <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification,
+    d'effacement et d'opposition. Exercez-le à
+    <a href="mailto:contact@vetotarifs.fr">contact@vetotarifs.fr</a>.</p>
+
+    <h2 class="titre-section">Liens d'affiliation</h2>
+    <p>Certains liens vers des assurances animalières sont des liens affiliés :
+    une commission peut être perçue en cas de souscription, sans surcoût pour vous.
+    Ces liens sont signalés par la mention « Partenaire affilié ».</p>
+
+    <h2 class="titre-section">Propriété intellectuelle</h2>
+    <p>La structure du site et les contenus rédactionnels sont protégés.
+    Les données OpenStreetMap restent sous licence ODbL.</p>
+
+    <p class="note">Dernière mise à jour : {{ mois }} {{ annee }}.</p>
+  </div>
+</div>
+{% endblock %}

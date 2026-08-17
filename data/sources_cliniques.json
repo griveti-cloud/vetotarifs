@@ -1,0 +1,320 @@
+[
+  {
+    "nom": "Clinique Vétérinaire Paris 20 (Zakine)",
+    "ville": "Paris",
+    "code_postal": "75020",
+    "url_tarifs": "https://cliniqueveterinaireparis.fr/nos-tarifs/"
+  },
+  {
+    "nom": "VetinParis",
+    "ville": "Paris",
+    "code_postal": "75011",
+    "url_tarifs": "https://www.vetinparis.com/les-tarifs"
+  },
+  {
+    "nom": "Les Vétos Parisiens",
+    "ville": "Paris",
+    "code_postal": "75007",
+    "url_tarifs": "https://www.lesvetosparisiens.fr/tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire Paris 15",
+    "ville": "Paris",
+    "code_postal": "75015",
+    "url_tarifs": "https://www.vetoparis15.fr/nos-tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire Place des Fêtes",
+    "ville": "Paris",
+    "code_postal": "75019",
+    "url_tarifs": "https://www.cliniqueplacedesfetes.com/nos-tarifs/"
+  },
+  {
+    "nom": "Ma Clinique Vétérinaire Paris",
+    "ville": "Paris",
+    "code_postal": "75000",
+    "url_tarifs": "https://www.macliniqueveterinaire.fr/tarifs/"
+  },
+  {
+    "nom": "Vethippodome",
+    "ville": "Paris",
+    "code_postal": "75017",
+    "url_tarifs": "https://www.vethippodome.com/post/nos-tarifs-petits-animaux-2025"
+  },
+  {
+    "nom": "Clinique Vétérinaire V24 Levallois",
+    "ville": "Levallois-Perret",
+    "code_postal": "92300",
+    "url_tarifs": "https://cliniquev24.com/tarifs-veterinaire/"
+  },
+  {
+    "nom": "Clinique Vétérinaire Montgallet",
+    "ville": "Paris",
+    "code_postal": "75012",
+    "url_tarifs": "https://www.cliniqueveterinairemontgallet-paris12.fr/tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire Belvédère",
+    "ville": "Levallois-Perret",
+    "code_postal": "92300",
+    "url_tarifs": "https://www.veterinaire-belvedere.fr/#section-tarifs"
+  },
+  {
+    "nom": "La Clinique Vétérinaire de Bercy",
+    "ville": "Paris",
+    "code_postal": "75012",
+    "url_tarifs": "https://www.cliniqueveterinairedebercy.fr/nos-tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire des Pyramides",
+    "ville": "Paris",
+    "code_postal": "75001",
+    "url_tarifs": "https://www.cliniqueveterinairedes pyramides.fr/nos-tarifs"
+  },
+  {
+    "nom": "Les Vétérinaires - Versailles",
+    "ville": "Versailles",
+    "code_postal": "78000",
+    "url_tarifs": "https://www.lesvetos.com/nos-tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire de l'Aqueduc",
+    "ville": "Versailles",
+    "code_postal": "78000",
+    "url_tarifs": "https://www.cliniqueveterinairedelaqueduc.fr/"
+  },
+  {
+    "nom": "Clinique Vétérinaire du Plant",
+    "ville": "Versailles",
+    "code_postal": "78000",
+    "url_tarifs": "https://www.clinique-veterinaire-du-plant.fr/tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire La Celle-Saint-Cloud",
+    "ville": "La Celle-Saint-Cloud",
+    "code_postal": "78170",
+    "url_tarifs": "https://www.cliniqueveterinaire-lacelle.fr/tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire des Prés Hauts",
+    "ville": "Verrières-le-Buisson",
+    "code_postal": "91370",
+    "url_tarifs": "https://www.clinique-veterinaire-pres-hauts.fr/tarifs"
+  },
+  {
+    "nom": "UNIVET Les Passages - Boulogne-Billancourt",
+    "ville": "Boulogne-Billancourt",
+    "code_postal": "92100",
+    "url_tarifs": "https://www.vetoboulognebillancourt.fr/tarifs-veterinaire/"
+  },
+  {
+    "nom": "Clinique Vétérinaire Belvédère Suresnes",
+    "ville": "Suresnes",
+    "code_postal": "92150",
+    "url_tarifs": "https://www.clinique-veterinaire-belvedere.fr/tarifs"
+  },
+  {
+    "nom": "Valérie Villemin",
+    "ville": "Asnières-sur-Seine",
+    "code_postal": "92600",
+    "url_tarifs": "https://www.veterinaire-asnieres.fr/tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire Bobigny",
+    "ville": "Bobigny",
+    "code_postal": "93000",
+    "url_tarifs": "https://www.veto-bobigny.com/tarifs"
+  },
+  {
+    "nom": "Cabinet Vétérinaire Saint-Ouen",
+    "ville": "Saint-Ouen-sur-Seine",
+    "code_postal": "93400",
+    "url_tarifs": "https://www.veterinairesainouen.fr/tarifs"
+  },
+  {
+    "nom": "Vétos du Centre - Maisons-Alfort",
+    "ville": "Maisons-Alfort",
+    "code_postal": "94700",
+    "url_tarifs": "https://www.vetocentre.fr/clinique/tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire du Mesly",
+    "ville": "Créteil",
+    "code_postal": "94000",
+    "url_tarifs": "https://www.vetomesly.com/tarifs-de-la-clinique-veterinaire-du-mesly-a-creteil-dans-le-val-de-marne/"
+  },
+  {
+    "nom": "7vet7",
+    "ville": "Créteil",
+    "code_postal": "94000",
+    "url_tarifs": "https://www.7vet7.fr/nos-tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire Evolia",
+    "ville": "L'Isle-Adam",
+    "code_postal": "95290",
+    "url_tarifs": "https://www.veterinaire-evolia.com/a-propos/nos-tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire Les Lions",
+    "ville": "Cergy",
+    "code_postal": "95000",
+    "url_tarifs": "https://www.clinique-veterinaire-les-lions.fr/tarifs"
+  },
+  {
+    "nom": "CHV des Cordeliers",
+    "ville": "Meaux",
+    "code_postal": "77100",
+    "url_tarifs": "https://www.chvcordeliers.com/informations-proprietaires/tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire du Lys",
+    "ville": "Dammarie-les-Lys",
+    "code_postal": "77190",
+    "url_tarifs": "https://www.vetodulys.fr/la-clinique/nos-tarifs"
+  },
+  {
+    "nom": "Agapé",
+    "ville": "Lyon",
+    "code_postal": "69006",
+    "url_tarifs": "https://www.clinique-agape.fr/tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire du Lac",
+    "ville": "Sevrier",
+    "code_postal": "74320",
+    "url_tarifs": "https://www.veterinairedulac.fr/tarifs"
+  },
+  {
+    "nom": "AzurVet",
+    "ville": "Saint-Laurent-du-Var",
+    "code_postal": "06700",
+    "url_tarifs": "https://www.azurvet.fr/tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire Daure",
+    "ville": "Béziers",
+    "code_postal": "34500",
+    "url_tarifs": "https://www.cliniqueveterinairebeziers.fr/tarifs"
+  },
+  {
+    "nom": "Cabinet vétérinaire",
+    "ville": "Le beausset",
+    "code_postal": "83330",
+    "url_tarifs": "https://www.matouvar.com/nos-tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire Saint-Pierre",
+    "ville": "Marseille",
+    "code_postal": "13005",
+    "url_tarifs": "https://www.jdefasque.com/tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire Fondère",
+    "ville": "Marseille",
+    "code_postal": "13004",
+    "url_tarifs": "https://www.cliniquefondere.fr/nos-tarifs"
+  },
+  {
+    "nom": "Cabinet vétérinaire des 2 lacs",
+    "ville": "Clairvaux-les-Lacs",
+    "code_postal": "39130",
+    "url_tarifs": "https://www.vetodesdeuxlacs.fr/nos-tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire du Pré-Seigneur",
+    "ville": "Villennes-sur-Seine",
+    "code_postal": "78670",
+    "url_tarifs": "https://www.clinique-du-pre-seigneur.fr/tarifs"
+  },
+  {
+    "nom": "Veto Access",
+    "ville": "Brest",
+    "code_postal": "29200",
+    "url_tarifs": "https://www.veto-access-brest.com/tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire Vetocare",
+    "ville": "Talence",
+    "code_postal": "33400",
+    "url_tarifs": "https://vetocare.fr/les-tarifs"
+  },
+  {
+    "nom": "Naturavet",
+    "ville": "Bordeaux",
+    "code_postal": "33800",
+    "url_tarifs": "https://www.naturavet.pro/tarifs"
+  },
+  {
+    "nom": "SELARL des Deux-Rives",
+    "ville": "Bruges",
+    "code_postal": "33520",
+    "url_tarifs": "https://www.veto-2-rives.fr/tarifs"
+  },
+  {
+    "nom": "Cabinet Vétérinaire Alphavet",
+    "ville": "Sanguinet",
+    "code_postal": "40460",
+    "url_tarifs": "https://www.alpha-vet.fr/tarifs"
+  },
+  {
+    "nom": "Cabinet Vétérinaire des 5 éléments",
+    "ville": "Saint-Morillon",
+    "code_postal": "33650",
+    "url_tarifs": "https://www.vetles5elements.fr/tarifs"
+  },
+  {
+    "nom": "Cabinet Vétérinaire Saint-Clément",
+    "ville": "Nantes",
+    "code_postal": "44000",
+    "url_tarifs": "https://www.veterinaire-saint-clement.fr/tarifs"
+  },
+  {
+    "nom": "EspaceVet",
+    "ville": "Bouchemaine",
+    "code_postal": "49080",
+    "url_tarifs": "https://www.espace-vet.fr/a-propos-de-nous/clinique-veterinaire-bouchemaine/nos-tarifs"
+  },
+  {
+    "nom": "EspaceVet",
+    "ville": "Saint Jean de Linières",
+    "code_postal": "49070",
+    "url_tarifs": "https://www.espace-vet.fr/a-propos-de-nous/clinique-veterinaire-st-jean-de-linieres/nos-tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire V24",
+    "ville": "Levallois-Perret",
+    "code_postal": "92300",
+    "url_tarifs": "https://cliniquev24.com/tarifs"
+  },
+  {
+    "nom": "Clinique vétérinaire Montgallet",
+    "ville": "Paris",
+    "code_postal": "75012",
+    "url_tarifs": "https://www.cliniqueveterinairemontgallet-paris12.fr/tarifs/"
+  },
+  {
+    "nom": "VETINPARIS",
+    "ville": "Paris",
+    "code_postal": "75011",
+    "url_tarifs": "https://www.vetinparis.com/nos-tarifs"
+  },
+  {
+    "nom": "La Clinique Vétérinaire de Bercy",
+    "ville": "Paris",
+    "code_postal": "75012",
+    "url_tarifs": "https://www.vetbercy.com/nos-tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire des Prés Hauts",
+    "ville": "Verrières-le-Buisson",
+    "code_postal": "91370",
+    "url_tarifs": "https://www.veto-ph.com/tarifs"
+  },
+  {
+    "nom": "Clinique Vétérinaire Les Lions",
+    "ville": "Viarmes",
+    "code_postal": "95270",
+    "url_tarifs": "https://www.clinique-veterinaire-les-lions.fr/tarifs/"
+  }
+]

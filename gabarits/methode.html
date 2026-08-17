@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titre %}Notre méthode — Comment nous collectons les tarifs | VétoTarifs{% endblock %}
+{% block description %}Comment VétoTarifs cartographie {{ nb_cliniques }} cliniques vétérinaires et collecte leurs tarifs. Sources, limites et transparence.{% endblock %}
+{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/methode/">{% endblock %}
+{% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span>Notre méthode</div></div>{% endblock %}
+{% block contenu %}
+<div class="conteneur conteneur-texte">
+  <div class="colonne-principale">
+    <h1 class="titre-page">Notre méthode</h1>
+    <p class="chapeau">Nous préférons dire ce que nous ne savons pas plutôt que d'inventer des chiffres.</p>
+
+    <h2 class="titre-section">1. La cartographie des cliniques</h2>
+    <p>Les {{ nb_cliniques }} cliniques référencées proviennent d'<strong>OpenStreetMap</strong>,
+    interrogé département par département. Adresses et communes sont complétées via la
+    <strong>Base Adresse Nationale</strong> quand elles manquent.</p>
+    <p>Cette base est publique et vérifiable. Elle n'est pas exhaustive : une clinique
+    absente d'OpenStreetMap n'apparaîtra pas ici.</p>
+
+    <h2 class="titre-section">2. La collecte des tarifs</h2>
+    <p>Nous relevons les tarifs publiés par les cliniques sur leur propre site internet.
+    Aucun tarif n'est estimé, extrapolé ni moyenné à partir d'autres cliniques.</p>
+    <p><strong>Une limite importante :</strong> moins de 10 % des cliniques françaises
+    publient leurs tarifs en ligne. Beaucoup de pages affichent donc « prix non renseigné ».
+    C'est un constat, pas un oubli.</p>
+
+    <h2 class="titre-section">3. Les contributions des propriétaires</h2>
+    <p>Chaque page permet de signaler le prix réellement payé. Ces contributions sont
+    anonymes et enrichissent progressivement la base.</p>
+
+    <h2 class="titre-section">Ce que nous ne faisons pas</h2>
+    <ul class="liste-texte">
+      <li>Nous ne classons pas les cliniques par qualité de soins.</li>
+      <li>Nous ne vendons pas de mise en avant aux cliniques.</li>
+      <li>Nous ne transmettons pas vos coordonnées aux vétérinaires.</li>
+      <li>Nous n'inventons aucun prix : sans donnée, nous l'écrivons.</li>
+    </ul>
+
+    <h2 class="titre-section">Le prix le plus bas n'est pas le meilleur choix</h2>
+    <p>Un écart de tarif peut refléter un plateau technique, une durée de consultation,
+    un suivi post-opératoire ou une localisation différents. Le prix est un critère,
+    pas le seul.</p>
+
+    <p class="note">Dernière mise à jour des données : {{ mois }} {{ annee }}.</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titre %}Tarifs vétérinaires par acte — Prix constatés {{ annee }} | VétoTarifs{% endblock %}
+{% block description %}Prix constatés en France pour {{ actes|length }} actes vétérinaires : consultation, castration, stérilisation, vaccination, radiographie, détartrage.{% endblock %}
+{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/tarifs/">{% endblock %}
+{% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span>Tous les actes</div></div>{% endblock %}
+{% block contenu %}
+<section class="heros"><div class="heros-centre">
+  <h1>Tarifs vétérinaires<br><em>par acte</em></h1>
+  <p class="sous-titre">Fourchettes constatées sur les sites publics des cliniques françaises.</p>
+</div></section>
+<div class="conteneur">
+  <div class="colonne-principale">
+    <div class="liste-cliniques">
+      {% for a in actes %}
+      <a class="carte carte-acte" href="/tarifs/{{ a.id }}/">
+        <div class="carte-gauche">
+          <div class="carte-nom">{{ a.libelle_long }}</div>
+          {% if stats[a.id].n %}
+          <div class="carte-adresse">{{ stats[a.id].n }} clinique{{ 's' if stats[a.id].n > 1 }} documentée{{ 's' if stats[a.id].n > 1 }}</div>
+          <div class="badge-prix"><span>De</span><span class="montant">{{ stats[a.id].min }}€</span><span>à</span><span class="montant">{{ stats[a.id].max }}€</span></div>
+          {% else %}
+          <div class="badge-vide">⚪ Pas encore de tarif documenté</div>
+          {% endif %}
+        </div>
+        <div class="carte-actions"><span class="btn-itineraire">Voir →</span></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  <aside class="laterale">
+    <div class="bloc"><div class="bloc-entete">🗺️ Par ville</div><div class="bloc-corps">
+      <div class="grille-actes">{% for v in villes_top[:12] %}<a class="lien-acte" href="/tarifs/consultation/{{ v.slug }}/">{{ v.nom }}</a>{% endfor %}</div>
+      <p class="note"><a href="/villes/">Toutes les villes →</a></p>
+    </div></div>
+  </aside>
+</div>
+{% endblock %}
