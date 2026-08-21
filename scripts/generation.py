@@ -16,6 +16,7 @@ Usage :
 import argparse
 import json
 import logging
+import hashlib
 import math
 import os
 import re
@@ -47,6 +48,7 @@ FORMSPREE_ALERTE      = 'xwlenlkz'
 FORMSPREE_CONTRIBUTION = 'xnpabpqe'
 
 CSS_INLINE = ''
+CSS_VERSION = ''
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s [%(levelname)s] %(message)s',
                     datefmt='%H:%M:%S')
@@ -112,6 +114,14 @@ def charger_donnees() -> tuple[list, list, list, list]:
 def charger_css() -> str:
     p = REP_STATIC / 'css' / 'style.css'
     return p.read_text(encoding='utf-8') if p.exists() else ''
+
+
+def empreinte_css() -> str:
+    """Empreinte courte du CSS, utilisée pour invalider le cache navigateur."""
+    p = REP_STATIC / 'css' / 'style.css'
+    if not p.exists():
+        return '0'
+    return hashlib.md5(p.read_bytes()).hexdigest()[:8]
 
 
 # ── Fusion OSM + tarifs ────────────────────────────────────────────────────────
@@ -311,6 +321,7 @@ def preparer_contexte(
         'date_maj':              aujourd_hui.isoformat(),
         'cartes_par_page':       CARTES_PAR_PAGE,
         'css_inline':            CSS_INLINE,
+        'css_version':           CSS_VERSION,
         'formspree_alerte':      FORMSPREE_ALERTE,
         'formspree_contribution': FORMSPREE_CONTRIBUTION,
         'url_canonique':         f"/tarifs/{acte['id']}/{ville['slug']}/",
@@ -367,10 +378,11 @@ def main():
     parser.add_argument('--ville', type=str, default=None)
     args = parser.parse_args()
 
-    global CSS_INLINE
+    global CSS_INLINE, CSS_VERSION
     logger.info("=== Générateur VétoTarifs ===")
 
     CSS_INLINE = charger_css()
+    CSS_VERSION = empreinte_css()
     logger.info(f"CSS chargé : {len(CSS_INLINE)} caractères")
 
     villes, actes, cliniques, osm = charger_donnees()
