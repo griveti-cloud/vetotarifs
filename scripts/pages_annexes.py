@@ -5,7 +5,6 @@ Génère tout ce qui n'est pas une page ville × acte :
   /                        page d'accueil
   /tarifs/                 index des actes
   /tarifs/<acte>/          index des villes pour un acte
-  /villes/                 index des villes
   /mentions-legales/
   /methode/
   /referencer-votre-clinique/
@@ -122,10 +121,6 @@ def main():
                gab_va.render(acte=a, villes=villes, st=stats[a['id']], **commun))
     print(f"  ✓ /tarifs/<acte>/ ({len(actes)} pages)")
 
-    ecrire('villes/index.html', env.get_template('index_villes.html').render(
-        villes_par_dep=grouper_par_dep(villes), **commun))
-    print('  ✓ /villes/')
-
     for slug, titre, gab in [
         ('mentions-legales', 'Mentions légales', 'mentions.html'),
         ('methode', 'Notre méthode', 'methode.html'),
@@ -149,7 +144,7 @@ def main():
         noms_sitemaps.append(f"sitemaps/{a['id']}.xml")
 
     # Sitemap des pages fixes
-    fixes = [f"{DOMAINE}/", f"{DOMAINE}/tarifs/", f"{DOMAINE}/villes/",
+    fixes = [f"{DOMAINE}/", f"{DOMAINE}/tarifs/",
              f"{DOMAINE}/methode/", f"{DOMAINE}/mentions-legales/",
              f"{DOMAINE}/referencer-votre-clinique/"]
     ecrire('sitemaps/pages.xml', sitemap_xml(fixes, aujourd, prio='0.9'), minif=False)
@@ -190,13 +185,6 @@ def sitemap_xml(urls: list[str], lastmod: str, prio: str = '0.7') -> str:
     return '\n'.join(lignes)
 
 
-def grouper_par_dep(villes: list[dict]) -> dict:
-    groupes = {}
-    for v in villes:
-        groupes.setdefault(v['departement'], []).append(v)
-    for dep in groupes:
-        groupes[dep].sort(key=lambda x: x['nom'])
-    return dict(sorted(groupes.items()))
 
 
 if __name__ == '__main__':

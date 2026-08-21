@@ -7,6 +7,7 @@
 <section class="heros"><div class="heros-centre">
   <h1>{{ acte.libelle_long }}<br><em>prix par ville</em></h1>
   <p class="sous-titre">Sélectionnez votre ville pour voir les cliniques à proximité.</p>
+  {% with acte_defaut = acte.id %}{% include "_recherche.html" %}{% endwith %}
   {% if st.n %}
   <div class="chiffres">
     <div class="chiffre"><div class="valeur">{{ st.min }}<small>€</small></div><div class="libelle">Le plus bas</div></div>
@@ -17,10 +18,13 @@
 </div></section>
 <div class="conteneur">
   <div class="colonne-principale">
-    <h2 class="titre-section">Grandes villes</h2>
-    <div class="grille-villes">{% for v in villes_top %}<a class="lien-acte" href="/tarifs/{{ acte.id }}/{{ v.slug }}/">{{ v.nom }}</a>{% endfor %}</div>
-    <h2 class="titre-section">Toutes les villes ({{ villes|length }})</h2>
-    <div class="grille-villes">{% for v in villes %}<a class="lien-acte" href="/tarifs/{{ acte.id }}/{{ v.slug }}/">{{ v.nom }}</a>{% endfor %}</div>
+    <h2 class="titre-section">Villes les plus consultées</h2>
+    <div class="grille-villes">{% for v in villes_top[:24] %}<a class="lien-acte" href="/tarifs/{{ acte.id }}/{{ v.slug }}/">{{ v.nom }}</a>{% endfor %}</div>
+
+    {# Liens conservés pour l'exploration par les moteurs de recherche #}
+    <div class="liens-seo">
+      {% for v in villes %}<a href="/tarifs/{{ acte.id }}/{{ v.slug }}/">{{ v.nom }}</a>{% endfor %}
+    </div>
   </div>
   <aside class="laterale">
     <div class="bloc"><div class="bloc-entete">🗂️ Autres actes</div><div class="bloc-corps">

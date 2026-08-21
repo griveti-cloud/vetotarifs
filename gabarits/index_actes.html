@@ -7,6 +7,7 @@
 <section class="heros"><div class="heros-centre">
   <h1>Tarifs vétérinaires<br><em>par acte</em></h1>
   <p class="sous-titre">Fourchettes constatées sur les sites publics des cliniques françaises.</p>
+  {% include "_recherche.html" %}
 </div></section>
 <div class="conteneur">
   <div class="colonne-principale">
@@ -28,10 +29,18 @@
     </div>
   </div>
   <aside class="laterale">
-    <div class="bloc"><div class="bloc-entete">🗺️ Par ville</div><div class="bloc-corps">
-      <div class="grille-actes">{% for v in villes_top[:12] %}<a class="lien-acte" href="/tarifs/consultation/{{ v.slug }}/">{{ v.nom }}</a>{% endfor %}</div>
-      <p class="note"><a href="/villes/">Toutes les villes →</a></p>
-    </div></div>
+    <div class="bloc bloc-alerte">
+      <h3>🔔 Restez informé</h3>
+      <p>Recevez un courriel quand de nouveaux tarifs sont publiés près de chez vous.</p>
+      <form action="https://formspree.io/f/xwlenlkz" method="POST">
+        <input type="hidden" name="source" value="index-actes">
+        <div class="ligne-form">
+          <input type="email" name="email" placeholder="vous@exemple.fr" required>
+          <button type="submit">M'alerter</button>
+        </div>
+      </form>
+      <p class="note">Désabonnement en un clic.</p>
+    </div>
   </aside>
 </div>
 {% endblock %}

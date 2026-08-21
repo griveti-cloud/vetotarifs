@@ -20,7 +20,7 @@ static/css/style.css           Feuille de style unique
 
 scripts/
   generation.py                Génère les 14 745 pages ville × acte
-  pages_annexes.py             Accueil, index, sitemap, mentions légales
+  pages_annexes.py             Accueil, index des actes, sitemap, mentions légales
   collecte_tarifs.py           Collecte des tarifs sur les sites de cliniques
   telecharger_osm_france.py    Cartographie via l'API Overpass
 
