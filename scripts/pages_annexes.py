@@ -155,6 +155,15 @@ def main():
     ecrire('sitemap.xml', '\n'.join(idx), minif=False)
     print(f'  ✓ sitemap.xml ({len(noms_sitemaps)} sitemaps, {len(villes)*len(actes)+len(actes)+6} URL)')
 
+    # ── Index des villes pour la recherche côté navigateur ───────────────
+    # Format compact : [nom, code_postal, slug, lat, lon] pour limiter le poids
+    index = [[v['nom'], v['code_postal'], v['slug'],
+              round(v['lat'], 4), round(v['lon'], 4)] for v in villes]
+    ecrire('villes-index.json',
+           json.dumps({'v': index}, ensure_ascii=False, separators=(',', ':')),
+           minif=False)
+    print(f'  ✓ villes-index.json ({len(index)} villes)')
+
     # ── robots.txt ────────────────────────────────────────────────────────
     ecrire('robots.txt',
            f"User-agent: *\nAllow: /\n\nSitemap: {DOMAINE}/sitemap.xml\n", minif=False)
