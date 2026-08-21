@@ -16,6 +16,7 @@ Génère tout ce qui n'est pas une page ville × acte :
 Usage :
     VETO_SORTIE=/chemin/dist python3 scripts/pages_annexes.py
 """
+import hashlib
 import json
 import os
 import re
@@ -51,6 +52,13 @@ def ecrire(chemin_rel: str, contenu: str, minif: bool = True):
     dest = REP_SORTIE / chemin_rel
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(minifier(contenu) if minif else contenu, encoding='utf-8')
+
+
+def empreinte_css() -> str:
+    p = REP_PROJET / 'static' / 'css' / 'style.css'
+    if not p.exists():
+        return '0'
+    return hashlib.md5(p.read_bytes()).hexdigest()[:8]
 
 
 def charger():
@@ -96,6 +104,7 @@ def main():
     villes_top = sorted(villes, key=lambda v: -v.get('population', 0))[:60]
 
     commun = dict(annee=ANNEE, mois=MOIS, domaine=DOMAINE,
+                  css_version=empreinte_css(),
                   nb_cliniques=nb_cliniques, nb_villes=nb_villes,
                   nb_pages=nb_pages, actes=actes, stats=stats,
                   villes_top=villes_top)
