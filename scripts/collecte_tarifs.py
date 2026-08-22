@@ -95,11 +95,22 @@ def nettoyer_libelle(texte: str) -> str:
     return texte.strip()[:100]
 
 
+# Un nombre suivi d'une unité de poids (ou précédé d'un comparateur) est un
+# seuil tarifaire, pas un prix : « Ovariectomie chienne < 10 kg : 340 € ».
+PATTERN_POIDS = re.compile(r'[<>≤≥]\s*\d{1,3}\s*(kg|kilo)', re.I)
+PATTERN_NB_KG = re.compile(r'\d{1,3}\s*(kg|kilo)', re.I)
+
+
 def extraire_prix(texte: str) -> Optional[tuple[int, Optional[int]]]:
     """
     Extrait un prix ou une fourchette depuis un texte.
     Retourne (prix_bas, prix_haut) ou None si aucun prix valide trouvé.
     """
+    # Neutraliser les seuils de poids avant de chercher un montant,
+    # sans quoi « < 10 kg » serait interprété comme un tarif de 10 €.
+    texte = PATTERN_POIDS.sub(' ', texte)
+    texte = PATTERN_NB_KG.sub(' ', texte)
+
     m = PATTERN_MONTANT.search(texte)
     if not m:
         return None

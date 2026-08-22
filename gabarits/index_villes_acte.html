@@ -1,12 +1,16 @@
 {% extends "base.html" %}
-{% block titre %}Prix {{ acte.libelle_long|lower }} — Comparatif par ville {{ annee }} | VétoTarifs{% endblock %}
-{% block description %}Prix de {{ acte.libelle_long|lower }} en France{% if st.n %} : de {{ st.min }}€ à {{ st.max }}€{% endif %}. Comparez les tarifs dans {{ nb_villes }} villes.{% endblock %}
+{% block titre %}Prix {{ acte.libelle_long|lower }} en France — Tarifs {{ annee }} | VétoTarifs{% endblock %}
+{% block description %}Prix de {{ acte.libelle_long|lower }} en France{% if st.n %} : de {{ st.min }}€ à {{ st.max }}€, médiane {{ st.med }}€ sur {{ st.n }} cliniques{% endif %}. Cliniques les moins chères et facteurs de variation.{% endblock %}
 {% block meta_extra %}<link rel="canonical" href="{{ domaine }}/tarifs/{{ acte.id }}/">{% endblock %}
 {% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span><a href="/tarifs/">Actes</a><span>›</span>{{ acte.libelle }}</div></div>{% endblock %}
 {% block contenu %}
+
 <section class="heros"><div class="heros-centre">
-  <h1>{{ acte.libelle_long }}<br><em>prix par ville</em></h1>
-  <p class="sous-titre">Sélectionnez votre ville pour voir les cliniques à proximité.</p>
+  <h1>{{ acte.libelle_long }}<br><em>prix en France</em></h1>
+  <p class="sous-titre">
+    {% if st.n %}Tarifs relevés sur {{ st.n }} clinique{{ 's' if st.n > 1 }} publiant leurs prix.
+    {% else %}Aucun tarif public relevé pour cet acte à ce jour.{% endif %}
+  </p>
   {% with acte_defaut = acte.id %}{% include "_recherche.html" %}{% endwith %}
   {% if st.n %}
   <div class="chiffres">
@@ -16,20 +20,127 @@
   </div>
   {% endif %}
 </div></section>
+
 <div class="conteneur">
   <div class="colonne-principale">
-    <h2 class="titre-section">Villes les plus consultées</h2>
-    <div class="grille-villes">{% for v in villes_top[:24] %}<a class="lien-acte" href="/tarifs/{{ acte.id }}/{{ v.slug }}/">{{ v.nom }}</a>{% endfor %}</div>
+
+    {% if detail.moins_cheres %}
+    <h2 class="titre-section">Les tarifs les plus bas relevés en France</h2>
+    <p class="intro-section">
+      Classement établi à partir des prix publiés par les cliniques sur leur propre site.
+      Un tarif bas ne présume ni de la qualité des soins ni des prestations incluses.
+    </p>
+    <div class="liste-cliniques">
+      {% for c in detail.moins_cheres %}
+      <div class="carte{% if loop.first %} carte-top{% endif %}">
+        <div class="carte-gauche">
+          <div class="carte-nom">{% if loop.first %}🏆 {% endif %}{{ c.nom }}</div>
+          <div class="carte-adresse">{{ c.ville }}{% if c.cp %} ({{ c.cp }}){% endif %}</div>
+          {% if c.telephone %}<a class="carte-tel" href="tel:{{ c.telephone|replace(' ','') }}">📞 {{ c.telephone }}</a>{% endif %}
+          <div class="badge-prix{% if loop.first %} badge-top{% endif %}">
+            <span>{% if loop.first %}Le moins cher :{% else %}Tarif publié :{% endif %}</span>
+            <span class="montant">{{ c.prix }}€</span>
+            {% if c.prix_haut %}<span class="fourchette">– {{ c.prix_haut }}€</span>{% endif %}
+          </div>
+        </div>
+        <div class="carte-actions">
+          {% if c.telephone %}<a class="btn-appeler" href="tel:{{ c.telephone|replace(' ','') }}">📞 Appeler</a>{% endif %}
+          {% if c.lat %}<a class="btn-itineraire" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/dir/?api=1&destination={{ c.lat }},{{ c.lon }}">Itinéraire</a>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if detail.tranches|length > 1 %}
+    <h2 class="titre-section">Répartition des prix pratiqués</h2>
+    <div class="repartition">
+      {% for t in detail.tranches %}
+      <div class="tranche">
+        <div class="tranche-tete">
+          <span class="tranche-libelle">{{ t.libelle }}</span>
+          <span class="tranche-compte">{{ t.n }} clinique{{ 's' if t.n > 1 }}</span>
+        </div>
+        <div class="tranche-barre"><span style="width:{{ t.pct }}%"></span></div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="note">Sur {{ detail.total }} clinique{{ 's' if detail.total > 1 }} dont le tarif a pu être relevé.</p>
+    {% endif %}
+
+    {% if facteurs %}
+    <h2 class="titre-section">Ce qui fait varier le prix</h2>
+    <div class="facteurs">
+      {% for titre, texte in facteurs %}
+      <div class="facteur">
+        <h3>{{ titre }}</h3>
+        <p>{{ texte }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <h2 class="titre-section">Trouver une clinique près de chez vous</h2>
+    <p class="intro-section">
+      Les tarifs ci-dessus concernent l'ensemble du territoire. Utilisez la recherche
+      en haut de page pour voir les cliniques de votre commune, avec adresse, téléphone
+      et itinéraire — {{ nb_cliniques }} établissements sont référencés dans {{ nb_villes }} villes.
+    </p>
+    <div class="grille-villes">
+      {% for v in villes_top[:12] %}<a class="lien-acte" href="/tarifs/{{ acte.id }}/{{ v.slug }}/">{{ v.nom }}</a>{% endfor %}
+    </div>
+
+    <div class="avertissement">
+      <strong>Source des données :</strong> tarifs relevés sur les sites publics des cliniques
+      vétérinaires. Ils sont indicatifs et non contractuels : le prix réel dépend de l'animal,
+      de son état de santé et des examens complémentaires. Demandez toujours un devis écrit
+      avant intervention. Dernière mise à jour : <strong>{{ mois }} {{ annee }}</strong>.
+    </div>
 
     {# Liens conservés pour l'exploration par les moteurs de recherche #}
     <div class="liens-seo">
       {% for v in villes %}<a href="/tarifs/{{ acte.id }}/{{ v.slug }}/">{{ v.nom }}</a>{% endfor %}
     </div>
   </div>
+
   <aside class="laterale">
-    <div class="bloc"><div class="bloc-entete">🗂️ Autres actes</div><div class="bloc-corps">
-      <div class="grille-actes">{% for a in actes %}{% if a.id != acte.id %}<a class="lien-acte" href="/tarifs/{{ a.id }}/">{{ a.libelle }}</a>{% endif %}{% endfor %}</div>
-    </div></div>
+    <div class="bloc bloc-alerte">
+      <h3>🔔 Suivre l'évolution des prix</h3>
+      <p>Recevez un courriel quand de nouveaux tarifs sont publiés.</p>
+      <form action="https://formspree.io/f/{{ formspree_alerte | default('xwlenlkz') }}" method="POST">
+        <input type="hidden" name="acte" value="{{ acte.id }}">
+        <div class="ligne-form">
+          <input type="email" name="email" placeholder="vous@exemple.fr" required>
+          <button type="submit">M'alerter</button>
+        </div>
+      </form>
+      <p class="note">Désabonnement en un clic.</p>
+    </div>
+
+    <div class="bloc">
+      <div class="bloc-entete">💬 Vous connaissez un tarif ?</div>
+      <div class="bloc-corps">
+        <p class="intro">Partagez le prix payé pour {{ acte.libelle_long|lower }}. Anonyme.</p>
+        <form action="https://formspree.io/f/xnpabpqe" method="POST" class="form-contrib">
+          <input type="hidden" name="acte" value="{{ acte.id }}">
+          <div class="grille2">
+            <div><label>Prix (€)</label><input type="number" name="prix" min="5" max="5000" required></div>
+            <div><label>Ville</label><input type="text" name="ville" required></div>
+          </div>
+          <button type="submit" class="btn-submit">Partager →</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="bloc">
+      <div class="bloc-entete">🗂️ Autres actes</div>
+      <div class="bloc-corps">
+        <div class="grille-actes">
+          {% for a in actes %}{% if a.id != acte.id %}<a class="lien-acte" href="/tarifs/{{ a.id }}/">{{ a.libelle }}</a>{% endif %}{% endfor %}
+        </div>
+      </div>
+    </div>
   </aside>
 </div>
 {% endblock %}

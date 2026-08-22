@@ -357,7 +357,9 @@
     ],
     "date_collecte": "2026-04-12",
     "lat": 43.3017364,
-    "lon": 5.3987309
+    "lon": 5.3987309,
+    "telephone": "+33 4 91 49 43 39",
+    "adresse": "2 Rue fondere"
   },
   {
     "nom": "Clinique Vétérinaire des Écrins",
@@ -1367,7 +1369,9 @@
     ],
     "date_collecte": "2026-08-13",
     "lat": 48.877435,
-    "lon": 2.393049
+    "lon": 2.393049,
+    "telephone": "+33142035151",
+    "adresse": "11 Rue Henri Ribière"
   },
   {
     "nom": "Ma Clinique Vétérinaire Paris",
@@ -1692,7 +1696,8 @@
     ],
     "date_collecte": "2026-08-13",
     "lat": 48.843464,
-    "lon": 2.387671
+    "lon": 2.387671,
+    "adresse": "1 Passage Montgallet"
   },
   {
     "nom": "Clinique Vétérinaire Belvédère",
@@ -1796,7 +1801,9 @@
     ],
     "date_collecte": "2026-08-13",
     "lat": 48.8788009,
-    "lon": 2.234693
+    "lon": 2.234693,
+    "telephone": "+33155021040",
+    "adresse": "24"
   },
   {
     "nom": "La Clinique Vétérinaire de Bercy",
@@ -2281,7 +2288,9 @@
     ],
     "date_collecte": "2026-08-13",
     "lat": 49.1312128,
-    "lon": 2.3706767
+    "lon": 2.3706767,
+    "telephone": "+33 1 30 35 88 88",
+    "adresse": "19 Avenue de Royaumont"
   },
   {
     "nom": "CHV des Cordeliers",
@@ -2523,7 +2532,9 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 45.7657901,
-    "lon": 4.8435704
+    "lon": 4.8435704,
+    "telephone": "+33472145675",
+    "adresse": "39 Rue Pierre Corneille"
   },
   {
     "nom": "Clinique Vétérinaire du Lac",
@@ -2620,7 +2631,8 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 48.418398,
-    "lon": -0.332785
+    "lon": -0.332785,
+    "adresse": "1 ter Grande Rue"
   },
   {
     "nom": "AzurVet",
@@ -2628,7 +2640,7 @@
     "code_postal": "06700",
     "url_tarifs": "https://www.azurvet.fr/tarifs",
     "statut": "ok",
-    "nb_tarifs": 7,
+    "nb_tarifs": 6,
     "tarifs": [
       {
         "libelle_brut": "à partir de Consultation Écho-Cardiologie",
@@ -2666,13 +2678,6 @@
         "source_extraction": "liste"
       },
       {
-        "libelle_brut": "Télé-expertise urgent <",
-        "acte_id": null,
-        "prix_bas": 24,
-        "prix_haut": null,
-        "source_extraction": "liste"
-      },
-      {
         "libelle_brut": "à partir de Télé-expertise suivi",
         "acte_id": null,
         "prix_bas": 115,
@@ -2682,7 +2687,9 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 43.6899734,
-    "lon": 7.1850279
+    "lon": 7.1850279,
+    "telephone": "+33 4 97 10 07 10",
+    "adresse": "769 Avenue Pierre et Marie Curie"
   },
   {
     "nom": "Clinique Vétérinaire Daure",
@@ -2807,7 +2814,9 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 43.3527336,
-    "lon": 3.211776
+    "lon": 3.211776,
+    "telephone": "+33 4 67 62 34 16",
+    "adresse": "7 Impasse des Jardins"
   },
   {
     "nom": "Cabinet vétérinaire",
@@ -2897,7 +2906,8 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 48.9242581,
-    "lon": 2.2524784
+    "lon": 2.2524784,
+    "adresse": "5bis Boulevard de Valmy"
   },
   {
     "nom": "Clinique Vétérinaire Saint-Pierre",
@@ -2976,7 +2986,9 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 46.5734779,
-    "lon": 5.7468686
+    "lon": 5.7468686,
+    "telephone": "+33 3 63 67 68 21",
+    "adresse": "3 Rue de la Gare"
   },
   {
     "nom": "Clinique Vétérinaire du Pré-Seigneur",
@@ -2984,7 +2996,7 @@
     "code_postal": "78670",
     "url_tarifs": "https://www.clinique-du-pre-seigneur.fr/tarifs",
     "statut": "ok",
-    "nb_tarifs": 14,
+    "nb_tarifs": 12,
     "tarifs": [
       {
         "libelle_brut": "Consultation",
@@ -3018,20 +3030,6 @@
         "libelle_brut": "radiographie",
         "acte_id": "radio-veterinaire",
         "prix_bas": 93,
-        "prix_haut": null,
-        "source_extraction": "liste"
-      },
-      {
-        "libelle_brut": "Castration chien <",
-        "acte_id": "castration-chien",
-        "prix_bas": 10,
-        "prix_haut": null,
-        "source_extraction": "liste"
-      },
-      {
-        "libelle_brut": "Ovariectomie chienne <",
-        "acte_id": "sterilisation-chienne",
-        "prix_bas": 10,
         "prix_haut": null,
         "source_extraction": "liste"
       },
@@ -3087,7 +3085,8 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 48.9394377,
-    "lon": 1.9803406
+    "lon": 1.9803406,
+    "telephone": "+33 1 39 22 82 91"
   },
   {
     "nom": "Veto Access",
@@ -3156,7 +3155,9 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 48.4120235,
-    "lon": -4.4693314
+    "lon": -4.4693314,
+    "telephone": "+33 2 29 63 95 08",
+    "adresse": "115 Rue Mary Piriou"
   },
   {
     "nom": "Clinique Vétérinaire Vetocare",
@@ -3225,7 +3226,8 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 44.8207012,
-    "lon": -0.5953089
+    "lon": -0.5953089,
+    "adresse": "166 Cours Maréchal Gallieni"
   },
   {
     "nom": "Naturavet",
@@ -3329,7 +3331,9 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 44.8141544,
-    "lon": -0.5681369
+    "lon": -0.5681369,
+    "telephone": "+33556922650",
+    "adresse": "50 Boulevard Albert 1er"
   },
   {
     "nom": "SELARL des Deux-Rives",
@@ -3433,7 +3437,9 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 44.8858535,
-    "lon": -0.5928325
+    "lon": -0.5928325,
+    "telephone": "05 56 50 93 84",
+    "adresse": "3 Rue Pierre Duhaa"
   },
   {
     "nom": "Cabinet Vétérinaire Alphavet",
@@ -3502,7 +3508,9 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 44.4852247,
-    "lon": -1.0771443
+    "lon": -1.0771443,
+    "telephone": "+33 5 58 07 91 32",
+    "adresse": "125 Avenue Charles Castets"
   },
   {
     "nom": "Cabinet Vétérinaire des 5 éléments",
@@ -3510,7 +3518,7 @@
     "code_postal": "33650",
     "url_tarifs": "https://www.vetles5elements.fr/tarifs",
     "statut": "ok",
-    "nb_tarifs": 15,
+    "nb_tarifs": 13,
     "tarifs": [
       {
         "libelle_brut": "Consultation",
@@ -3551,20 +3559,6 @@
         "libelle_brut": "Ovariectomie Chatte",
         "acte_id": "sterilisation-chatte",
         "prix_bas": 137,
-        "prix_haut": null,
-        "source_extraction": "liste"
-      },
-      {
-        "libelle_brut": "Ovariectomie PETITE CHIENNE <",
-        "acte_id": "sterilisation-chienne",
-        "prix_bas": 10,
-        "prix_haut": null,
-        "source_extraction": "liste"
-      },
-      {
-        "libelle_brut": "Castration PETIT CHIEN <",
-        "acte_id": "castration-chien",
-        "prix_bas": 10,
         "prix_haut": null,
         "source_extraction": "liste"
       },
@@ -3620,7 +3614,9 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 44.6502193,
-    "lon": -0.506705
+    "lon": -0.506705,
+    "telephone": "+33 5 56 68 73 58",
+    "adresse": "62 Route de Castres"
   },
   {
     "nom": "Cabinet Vétérinaire Saint-Clément",
@@ -3717,7 +3713,9 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 47.2252644,
-    "lon": -1.5479498
+    "lon": -1.5479498,
+    "telephone": "+33 2 28 24 88 96",
+    "adresse": "21Bis Avenue Chanzy"
   },
   {
     "nom": "EspaceVet",
@@ -3821,7 +3819,9 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 47.4639499,
-    "lon": -0.6682206
+    "lon": -0.6682206,
+    "telephone": "+33241880224",
+    "adresse": "50 Rue de la Liberté"
   },
   {
     "nom": "EspaceVet",
@@ -3925,7 +3925,9 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 47.4639499,
-    "lon": -0.6682206
+    "lon": -0.6682206,
+    "telephone": "+33241880224",
+    "adresse": "50 Rue de la Liberté"
   },
   {
     "nom": "Clinique Vétérinaire V24",
@@ -3994,7 +3996,9 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 48.8991724,
-    "lon": 2.2857871
+    "lon": 2.2857871,
+    "telephone": "+33 1 55 90 24 24",
+    "adresse": "108 Rue Rivay"
   },
   {
     "nom": "Clinique vétérinaire Montgallet",
@@ -4126,7 +4130,8 @@
     ],
     "date_collecte": "2026-08-15",
     "lat": 48.8437338,
-    "lon": 2.3880357
+    "lon": 2.3880357,
+    "adresse": "1 Passage Montgallet"
   },
   {
     "nom": "VETINPARIS",

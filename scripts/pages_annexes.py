@@ -33,6 +33,88 @@ DOMAINE = 'https://vetotarifs.fr'
 MOIS_FR = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
            'août', 'septembre', 'octobre', 'novembre', 'décembre']
 
+
+# Ce qui fait varier le prix, par acte. Texte explicatif, aucune donnée chiffrée
+# inventée : les chiffres affichés proviennent tous des tarifs collectés.
+FACTEURS = {
+    'consultation': [
+        ("Durée et motif", "Une consultation de suivi est généralement facturée moins cher qu'une première visite ou qu'un bilan complet."),
+        ("Espèce et taille", "Certaines cliniques appliquent un tarif distinct selon qu'il s'agit d'un chat, d'un chien ou d'un nouvel animal de compagnie."),
+        ("Horaires", "Les consultations en soirée, le week-end ou les jours fériés font l'objet d'une majoration dans la plupart des structures."),
+        ("Plateau technique", "Une clinique équipée pour l'imagerie et la chirurgie supporte des charges plus élevées qu'un cabinet de consultation seule."),
+    ],
+    'consultation-urgence': [
+        ("Tranche horaire", "Le tarif dépend fortement de l'heure : journée, soirée ou nuit profonde donnent lieu à des montants très différents."),
+        ("Astreinte", "La permanence de soins mobilise du personnel en dehors des heures ouvrables, ce qui pèse directement sur le prix."),
+        ("Examens associés", "Une urgence débouche souvent sur des examens complémentaires facturés en supplément de la consultation."),
+    ],
+    'castration-chat': [
+        ("Anesthésie", "Le protocole anesthésique et le bilan préopératoire, parfois inclus et parfois en supplément, expliquent une large part de l'écart."),
+        ("Prestations incluses", "Certains tarifs comprennent l'hospitalisation de la journée, les antidouleurs et la visite de contrôle ; d'autres non."),
+        ("Localisation", "Les charges immobilières d'une clinique urbaine se répercutent sur les honoraires."),
+    ],
+    'castration-chien': [
+        ("Poids de l'animal", "C'est le premier facteur : la quantité d'anesthésique et la durée d'intervention augmentent avec la taille."),
+        ("Technique", "Chirurgie classique ou cœlioscopie n'impliquent pas le même équipement ni le même temps opératoire."),
+        ("Suivi postopératoire", "Collerette, antidouleurs, retrait des points et visite de contrôle peuvent être inclus ou facturés à part."),
+    ],
+    'sterilisation-chatte': [
+        ("Technique chirurgicale", "L'ovariectomie et l'ovario-hystérectomie n'ont ni la même durée ni la même complexité."),
+        ("Bilan préopératoire", "Un bilan sanguin avant anesthésie est proposé en option dans certaines structures, intégré au forfait dans d'autres."),
+        ("Prestations incluses", "Hospitalisation, analgésie et contrôle postopératoire ne sont pas systématiquement compris dans le prix affiché."),
+    ],
+    'sterilisation-chienne': [
+        ("Poids de l'animal", "L'écart entre une petite chienne et une race géante est le principal déterminant du tarif."),
+        ("Technique", "La cœlioscopie, moins invasive, est facturée plus cher que la voie chirurgicale classique."),
+        ("Hospitalisation", "Une surveillance prolongée après l'intervention s'ajoute au coût de l'acte."),
+    ],
+    'vaccination-chien': [
+        ("Valences vaccinales", "Le prix dépend du nombre de maladies couvertes par le vaccin administré."),
+        ("Consultation associée", "L'examen clinique préalable est parfois inclus dans le forfait, parfois facturé séparément."),
+        ("Primo-vaccination ou rappel", "Un protocole initial suppose plusieurs injections, contre une seule pour un rappel annuel."),
+    ],
+    'vaccination-chat': [
+        ("Valences vaccinales", "Le prix dépend du nombre de maladies couvertes par le vaccin administré."),
+        ("Mode de vie", "Un chat ayant accès à l'extérieur nécessite une couverture vaccinale plus étendue."),
+        ("Consultation associée", "L'examen clinique préalable est parfois inclus, parfois facturé en plus."),
+    ],
+    'detartrage-chien': [
+        ("Anesthésie générale", "Le détartrage impose une anesthésie, dont le coût varie avec le poids de l'animal."),
+        ("Extractions", "Les dents à extraire sont facturées en supplément et peuvent dépasser le prix du détartrage lui-même."),
+        ("Radiographie dentaire", "Proposée par les structures équipées, elle s'ajoute au tarif de base."),
+    ],
+    'detartrage-chat': [
+        ("Anesthésie générale", "Indispensable pour l'intervention, elle représente une part importante du tarif."),
+        ("Extractions", "Fréquentes chez le chat en cas de résorption dentaire, elles sont facturées à l'unité."),
+        ("Radiographie dentaire", "Elle permet d'évaluer les racines et s'ajoute au coût de base."),
+    ],
+    'puce-electronique': [
+        ("Consultation associée", "L'identification est souvent réalisée lors d'une consultation ou d'une intervention déjà programmée."),
+        ("Enregistrement I-CAD", "Les frais de fichier national sont parfois intégrés au tarif affiché, parfois facturés à part."),
+        ("Acte groupé", "Poser la puce pendant une stérilisation évite une anesthésie supplémentaire et réduit le coût total."),
+    ],
+    'radio-veterinaire': [
+        ("Nombre de clichés", "Le tarif dépend directement du nombre d'incidences réalisées."),
+        ("Sédation", "Un animal agité nécessite une sédation, facturée en supplément."),
+        ("Interprétation", "La lecture par un spécialiste en imagerie peut faire l'objet d'honoraires distincts."),
+    ],
+    'echographie': [
+        ("Zone examinée", "Une échographie abdominale complète est plus longue qu'un examen ciblé sur un seul organe."),
+        ("Opérateur", "L'intervention d'un vétérinaire spécialisé en imagerie majore le tarif."),
+        ("Sédation et tonte", "Elles peuvent être nécessaires et sont alors facturées en plus."),
+    ],
+    'bilan-sanguin': [
+        ("Paramètres analysés", "Un bilan de base et un profil complet n'impliquent pas le même nombre d'analyses."),
+        ("Laboratoire", "Analyse sur place ou envoi à un laboratoire externe modifient le délai et le prix."),
+        ("Prélèvement", "L'acte de prélèvement est parfois compté séparément des analyses."),
+    ],
+    'garde-veterinaire': [
+        ("Tranche horaire", "Nuit, week-end et jours fériés font l'objet de majorations différentes."),
+        ("Type de structure", "Un service d'urgence dédié n'a pas la même organisation qu'une clinique assurant une astreinte."),
+        ("Actes réalisés", "La consultation de garde ne couvre pas les examens ni les traitements administrés."),
+    ],
+}
+
 AUJ   = date.today()
 ANNEE = AUJ.year
 MOIS  = MOIS_FR[AUJ.month]
@@ -90,6 +172,52 @@ def stats_acte(acte_id: str, tarifs: list) -> dict:
     return {'n': n, 'min': min(tri), 'max': max(tri), 'med': med}
 
 
+
+def detail_acte(acte_id: str, tarifs: list) -> dict:
+    """Classement des cliniques les moins chères et répartition des prix."""
+    lignes = []
+    for c in tarifs:
+        if c.get('statut') != 'ok':
+            continue
+        for t in c.get('tarifs', []):
+            if t.get('acte_id') == acte_id:
+                lignes.append({
+                    'nom':        c['nom'],
+                    'ville':      c.get('ville', ''),
+                    'cp':         c.get('code_postal', ''),
+                    'telephone':  c.get('telephone', ''),
+                    'lat':        c.get('lat'),
+                    'lon':        c.get('lon'),
+                    'prix':       t['prix_bas'],
+                    'prix_haut':  t.get('prix_haut'),
+                })
+                break
+    lignes.sort(key=lambda x: x['prix'])
+    prix = [l['prix'] for l in lignes]
+
+    tranches = []
+    if prix:
+        bas, haut = min(prix), max(prix)
+        pas = max(1, (haut - bas) // 4 or 1)
+        bornes = [bas + i * pas for i in range(4)] + [haut + 1]
+        for i in range(4):
+            a, b = bornes[i], bornes[i + 1]
+            n = sum(1 for p in prix if a <= p < b)
+            if n:
+                tranches.append({
+                    'libelle': f"{a} – {b - 1} €",
+                    'n': n,
+                    'pct': round(n * 100 / len(prix)),
+                })
+
+    return {
+        'moins_cheres': lignes[:10],
+        'plus_cheres':  lignes[-3:][::-1] if len(lignes) > 12 else [],
+        'tranches':     tranches,
+        'total':        len(lignes),
+    }
+
+
 def main():
     villes, actes, tarifs, osm = charger()
     env = Environment(loader=FileSystemLoader(REP_GAB),
@@ -118,7 +246,9 @@ def main():
     gab_va = env.get_template('index_villes_acte.html')
     for a in actes:
         ecrire(f"tarifs/{a['id']}/index.html",
-               gab_va.render(acte=a, villes=villes, st=stats[a['id']], **commun))
+               gab_va.render(acte=a, villes=villes, st=stats[a['id']],
+                             detail=detail_acte(a['id'], tarifs),
+                             facteurs=FACTEURS.get(a['id'], []), **commun))
     print(f"  ✓ /tarifs/<acte>/ ({len(actes)} pages)")
 
     for slug, titre, gab in [
