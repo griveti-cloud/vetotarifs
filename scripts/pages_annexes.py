@@ -298,6 +298,13 @@ def main():
            minif=False)
     print(f'  ✓ villes-index.json ({len(index)} villes)')
 
+    # ── favicon.ico à la racine (attendu par défaut par les navigateurs) ──
+    import shutil as _sh
+    src = REP_PROJET / 'static' / 'icones' / 'favicon.ico'
+    if src.exists():
+        _sh.copy(src, REP_SORTIE / 'favicon.ico')
+        print('  ✓ favicon.ico')
+
     # ── robots.txt ────────────────────────────────────────────────────────
     ecrire('robots.txt',
            f"User-agent: *\nAllow: /\n\nSitemap: {DOMAINE}/sitemap.xml\n", minif=False)
