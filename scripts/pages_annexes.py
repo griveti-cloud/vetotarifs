@@ -186,6 +186,7 @@ def detail_acte(acte_id: str, tarifs: list) -> dict:
                     'ville':      c.get('ville', ''),
                     'cp':         c.get('code_postal', ''),
                     'telephone':  c.get('telephone', ''),
+                    'source':     c.get('url_tarifs', ''),
                     'lat':        c.get('lat'),
                     'lon':        c.get('lon'),
                     'prix':       t['prix_bas'],

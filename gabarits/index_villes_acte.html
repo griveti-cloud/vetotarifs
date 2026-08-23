@@ -45,6 +45,7 @@
         </div>
         <div class="carte-actions">
           {% if c.telephone %}<a class="btn-appeler" href="tel:{{ c.telephone|replace(' ','') }}">📞 Appeler</a>{% endif %}
+          {% if c.source %}<a class="btn-site" href="{{ c.source }}" target="_blank" rel="noopener">🌐 Ses tarifs</a>{% endif %}
           {% if c.lat %}<a class="btn-itineraire" target="_blank" rel="noopener"
              href="https://www.google.com/maps/dir/?api=1&destination={{ c.lat }},{{ c.lon }}">Itinéraire</a>{% endif %}
         </div>
