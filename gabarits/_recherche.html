@@ -1,6 +1,6 @@
 {# Bloc de recherche réutilisable.
    Variable optionnelle : acte_defaut (id de l'acte présélectionné) #}
-<div class="recherche">
+<div class="recherche"{% if suit_acte %} data-suit-acte="1"{% endif %}>
   <div class="recherche-champs">
     <div class="champ-recherche">
       <label for="acte">Quel soin ?</label>
@@ -130,6 +130,17 @@
   });
 
   btnComp.addEventListener('click', aller);
+
+  // Le sélecteur d'acte navigue directement : la page affichée doit toujours
+  // correspondre à son URL, sinon un lien partagé mène au mauvais contenu.
+  selActe.addEventListener('change', function () {
+    var suit = document.querySelector('.recherche').hasAttribute('data-suit-acte');
+    if (choisie) {
+      window.location.href = '/tarifs/' + selActe.value + '/' + choisie[2] + '/';
+    } else if (suit) {
+      window.location.href = '/tarifs/' + selActe.value + '/';
+    }
+  });
 
   btnGeo.addEventListener('click', function () {
     if (!navigator.geolocation) {

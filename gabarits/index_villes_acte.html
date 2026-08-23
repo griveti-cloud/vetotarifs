@@ -11,7 +11,7 @@
     {% if st.n %}Tarifs relevés sur {{ st.n }} clinique{{ 's' if st.n > 1 }} publiant leurs prix.
     {% else %}Aucun tarif public relevé pour cet acte à ce jour.{% endif %}
   </p>
-  {% with acte_defaut = acte.id %}{% include "_recherche.html" %}{% endwith %}
+  {% with acte_defaut = acte.id, suit_acte = true %}{% include "_recherche.html" %}{% endwith %}
   {% if st.n %}
   <div class="chiffres">
     <div class="chiffre"><div class="valeur">{{ st.min }}<small>€</small></div><div class="libelle">Le plus bas</div></div>
