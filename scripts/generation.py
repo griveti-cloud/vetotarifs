@@ -228,8 +228,6 @@ def fusionner_cliniques_zone(
             'lat':         o['lat'],
             'lon':         o['lon'],
             'distance_km': round(o['_dist'], 1),
-            'note':        o.get('note'),
-            'nb_avis':     o.get('nb_avis', 0),
         }
         if i in attribues:
             t = attribues[i]

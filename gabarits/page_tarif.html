@@ -95,7 +95,6 @@
         <div class="puces" id="puces-tri">
           <button class="puce on" data-tri="prix">Prix</button>
           <button class="puce" data-tri="distance">Distance</button>
-          <button class="puce" data-tri="note">Note</button>
         </div>
       </div>
     </div>
@@ -118,7 +117,7 @@
     <div class="liste-cliniques" id="liste">
 
       {% for c in cliniques_avec_tarif %}
-      <div class="carte" data-dist="{{ c.distance_km }}" data-prix="{{ c.prix_bas }}" data-note="{{ c.note or 0 }}" data-avis="{{ c.nb_avis or 0 }}" data-nom="{{ c.nom }}" data-ville="{{ c.ville }}" data-lat="{{ c.lat }}" data-lon="{{ c.lon }}" data-tel="{{ c.telephone }}">
+      <div class="carte" data-dist="{{ c.distance_km }}" data-prix="{{ c.prix_bas }}" data-nom="{{ c.nom }}" data-ville="{{ c.ville }}" data-lat="{{ c.lat }}" data-lon="{{ c.lon }}" data-tel="{{ c.telephone }}">
         <div class="carte-gauche">
           <div class="carte-nom"><span class="trophee"></span>{{ c.nom }}</div>
           {% if c.adresse or c.ville %}
@@ -126,15 +125,6 @@
           {% endif %}
           {% if c.telephone %}
           <a class="carte-tel" href="tel:{{ c.telephone | replace(' ', '') }}">📞 {{ c.telephone }}</a>
-          {% endif %}
-          {% if c.note %}
-          <div class="carte-note note-active">
-            <span class="etoiles">{{ '★' * (c.note | round | int) }}{{ '☆' * (5 - (c.note | round | int)) }}</span>
-            <strong>{{ '%.1f' | format(c.note) }}</strong>
-            <span class="nb-avis">({{ c.nb_avis }} avis)</span>
-          </div>
-          {% else %}
-          <div class="carte-note">Aucun avis en ligne</div>
           {% endif %}
           <div class="carte-dist">
             📍 {{ c.distance_km }} km de {{ ville.nom }}
@@ -159,7 +149,7 @@
       {% endfor %}
 
       {% for c in cliniques_sans_tarif %}
-      <div class="carte sans-tarif" data-dist="{{ c.distance_km }}" data-prix="" data-note="{{ c.note or 0 }}" data-avis="{{ c.nb_avis or 0 }}">
+      <div class="carte sans-tarif" data-dist="{{ c.distance_km }}" data-prix="">
         <div class="carte-gauche">
           <div class="carte-nom">{{ c.nom }}</div>
           {% if c.adresse or c.ville %}
@@ -167,15 +157,6 @@
           {% endif %}
           {% if c.telephone %}
           <a class="carte-tel" href="tel:{{ c.telephone | replace(' ', '') }}">📞 {{ c.telephone }}</a>
-          {% endif %}
-          {% if c.note %}
-          <div class="carte-note note-active">
-            <span class="etoiles">{{ '★' * (c.note | round | int) }}{{ '☆' * (5 - (c.note | round | int)) }}</span>
-            <strong>{{ '%.1f' | format(c.note) }}</strong>
-            <span class="nb-avis">({{ c.nb_avis }} avis)</span>
-          </div>
-          {% else %}
-          <div class="carte-note">Aucun avis en ligne</div>
           {% endif %}
           <div class="carte-dist">
             📍 {{ c.distance_km }} km de {{ ville.nom }}
@@ -356,11 +337,6 @@
     var copie = liste_.slice();
     copie.sort(function (a, b) {
       if (tri === 'distance') return val(a, 'data-dist') - val(b, 'data-dist');
-      if (tri === 'note') {
-        var na = val(a, 'data-note') || 0, nb = val(b, 'data-note') || 0;
-        if (nb !== na) return nb - na;                       // meilleure note d'abord
-        return (val(b, 'data-avis') || 0) - (val(a, 'data-avis') || 0);
-      }
       // Par prix : les cliniques sans tarif passent après, classées par distance
       var pa = val(a, 'data-prix'), pb = val(b, 'data-prix');
       if (pa === null && pb === null) return val(a, 'data-dist') - val(b, 'data-dist');
