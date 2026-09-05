@@ -121,7 +121,7 @@
         <div class="carte-gauche">
           <div class="carte-nom"><span class="trophee"></span>{{ c.nom }}</div>
           {% if c.adresse or c.ville %}
-          <div class="carte-adresse">{% if c.adresse %}{{ c.adresse }}, {% endif %}{{ c.ville }}{% if c.code_postal %} {{ c.code_postal }}{% endif %}</div>
+          <div class="carte-adresse">{{ c.adresse }}{% if c.adresse and c.ville %}, {% endif %}{{ c.ville }}{% if c.code_postal %} {{ c.code_postal }}{% endif %}</div>
           {% endif %}
           {% if c.telephone %}
           <a class="carte-tel" href="tel:{{ c.telephone | replace(' ', '') }}">📞 {{ c.telephone }}</a>
@@ -153,7 +153,7 @@
         <div class="carte-gauche">
           <div class="carte-nom">{{ c.nom }}</div>
           {% if c.adresse or c.ville %}
-          <div class="carte-adresse">{% if c.adresse %}{{ c.adresse }}, {% endif %}{{ c.ville }}{% if c.code_postal %} {{ c.code_postal }}{% endif %}</div>
+          <div class="carte-adresse">{{ c.adresse }}{% if c.adresse and c.ville %}, {% endif %}{{ c.ville }}{% if c.code_postal %} {{ c.code_postal }}{% endif %}</div>
           {% endif %}
           {% if c.telephone %}
           <a class="carte-tel" href="tel:{{ c.telephone | replace(' ', '') }}">📞 {{ c.telephone }}</a>
