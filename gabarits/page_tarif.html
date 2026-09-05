@@ -101,13 +101,12 @@
     </div>
 
     <div class="barre-filtres">
-      <span class="filtre-label">Afficher :</span>
       <button class="filtre-btn on" onclick="filtrer('tous', this)">Toutes (<span id="cpt-toutes">{{ nb_total }}</span>)</button>
       {% if nb_avec_tarif %}
-      <button class="filtre-btn" onclick="filtrer('avec', this)">Avec tarif (<span id="cpt-avec">{{ nb_avec_tarif }}</span>)</button>
+      <button class="filtre-btn" onclick="filtrer('avec', this)">Avec prix (<span id="cpt-avec">{{ nb_avec_tarif }}</span>)</button>
       {% endif %}
       {% if nb_sans_tarif %}
-      <button class="filtre-btn" onclick="filtrer('sans', this)">Sans tarif (<span id="cpt-sans">{{ nb_sans_tarif }}</span>)</button>
+      <button class="filtre-btn" onclick="filtrer('sans', this)">Sans prix (<span id="cpt-sans">{{ nb_sans_tarif }}</span>)</button>
       {% endif %}
     </div>
 

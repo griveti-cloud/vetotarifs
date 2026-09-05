@@ -331,3 +331,19 @@ footer { background:var(--vert-fonce); padding:32px 20px 24px; margin-top:44px; 
   .cmd-label { min-width:auto; width:100%; }
   .puce { padding:6px 12px; }
 }
+
+/* Les rangées de filtres tiennent sur une ligne, quitte à défiler */
+.barre-filtres, .puces {
+  flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.barre-filtres::-webkit-scrollbar, .puces::-webkit-scrollbar { display:none; }
+.filtre-btn, .puce { flex:0 0 auto; }
+
+@media (max-width:600px) {
+  .barre-filtres { padding:9px 11px; gap:6px; }
+  .filtre-btn { padding:5px 11px; font-size:.73rem; }
+  .puce { padding:5px 11px; font-size:.73rem; }
+  .cmd-ligne { flex-wrap:nowrap; }
+  .cmd-label { min-width:auto; width:auto; flex:0 0 auto; }
+}
