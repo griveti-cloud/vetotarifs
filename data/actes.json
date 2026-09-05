@@ -1,132 +1,147 @@
 [
-  {
-    "id": "consultation",
-    "libelle": "Consultation",
-    "libelle_long": "Consultation vétérinaire",
-    "especes": [
-      "chien",
-      "chat",
-      "nac"
-    ]
-  },
-  {
-    "id": "consultation-urgence",
-    "libelle": "Consultation d'urgence",
-    "libelle_long": "Consultation vétérinaire d'urgence",
-    "especes": [
-      "chien",
-      "chat",
-      "nac"
-    ]
-  },
-  {
-    "id": "castration-chien",
-    "libelle": "Castration chien",
-    "libelle_long": "Castration du chien mâle",
-    "especes": [
-      "chien"
-    ]
-  },
-  {
-    "id": "sterilisation-chienne",
-    "libelle": "Stérilisation chienne",
-    "libelle_long": "Stérilisation de la chienne (ovariectomie)",
-    "especes": [
-      "chien"
-    ]
-  },
-  {
-    "id": "castration-chat",
-    "libelle": "Castration chat",
-    "libelle_long": "Castration du chat mâle",
-    "especes": [
-      "chat"
-    ]
-  },
-  {
-    "id": "sterilisation-chatte",
-    "libelle": "Stérilisation chatte",
-    "libelle_long": "Stérilisation de la chatte (ovariectomie)",
-    "especes": [
-      "chat"
-    ]
-  },
-  {
-    "id": "vaccination-chien",
-    "libelle": "Vaccination chien",
-    "libelle_long": "Vaccination annuelle du chien",
-    "especes": [
-      "chien"
-    ]
-  },
-  {
-    "id": "vaccination-chat",
-    "libelle": "Vaccination chat",
-    "libelle_long": "Vaccination annuelle du chat",
-    "especes": [
-      "chat"
-    ]
-  },
-  {
-    "id": "detartrage-chien",
-    "libelle": "Détartrage chien",
-    "libelle_long": "Détartrage dentaire du chien",
-    "especes": [
-      "chien"
-    ]
-  },
-  {
-    "id": "detartrage-chat",
-    "libelle": "Détartrage chat",
-    "libelle_long": "Détartrage dentaire du chat",
-    "especes": [
-      "chat"
-    ]
-  },
-  {
-    "id": "puce-electronique",
-    "libelle": "Puce électronique",
-    "libelle_long": "Pose de puce électronique (identification)",
-    "especes": [
-      "chien",
-      "chat"
-    ]
-  },
-  {
-    "id": "radio-veterinaire",
-    "libelle": "Radiographie",
-    "libelle_long": "Radiographie vétérinaire",
-    "especes": [
-      "chien",
-      "chat"
-    ]
-  },
-  {
-    "id": "echographie",
-    "libelle": "Échographie",
-    "libelle_long": "Échographie abdominale vétérinaire",
-    "especes": [
-      "chien",
-      "chat"
-    ]
-  },
-  {
-    "id": "bilan-sanguin",
-    "libelle": "Bilan sanguin",
-    "libelle_long": "Bilan sanguin vétérinaire",
-    "especes": [
-      "chien",
-      "chat"
-    ]
-  },
-  {
-    "id": "garde-veterinaire",
-    "libelle": "Garde vétérinaire",
-    "libelle_long": "Vétérinaire de garde (nuit, week-end)",
-    "especes": [
-      "chien",
-      "chat",
-      "nac"
-    ]
-  }
+ {
+  "id": "consultation",
+  "libelle": "Consultation",
+  "libelle_long": "Consultation vétérinaire",
+  "especes": [
+   "chien",
+   "chat",
+   "nac"
+  ],
+  "libelle_seo": "Consultation vétérinaire"
+ },
+ {
+  "id": "consultation-urgence",
+  "libelle": "Consultation d'urgence",
+  "libelle_long": "Consultation vétérinaire d'urgence",
+  "especes": [
+   "chien",
+   "chat",
+   "nac"
+  ],
+  "libelle_seo": "Vétérinaire d'urgence"
+ },
+ {
+  "id": "castration-chien",
+  "libelle": "Castration chien",
+  "libelle_long": "Castration du chien mâle",
+  "especes": [
+   "chien"
+  ],
+  "libelle_seo": "Castration chien vétérinaire"
+ },
+ {
+  "id": "sterilisation-chienne",
+  "libelle": "Stérilisation chienne",
+  "libelle_long": "Stérilisation de la chienne (ovariectomie)",
+  "especes": [
+   "chien"
+  ],
+  "libelle_seo": "Stérilisation chienne vétérinaire"
+ },
+ {
+  "id": "castration-chat",
+  "libelle": "Castration chat",
+  "libelle_long": "Castration du chat mâle",
+  "especes": [
+   "chat"
+  ],
+  "libelle_seo": "Castration chat vétérinaire"
+ },
+ {
+  "id": "sterilisation-chatte",
+  "libelle": "Stérilisation chatte",
+  "libelle_long": "Stérilisation de la chatte (ovariectomie)",
+  "especes": [
+   "chat"
+  ],
+  "libelle_seo": "Stérilisation chatte vétérinaire"
+ },
+ {
+  "id": "vaccination-chien",
+  "libelle": "Vaccination chien",
+  "libelle_long": "Vaccination annuelle du chien",
+  "especes": [
+   "chien"
+  ],
+  "libelle_seo": "Vaccin chien vétérinaire"
+ },
+ {
+  "id": "vaccination-chat",
+  "libelle": "Vaccination chat",
+  "libelle_long": "Vaccination annuelle du chat",
+  "especes": [
+   "chat"
+  ],
+  "libelle_seo": "Vaccin chat vétérinaire"
+ },
+ {
+  "id": "detartrage-chien",
+  "libelle": "Détartrage chien",
+  "libelle_long": "Détartrage dentaire du chien",
+  "especes": [
+   "chien"
+  ],
+  "libelle_seo": "Détartrage chien vétérinaire"
+ },
+ {
+  "id": "detartrage-chat",
+  "libelle": "Détartrage chat",
+  "libelle_long": "Détartrage dentaire du chat",
+  "especes": [
+   "chat"
+  ],
+  "libelle_seo": "Détartrage chat vétérinaire"
+ },
+ {
+  "id": "puce-electronique",
+  "libelle": "Puce électronique",
+  "libelle_long": "Pose de puce électronique (identification)",
+  "especes": [
+   "chien",
+   "chat"
+  ],
+  "libelle_seo": "Puce électronique vétérinaire"
+ },
+ {
+  "id": "radio-veterinaire",
+  "libelle": "Radiographie",
+  "libelle_long": "Radiographie vétérinaire",
+  "especes": [
+   "chien",
+   "chat"
+  ],
+  "libelle_seo": "Radio vétérinaire"
+ },
+ {
+  "id": "echographie",
+  "libelle": "Échographie",
+  "libelle_long": "Échographie abdominale vétérinaire",
+  "especes": [
+   "chien",
+   "chat"
+  ],
+  "libelle_seo": "Échographie vétérinaire"
+ },
+ {
+  "id": "bilan-sanguin",
+  "libelle": "Bilan sanguin",
+  "libelle_long": "Bilan sanguin vétérinaire",
+  "especes": [
+   "chien",
+   "chat"
+  ],
+  "libelle_seo": "Bilan sanguin vétérinaire"
+ },
+ {
+  "id": "garde-veterinaire",
+  "libelle": "Garde vétérinaire",
+  "libelle_long": "Vétérinaire de garde (nuit, week-end)",
+  "especes": [
+   "chien",
+   "chat",
+   "nac"
+  ],
+  "libelle_seo": "Vétérinaire de garde"
+ }
 ]

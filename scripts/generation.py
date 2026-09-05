@@ -308,6 +308,35 @@ def villes_proches(ville: dict, villes: list[dict], n: int = 10) -> list[dict]:
     return proches
 
 
+
+def titre_page(acte: dict, ville: str, prix_min: int, prix_max: int, nb: int) -> str:
+    """
+    Titre le plus informatif tenant dans la limite d'affichage de Google
+    (environ 60 caractères). On dégrade par paliers plutôt que de laisser
+    tronquer : un titre coupé perd son information la plus utile, le prix.
+    """
+    long, court = acte.get('libelle_seo', acte['libelle']), acte['libelle']
+    if prix_min:
+        # Une seule clinique tarifée : « 40 à 40 € » est absurde
+        montant = f"{prix_min} €" if prix_min == prix_max else f"{prix_min} à {prix_max} €"
+        essais = [
+            f"{long} {ville} : {montant}",
+            f"{court} {ville} : {montant}",
+            f"{court} {ville} : dès {prix_min} €",
+            f"{court} {ville}",   # la ville prime : c'est le mot-clé local
+        ]
+    else:
+        essais = [
+            f"{long} {ville} : {nb} cliniques",
+            f"{court} {ville} : {nb} cliniques",
+            f"{court} {ville}",
+        ]
+    for e in essais:
+        if len(e) <= 60:
+            return e
+    return essais[-1]
+
+
 def preparer_contexte(
     acte: dict, ville: dict,
     cliniques: list[dict], osm: list[dict],
@@ -332,6 +361,10 @@ def preparer_contexte(
         'paliers':               list(PALIERS_RAYON),
         'indexable':             bool(dans_rayon),
         'facteurs':              FACTEURS.get(acte['id'], []),
+        'titre_page':            titre_page(acte, ville['nom'],
+                                             min(prix) if prix else 0,
+                                             max(prix) if prix else 0,
+                                             len(dans_rayon) + len([c for c in sans if c['distance_km'] <= rayon])),
         'rayon_km':              rayon,
         'prix_min':              min(prix) if prix else 0,
         'prix_max':              max(prix) if prix else 0,
