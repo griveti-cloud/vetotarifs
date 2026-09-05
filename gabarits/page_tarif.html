@@ -37,16 +37,16 @@
     <div class="etiquette-ville">📍 {{ ville.nom }} ({{ ville.code_postal }})</div>
     <h1>{{ acte.libelle_long }}<br><em>à {{ ville.nom }}</em></h1>
     <p class="sous-titre">
-      {{ nb_total }} clinique{{ 's' if nb_total > 1 }} vétérinaire{{ 's' if nb_total > 1 }} dans un rayon de 20 km
+      {{ nb_total }} clinique{{ 's' if nb_total > 1 }} vétérinaire{{ 's' if nb_total > 1 }} dans un rayon de <span id="rayon-texte">{{ rayon_km }}</span> km
       {%- if nb_avec_tarif %} — tarif documenté pour {{ nb_avec_tarif }} d'entre elle{{ 's' if nb_avec_tarif > 1 }}{% endif %}.
     </p>
 
     {% if clinique_moins_chere %}
-    <div class="encart-prix">
+    <div class="encart-prix" id="encart">
       <div class="encart-label">🏆 Clinique la moins chère documentée près de {{ ville.nom }}</div>
       <div class="encart-corps">
         <div class="encart-infos">
-          <div class="encart-nom">{{ clinique_moins_chere.nom }}</div>
+          <div class="encart-nom" id="enc-nom">{{ clinique_moins_chere.nom }}</div>
           <div class="encart-loc">
             📍 {{ clinique_moins_chere.ville }}{% if clinique_moins_chere.distance_km %} — {{ clinique_moins_chere.distance_km }} km{% endif %}
           </div>
@@ -55,20 +55,20 @@
           {% endif %}
         </div>
         <div class="encart-montant-bloc">
-          <div class="encart-montant">{{ clinique_moins_chere.prix_bas }}<span>€</span></div>
+          <div class="encart-montant"><span id="enc-montant">{{ clinique_moins_chere.prix_bas }}</span><span>€</span></div>
           <div class="encart-acte">{{ acte.libelle | lower }}</div>
         </div>
       </div>
-      <a class="encart-cta" target="_blank" rel="noopener"
+      <a class="encart-cta" id="enc-cta" target="_blank" rel="noopener"
          href="https://www.google.com/maps/dir/?api=1&destination={{ clinique_moins_chere.lat }},{{ clinique_moins_chere.lon }}">
         Voir l'itinéraire →
       </a>
     </div>
 
-    <div class="chiffres">
-      <div class="chiffre"><div class="valeur">{{ prix_min }}<small>€</small></div><div class="libelle">Prix le plus bas</div></div>
-      <div class="chiffre"><div class="valeur">{{ prix_median }}<small>€</small></div><div class="libelle">Prix médian</div></div>
-      <div class="chiffre"><div class="valeur">{{ prix_max }}<small>€</small></div><div class="libelle">Prix le plus haut</div></div>
+    <div class="chiffres" id="chiffres">
+      <div class="chiffre"><div class="valeur"><span id="stat-min">{{ prix_min }}</span><small>€</small></div><div class="libelle">Prix le plus bas</div></div>
+      <div class="chiffre"><div class="valeur"><span id="stat-med">{{ prix_median }}</span><small>€</small></div><div class="libelle">Prix médian</div></div>
+      <div class="chiffre"><div class="valeur"><span id="stat-max">{{ prix_max }}</span><small>€</small></div><div class="libelle">Prix le plus haut</div></div>
     </div>
     {% endif %}
 
@@ -81,14 +81,33 @@
 
     {% if nb_total %}
 
+    <div class="commandes">
+      <div class="cmd-ligne">
+        <span class="cmd-label">Rayon</span>
+        <div class="puces" id="puces-rayon">
+          {% for p in paliers %}
+          <button class="puce{% if p == rayon_km %} on{% endif %}" data-rayon="{{ p }}">{{ p }} km</button>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="cmd-ligne">
+        <span class="cmd-label">Trier par</span>
+        <div class="puces" id="puces-tri">
+          <button class="puce on" data-tri="prix">Prix</button>
+          <button class="puce" data-tri="distance">Distance</button>
+          <button class="puce" data-tri="note">Note</button>
+        </div>
+      </div>
+    </div>
+
     <div class="barre-filtres">
       <span class="filtre-label">Afficher :</span>
-      <button class="filtre-btn on" onclick="filtrer('tous', this)">Toutes ({{ nb_total }})</button>
+      <button class="filtre-btn on" onclick="filtrer('tous', this)">Toutes (<span id="cpt-toutes">{{ nb_total }}</span>)</button>
       {% if nb_avec_tarif %}
-      <button class="filtre-btn" onclick="filtrer('avec', this)">Avec tarif ({{ nb_avec_tarif }})</button>
+      <button class="filtre-btn" onclick="filtrer('avec', this)">Avec tarif (<span id="cpt-avec">{{ nb_avec_tarif }}</span>)</button>
       {% endif %}
       {% if nb_sans_tarif %}
-      <button class="filtre-btn" onclick="filtrer('sans', this)">Sans tarif ({{ nb_sans_tarif }})</button>
+      <button class="filtre-btn" onclick="filtrer('sans', this)">Sans tarif (<span id="cpt-sans">{{ nb_sans_tarif }}</span>)</button>
       {% endif %}
     </div>
 
@@ -100,9 +119,9 @@
     <div class="liste-cliniques" id="liste">
 
       {% for c in cliniques_avec_tarif %}
-      <div class="carte{% if loop.first %} carte-top{% endif %}"{% if loop.index > cartes_par_page %} style="display:none"{% endif %}>
+      <div class="carte" data-dist="{{ c.distance_km }}" data-prix="{{ c.prix_bas }}" data-note="{{ c.note or 0 }}" data-avis="{{ c.nb_avis or 0 }}" data-nom="{{ c.nom }}" data-ville="{{ c.ville }}" data-lat="{{ c.lat }}" data-lon="{{ c.lon }}" data-tel="{{ c.telephone }}">
         <div class="carte-gauche">
-          <div class="carte-nom">{% if loop.first %}🏆 {% endif %}{{ c.nom }}</div>
+          <div class="carte-nom"><span class="trophee"></span>{{ c.nom }}</div>
           {% if c.adresse or c.ville %}
           <div class="carte-adresse">{% if c.adresse %}{{ c.adresse }}, {% endif %}{{ c.ville }}{% if c.code_postal %} {{ c.code_postal }}{% endif %}</div>
           {% endif %}
@@ -120,11 +139,9 @@
           {% endif %}
           <div class="carte-dist">
             📍 {{ c.distance_km }} km de {{ ville.nom }}
-            · <a class="lien-itineraire" target="_blank" rel="noopener"
-                 href="https://www.google.com/maps/dir/?api=1&destination={{ c.lat }},{{ c.lon }}">Voir l'itinéraire →</a>
           </div>
-          <div class="badge-prix{% if loop.first %} badge-top{% endif %}">
-            <span>{% if loop.first %}Meilleur prix :{% else %}Tarif documenté :{% endif %}</span>
+          <div class="badge-prix">
+            <span class="libelle-prix">Tarif documenté :</span>
             <span class="montant">{{ c.prix_bas }}€</span>
             {% if c.prix_haut %}<span class="fourchette">– {{ c.prix_haut }}€</span>{% endif %}
           </div>
@@ -143,7 +160,7 @@
       {% endfor %}
 
       {% for c in cliniques_sans_tarif %}
-      <div class="carte sans-tarif"{% if (loop.index + nb_avec_tarif) > cartes_par_page %} style="display:none"{% endif %}>
+      <div class="carte sans-tarif" data-dist="{{ c.distance_km }}" data-prix="" data-note="{{ c.note or 0 }}" data-avis="{{ c.nb_avis or 0 }}">
         <div class="carte-gauche">
           <div class="carte-nom">{{ c.nom }}</div>
           {% if c.adresse or c.ville %}
@@ -163,8 +180,6 @@
           {% endif %}
           <div class="carte-dist">
             📍 {{ c.distance_km }} km de {{ ville.nom }}
-            · <a class="lien-itineraire" target="_blank" rel="noopener"
-                 href="https://www.google.com/maps/dir/?api=1&destination={{ c.lat }},{{ c.lon }}">Voir l'itinéraire →</a>
           </div>
           <div class="badge-vide">⚪ Prix non renseigné</div>
         </div>
@@ -193,7 +208,7 @@
 
     {% else %}
     <div class="bloc-vide">
-      <p>Aucune clinique vétérinaire répertoriée dans un rayon de 20 km autour de {{ ville.nom }}.</p>
+      <p>Aucune clinique vétérinaire répertoriée autour de {{ ville.nom }}.</p>
       <p><a href="/referencer-votre-clinique/">Vous êtes vétérinaire ? Référencez votre clinique gratuitement.</a></p>
     </div>
     {% endif %}
@@ -317,63 +332,172 @@
 </div>
 
 <script>
-var PAR_PAGE = {{ cartes_par_page }};
-var filtre = 'tous';
-var page = 0;
+(function () {
+  var PAR_PAGE = {{ cartes_par_page }};
+  var rayon = {{ rayon_km }};
+  var tri = 'prix', filtre = 'tous', page = 0;
 
-function cartes() {
-  var t = Array.prototype.slice.call(document.querySelectorAll('.carte'));
-  if (filtre === 'avec') return t.filter(function(c){ return !c.classList.contains('sans-tarif'); });
-  if (filtre === 'sans') return t.filter(function(c){ return c.classList.contains('sans-tarif'); });
-  return t;
-}
+  var liste  = document.getElementById('liste');
+  var cartes = liste ? Array.prototype.slice.call(liste.querySelectorAll('.carte')) : [];
 
-function afficher() {
-  var liste = cartes();
-  var fin = (page + 1) * PAR_PAGE;
+  function val(c, attr) { var v = c.getAttribute(attr); return v === '' || v === null ? null : parseFloat(v); }
 
-  document.querySelectorAll('.carte').forEach(function(c){ c.style.display = 'none'; });
-  liste.slice(0, fin).forEach(function(c){ c.style.display = ''; });
-
-  var vues = Math.min(fin, liste.length);
-  var cpt = document.getElementById('compteur');
-  if (cpt) cpt.textContent = vues + ' / ' + liste.length + ' cliniques';
-
-  var btn = document.getElementById('btn-plus');
-  if (btn) {
-    if (vues < liste.length) {
-      btn.style.display = 'block';
-      btn.textContent = 'Voir les ' + Math.min(PAR_PAGE, liste.length - vues) + ' cliniques suivantes \u2192';
-    } else {
-      btn.style.display = 'none';
-    }
+  // Cliniques retenues : dans le rayon choisi et conformes au filtre courant
+  function retenues() {
+    return cartes.filter(function (c) {
+      if (val(c, 'data-dist') > rayon) return false;
+      var sans = c.classList.contains('sans-tarif');
+      if (filtre === 'avec') return !sans;
+      if (filtre === 'sans') return sans;
+      return true;
+    });
   }
-}
 
-function filtrer(type, btn) {
-  document.querySelectorAll('.filtre-btn').forEach(function(b){ b.classList.remove('on'); });
-  btn.classList.add('on');
-  filtre = type;
-  page = 0;
-  afficher();
-}
+  function trier(liste_) {
+    var copie = liste_.slice();
+    copie.sort(function (a, b) {
+      if (tri === 'distance') return val(a, 'data-dist') - val(b, 'data-dist');
+      if (tri === 'note') {
+        var na = val(a, 'data-note') || 0, nb = val(b, 'data-note') || 0;
+        if (nb !== na) return nb - na;                       // meilleure note d'abord
+        return (val(b, 'data-avis') || 0) - (val(a, 'data-avis') || 0);
+      }
+      // Par prix : les cliniques sans tarif passent après, classées par distance
+      var pa = val(a, 'data-prix'), pb = val(b, 'data-prix');
+      if (pa === null && pb === null) return val(a, 'data-dist') - val(b, 'data-dist');
+      if (pa === null) return 1;
+      if (pb === null) return -1;
+      return pa - pb;
+    });
+    return copie;
+  }
 
-function voirPlus() {
-  var suivante = cartes()[(page + 1) * PAR_PAGE];
-  page++;
-  afficher();
-  if (suivante) setTimeout(function(){ suivante.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
-}
+  function mediane(t) {
+    if (!t.length) return 0;
+    var s = t.slice().sort(function (a, b) { return a - b; }), n = s.length;
+    return n % 2 ? s[(n - 1) / 2] : Math.round((s[n / 2 - 1] + s[n / 2]) / 2);
+  }
 
-function ouvrirModal(nom) {
-  document.getElementById('modal-titre').textContent = 'Prix \u2014 ' + nom;
-  document.getElementById('modal-clinique').value = nom;
-  document.getElementById('modal').style.display = 'flex';
-}
-function fermerModal() { document.getElementById('modal').style.display = 'none'; }
+  function majStats(visibles) {
+    var prix = visibles.map(function (c) { return val(c, 'data-prix'); })
+                       .filter(function (p) { return p !== null; });
+    var bloc = document.getElementById('chiffres');
+    if (bloc) bloc.style.display = prix.length ? '' : 'none';
+    if (!prix.length) return;
+    var mn = Math.min.apply(null, prix), mx = Math.max.apply(null, prix);
+    var maj = {'stat-min': mn, 'stat-med': mediane(prix), 'stat-max': mx};
+    for (var id in maj) { var e = document.getElementById(id); if (e) e.textContent = maj[id]; }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', afficher);
-else afficher();
+    // L'encart « moins chère » suit le rayon choisi
+    var moins = trier(visibles.filter(function (c) { return val(c, 'data-prix') !== null; }))[0];
+    var enc = document.getElementById('encart');
+    if (enc && moins) {
+      enc.style.display = '';
+      var set = function (id, txt) { var e = document.getElementById(id); if (e) e.textContent = txt; };
+      set('enc-nom', moins.getAttribute('data-nom'));
+      set('enc-montant', moins.getAttribute('data-prix'));
+      var v = moins.getAttribute('data-ville'), d = moins.getAttribute('data-dist');
+      set('enc-loc', '📍 ' + v + ' — ' + d + ' km');
+      var lien = document.getElementById('enc-cta');
+      if (lien) lien.href = 'https://www.google.com/maps/dir/?api=1&destination='
+                          + moins.getAttribute('data-lat') + ',' + moins.getAttribute('data-lon');
+    } else if (enc) { enc.style.display = 'none'; }
+  }
+
+  function majPastillesRayon() {
+    // Un rayon sans aucune clinique est proposé mais désactivé
+    var p = document.querySelectorAll('#puces-rayon .puce');
+    Array.prototype.forEach.call(p, function (b) {
+      var r = parseFloat(b.getAttribute('data-rayon'));
+      var n = cartes.filter(function (c) { return val(c, 'data-dist') <= r; }).length;
+      b.disabled = n === 0;
+      b.classList.toggle('on', r === rayon);
+    });
+  }
+
+  function majCompteurs(dansRayon) {
+    var avec = dansRayon.filter(function (c) { return !c.classList.contains('sans-tarif'); }).length;
+    var maj = {'cpt-toutes': dansRayon.length, 'cpt-avec': avec, 'cpt-sans': dansRayon.length - avec};
+    for (var id in maj) { var e = document.getElementById(id); if (e) e.textContent = maj[id]; }
+    var r = document.getElementById('rayon-texte');
+    if (r) r.textContent = rayon;
+  }
+
+  function afficher() {
+    var sel = trier(retenues());
+    var fin = (page + 1) * PAR_PAGE;
+
+    cartes.forEach(function (c) { c.style.display = 'none'; c.classList.remove('carte-top'); });
+    sel.slice(0, fin).forEach(function (c) { liste.appendChild(c); c.style.display = ''; });
+
+    // Distinguer la moins chère uniquement quand le tri est le prix
+    sel.forEach(function (c) {
+      var t = c.querySelector('.trophee'), l = c.querySelector('.libelle-prix');
+      var b = c.querySelector('.badge-prix');
+      if (t) t.textContent = '';
+      if (l) l.textContent = 'Tarif documenté :';
+      if (b) b.classList.remove('badge-top');
+    });
+    if (tri === 'prix' && sel.length && val(sel[0], 'data-prix') !== null) {
+      var p = sel[0];
+      var t = p.querySelector('.trophee'), l = p.querySelector('.libelle-prix');
+      var b = p.querySelector('.badge-prix');
+      if (t) t.textContent = '🏆 ';
+      if (l) l.textContent = 'Meilleur prix :';
+      if (b) b.classList.add('badge-top');
+      p.classList.add('carte-top');
+    }
+
+    var vues = Math.min(fin, sel.length);
+    var cpt = document.getElementById('compteur');
+    if (cpt) cpt.textContent = vues + ' / ' + sel.length + ' cliniques';
+    var btn = document.getElementById('btn-plus');
+    if (btn) {
+      btn.style.display = vues < sel.length ? 'block' : 'none';
+      btn.textContent = 'Voir les ' + Math.min(PAR_PAGE, sel.length - vues) + ' cliniques suivantes \u2192';
+    }
+
+    var dansRayon = cartes.filter(function (c) { return val(c, 'data-dist') <= rayon; });
+    majCompteurs(dansRayon);
+    majStats(dansRayon);
+    majPastillesRayon();
+  }
+
+  document.querySelectorAll('#puces-rayon .puce').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.disabled) return;
+      rayon = parseFloat(b.getAttribute('data-rayon')); page = 0; afficher();
+    });
+  });
+  document.querySelectorAll('#puces-tri .puce').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#puces-tri .puce').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      tri = b.getAttribute('data-tri'); page = 0; afficher();
+    });
+  });
+
+  window.filtrer = function (type, btn) {
+    document.querySelectorAll('.filtre-btn').forEach(function (x) { x.classList.remove('on'); });
+    btn.classList.add('on');
+    filtre = type; page = 0; afficher();
+  };
+  window.voirPlus = function () {
+    var suivante = trier(retenues())[(page + 1) * PAR_PAGE];
+    page++; afficher();
+    if (suivante) setTimeout(function () {
+      suivante.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }, 60);
+  };
+  window.ouvrirContrib = function (n) {
+    document.getElementById('modal-titre-clin').textContent = 'Prix \u2014 ' + n;
+    document.getElementById('modal-clin-input').value = n;
+    document.getElementById('modal-contrib').style.display = 'flex';
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', afficher);
+  else afficher();
+})();
 </script>
 
 {% endblock %}

@@ -34,11 +34,16 @@ REP_GABARITS = REP_PROJET / 'gabarits'
 REP_STATIC   = REP_PROJET / 'static'
 REP_SORTIE   = Path(os.environ.get('VETO_SORTIE', REP_PROJET / 'dist'))
 
-RAYON_TARIFS_KM   = 80    # rayon pour chercher des tarifs
-RAYON_CLINIQUES_KM = 20   # rayon pour lister les cliniques proches
+# Rayons proposés à l'utilisateur. Toutes les cliniques du plus grand palier
+# sont écrites dans la page ; le filtrage se fait ensuite côté navigateur.
+PALIERS_RAYON  = (10, 20, 30, 50, 80)
+RAYON_DEFAUT   = 30
+RAYON_CLINIQUES_KM = RAYON_DEFAUT
+RAYON_TARIFS_KM = PALIERS_RAYON[-1]
 SEUIL_MATCH_KM    = 0.35  # distance max pour associer un tarif à un nœud OSM
 CARTES_PAR_PAGE   = 20
-MAX_SANS_TARIF    = 25    # cliniques sans tarif rendues dans le HTML    # pagination côté client
+MAX_SANS_TARIF    = 30   # cliniques sans tarif écrites dans la page
+MAX_AVEC_TARIF    = 30   # cliniques tarifées écrites dans la page    # cliniques sans tarif rendues dans le HTML    # pagination côté client
 
 MOIS_FR = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
            'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
@@ -153,7 +158,7 @@ _CACHE_ZONES: dict[str, list[dict]] = {}
 
 
 def zone_osm(ville: dict, cliniques_osm: list[dict]) -> list[dict]:
-    """Nœuds OSM dans RAYON_CLINIQUES_KM autour de la ville. Mis en cache."""
+    """Nœuds OSM dans le plus grand palier autour de la ville. Mis en cache."""
     slug = ville['slug']
     if slug in _CACHE_ZONES:
         return _CACHE_ZONES[slug]
@@ -162,7 +167,7 @@ def zone_osm(ville: dict, cliniques_osm: list[dict]) -> list[dict]:
     if lat_v and lon_v:
         for o in cliniques_osm:
             d = distance_km(lat_v, lon_v, o['lat'], o['lon'])
-            if d <= RAYON_CLINIQUES_KM:
+            if d <= PALIERS_RAYON[-1]:
                 zone.append({**o, '_dist': d})
         zone.sort(key=lambda x: x['_dist'])
     _CACHE_ZONES[slug] = zone
@@ -174,7 +179,7 @@ def fusionner_cliniques_zone(
     ville: dict,
     cliniques_tarifs: list[dict],
     cliniques_osm: list[dict],
-) -> tuple[list[dict], list[dict]]:
+) -> tuple[list[dict], list[dict], int]:
     """
     Pour chaque clinique ayant un tarif, on attribue ses données au nœud OSM
     le plus proche (≤ SEUIL_MATCH_KM). Les autres nœuds OSM de la zone
@@ -184,7 +189,7 @@ def fusionner_cliniques_zone(
     """
     lat_v, lon_v = ville.get('lat'), ville.get('lon')
     if not lat_v or not lon_v:
-        return [], []
+        return [], [], RAYON_CLINIQUES_KM
 
     osm_zone = zone_osm(ville, cliniques_osm)
 
@@ -254,11 +259,25 @@ def fusionner_cliniques_zone(
             'date_collecte': t['date_collecte'],
         })
 
+    # Rayon effectivement retenu : le plus petit palier qui contient un tarif.
+    # Les cliniques tarifées au-delà sont écartées : afficher « rayon de 20 km »
+    # tout en listant un établissement à 50 km serait trompeur.
+    # Rayon présélectionné : RAYON_DEFAUT, élargi seulement si aucun tarif
+    # ne s'y trouve. Les cliniques plus lointaines restent dans la page,
+    # masquées, pour que l'élargissement soit instantané.
+    rayon = RAYON_DEFAUT
+    for palier in PALIERS_RAYON:
+        if palier >= RAYON_DEFAUT and any(f['distance_km'] <= palier for f in avec_tarif):
+            rayon = palier
+            break
+    else:
+        rayon = PALIERS_RAYON[-1]
+
     avec_tarif.sort(key=lambda x: x['prix_bas'])
     sans_tarif.sort(key=lambda x: x['distance_km'])
     # Limiter le poids des pages : on garde tous les tarifs + les 50 cliniques
     # sans tarif les plus proches (au-delà, l'utilisateur élargirait sa recherche)
-    return avec_tarif, sans_tarif[:MAX_SANS_TARIF]
+    return avec_tarif[:MAX_AVEC_TARIF], sans_tarif[:MAX_SANS_TARIF], rayon
 
 
 # ── Contexte de page ───────────────────────────────────────────────────────────
@@ -293,9 +312,10 @@ def preparer_contexte(
     actes: list[dict], villes: list[dict],
 ) -> dict:
     aujourd_hui = date.today()
-    avec, sans = fusionner_cliniques_zone(acte['id'], ville, cliniques, osm)
+    avec, sans, rayon = fusionner_cliniques_zone(acte['id'], ville, cliniques, osm)
 
-    prix = [c['prix_bas'] for c in avec]
+    dans_rayon = [c for c in avec if c['distance_km'] <= rayon]
+    prix = [c['prix_bas'] for c in dans_rayon]
     actes_connexes = [a for a in actes if a['id'] != acte['id']][:6]
 
     return {
@@ -303,10 +323,12 @@ def preparer_contexte(
         'ville':                 ville,
         'cliniques_avec_tarif':  avec,
         'cliniques_sans_tarif':  sans,
-        'clinique_moins_chere':  avec[0] if avec else None,
-        'nb_avec_tarif':         len(avec),
-        'nb_sans_tarif':         len(sans),
-        'nb_total':              len(avec) + len(sans),
+        'clinique_moins_chere':  dans_rayon[0] if dans_rayon else None,
+        'nb_avec_tarif':         len(dans_rayon),
+        'nb_sans_tarif':         len([c for c in sans if c['distance_km'] <= rayon]),
+        'nb_total':              len(dans_rayon) + len([c for c in sans if c['distance_km'] <= rayon]),
+        'paliers':               list(PALIERS_RAYON),
+        'rayon_km':              rayon,
         'prix_min':              min(prix) if prix else 0,
         'prix_max':              max(prix) if prix else 0,
         'prix_median':           mediane(prix),
