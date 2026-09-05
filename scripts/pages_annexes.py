@@ -147,10 +147,10 @@ def charger():
         villes = [v for v in json.load(f) if v.get('lat')]
     with open(REP_DONNEES / 'actes.json', encoding='utf-8') as f:
         actes = json.load(f)
-    with open(REP_DONNEES / 'tarifs.json', encoding='utf-8') as f:
-        tarifs = json.load(f)
-    with open(REP_DONNEES / 'cliniques_osm_france.json', encoding='utf-8') as f:
+    # Base unifiée : contacts, notes Google et tarifs dans un seul fichier
+    with open(REP_DONNEES / 'cliniques_france.json', encoding='utf-8') as f:
         osm = json.load(f)
+    tarifs = [dict(c, statut='ok') for c in osm if c.get('tarifs')]
     return villes, actes, tarifs, osm
 
 

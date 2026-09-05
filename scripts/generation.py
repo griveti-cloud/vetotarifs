@@ -4,8 +4,7 @@ generation.py — Générateur de pages statiques VétoTarifs
 Génère les pages ville × acte à partir de :
   - data/villes.json                 (1038 villes avec lat/lon)
   - data/actes.json                  (15 actes vétérinaires)
-  - data/tarifs.json                 (cliniques avec tarifs collectés)
-  - data/cliniques_osm_france.json   (1796 cliniques cartographiées)
+  - data/cliniques_france.json       (4021 cliniques : contacts, notes, tarifs)
 
 Usage :
     python scripts/generation.py                              # toutes les pages
@@ -96,17 +95,12 @@ def charger_donnees() -> tuple[list, list, list, list]:
     with open(REP_DONNEES / 'actes.json', encoding='utf-8') as f:
         actes = json.load(f)
 
-    cliniques = []
-    p = REP_DONNEES / 'tarifs.json'
-    if p.exists():
-        with open(p, encoding='utf-8') as f:
-            cliniques = json.load(f)
+    # Base unifiée : coordonnées, contacts, notes Google et tarifs
+    with open(REP_DONNEES / 'cliniques_france.json', encoding='utf-8') as f:
+        osm = json.load(f)
 
-    osm = []
-    p = REP_DONNEES / 'cliniques_osm_france.json'
-    if p.exists():
-        with open(p, encoding='utf-8') as f:
-            osm = json.load(f)
+    # Les cliniques porteuses de tarifs alimentent les statistiques de prix
+    cliniques = [dict(c, statut='ok') for c in osm if c.get('tarifs')]
 
     return villes, actes, cliniques, osm
 
@@ -229,6 +223,8 @@ def fusionner_cliniques_zone(
             'lat':         o['lat'],
             'lon':         o['lon'],
             'distance_km': round(o['_dist'], 1),
+            'note':        o.get('note'),
+            'nb_avis':     o.get('nb_avis', 0),
         }
         if i in attribues:
             t = attribues[i]

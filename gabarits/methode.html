@@ -10,11 +10,15 @@
     <p class="chapeau">Nous préférons dire ce que nous ne savons pas plutôt que d'inventer des chiffres.</p>
 
     <h2 class="titre-section">1. La cartographie des cliniques</h2>
-    <p>Les {{ nb_cliniques }} cliniques référencées proviennent d'<strong>OpenStreetMap</strong>,
-    interrogé département par département. Adresses et communes sont complétées via la
-    <strong>Base Adresse Nationale</strong> quand elles manquent.</p>
-    <p>Cette base est publique et vérifiable. Elle n'est pas exhaustive : une clinique
-    absente d'OpenStreetMap n'apparaîtra pas ici.</p>
+    <p>Les {{ nb_cliniques }} cliniques référencées proviennent de deux sources croisées :
+    <strong>OpenStreetMap</strong>, interrogé département par département, et
+    <strong>Google Places</strong>, interrogé ville par ville. Les adresses sont complétées
+    via la <strong>Base Adresse Nationale</strong>.</p>
+    <p>Le croisement des deux sources était nécessaire : OpenStreetMap ignorait
+    des villes entières. Une correspondance entre les deux n'est retenue que si les
+    deux points sont distants de moins d'un kilomètre.</p>
+    <p>Les notes et le nombre d'avis affichés proviennent de <strong>Google</strong>.
+    Ils reflètent l'appréciation des clients, pas la qualité médicale des soins.</p>
 
     <h2 class="titre-section">2. La collecte des tarifs</h2>
     <p>Nous relevons les tarifs publiés par les cliniques sur leur propre site internet.
@@ -26,6 +30,21 @@
     <h2 class="titre-section">3. Les contributions des propriétaires</h2>
     <p>Chaque page permet de signaler le prix réellement payé. Ces contributions sont
     anonymes et enrichissent progressivement la base.</p>
+
+    <h2 class="titre-section">Comment nous écartons les prix douteux</h2>
+    <p>L'extraction automatique produit des erreurs : un seuil de poids, une année ou
+    un numéro de téléphone peuvent être pris pour un montant. Cinq règles écartent
+    ces valeurs avant publication :</p>
+    <ul class="liste-texte">
+      <li>Libellé interrompu sur un mot de liaison — le montant capturé précède le vrai prix.</li>
+      <li>Seuil de poids : « stérilisation chienne &lt; 10 kg » ne coûte pas 10 €.</li>
+      <li>Millésime : « obligatoire depuis 2012 » n'est pas un tarif.</li>
+      <li>Coordonnées téléphoniques prises pour un montant.</li>
+      <li>Prix inférieur au quart de la médiane de l'acte, considéré comme fragmentaire.</li>
+    </ul>
+    <p>Cette dernière règle est une heuristique : elle écarte un bilan sanguin annoncé
+    à 10 €, invraisemblable au regard du coût des analyses, sans que nous puissions
+    le démontrer formellement. Nous préférons publier moins de prix, mais crédibles.</p>
 
     <h2 class="titre-section">Ce que nous ne faisons pas</h2>
     <ul class="liste-texte">

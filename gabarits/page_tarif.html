@@ -109,7 +109,15 @@
           {% if c.telephone %}
           <a class="carte-tel" href="tel:{{ c.telephone | replace(' ', '') }}">📞 {{ c.telephone }}</a>
           {% endif %}
+          {% if c.note %}
+          <div class="carte-note note-active">
+            <span class="etoiles">{{ '★' * (c.note | round | int) }}{{ '☆' * (5 - (c.note | round | int)) }}</span>
+            <strong>{{ '%.1f' | format(c.note) }}</strong>
+            <span class="nb-avis">({{ c.nb_avis }} avis)</span>
+          </div>
+          {% else %}
           <div class="carte-note">Aucun avis en ligne</div>
+          {% endif %}
           <div class="carte-dist">
             📍 {{ c.distance_km }} km de {{ ville.nom }}
             · <a class="lien-itineraire" target="_blank" rel="noopener"
@@ -144,7 +152,15 @@
           {% if c.telephone %}
           <a class="carte-tel" href="tel:{{ c.telephone | replace(' ', '') }}">📞 {{ c.telephone }}</a>
           {% endif %}
+          {% if c.note %}
+          <div class="carte-note note-active">
+            <span class="etoiles">{{ '★' * (c.note | round | int) }}{{ '☆' * (5 - (c.note | round | int)) }}</span>
+            <strong>{{ '%.1f' | format(c.note) }}</strong>
+            <span class="nb-avis">({{ c.nb_avis }} avis)</span>
+          </div>
+          {% else %}
           <div class="carte-note">Aucun avis en ligne</div>
+          {% endif %}
           <div class="carte-dist">
             📍 {{ c.distance_km }} km de {{ ville.nom }}
             · <a class="lien-itineraire" target="_blank" rel="noopener"

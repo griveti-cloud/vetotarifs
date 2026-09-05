@@ -9,11 +9,11 @@ Comparateur de tarifs vétérinaires en France — site statique généré progr
 ## Architecture
 
 ```
-data/                          Données sources (versionnées, ~800 Ko)
+data/                          Données sources versionnées (~2 Mo)
   villes.json                  1038 villes avec coordonnées GPS
   actes.json                   15 actes vétérinaires
-  tarifs.json                  Cliniques avec tarifs collectés
-  cliniques_osm_france.json    1796 cliniques cartographiées (OpenStreetMap)
+  cliniques_france.json        4021 cliniques : contacts, notes Google, tarifs
+  cliniques_osm_france.json    Cartographie OpenStreetMap brute (source)
 
 gabarits/                      Templates Jinja2
 static/css/style.css           Feuille de style unique
@@ -21,8 +21,12 @@ static/css/style.css           Feuille de style unique
 scripts/
   generation.py                Génère les 14 745 pages ville × acte
   pages_annexes.py             Accueil, index des actes, sitemap, mentions légales
-  collecte_tarifs.py           Collecte des tarifs sur les sites de cliniques
   telecharger_osm_france.py    Cartographie via l'API Overpass
+  decouvrir_places.py          Découverte des cliniques via Google Places
+  enrichir_places.py           Contacts et notes Google pour les cliniques OSM
+  chercher_pages_tarifs.py     Repère les pages tarifaires des cliniques
+  extraire_tarifs.py           Extrait les prix de ces pages
+  collecte_tarifs.py           Fonctions d'extraction partagées
 
 dist/                          Sortie générée — NON versionnée
 ```

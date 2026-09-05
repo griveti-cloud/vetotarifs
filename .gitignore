@@ -1,0 +1,24 @@
+# Sortie de génération — reconstruite par Cloudflare à chaque commit
+dist/
+
+# Fichiers de travail des collecteurs : état local, non versionné
+data/*_avancement.json
+data/*_faites.json
+data/*_progress.json
+data/sites_trouves.json
+data/places.json
+data/cliniques_places.json
+data/tarifs_france.json
+data/pages_tarifs.json
+data/sources_osm_trouvees.json
+data/bbox_departements.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Système
+.DS_Store
+*.log
