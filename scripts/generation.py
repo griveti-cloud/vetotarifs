@@ -53,6 +53,7 @@ FORMSPREE_CONTRIBUTION = 'xnpabpqe'
 
 CSS_INLINE = ''
 CSS_VERSION = ''
+FACTEURS: dict = {}
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s [%(levelname)s] %(message)s',
                     datefmt='%H:%M:%S')
@@ -99,6 +100,9 @@ def charger_donnees() -> tuple[list, list, list, list]:
         villes = json.load(f)
     with open(REP_DONNEES / 'actes.json', encoding='utf-8') as f:
         actes = json.load(f)
+    with open(REP_DONNEES / 'facteurs.json', encoding='utf-8') as f:
+        global FACTEURS
+        FACTEURS = json.load(f)
 
     # Base unifiée : coordonnées, contacts, notes Google et tarifs
     with open(REP_DONNEES / 'cliniques_france.json', encoding='utf-8') as f:
@@ -283,7 +287,7 @@ def fusionner_cliniques_zone(
 _CACHE_PROCHES: dict[str, list[dict]] = {}
 
 
-def villes_proches(ville: dict, villes: list[dict], n: int = 6) -> list[dict]:
+def villes_proches(ville: dict, villes: list[dict], n: int = 10) -> list[dict]:
     """Les n villes les plus proches. Mise en cache par ville."""
     slug = ville['slug']
     if slug in _CACHE_PROCHES:
@@ -326,6 +330,8 @@ def preparer_contexte(
         'nb_sans_tarif':         len([c for c in sans if c['distance_km'] <= rayon]),
         'nb_total':              len(dans_rayon) + len([c for c in sans if c['distance_km'] <= rayon]),
         'paliers':               list(PALIERS_RAYON),
+        'indexable':             bool(dans_rayon),
+        'facteurs':              FACTEURS.get(acte['id'], []),
         'rayon_km':              rayon,
         'prix_min':              min(prix) if prix else 0,
         'prix_max':              max(prix) if prix else 0,

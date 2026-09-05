@@ -36,84 +36,9 @@ MOIS_FR = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
 
 # Ce qui fait varier le prix, par acte. Texte explicatif, aucune donnée chiffrée
 # inventée : les chiffres affichés proviennent tous des tarifs collectés.
-FACTEURS = {
-    'consultation': [
-        ("Durée et motif", "Une consultation de suivi est généralement facturée moins cher qu'une première visite ou qu'un bilan complet."),
-        ("Espèce et taille", "Certaines cliniques appliquent un tarif distinct selon qu'il s'agit d'un chat, d'un chien ou d'un nouvel animal de compagnie."),
-        ("Horaires", "Les consultations en soirée, le week-end ou les jours fériés font l'objet d'une majoration dans la plupart des structures."),
-        ("Plateau technique", "Une clinique équipée pour l'imagerie et la chirurgie supporte des charges plus élevées qu'un cabinet de consultation seule."),
-    ],
-    'consultation-urgence': [
-        ("Tranche horaire", "Le tarif dépend fortement de l'heure : journée, soirée ou nuit profonde donnent lieu à des montants très différents."),
-        ("Astreinte", "La permanence de soins mobilise du personnel en dehors des heures ouvrables, ce qui pèse directement sur le prix."),
-        ("Examens associés", "Une urgence débouche souvent sur des examens complémentaires facturés en supplément de la consultation."),
-    ],
-    'castration-chat': [
-        ("Anesthésie", "Le protocole anesthésique et le bilan préopératoire, parfois inclus et parfois en supplément, expliquent une large part de l'écart."),
-        ("Prestations incluses", "Certains tarifs comprennent l'hospitalisation de la journée, les antidouleurs et la visite de contrôle ; d'autres non."),
-        ("Localisation", "Les charges immobilières d'une clinique urbaine se répercutent sur les honoraires."),
-    ],
-    'castration-chien': [
-        ("Poids de l'animal", "C'est le premier facteur : la quantité d'anesthésique et la durée d'intervention augmentent avec la taille."),
-        ("Technique", "Chirurgie classique ou cœlioscopie n'impliquent pas le même équipement ni le même temps opératoire."),
-        ("Suivi postopératoire", "Collerette, antidouleurs, retrait des points et visite de contrôle peuvent être inclus ou facturés à part."),
-    ],
-    'sterilisation-chatte': [
-        ("Technique chirurgicale", "L'ovariectomie et l'ovario-hystérectomie n'ont ni la même durée ni la même complexité."),
-        ("Bilan préopératoire", "Un bilan sanguin avant anesthésie est proposé en option dans certaines structures, intégré au forfait dans d'autres."),
-        ("Prestations incluses", "Hospitalisation, analgésie et contrôle postopératoire ne sont pas systématiquement compris dans le prix affiché."),
-    ],
-    'sterilisation-chienne': [
-        ("Poids de l'animal", "L'écart entre une petite chienne et une race géante est le principal déterminant du tarif."),
-        ("Technique", "La cœlioscopie, moins invasive, est facturée plus cher que la voie chirurgicale classique."),
-        ("Hospitalisation", "Une surveillance prolongée après l'intervention s'ajoute au coût de l'acte."),
-    ],
-    'vaccination-chien': [
-        ("Valences vaccinales", "Le prix dépend du nombre de maladies couvertes par le vaccin administré."),
-        ("Consultation associée", "L'examen clinique préalable est parfois inclus dans le forfait, parfois facturé séparément."),
-        ("Primo-vaccination ou rappel", "Un protocole initial suppose plusieurs injections, contre une seule pour un rappel annuel."),
-    ],
-    'vaccination-chat': [
-        ("Valences vaccinales", "Le prix dépend du nombre de maladies couvertes par le vaccin administré."),
-        ("Mode de vie", "Un chat ayant accès à l'extérieur nécessite une couverture vaccinale plus étendue."),
-        ("Consultation associée", "L'examen clinique préalable est parfois inclus, parfois facturé en plus."),
-    ],
-    'detartrage-chien': [
-        ("Anesthésie générale", "Le détartrage impose une anesthésie, dont le coût varie avec le poids de l'animal."),
-        ("Extractions", "Les dents à extraire sont facturées en supplément et peuvent dépasser le prix du détartrage lui-même."),
-        ("Radiographie dentaire", "Proposée par les structures équipées, elle s'ajoute au tarif de base."),
-    ],
-    'detartrage-chat': [
-        ("Anesthésie générale", "Indispensable pour l'intervention, elle représente une part importante du tarif."),
-        ("Extractions", "Fréquentes chez le chat en cas de résorption dentaire, elles sont facturées à l'unité."),
-        ("Radiographie dentaire", "Elle permet d'évaluer les racines et s'ajoute au coût de base."),
-    ],
-    'puce-electronique': [
-        ("Consultation associée", "L'identification est souvent réalisée lors d'une consultation ou d'une intervention déjà programmée."),
-        ("Enregistrement I-CAD", "Les frais de fichier national sont parfois intégrés au tarif affiché, parfois facturés à part."),
-        ("Acte groupé", "Poser la puce pendant une stérilisation évite une anesthésie supplémentaire et réduit le coût total."),
-    ],
-    'radio-veterinaire': [
-        ("Nombre de clichés", "Le tarif dépend directement du nombre d'incidences réalisées."),
-        ("Sédation", "Un animal agité nécessite une sédation, facturée en supplément."),
-        ("Interprétation", "La lecture par un spécialiste en imagerie peut faire l'objet d'honoraires distincts."),
-    ],
-    'echographie': [
-        ("Zone examinée", "Une échographie abdominale complète est plus longue qu'un examen ciblé sur un seul organe."),
-        ("Opérateur", "L'intervention d'un vétérinaire spécialisé en imagerie majore le tarif."),
-        ("Sédation et tonte", "Elles peuvent être nécessaires et sont alors facturées en plus."),
-    ],
-    'bilan-sanguin': [
-        ("Paramètres analysés", "Un bilan de base et un profil complet n'impliquent pas le même nombre d'analyses."),
-        ("Laboratoire", "Analyse sur place ou envoi à un laboratoire externe modifient le délai et le prix."),
-        ("Prélèvement", "L'acte de prélèvement est parfois compté séparément des analyses."),
-    ],
-    'garde-veterinaire': [
-        ("Tranche horaire", "Nuit, week-end et jours fériés font l'objet de majorations différentes."),
-        ("Type de structure", "Un service d'urgence dédié n'a pas la même organisation qu'une clinique assurant une astreinte."),
-        ("Actes réalisés", "La consultation de garde ne couvre pas les examens ni les traitements administrés."),
-    ],
-}
+# Facteurs de variation, partagés avec le générateur de pages locales
+with open(Path(__file__).parent.parent / 'data' / 'facteurs.json', encoding='utf-8') as _f:
+    FACTEURS = {k: [tuple(x) for x in v] for k, v in json.load(_f).items()}
 
 AUJ   = date.today()
 ANNEE = AUJ.year
@@ -219,6 +144,42 @@ def detail_acte(acte_id: str, tarifs: list) -> dict:
     }
 
 
+# Le générateur élargit le rayon par paliers quand aucun prix n'est proche :
+# le sitemap doit retenir le même critère, sinon il omet des pages indexables.
+PALIERS_INDEX = (30, 50, 80)
+
+
+def distance_km(lat1, lon1, lat2, lon2):
+    import math
+    R = 6371.0
+    lat1, lon1, lat2, lon2 = map(math.radians, [lat1, lon1, lat2, lon2])
+    a = (math.sin((lat2 - lat1) / 2) ** 2
+         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)
+    return R * 2 * math.asin(math.sqrt(a))
+
+
+def pages_indexables(villes, actes, tarifs) -> set:
+    """
+    Couples (acte, ville) affichant au moins un prix. Les autres reçoivent
+    un noindex : proposer à l'indexation une page qui promet un comparatif
+    sans livrer aucun tarif dessert le site entier.
+    """
+    par_acte = {}
+    for c in tarifs:
+        for t in c.get('tarifs', []):
+            a = t.get('acte_id')
+            if a:
+                par_acte.setdefault(a, []).append((c['lat'], c['lon']))
+    ok = set()
+    for a in actes:
+        points = par_acte.get(a['id'], [])
+        for v in villes:
+            if any(distance_km(v['lat'], v['lon'], la, lo) <= PALIERS_INDEX[-1]
+                   for la, lo in points):
+                ok.add((a['id'], v['slug']))
+    return ok
+
+
 def main():
     villes, actes, tarifs, osm = charger()
     env = Environment(loader=FileSystemLoader(REP_GAB),
@@ -268,8 +229,12 @@ def main():
     noms_sitemaps = []
 
     # Un sitemap par acte
+    indexables = pages_indexables(villes, actes, tarifs)
+    n_exclues = len(villes) * len(actes) - len(indexables)
+
     for a in actes:
-        urls = [f"{DOMAINE}/tarifs/{a['id']}/{v['slug']}/" for v in villes]
+        urls = [f"{DOMAINE}/tarifs/{a['id']}/{v['slug']}/" for v in villes
+                if (a['id'], v['slug']) in indexables]
         urls.insert(0, f"{DOMAINE}/tarifs/{a['id']}/")
         ecrire(f"sitemaps/{a['id']}.xml", sitemap_xml(urls, aujourd), minif=False)
         noms_sitemaps.append(f"sitemaps/{a['id']}.xml")
@@ -288,7 +253,9 @@ def main():
         idx.append(f'<sitemap><loc>{DOMAINE}/{nom}</loc><lastmod>{aujourd}</lastmod></sitemap>')
     idx.append('</sitemapindex>')
     ecrire('sitemap.xml', '\n'.join(idx), minif=False)
-    print(f'  ✓ sitemap.xml ({len(noms_sitemaps)} sitemaps, {len(villes)*len(actes)+len(actes)+6} URL)')
+    n_urls = len(indexables) + len(actes) + 5
+    print(f'  ✓ sitemap.xml ({len(noms_sitemaps)} sitemaps, {n_urls} URL — '
+          f'{n_exclues} pages sans prix exclues)')
 
     # ── Index des villes pour la recherche côté navigateur ───────────────
     # Format compact : [nom, code_postal, slug, lat, lon] pour limiter le poids
