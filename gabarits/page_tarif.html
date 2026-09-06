@@ -79,8 +79,12 @@
     <div class="etiquette-ville">📍 {{ ville.nom }} ({{ ville.code_postal }})</div>
     <h1>{{ acte.libelle_long }}<br><em>à {{ ville.nom }}</em></h1>
     <p class="sous-titre">
+      {% if page_annuaire %}
+      {{ nb_total }} clinique{{ 's' if nb_total > 1 }} vétérinaire{{ 's' if nb_total > 1 }} dans un rayon de <span id="rayon-texte">{{ rayon_km }}</span> km, avec leur numéro de téléphone.
+      {% else %}
       {{ nb_total }} clinique{{ 's' if nb_total > 1 }} vétérinaire{{ 's' if nb_total > 1 }} dans un rayon de <span id="rayon-texte">{{ rayon_km }}</span> km
       {%- if nb_avec_tarif %} — tarif documenté pour {{ nb_avec_tarif }} d'entre elle{{ 's' if nb_avec_tarif > 1 }}{% endif %}.
+      {% endif %}
     </p>
 
     {% if clinique_moins_chere %}
@@ -121,6 +125,16 @@
 <div class="conteneur">
   <div class="colonne-principale">
 
+    {% if page_annuaire %}
+    <div class="alerte-garde">
+      <strong>⚠️ Nous ne connaissons pas la clinique de garde ce soir.</strong>
+      Les tours de garde changent chaque semaine et ne sont pas publiés de façon
+      centralisée. Cette page liste les cliniques du secteur avec leur numéro :
+      appelez-les, leur répondeur indique en général le vétérinaire de permanence.
+      En cas d'urgence vitale, appelez le premier numéro qui répond.
+    </div>
+    {% endif %}
+
     {% if nb_total %}
 
     <h2 class="titre-section">
@@ -139,8 +153,8 @@
       <div class="cmd-ligne">
         <span class="cmd-label">Trier par</span>
         <div class="puces" id="puces-tri">
-          <button class="puce on" data-tri="prix">Prix</button>
-          <button class="puce" data-tri="distance">Distance</button>
+          <button class="puce{% if not page_annuaire %} on{% endif %}" data-tri="prix">Prix</button>
+          <button class="puce{% if page_annuaire %} on{% endif %}" data-tri="distance">Distance</button>
         </div>
       </div>
     </div>
@@ -389,7 +403,7 @@
 (function () {
   var PAR_PAGE = {{ cartes_par_page }};
   var rayon = {{ rayon_km }};
-  var tri = 'prix', filtre = 'tous', page = 0;
+  var tri = '{{ 'distance' if page_annuaire else 'prix' }}', filtre = 'tous', page = 0;
 
   var liste  = document.getElementById('liste');
   var cartes = liste ? Array.prototype.slice.call(liste.querySelectorAll('.carte')) : [];

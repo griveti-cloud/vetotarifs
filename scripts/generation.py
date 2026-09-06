@@ -359,7 +359,10 @@ def preparer_contexte(
         'nb_sans_tarif':         len([c for c in sans if c['distance_km'] <= rayon]),
         'nb_total':              len(dans_rayon) + len([c for c in sans if c['distance_km'] <= rayon]),
         'paliers':               list(PALIERS_RAYON),
-        'indexable':             bool(dans_rayon),
+        'indexable':             bool(dans_rayon) or (
+            acte.get('sans_tarif', False)
+            and any(c.get('telephone') for c in sans + avec)),
+        'page_annuaire':         acte.get('sans_tarif', False),
         'facteurs':              FACTEURS.get(acte['id'], []),
         'titre_page':            titre_page(acte, ville['nom'],
                                              min(prix) if prix else 0,

@@ -135,13 +135,14 @@
  },
  {
   "id": "garde-veterinaire",
-  "libelle": "Garde vétérinaire",
-  "libelle_long": "Vétérinaire de garde (nuit, week-end)",
+  "libelle": "Urgences",
+  "libelle_long": "Vétérinaire d'urgence (nuit, week-end)",
   "especes": [
    "chien",
    "chat",
    "nac"
   ],
-  "libelle_seo": "Vétérinaire de garde"
+  "libelle_seo": "Vétérinaire urgence nuit",
+  "sans_tarif": true
  }
 ]

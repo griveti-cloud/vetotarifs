@@ -158,7 +158,7 @@ def distance_km(lat1, lon1, lat2, lon2):
     return R * 2 * math.asin(math.sqrt(a))
 
 
-def pages_indexables(villes, actes, tarifs) -> set:
+def pages_indexables(villes, actes, tarifs, toutes=None) -> set:
     """
     Couples (acte, ville) affichant au moins un prix. Les autres reçoivent
     un noindex : proposer à l'indexation une page qui promet un comparatif
@@ -170,9 +170,13 @@ def pages_indexables(villes, actes, tarifs) -> set:
             a = t.get('acte_id')
             if a:
                 par_acte.setdefault(a, []).append((c['lat'], c['lon']))
+    # Les pages annuaire (urgences) sont indexables sans prix : elles valent
+    # par les numéros de téléphone qu'elles rassemblent.
+    joignables = [(c['lat'], c['lon']) for c in (toutes or tarifs) if c.get('telephone')]
+
     ok = set()
     for a in actes:
-        points = par_acte.get(a['id'], [])
+        points = joignables if a.get('sans_tarif') else par_acte.get(a['id'], [])
         for v in villes:
             if any(distance_km(v['lat'], v['lon'], la, lo) <= PALIERS_INDEX[-1]
                    for la, lo in points):
@@ -229,7 +233,7 @@ def main():
     noms_sitemaps = []
 
     # Un sitemap par acte
-    indexables = pages_indexables(villes, actes, tarifs)
+    indexables = pages_indexables(villes, actes, tarifs, osm)
     n_exclues = len(villes) * len(actes) - len(indexables)
 
     for a in actes:

@@ -365,3 +365,11 @@ img, svg, iframe { max-width:100%; }
   .carte-actions { flex-wrap:wrap; }
   .carte-actions > * { flex:1 1 auto; min-width:0; }
 }
+
+/* Avertissement des pages annuaire d'urgence */
+.alerte-garde {
+  background:#FFF6F1; border:1px solid #EBB49E; border-left:4px solid var(--or);
+  border-radius:0 10px 10px 0; padding:13px 16px; margin-bottom:14px;
+  font-size:.83rem; line-height:1.6; color:var(--texte);
+}
+.alerte-garde strong { display:block; margin-bottom:4px; color:#8C351D; }
