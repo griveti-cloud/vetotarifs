@@ -198,7 +198,6 @@ def main():
 
     commun = dict(annee=ANNEE, mois=MOIS, domaine=DOMAINE,
                   css_version=empreinte_css(),
-                  jeton_analytique=os.environ.get('CF_ANALYTICS_TOKEN', ''),
                   nb_cliniques=nb_cliniques, nb_villes=nb_villes,
                   nb_pages=nb_pages, actes=actes, stats=stats,
                   villes_top=villes_top)

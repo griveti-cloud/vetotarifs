@@ -71,7 +71,6 @@ Configuration dans le tableau de bord Cloudflare :
 | Build command | `./build.sh` |
 | Build output directory | `dist` |
 | Variable d'environnement | `PYTHON_VERSION` = `3.12` |
-| Variable facultative | `CF_ANALYTICS_TOKEN` — active Cloudflare Web Analytics |
 
 ## Mise à jour des données
 
@@ -101,7 +100,19 @@ par variables d'environnement :
 | Variable | Usage |
 |---|---|
 | `GOOGLE_PLACES_KEY` | Collecte via Google Places |
-| `CF_ANALYTICS_TOKEN` | Mesure d'audience, facultative |
+
+## Mesure d'audience
+
+Cloudflare Web Analytics, activé depuis *Analytics → Web Analytics → Activer*.
+Le script est injecté automatiquement, sans intervention dans le code.
+
+⚠️ Choisir « Activer » et non « Activer, à l'exclusion des visiteurs de l'UE » :
+l'audience du site étant française, cette dernière option ne mesurerait rien.
+L'outil ne pose ni cookie ni identifiant persistant, aucun bandeau de
+consentement n'est donc requis.
+
+Le domaine `static.cloudflareinsights.com` est autorisé dans la politique de
+sécurité du contenu, faute de quoi le navigateur bloquerait le script.
 
 ## Sauvegarde
 
