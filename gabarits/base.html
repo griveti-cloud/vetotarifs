@@ -10,18 +10,17 @@
   <link rel="apple-touch-icon" href="/static/icones/apple-touch-icon.png">
   <link rel="manifest" href="/static/icones/site.webmanifest">
   <meta name="theme-color" content="#D2542F">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,800;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/style.css?v={{ css_version }}">
   {% block meta_extra %}{% endblock %}
 </head>
 <body>
 
-<header>
+<a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+
+<header role="banner">
   <div class="barre-nav">
     <a class="logo" href="/">Véto<span>Tarifs</span></a>
-    <nav>
+    <nav aria-label="Navigation principale">
       <a href="/tarifs/">Tous les actes</a>
     </nav>
   </div>
@@ -29,9 +28,11 @@
 
 {% block fil %}{% endblock %}
 
+<main id="contenu" role="main">
 {% block contenu %}{% endblock %}
+</main>
 
-<footer>
+<footer role="contentinfo">
   <div class="pied-grille">
     <div>
       <div class="pied-logo">Véto<span>Tarifs</span></div>

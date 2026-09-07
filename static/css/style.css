@@ -1,3 +1,70 @@
+/* Polices hébergées localement : supprime deux domaines externes,
+   deux résolutions DNS et une dépendance à Google. */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(/static/polices/DMSans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/static/polices/DMSans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/static/polices/DMSans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/static/polices/DMSans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(/static/polices/Fraunces-italique-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(/static/polices/Fraunces-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/static/polices/Fraunces-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/static/polices/Fraunces-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --vert-fonce:#1a3a2e; --vert-moyen:#2d6a4f; --vert-clair:#52b788;
   --creme:#faf7f2; --creme-fonce:#f0ebe1; --texte:#1c1c1c;
@@ -152,7 +219,7 @@ h1 em { font-style:italic; font-weight:300; color:var(--vert-clair); }
 .liste-liens a:hover { text-decoration:underline; }
 
 /* ── Modal ── */
-.modal-fond { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:200; align-items:center; justify-content:center; padding:16px; }
+.modal-fond { display:none !important; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:200; align-items:center; justify-content:center; padding:16px; }
 .modal-boite { background:#fff; border-radius:14px; padding:24px; max-width:370px; width:100%; position:relative; }
 .modal-boite h3 { font-family:'Fraunces',serif; color:var(--vert-fonce); margin-bottom:5px; font-size:1rem; }
 .modal-boite > p { font-size:.76rem; color:var(--texte-doux); margin-bottom:14px; }
@@ -373,3 +440,42 @@ img, svg, iframe { max-width:100%; }
   font-size:.83rem; line-height:1.6; color:var(--texte);
 }
 .alerte-garde strong { display:block; margin-bottom:4px; color:#8C351D; }
+
+/* Largeurs des barres de répartition, par pas de 5 %.
+   Évite l'attribut style, donc 'unsafe-inline' dans la politique. */
+.barre-0 { width:0%; }
+.barre-5 { width:5%; }
+.barre-10 { width:10%; }
+.barre-15 { width:15%; }
+.barre-20 { width:20%; }
+.barre-25 { width:25%; }
+.barre-30 { width:30%; }
+.barre-35 { width:35%; }
+.barre-40 { width:40%; }
+.barre-45 { width:45%; }
+.barre-50 { width:50%; }
+.barre-55 { width:55%; }
+.barre-60 { width:60%; }
+.barre-65 { width:65%; }
+.barre-70 { width:70%; }
+.barre-75 { width:75%; }
+.barre-80 { width:80%; }
+.barre-85 { width:85%; }
+.barre-90 { width:90%; }
+.barre-95 { width:95%; }
+.barre-100 { width:100%; }
+.modal-fond[aria-hidden='false'] { display:flex !important; }
+.espace-haut { margin-top:16px; }
+
+/* Lien d'évitement : visible uniquement au clavier */
+.lien-evitement {
+  position:absolute; left:-9999px; top:0; z-index:999;
+  background:var(--vert-fonce); color:#fff; padding:11px 18px;
+  border-radius:0 0 8px 0; font-size:.87rem; text-decoration:none;
+}
+.lien-evitement:focus { left:0; }
+
+/* Focus visible sur tous les éléments interactifs */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline:3px solid var(--or); outline-offset:2px; border-radius:4px;
+}

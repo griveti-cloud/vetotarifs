@@ -53,6 +53,7 @@ FORMSPREE_CONTRIBUTION = 'xnpabpqe'
 
 CSS_INLINE = ''
 CSS_VERSION = ''
+JS_VERSION = ''
 FACTEURS: dict = {}
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s [%(levelname)s] %(message)s',
@@ -117,6 +118,15 @@ def charger_donnees() -> tuple[list, list, list, list]:
 def charger_css() -> str:
     p = REP_STATIC / 'css' / 'style.css'
     return p.read_text(encoding='utf-8') if p.exists() else ''
+
+
+def empreinte_js() -> str:
+    """Empreinte combinée des scripts, pour invalider le cache navigateur."""
+    h = hashlib.md5()
+    rep = REP_STATIC / 'js'
+    for f in sorted(rep.glob('*.js')) if rep.exists() else []:
+        h.update(f.read_bytes())
+    return h.hexdigest()[:8]
 
 
 def empreinte_css() -> str:
@@ -380,6 +390,7 @@ def preparer_contexte(
         'cartes_par_page':       CARTES_PAR_PAGE,
         'css_inline':            CSS_INLINE,
         'css_version':           CSS_VERSION,
+        'js_version':            JS_VERSION,
         'formspree_alerte':      FORMSPREE_ALERTE,
         'formspree_contribution': FORMSPREE_CONTRIBUTION,
         'url_canonique':         f"/tarifs/{acte['id']}/{ville['slug']}/",
@@ -436,11 +447,12 @@ def main():
     parser.add_argument('--ville', type=str, default=None)
     args = parser.parse_args()
 
-    global CSS_INLINE, CSS_VERSION
+    global CSS_INLINE, CSS_VERSION, JS_VERSION
     logger.info("=== Générateur VétoTarifs ===")
 
     CSS_INLINE = charger_css()
     CSS_VERSION = empreinte_css()
+    JS_VERSION = empreinte_js()
     logger.info(f"CSS chargé : {len(CSS_INLINE)} caractères")
 
     villes, actes, cliniques, osm = charger_donnees()

@@ -10,7 +10,7 @@
   <div class="colonne-principale">
     <h2 class="titre-section">Que cherchiez-vous ?</h2>
     <div class="grille-actes">{% for a in actes %}<a class="lien-acte" href="/tarifs/{{ a.id }}/">{{ a.libelle }}</a>{% endfor %}</div>
-    <p style="margin-top:16px"><a class="lien-itineraire" href="/">← Retour à l'accueil</a></p>
+    <p class="espace-haut"><a class="lien-itineraire" href="/">← Retour à l'accueil</a></p>
   </div>
 </div>
 {% endblock %}

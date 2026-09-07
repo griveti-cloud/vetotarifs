@@ -126,6 +126,41 @@ def test_donnees_sources():
     verifier(not sans_seo, "Tous les actes ont un libellé de référencement", str(sans_seo))
 
 
+
+def test_securite(html: str):
+    """La politique de sécurité interdit tout code en ligne."""
+    verifier('<script>' not in html, "Aucun script en ligne",
+             "bloqué par la politique de sécurité du contenu")
+    verifier('style="' not in html, "Aucun attribut style en ligne")
+    verifier('onclick=' not in html, "Aucun gestionnaire d'événement en ligne")
+    verifier('fonts.googleapis' not in html and 'fonts.gstatic' not in html,
+             "Aucune police servie par un tiers")
+    entetes = (REP / 'static' / '_headers').read_text(encoding='utf-8')
+    for e in ('Strict-Transport-Security', 'Content-Security-Policy',
+              'X-Frame-Options', 'Permissions-Policy'):
+        verifier(e in entetes, f"En-tête {e} déclaré")
+    verifier("'unsafe-inline'" not in entetes.split('script-src')[1].split(';')[0],
+             "Politique sans 'unsafe-inline' pour les scripts")
+
+
+def test_accessibilite(html: str):
+    """Repères, états et annonces attendus par les technologies d'assistance."""
+    verifier('lien-evitement' in html, "Lien d'évitement présent")
+    verifier('<main id="contenu"' in html, "Balise <main> identifiée")
+    verifier('aria-pressed' in html, "État des boutons bascule annoncé")
+    verifier('aria-live' in html, "Compteur de résultats annoncé")
+    verifier('lang="fr"' in html, "Langue du document déclarée")
+
+
+def test_scalabilite():
+    """Cloudflare Pages plafonne à 20 000 fichiers par déploiement."""
+    villes = json.loads((REP / 'data' / 'villes.json').read_text(encoding='utf-8'))
+    actes = json.loads((REP / 'data' / 'actes.json').read_text(encoding='utf-8'))
+    n = len([v for v in villes if v.get('lat')]) * len(actes) + 60
+    verifier(n < 18500, f"Marge suffisante sous le plafond Cloudflare ({n} fichiers)",
+             "au-delà de 18 500, prévoir un découpage ou un plan payant")
+
+
 def main():
     print("Contrôles de non-régression VétoTarifs\n")
     with tempfile.TemporaryDirectory() as tmp:
@@ -144,8 +179,14 @@ def main():
         test_formulaires(html)
         print("\nIndexation")
         test_indexation(sortie)
+        print("\nSécurité")
+        test_securite(html)
+        print("\nAccessibilité")
+        test_accessibilite(html)
         print("\nFichiers de données")
         test_donnees_sources()
+        print("\nScalabilité")
+        test_scalabilite()
 
     print()
     if echecs:

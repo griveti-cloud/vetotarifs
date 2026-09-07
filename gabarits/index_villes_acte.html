@@ -63,7 +63,7 @@
           <span class="tranche-libelle">{{ t.libelle }}</span>
           <span class="tranche-compte">{{ t.n }} clinique{{ 's' if t.n > 1 }}</span>
         </div>
-        <div class="tranche-barre"><span style="width:{{ t.pct }}%"></span></div>
+        <div class="tranche-barre"><span class="barre-{{ (t.pct / 5) | round | int * 5 }}"></span></div>
       </div>
       {% endfor %}
     </div>

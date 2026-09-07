@@ -87,12 +87,28 @@ git add data/ && git commit -m "Mise à jour des données" && git push
 - Tarifs : sites publics des cliniques + contributions d'utilisateurs
 
 
+## Intégration continue
+
+`.github/workflows/controles.yml` exécute à chaque poussée : les contrôles de
+non-régression, la validation syntaxique du JavaScript, la génération complète
+et une vérification du nombre de fichiers produits — Cloudflare Pages plafonne
+à 20 000 par déploiement.
+
 ## Sécurité
 
 Le fichier `static/_headers`, copié à la racine de `dist/` au build, définit
 les en-têtes appliqués par Cloudflare Pages : HSTS, politique de sécurité du
 contenu, protection contre l'encadrement, et durée de cache des ressources
 versionnées par empreinte.
+
+La politique de sécurité n'autorise **aucun code en ligne** : ni `<script>`,
+ni attribut `style`, ni gestionnaire `onclick`. Le JavaScript vit dans
+`static/js/`, les styles dans `static/css/`, et les valeurs variables passent
+par des attributs `data-`. Toute nouvelle fonctionnalité doit respecter cette
+contrainte, sous peine d'être bloquée silencieusement par le navigateur.
+
+Les polices sont hébergées localement dans `static/polices/` : le site ne
+dépend d'aucun domaine tiers pour son rendu.
 
 Aucun secret n'est stocké dans le dépôt. Les clés d'API transitent uniquement
 par variables d'environnement :

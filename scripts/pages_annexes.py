@@ -60,6 +60,14 @@ def ecrire(chemin_rel: str, contenu: str, minif: bool = True):
     dest.write_text(minifier(contenu) if minif else contenu, encoding='utf-8')
 
 
+def empreinte_js() -> str:
+    h = hashlib.md5()
+    rep = REP_PROJET / 'static' / 'js'
+    for f in sorted(rep.glob('*.js')) if rep.exists() else []:
+        h.update(f.read_bytes())
+    return h.hexdigest()[:8]
+
+
 def empreinte_css() -> str:
     p = REP_PROJET / 'static' / 'css' / 'style.css'
     if not p.exists():
@@ -198,6 +206,7 @@ def main():
 
     commun = dict(annee=ANNEE, mois=MOIS, domaine=DOMAINE,
                   css_version=empreinte_css(),
+                  js_version=empreinte_js(),
                   nb_cliniques=nb_cliniques, nb_villes=nb_villes,
                   nb_pages=nb_pages, actes=actes, stats=stats,
                   villes_top=villes_top)
