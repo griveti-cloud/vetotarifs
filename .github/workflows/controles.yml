@@ -1,0 +1,43 @@
+name: Contrôles
+
+# Les contrôles s'exécutent à chaque poussée et sur chaque proposition de
+# fusion : une régression est signalée avant que Cloudflare ne déploie.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  controles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Contrôles de non-régression
+        run: python3 scripts/test_generation.py
+
+      - name: Vérifier la syntaxe JavaScript
+        run: for f in static/js/*.js; do node --check "$f"; done
+
+      - name: Génération complète
+        run: |
+          python3 scripts/generation.py
+          python3 scripts/pages_annexes.py
+
+      - name: Contrôler le nombre de fichiers
+        run: |
+          n=$(find dist -type f | wc -l)
+          echo "$n fichiers générés"
+          if [ "$n" -ge 19000 ]; then
+            echo "::error::$n fichiers — le plafond Cloudflare Pages est de 20 000"
+            exit 1
+          fi
