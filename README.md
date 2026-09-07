@@ -31,6 +31,20 @@ scripts/
 dist/                          Sortie générée — NON versionnée
 ```
 
+## Contrôles avant déploiement
+
+```bash
+python3 scripts/test_generation.py
+```
+
+20 contrôles de non-régression, chacun correspondant à un incident réellement
+survenu : script échappé dans la balise `<title>`, tarif aberrant issu d'un
+seuil de poids, virgule orpheline dans une adresse, collision de classes CSS,
+identifiant Formspree vide, page sans prix proposée à l'indexation.
+
+Ces contrôles s'exécutent dans `build.sh` : un déploiement échoue plutôt que
+de mettre en ligne une régression.
+
 ## Génération locale
 
 ```bash
@@ -57,6 +71,7 @@ Configuration dans le tableau de bord Cloudflare :
 | Build command | `./build.sh` |
 | Build output directory | `dist` |
 | Variable d'environnement | `PYTHON_VERSION` = `3.12` |
+| Variable facultative | `CF_ANALYTICS_TOKEN` — active Cloudflare Web Analytics |
 
 ## Mise à jour des données
 
@@ -71,3 +86,26 @@ git add data/ && git commit -m "Mise à jour des données" && git push
 - Cartographie : OpenStreetMap (licence ODbL), via l'API Overpass
 - Adresses : Base Adresse Nationale
 - Tarifs : sites publics des cliniques + contributions d'utilisateurs
+
+
+## Sécurité
+
+Le fichier `static/_headers`, copié à la racine de `dist/` au build, définit
+les en-têtes appliqués par Cloudflare Pages : HSTS, politique de sécurité du
+contenu, protection contre l'encadrement, et durée de cache des ressources
+versionnées par empreinte.
+
+Aucun secret n'est stocké dans le dépôt. Les clés d'API transitent uniquement
+par variables d'environnement :
+
+| Variable | Usage |
+|---|---|
+| `GOOGLE_PLACES_KEY` | Collecte via Google Places |
+| `CF_ANALYTICS_TOKEN` | Mesure d'audience, facultative |
+
+## Sauvegarde
+
+Les fichiers de collecte — `places.json`, `cliniques_places.json`,
+`tarifs_france.json`, `pages_tarifs.json` — sont versionnés délibérément.
+Ils représentent environ 5 800 requêtes Google Places et l'exploration de
+2 400 sites : les perdre imposerait de tout recollecter.

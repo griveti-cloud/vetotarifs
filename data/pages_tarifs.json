@@ -1,0 +1,4012 @@
+{
+ "ChIJ1VnGrC7r9EcROyQdjgRpXD8": {
+  "nom": "Agapé",
+  "ville": "Lyon",
+  "url_tarifs": "https://www.clinique-agape.fr/tarifs",
+  "nb_montants": 13,
+  "lat": 45.7657901,
+  "lon": 4.8435704,
+  "code_postal": "69006",
+  "telephone": "+33472145675"
+ },
+ "ChIJd-KuUYrs9EcR_Lt7zygbUks": {
+  "nom": "Clinique vétérinaire du Valvert",
+  "ville": "Écully",
+  "url_tarifs": "http://www.cliniqueduvalvert.fr/tarifs",
+  "nb_montants": 13,
+  "lat": 45.7689403,
+  "lon": 4.7694075,
+  "code_postal": "69130",
+  "telephone": "04 74 26 66 21"
+ },
+ "ChIJ6dFH1_yQi0cRg3JwVPO3Czw": {
+  "nom": "Clinique Vétérinaire du Lac",
+  "ville": "Sevrier",
+  "url_tarifs": "https://www.veterinairedulac.fr/tarifs",
+  "nb_montants": 29,
+  "lat": 45.8440429,
+  "lon": 6.1495043,
+  "code_postal": "74320",
+  "telephone": "+33 4 50 52 63 98"
+ },
+ "ChIJr2fqpVdZ6EcR6LrgxURBisw": {
+  "nom": "Cabinet Vétérinaire De L'arche De Noé",
+  "ville": "Crouy",
+  "url_tarifs": "https://www.cabinet-veterinaire-archedenoe-crouy.fr/tarifs",
+  "nb_montants": 19,
+  "lat": 49.3960474,
+  "lon": 3.3478023,
+  "code_postal": "02880",
+  "telephone": "03 23 76 28 00"
+ },
+ "ChIJKcwvpp3pzRIRrO2VDN-jKvs": {
+  "nom": "Cabinet Vétérinaire de Carnoles",
+  "ville": "Roquebrune-Cap-Martin",
+  "url_tarifs": "http://www.vetocareicarnoles.fr/nos-tarifs",
+  "nb_montants": 18,
+  "lat": 43.7631997,
+  "lon": 7.4792923,
+  "code_postal": "06190",
+  "telephone": "+33 4 92 10 32 11"
+ },
+ "ChIJYYCimNHazRIRFsX3Gb_56Xs": {
+  "nom": "Clinique Vétérinaire du Col, docteurs Tovani et Brossaud",
+  "ville": "Nice",
+  "url_tarifs": "http://www.clinique-veterinaire-du-col.fr/nos-tarifs",
+  "nb_montants": 14,
+  "lat": 43.7052525,
+  "lon": 7.3001702,
+  "code_postal": "06300",
+  "telephone": "04 93 01 73 24"
+ },
+ "ChIJp37tA-aCzhIRbLqHCPwq-nE": {
+  "nom": "Clinicazur",
+  "ville": "Mandelieu-la-Napoule",
+  "url_tarifs": "http://www.clinicazur-vet.fr/tarifs",
+  "nb_montants": 9,
+  "lat": 43.5507424,
+  "lon": 6.9458176,
+  "code_postal": "06210",
+  "telephone": "+33 4 93 93 50 50"
+ },
+ "ChIJD8o6RIfTzRIRR6A2SfBObuU": {
+  "nom": "AzurVet",
+  "ville": "Saint-Laurent-du-Var",
+  "url_tarifs": "https://www.azurvet.fr/tarifs",
+  "nb_montants": 11,
+  "lat": 43.6899734,
+  "lon": 7.1850279,
+  "code_postal": "06700",
+  "telephone": "+33 4 97 10 07 10"
+ },
+ "ChIJhenhp-84rhIRhoYg-gQMT3s": {
+  "nom": "Mon Véto Saissac",
+  "ville": "Saissac",
+  "url_tarifs": "https://www.clubvetshop.fr/mon-veterinaire/cab-vet-dr-el-korso/nos-tarifs",
+  "nb_montants": 31,
+  "lat": 43.359515,
+  "lon": 2.1703597,
+  "code_postal": "11310",
+  "telephone": "04 68 24 45 93"
+ },
+ "ChIJGXHqkoUOsRIRHeinoPigJrg": {
+  "nom": "Clinique Vétérinaire Daure",
+  "ville": "Béziers",
+  "url_tarifs": "https://www.cliniqueveterinairebeziers.fr/tarifs",
+  "nb_montants": 16,
+  "lat": 43.3527336,
+  "lon": 3.211776,
+  "code_postal": "34500",
+  "telephone": "+33 4 67 62 34 16"
+ },
+ "ChIJHRo0fF8TsBIR61kK3-aKR5Y": {
+  "nom": "Cabinet vétérinaire des Clos",
+  "ville": "Corneilla-la-Rivière",
+  "url_tarifs": "https://cvcvet.fr/nos-tarifs",
+  "nb_montants": 6,
+  "lat": 42.6991371,
+  "lon": 2.7270287,
+  "code_postal": "66550",
+  "telephone": "04 11 81 50 30"
+ },
+ "ChIJb1ZZ6yhQrRIRQObdbPFzXZg": {
+  "nom": "Clinique Vétérinaire du Saint-Laurent",
+  "ville": "Saint-Mamet-la-Salvetat",
+  "url_tarifs": "http://www.cliniquedusaintlaurent.fr/tarifs",
+  "nb_montants": 14,
+  "lat": 44.8583462,
+  "lon": 2.3064758,
+  "code_postal": "15220",
+  "telephone": "04 71 64 71 45"
+ },
+ "ChIJsTpm2-mzsxIRF2jua0nl-ec": {
+  "nom": "Cabinet vétérinaire Vet’Vallée",
+  "ville": "Rivière-sur-Tarn",
+  "url_tarifs": "http://www.vetvallee.fr/tarifs",
+  "nb_montants": 16,
+  "lat": 44.1885676,
+  "lon": 3.1329909,
+  "code_postal": "12640",
+  "telephone": "05 65 60 92 59"
+ },
+ "ChIJ2cOUCbEIyRIRlU9UsXsWWHA": {
+  "nom": "Clinique vétérinaire BeaussetVet",
+  "ville": "Le beausset",
+  "url_tarifs": "https://www.matouvar.com/nos-tarifs",
+  "nb_montants": 16,
+  "lat": 43.195658,
+  "lon": 5.8015397,
+  "code_postal": "83330",
+  "telephone": "+33 4 94 90 56 40"
+ },
+ "ChIJAQDQFFy_yRIRsePelxRXax0": {
+  "nom": "Clinique Vétérinaire Saint-Pierre",
+  "ville": "Marseille",
+  "url_tarifs": "https://www.jdefasque.com/tarifs",
+  "nb_montants": 11,
+  "lat": 43.2949905,
+  "lon": 5.4004589,
+  "code_postal": "13005",
+  "telephone": "+33 4 91 94 05 18"
+ },
+ "ChIJ7Qn_DnuoyRIRIzKPw_PEgcM": {
+  "nom": "Cabinet Vétérinaire de la Mer",
+  "ville": "Saint-Cyr sur Mer",
+  "url_tarifs": "https://www.vetosaintcyr.com/honoraires",
+  "nb_montants": 14,
+  "lat": 43.1802085,
+  "lon": 5.6954605,
+  "code_postal": "83270",
+  "telephone": "+33 4 94 26 12 41"
+ },
+ "ChIJXQNPOE2-yRIRkETWAts0x74": {
+  "nom": "Clinique vétérinaire Les Martegaux",
+  "ville": "Marseille",
+  "url_tarifs": "https://www.vetmartegaux.com/tarifs",
+  "nb_montants": 12,
+  "lat": 43.3258696,
+  "lon": 5.4410774,
+  "code_postal": "13013",
+  "telephone": "04 91 70 78 78"
+ },
+ "ChIJVagrO2G_yRIR-ZlNx3DHLzg": {
+  "nom": "Clinique Vétérinaire Fondère",
+  "ville": "Marseille",
+  "url_tarifs": "https://www.cliniquefondere.fr/nos-tarifs",
+  "nb_montants": 52,
+  "lat": 43.3017364,
+  "lon": 5.3987309,
+  "code_postal": "13004",
+  "telephone": "+33 4 91 49 43 39"
+ },
+ "ChIJ3a-jxC5ijUcR30ckn9EM6s4": {
+  "nom": "Clinique vétérinaire de Pirey",
+  "ville": "Pirey",
+  "url_tarifs": "https://www.cliniqueveterinaire-pirey.fr/tarifs",
+  "nb_montants": 71,
+  "lat": 47.2626911,
+  "lon": 5.9650214,
+  "code_postal": "25480",
+  "telephone": "03 81 53 46 94"
+ },
+ "ChIJg_xZEsXnjEcRZ0dIbzCv7g8": {
+  "nom": "Cabinet vétérinaire des 2 lacs",
+  "ville": "Clairvaux-les-Lacs",
+  "url_tarifs": "https://www.vetodesdeuxlacs.fr/nos-tarifs",
+  "nb_montants": 30,
+  "lat": 46.5734779,
+  "lon": 5.7468686,
+  "code_postal": "39130",
+  "telephone": "+33 3 63 67 68 21"
+ },
+ "ChIJcbDtTYOO5kcRxxOzSpA7Lbg": {
+  "nom": "Clinique Vétérinaire du Pré-Seigneur",
+  "ville": "Villennes-sur-Seine",
+  "url_tarifs": "https://www.clinique-du-pre-seigneur.fr/tarifs",
+  "nb_montants": 19,
+  "lat": 48.9394377,
+  "lon": 1.9803406,
+  "code_postal": "78670",
+  "telephone": "+33 1 39 22 82 91"
+ },
+ "ChIJVXijAfWx5kcRgZYCcedjFKM": {
+  "nom": "Clinique Vétérinaire Epi-Véto La Chaussée d'Ivry",
+  "ville": "La Chaussée-d'Ivry",
+  "url_tarifs": "http://www.epiveto.fr/honoraires",
+  "nb_montants": 13,
+  "lat": 48.8888126,
+  "lon": 1.4803777,
+  "code_postal": "28260",
+  "telephone": "02 37 38 28 33"
+ },
+ "ChIJ3eRzHci7FkgRQ64Pu-m7hl0": {
+  "nom": "Veto Access",
+  "ville": "Brest",
+  "url_tarifs": "https://www.veto-access-brest.com/tarifs",
+  "nb_montants": 9,
+  "lat": 48.4120235,
+  "lon": -4.4693314,
+  "code_postal": "29200",
+  "telephone": "+33 2 29 63 95 08"
+ },
+ "ChIJNbDh8YiwrhIRxJwq_VqMUmc": {
+  "nom": "Clinique vétérinaire des Docteurs Clarin",
+  "ville": "Tournefeuille",
+  "url_tarifs": "https://clarinanthony.wixsite.com/veterinaire-clarin/honoraires",
+  "nb_montants": 6,
+  "lat": 43.5881267,
+  "lon": 1.3549842,
+  "code_postal": "31170",
+  "telephone": "05 61 86 22 32"
+ },
+ "ChIJ1Vnwe6q3rhIRpa7LU2ebaJ4": {
+  "nom": "Puyo Labatut",
+  "ville": "Frouzins",
+  "url_tarifs": "https://www.clinique-veterinaire-frouzins.fr/tarifs",
+  "nb_montants": 12,
+  "lat": 43.5143316,
+  "lon": 1.3310321,
+  "code_postal": "31270",
+  "telephone": "05 61 92 45 55"
+ },
+ "ChIJuac11wgarxIRIBDsw_IAIMw": {
+  "nom": "Clinique vétérinaire du Plantaurel - Mogiel Sonia",
+  "ville": "Saint-Jean-de-Verges",
+  "url_tarifs": "https://www.cliniqueveterinaireduplantaurel.fr/tarifs",
+  "nb_montants": 5,
+  "lat": 43.0156614,
+  "lon": 1.6100114,
+  "code_postal": "09000",
+  "telephone": "05 61 64 94 63"
+ },
+ "ChIJk3HK5pSZVA0RBF65hXAGV3Y": {
+  "nom": "Alphavet",
+  "ville": "Gujan-Mestras",
+  "url_tarifs": "https://www.alpha-vet.fr/tarifs",
+  "nb_montants": 37,
+  "lat": 44.6362014,
+  "lon": -1.0776785,
+  "code_postal": "33470",
+  "telephone": "05 56 66 97 22"
+ },
+ "ChIJ7-PuUrAnVQ0RBoK36iY1myI": {
+  "nom": "Naturavet",
+  "ville": "Bordeaux",
+  "url_tarifs": "https://www.naturavet.pro/tarifs",
+  "nb_montants": 15,
+  "lat": 44.8141544,
+  "lon": -0.5681369,
+  "code_postal": "33800",
+  "telephone": "+33556922650"
+ },
+ "ChIJlV4VGRcoVQ0RMcezZDYUlpI": {
+  "nom": "SELARL des Deux-Rives",
+  "ville": "Bruges",
+  "url_tarifs": "https://www.veto-2-rives.fr/tarifs",
+  "nb_montants": 17,
+  "lat": 44.8858535,
+  "lon": -0.5928325,
+  "code_postal": "33520",
+  "telephone": "05 56 50 93 84"
+ },
+ "ChIJVwwutjQpVQ0RyoSD_6KOUpw": {
+  "nom": "Clinique vétérinaire du port de la lune",
+  "ville": "Bordeaux",
+  "url_tarifs": "https://cliniqueveterinaire-bordeauxchartrons.com/les-tarifs",
+  "nb_montants": 5,
+  "lat": 44.862854,
+  "lon": -0.5667682,
+  "code_postal": "33300",
+  "telephone": "05 33 09 77 58"
+ },
+ "ChIJB609e-_EVA0RSpMSUWQdyOE": {
+  "nom": "Cabinet vétérinaire du Ginkgo",
+  "ville": "Saint-Jean-d'Illac",
+  "url_tarifs": "http://www.cabinet-veterinaire-du-ginkgo.fr/tarifs",
+  "nb_montants": 13,
+  "lat": 44.8085313,
+  "lon": -0.7855875,
+  "code_postal": "33127",
+  "telephone": "06 49 41 97 12"
+ },
+ "ChIJTalWVKwnVQ0RFptl67Rm6b4": {
+  "nom": "Dominique Cordonnier",
+  "ville": "Bordeaux",
+  "url_tarifs": "https://www.clubvetshop.fr/mon-veterinaire/cabinet-veterinaire-malbec/tarifs",
+  "nb_montants": 29,
+  "lat": 44.8221121,
+  "lon": -0.5685767,
+  "code_postal": "33000",
+  "telephone": "+33 5 56 91 51 12"
+ },
+ "ChIJP5bTFK-FVA0RZ_Do33oWJsQ": {
+  "nom": "Cabinet Vétérinaire Alphavet",
+  "ville": "Sanguinet",
+  "url_tarifs": "https://www.alpha-vet.fr/tarifs",
+  "nb_montants": 37,
+  "lat": 44.4852247,
+  "lon": -1.0771443,
+  "code_postal": "40460",
+  "telephone": "+33 5 58 07 91 32"
+ },
+ "ChIJCx69CBccVQ0ROKnlEh65JYg": {
+  "nom": "Cabinet Vétérinaire des 5 éléments",
+  "ville": "Saint-Morillon",
+  "url_tarifs": "https://www.vetles5elements.fr/tarifs",
+  "nb_montants": 16,
+  "lat": 44.6502193,
+  "lon": -0.506705,
+  "code_postal": "33650",
+  "telephone": "+33 5 56 68 73 58"
+ },
+ "ChIJNSZr9mwnVQ0RkZpk-zjxMD8": {
+  "nom": "Clinique Vétérinaire Vetocare",
+  "ville": "Talence",
+  "url_tarifs": "https://vetocare.fr/les-tarifs",
+  "nb_montants": 12,
+  "lat": 44.8207012,
+  "lon": -0.5953089,
+  "code_postal": "33400",
+  "telephone": "05 33 89 10 60"
+ },
+ "ChIJ3xj2vpPu9EcRc_cIFGCSnkg": {
+  "nom": "Clinique Vétérinaire des Aqueducs",
+  "ville": "Chaponost",
+  "url_tarifs": "https://www.vet-aqueducs.com/les-tarifs",
+  "nb_montants": 25,
+  "lat": 45.7131157,
+  "lon": 4.7459866,
+  "code_postal": "69630",
+  "telephone": "04 78 45 08 63"
+ },
+ "ChIJi0-hMPY19kcReS324_j9zbw": {
+  "nom": "Clinique vétérinaire de l'Allagnon",
+  "ville": "Massiac",
+  "url_tarifs": "https://vetomassiac.fr/tarifs",
+  "nb_montants": 57,
+  "lat": 45.254009,
+  "lon": 3.197633,
+  "code_postal": "15500",
+  "telephone": "04 71 23 00 72"
+ },
+ "ChIJ85ebrZfuBUgRamEUtzeA0u4": {
+  "nom": "Cabinet Vétérinaire Saint-Clément",
+  "ville": "Nantes",
+  "url_tarifs": "https://www.veterinaire-saint-clement.fr/tarifs",
+  "nb_montants": 29,
+  "lat": 47.2252644,
+  "lon": -1.5479498,
+  "code_postal": "44000",
+  "telephone": "+33 2 28 24 88 96"
+ },
+ "ChIJ0Ru2epV_CEgRxTKUKWNVwyM": {
+  "nom": "Clinique Vétérinaire du Pin",
+  "ville": "Beaucouzé",
+  "url_tarifs": "http://cliniqueveterinairedupin.com/tarifs",
+  "nb_montants": 10,
+  "lat": 47.4665437,
+  "lon": -0.6329063,
+  "code_postal": "49070",
+  "telephone": "02 41 22 00 33"
+ },
+ "ChIJLWwXhE8ZCEgRyLXJp8BMqPw": {
+  "nom": "Chaligné-Beduneau Selarl Vétérinaires",
+  "ville": "La Flèche",
+  "url_tarifs": "https://www.cliniqueveterinairelafleche.fr/tarifs",
+  "nb_montants": 18,
+  "lat": 47.7005833,
+  "lon": -0.0931239,
+  "code_postal": "72200",
+  "telephone": "+33 2 43 94 00 45"
+ },
+ "ChIJSTe-aRKACEgRyoZ2MdNAH6E": {
+  "nom": "EspaceVet",
+  "ville": "Saint Jean de Linières",
+  "url_tarifs": "https://www.espace-vet.fr/a-propos-de-nous/clinique-veterinaire-st-jean-de-linieres/nos-tarifs",
+  "nb_montants": 17,
+  "lat": 47.4639499,
+  "lon": -0.6682206,
+  "code_postal": "49070",
+  "telephone": "+33241880224"
+ },
+ "ChIJM6Nt2abVB0gR4fi9jPa6QJg": {
+  "nom": "EspaceVet",
+  "ville": "Bouchemaine",
+  "url_tarifs": "https://www.espace-vet.fr/a-propos-de-nous/clinique-veterinaire-bouchemaine/nos-tarifs",
+  "nb_montants": 17,
+  "lat": 47.4220366,
+  "lon": -0.6110471,
+  "code_postal": "49080",
+  "telephone": "+33241201527"
+ },
+ "ChIJuWoqlpyQB0gRhYubEVjdQh0": {
+  "nom": "Clinique Vétérinaire Victor Hugo",
+  "ville": "Thouars",
+  "url_tarifs": "http://www.veterinaire-thouars.fr/tarifs",
+  "nb_montants": 15,
+  "lat": 46.9845128,
+  "lon": -0.2115107,
+  "code_postal": "79100",
+  "telephone": "05 49 66 70 29"
+ },
+ "ChIJmSDOkDB_CEgRr_RrAA5g16o": {
+  "nom": "clinique vétérinaire de l'ouest",
+  "ville": "Angers",
+  "url_tarifs": "https://www.vetvisio.fr/cv/tarifs-veterinaire",
+  "nb_montants": 6,
+  "lat": 47.4735536,
+  "lon": -0.5822054,
+  "code_postal": "49000",
+  "telephone": "02 41 48 50 00"
+ },
+ "ChIJjxEKENR_CEgRGg2roKrD2qQ": {
+  "nom": "Clinique vétérinaire - Be my vet",
+  "ville": "Avrillé",
+  "url_tarifs": "https://clinique-bemyvet.com/tarifs",
+  "nb_montants": 17,
+  "lat": 47.4947549,
+  "lon": -0.5862185,
+  "code_postal": "49240",
+  "telephone": "02 41 34 11 98"
+ },
+ "ChIJ1-49J5tk_UcRhTEs5RFiuDo": {
+  "nom": "Clinique Vétérinaire de Loudun",
+  "ville": "Loudun",
+  "url_tarifs": "http://www.cliniqueveterinaireloudun.fr/nos-tarifs",
+  "nb_montants": 23,
+  "lat": 47.008986,
+  "lon": 0.086609,
+  "code_postal": "86200",
+  "telephone": "05 49 98 00 55"
+ },
+ "ChIJ1Tdcu2xhC0gRXzXdkh0g1fI": {
+  "nom": "Vet & Co",
+  "ville": "Saint-Pierre-Église",
+  "url_tarifs": "http://www.cabinetvetandco.fr/nos-tarifs",
+  "nb_montants": 11,
+  "lat": 49.6686125,
+  "lon": -1.4028014,
+  "code_postal": "50330",
+  "telephone": "02 33 71 16 29"
+ },
+ "ChIJJQ8A4z83EEgR3dfrcgspSb8": {
+  "nom": "GSAB - Cabinet Vétérinaire du Douarin",
+  "ville": "Guénin",
+  "url_tarifs": "https://www.gsab.fr/tarifs",
+  "nb_montants": 40,
+  "lat": 47.9028157,
+  "lon": -3.0116571,
+  "code_postal": "56150",
+  "telephone": "+33 2 97 39 10 70"
+ },
+ "ChIJQ6ScIV8vEEgRjW7MkssJ6II": {
+  "nom": "GSAB - Clinique Vétérinaire de la Maillette",
+  "ville": "Locminé",
+  "url_tarifs": "https://www.gsab.fr/tarifs",
+  "nb_montants": 40,
+  "lat": 47.8890934,
+  "lon": -2.8300796,
+  "code_postal": "56500",
+  "telephone": "02 97 61 10 10"
+ },
+ "ChIJH-s8cmExEEgREUJjq3xPHyI": {
+  "nom": "GSAB - Cabinet Vétérinaire de Pluméliau",
+  "ville": "Pluméliau",
+  "url_tarifs": "https://www.gsab.fr/tarifs",
+  "nb_montants": 40,
+  "lat": 47.9628155,
+  "lon": -2.9826337,
+  "code_postal": "56930",
+  "telephone": "+33 2 97 51 80 59"
+ },
+ "ChIJ1Y6c2-fSEUgRnxz8qYCe0oo": {
+  "nom": "GSAB - Clinique Vétérinaire du Mouton Blanc",
+  "ville": "Noyal-Pontivy",
+  "url_tarifs": "https://www.gsab.fr/tarifs",
+  "nb_montants": 40,
+  "lat": 48.0662691,
+  "lon": -2.8750626,
+  "code_postal": "56920",
+  "telephone": "+33 2 97 39 74 53"
+ },
+ "ChIJMyrpWg2zEUgRzSxQW_8cT5w": {
+  "nom": "GSAB - Cabinet Vétérinaire du Scorff",
+  "ville": "Guémené-sur-Scorff",
+  "url_tarifs": "https://www.gsab.fr/tarifs",
+  "nb_montants": 40,
+  "lat": 48.0658758,
+  "lon": -3.2084587,
+  "code_postal": "56160",
+  "telephone": "+33 2 97 08 08 08"
+ },
+ "ChIJiXaJ4MRzjEcRPbLk4gD2uOw": {
+  "nom": "Clinique Vétérinaire du Val d'Arve",
+  "ville": "Reignier-Ésery",
+  "url_tarifs": "http://veterinaire-valdarve.com/tarifs",
+  "nb_montants": 46,
+  "lat": 46.1399947,
+  "lon": 6.2738166,
+  "code_postal": "74930",
+  "telephone": "04 50 43 40 57"
+ },
+ "ChIJSQoZ_A4Li0cRZ1oWnYQJ7Ts": {
+  "nom": "Clinique Vétérinaire de la Dent du Chat",
+  "ville": "Aix-les-Bains",
+  "url_tarifs": "https://www.veterinairedentduchat.com/tarifs",
+  "nb_montants": 11,
+  "lat": 45.6926877,
+  "lon": 5.8963882,
+  "code_postal": "73100",
+  "telephone": "04 79 53 20 10"
+ },
+ "ChIJfSAx0979i0cRwAZDk7S1tnA": {
+  "nom": "Clinique Vétérinaire des Alpes",
+  "ville": "Sallanches",
+  "url_tarifs": "https://www.clinvetdesalpes.fr/tarifs",
+  "nb_montants": 47,
+  "lat": 45.9373463,
+  "lon": 6.6356431,
+  "code_postal": "74700",
+  "telephone": "04 50 58 03 27"
+ },
+ "ChIJ-4HBhXty5kcRds0qsZCBLOw": {
+  "nom": "Clinique Vétérinaire Zakine & Compagnie",
+  "ville": "Paris",
+  "url_tarifs": "https://cliniqueveterinaireparis.fr/nos-tarifs",
+  "nb_montants": 29,
+  "lat": 48.8479595,
+  "lon": 2.4050367,
+  "code_postal": "75020",
+  "telephone": "01 43 56 86 12"
+ },
+ "ChIJeaK2Nn9v5kcR49Jcb33G-ow": {
+  "nom": "Clinique Vétérinaire V24",
+  "ville": "Levallois-Perret",
+  "url_tarifs": "https://cliniquev24.com/tarifs",
+  "nb_montants": 40,
+  "lat": 48.8991724,
+  "lon": 2.2857871,
+  "code_postal": "92300",
+  "telephone": "+33 1 55 90 24 24"
+ },
+ "ChIJm6-FyxJy5kcRXYXoYt6DkVs": {
+  "nom": "Clinique vétérinaire Montgallet",
+  "ville": "Paris",
+  "url_tarifs": "https://www.cliniqueveterinairemontgallet-paris12.fr/tarifs",
+  "nb_montants": 13,
+  "lat": 48.8437338,
+  "lon": 2.3880357,
+  "code_postal": "75012",
+  "telephone": "01 43 46 69 65"
+ },
+ "ChIJ-fSoR9975kcR3sniGiLbNfI": {
+  "nom": "À. Chaibi - Amira",
+  "ville": "Boulogne-Billancourt",
+  "url_tarifs": "https://www.veterinaire-amira-chaibi.fr/tarifs",
+  "nb_montants": 6,
+  "lat": 48.8394809,
+  "lon": 2.2408971,
+  "code_postal": "92100",
+  "telephone": "07 60 62 71 31"
+ },
+ "ChIJdy9_2ZZt5kcR5h71AIG1kB4": {
+  "nom": "Clinique vétérinaire du DR. BENYACOUB Azzedine",
+  "ville": "Paris",
+  "url_tarifs": "https://www.clubvetshop.fr/mon-veterinaire/clin-vet-benyacoub/tarifs",
+  "nb_montants": 29,
+  "lat": 48.8708386,
+  "lon": 2.3989241,
+  "code_postal": "75020",
+  "telephone": "01 40 31 70 47"
+ },
+ "ChIJt9FEivxt5kcRi-1T6lqx4yo": {
+  "nom": "Clinique vétérinaire BASTILLE /RÉPUBLIQUE Dr ZAKINE Frédéric",
+  "ville": "Paris",
+  "url_tarifs": "https://cliniqueveterinaireparis.com/nos-tarifs",
+  "nb_montants": 29,
+  "lat": 48.8633961,
+  "lon": 2.3719934,
+  "code_postal": "75011",
+  "telephone": "+33148052323"
+ },
+ "ChIJ3VYVRURx5kcRymaJPhYDysA": {
+  "nom": "Clinique Vétérinaire Vetalesia",
+  "ville": "Paris",
+  "url_tarifs": "https://www.vetalesia.com/tarifs",
+  "nb_montants": 11,
+  "lat": 48.8296488,
+  "lon": 2.3258216,
+  "code_postal": "75014",
+  "telephone": "01 40 52 11 84"
+ },
+ "ChIJR_5LQtlk5kcRsT_pCIFhlzQ": {
+  "nom": "Clinique vétérinaire de Bagatelle",
+  "ville": "Suresnes",
+  "url_tarifs": "https://www.cliniqueveterinairebagatelle.fr/tarifs",
+  "nb_montants": 17,
+  "lat": 48.8685945,
+  "lon": 2.2262541,
+  "code_postal": "92150",
+  "telephone": "+33 1 40 99 92 99"
+ },
+ "ChIJMZkmFSZy5kcRISm3_uQWEIg": {
+  "nom": "Clinique Vétérinaire des Olympiades",
+  "ville": "Paris",
+  "url_tarifs": "https://www.veterinaire13.fr/honoraires",
+  "nb_montants": 20,
+  "lat": 48.8266627,
+  "lon": 2.36881,
+  "code_postal": "75013",
+  "telephone": "+33 1 53 79 12 42"
+ },
+ "ChIJK-OsZrRx5kcRF3hmNCCVl3U": {
+  "nom": "Domvet nationale",
+  "ville": "Paris",
+  "url_tarifs": "https://veterinaire-domvetparis13.fr/honoraires",
+  "nb_montants": 24,
+  "lat": 48.8329651,
+  "lon": 2.3614252,
+  "code_postal": "75013",
+  "telephone": "+33 1 45 85 39 62"
+ },
+ "ChIJVQSNXgZy5kcRiwd4wa1iMKg": {
+  "nom": "VETINPARIS",
+  "ville": "Paris",
+  "url_tarifs": "https://www.vetinparis.com/tarifs",
+  "nb_montants": 7,
+  "lat": 48.8519702,
+  "lon": 2.3753656,
+  "code_postal": "75011",
+  "telephone": "+33 1 43 07 01 06"
+ },
+ "ChIJyewhFlxz5kcRS-pmPj6VYIc": {
+  "nom": "La Clinique Vétérinaire de Bercy",
+  "ville": "Paris",
+  "url_tarifs": "https://www.vetbercy.com/nos-tarifs",
+  "nb_montants": 9,
+  "lat": 48.8373481,
+  "lon": 2.3917692,
+  "code_postal": "75012",
+  "telephone": "+33 1 45 84 11 21"
+ },
+ "ChIJyeXoztUYrhIRMrdsDiOTe14": {
+  "nom": "Clinique du Parc",
+  "ville": "Mazamet",
+  "url_tarifs": "http://www.cliniqueveterinaireduparc.com/tarifs",
+  "nb_montants": 17,
+  "lat": 43.4958115,
+  "lon": 2.377201,
+  "code_postal": "81200",
+  "telephone": "05 63 61 41 35"
+ },
+ "ChIJPTZ__JBx5kcRAUfMVuT98tU": {
+  "nom": "Dom Vet",
+  "ville": "Paris",
+  "url_tarifs": "http://www.veterinaire-domvetparis13.fr/honoraires",
+  "nb_montants": 24,
+  "lat": 48.8294624,
+  "lon": 2.3517328,
+  "code_postal": "75013",
+  "telephone": "01 45 88 33 84"
+ },
+ "ChIJN5oag1eV_EcRXTyDXEoNhU4": {
+  "nom": "Clinique Vétérinaire du Donjon",
+  "ville": "Loches",
+  "url_tarifs": "https://www.cliniqueveterinairedudonjon.fr/tarifs",
+  "nb_montants": 8,
+  "lat": 47.1304859,
+  "lon": 0.9865517,
+  "code_postal": "37600",
+  "telephone": "02 47 91 51 94"
+ },
+ "ChIJvd7NUPaY7kcR2VxHtjb2YmU": {
+  "nom": "Clinique vétérinaire Dampierre",
+  "ville": "Troyes",
+  "url_tarifs": "https://vetodampierre.fr/tarifs",
+  "nb_montants": 17,
+  "lat": 48.2999534,
+  "lon": 4.0760204,
+  "code_postal": "10000",
+  "telephone": "+33325731797"
+ },
+ "ChIJKQd6mVff5UcRzvW7Ptt-mUY": {
+  "nom": "Clinique Veterinaire Centre",
+  "ville": "Draveil",
+  "url_tarifs": "https://www.cliniqueveterinaireducentredraveil.fr/tarifs",
+  "nb_montants": 16,
+  "lat": 48.686079,
+  "lon": 2.413238,
+  "code_postal": "91210",
+  "telephone": "+33169000945"
+ },
+ "ChIJM6s3f2F35kcR6A6JnoxXxYM": {
+  "nom": "Clinique Vétérinaire du Paron (anciennement des Prés Hauts)",
+  "ville": "Verrières-le-Buisson",
+  "url_tarifs": "http://www.veto-ph.com/tarifs",
+  "nb_montants": 16,
+  "lat": 48.7418185,
+  "lon": 2.2645636,
+  "code_postal": "91370",
+  "telephone": "+33 1 69 20 32 80"
+ },
+ "ChIJx0i4_erY5UcR1dqqSGKHdko": {
+  "nom": "EPIVETIA",
+  "ville": "Épinay-sur-Orge",
+  "url_tarifs": "https://www.veterinaireepinaysurorge.fr/tarifs",
+  "nb_montants": 10,
+  "lat": 48.6745124,
+  "lon": 2.3251935,
+  "code_postal": "91360",
+  "telephone": "01 64 48 19 91"
+ },
+ "ChIJFztDqDoJ5kcR6LWaY74JOyA": {
+  "nom": "Clinique Vétérinaire Brievet",
+  "ville": "Santeny",
+  "url_tarifs": "http://www.brievet.fr/tarifs",
+  "nb_montants": 21,
+  "lat": 48.7200957,
+  "lon": 2.565151,
+  "code_postal": "94440",
+  "telephone": "+33 1 45 69 48 38"
+ },
+ "ChIJq-ACi4L05kcRgEuHG7GPKzs": {
+  "nom": "Clinique vétérinaire du Moulin à Vent - Puiseux-Pontoise - Sevetys",
+  "ville": "Puiseux-Pontoise",
+  "url_tarifs": "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-de-puiseux-pontoise-pui/?utm_source=gmb/tarifs",
+  "nb_montants": 3,
+  "lat": 49.0556334,
+  "lon": 2.0244867,
+  "code_postal": "95650",
+  "telephone": "01 30 32 34 39"
+ },
+ "ChIJ-6DMPbhl5kcRYlULSCiHGuc": {
+  "nom": "Clinique Vétérinaire Chesnais-Gobillot",
+  "ville": "Colombes",
+  "url_tarifs": "https://www.chesnais-gobillot.fr/tarifs",
+  "nb_montants": 43,
+  "lat": 48.917135,
+  "lon": 2.2492589,
+  "code_postal": "92700",
+  "telephone": "01 42 42 37 25"
+ },
+ "ChIJuXUdW_Nd5kcR4r1QAjWfeRg": {
+  "nom": "Clinique vétérinaire de la Gare - Taverny - Sevetys",
+  "ville": "Taverny",
+  "url_tarifs": "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-de-la-gare-taverny-tav/?utm_source=gmb/tarifs",
+  "nb_montants": 3,
+  "lat": 49.0249328,
+  "lon": 2.2230956,
+  "code_postal": "95150",
+  "telephone": "+33 1 39 95 20 99"
+ },
+ "ChIJ-TrO7TZE5kcRnD0TLMkY8ng": {
+  "nom": "Clinique Vétérinaire Les Lions",
+  "ville": "Viarmes",
+  "url_tarifs": "https://www.clinique-veterinaire-les-lions.fr/tarifs",
+  "nb_montants": 26,
+  "lat": 49.1312128,
+  "lon": 2.3706767,
+  "code_postal": "95270",
+  "telephone": "+33 1 30 35 88 88"
+ },
+ "ChIJy642OluM5kcR1lliCbA3ahc": {
+  "nom": "Clinique vétérinaire du Docteur Cécile Bonnefis",
+  "ville": "Vernouillet",
+  "url_tarifs": "https://www.cliniqueveterinairevernouillet78.fr/tarifs",
+  "nb_montants": 10,
+  "lat": 48.9746096,
+  "lon": 1.9872272,
+  "code_postal": "78540",
+  "telephone": "01 39 71 19 03"
+ },
+ "ChIJP02RcKhz5kcRtwv6RsP2Vok": {
+  "nom": "Clinique vétérinaire LES VETERINAIRES DU BEL AIR Paris 12, Dr Portoleau et Dr Grouberman",
+  "ville": "Paris",
+  "url_tarifs": "https://veterinairesdubelair.fr/tarifs",
+  "nb_montants": 11,
+  "lat": 48.840996,
+  "lon": 2.4044111,
+  "code_postal": "75012",
+  "telephone": "01 87 46 20 12"
+ },
+ "ChIJN9bmelvB9EcRljsrdTW8NSY": {
+  "nom": "CLINIQUE VETERINAIRE MERMOZ VET",
+  "ville": "Lyon",
+  "url_tarifs": "https://mermoz.vet/tarifs",
+  "nb_montants": 145,
+  "lat": 45.740906200000005,
+  "lon": 4.862410199999999,
+  "code_postal": "69008",
+  "telephone": "04 78 74 29 61"
+ },
+ "ChIJ1zt0qbu9yRIRc2Kyf9xSQgw": {
+  "nom": "Clinique Vétérinaire d'Eoures",
+  "ville": "Marseille",
+  "url_tarifs": "http://cveoures.fr/nos-tarifs",
+  "nb_montants": 13,
+  "lat": 43.300365600000006,
+  "lon": 5.5116078,
+  "code_postal": "13011",
+  "telephone": "04 86 68 24 94"
+ },
+ "ChIJ108felq8rhIRq8dPITrrPxw": {
+  "nom": "Cabinet vétérinaire Saint-Exupéry à Toulouse",
+  "ville": "Toulouse",
+  "url_tarifs": "https://www.veterinaire-toulouse-saint-exupery.fr/honoraires",
+  "nb_montants": 45,
+  "lat": 43.583018599999996,
+  "lon": 1.4719252999999999,
+  "code_postal": "31400",
+  "telephone": "05 61 20 36 47"
+ },
+ "ChIJi4C40MvuBUgReMI6HwtwlSA": {
+  "nom": "Centre Hospitalier Vétérinaire Atlantia",
+  "ville": "Nantes",
+  "url_tarifs": "https://www.chv-atlantia.fr/nos-tarifs",
+  "nb_montants": 9,
+  "lat": 47.2096691,
+  "lon": -1.5347070999999999,
+  "code_postal": "44200",
+  "telephone": "02 40 47 40 09"
+ },
+ "ChIJe1K_fJixthIRs9xH71IU08Y": {
+  "nom": "Vétérinaire De Maurin",
+  "ville": "Lattes",
+  "url_tarifs": "https://www.veterinairemaurin.fr/tarifs",
+  "nb_montants": 13,
+  "lat": 43.556902,
+  "lon": 3.8739519999999996,
+  "code_postal": "34970",
+  "telephone": "09 81 87 08 67"
+ },
+ "ChIJk-C-tOLIlkcRytuPeULMs2I": {
+  "nom": "Clinique vétérinaire de l'Esplanade",
+  "ville": "Strasbourg",
+  "url_tarifs": "http://www.cliniqueveterinairedelesplanade.fr/tarifs",
+  "nb_montants": 13,
+  "lat": 48.5774699,
+  "lon": 7.769947799999999,
+  "code_postal": "67000",
+  "telephone": "03 88 61 59 10"
+ },
+ "ChIJZTYwaQ_JlkcRqraygziI-84": {
+  "nom": "Clinique Vétérinaire Neudorvet",
+  "ville": "Strasbourg",
+  "url_tarifs": "https://www.neudorvet.fr/tarifs",
+  "nb_montants": 27,
+  "lat": 48.5672995,
+  "lon": 7.763512400000001,
+  "code_postal": "67100",
+  "telephone": "03 88 34 53 61"
+ },
+ "ChIJp9OpyRnKlkcRwLmbUpnmY9k": {
+  "nom": "VET'ILLKIRCH - Clinique Vétérinaire du Pont de Péage",
+  "ville": "Geispolsheim",
+  "url_tarifs": "http://vet-illkirch.fr/nos-tarifs",
+  "nb_montants": 10,
+  "lat": 48.518292,
+  "lon": 7.702024000000001,
+  "code_postal": "67118",
+  "telephone": "03 88 66 33 38"
+ },
+ "ChIJ29UNFvfHlkcRqmuo6sjvaQY": {
+  "nom": "Clinique Vétérinaire du Reeberg - Drs Olivier CLAUDE, Sylvie HOFMANN, Matthieu FOURNILLOU, Timothée BOUVIER et Ophélie LAHAIE",
+  "ville": "Souffelweyersheim",
+  "url_tarifs": "https://www.cv-reeberg-souffelweyersheim.fr/tarifs",
+  "nb_montants": 59,
+  "lat": 48.6233875,
+  "lon": 7.728102799999999,
+  "code_postal": "67460",
+  "telephone": "03 88 20 06 40"
+ },
+ "ChIJ3XJQjd8lVQ0RtvroqbChoxo": {
+  "nom": "Liska Claire- New Vet",
+  "ville": "Floirac",
+  "url_tarifs": "http://www.new-vet.fr/tarifs",
+  "nb_montants": 14,
+  "lat": 44.829515,
+  "lon": -0.5252839,
+  "code_postal": "33270",
+  "telephone": "05 57 54 83 78"
+ },
+ "ChIJZUV5agUpw0cRBg2xk7bcuDk": {
+  "nom": "Paws Up ! Éducateur comportementaliste canin",
+  "ville": "Lille",
+  "url_tarifs": "http://www.paws-up.fr/nos-tarifs",
+  "nb_montants": 5,
+  "lat": 50.6401268,
+  "lon": 3.057625,
+  "code_postal": "59000",
+  "telephone": "07 82 25 92 60"
+ },
+ "ChIJ_dG3AFbfDkgRcUVI0hUYXGE": {
+  "nom": "Vetovie Fougères vétérinaire",
+  "ville": "Rennes",
+  "url_tarifs": "http://www.vetovie.com/tarifs",
+  "nb_montants": 57,
+  "lat": 48.1220979,
+  "lon": -1.662385,
+  "code_postal": "35700",
+  "telephone": "02 99 63 02 07"
+ },
+ "ChIJC6-ubLPfDkgRUK85QVGNcm4": {
+  "nom": "Vetovie Saint Hélier vétérinaire",
+  "ville": "Rennes",
+  "url_tarifs": "http://www.vetovie.com/tarifs",
+  "nb_montants": 57,
+  "lat": 48.1064814,
+  "lon": -1.6676601,
+  "code_postal": "35000",
+  "telephone": "02 99 67 51 52"
+ },
+ "ChIJi2-N9LLmDkgRrkz1bsftcUM": {
+  "nom": "Clinique Vétérinaire de l'Hermine",
+  "ville": "Pacé",
+  "url_tarifs": "http://www.cliniqueveterinairepace-lamez.fr/tarifs",
+  "nb_montants": 24,
+  "lat": 48.1490632,
+  "lon": -1.7723044,
+  "code_postal": "35740",
+  "telephone": "02 99 60 24 23"
+ },
+ "ChIJw-WFLNreDkgRtG3HvL7sbqM": {
+  "nom": "Vetovie Cesson- Sévigné",
+  "ville": "Cesson-Sévigné",
+  "url_tarifs": "http://www.vetovie.com/tarifs",
+  "nb_montants": 57,
+  "lat": 48.1140389,
+  "lon": -1.6173587,
+  "code_postal": "35510",
+  "telephone": "02 99 52 76 93"
+ },
+ "ChIJLYKOlTZ06UcRHTNpv5ehkJ0": {
+  "nom": "Centre Hospitalier Vétérinaire Pommery",
+  "ville": "Reims",
+  "url_tarifs": "http://www.chvpommery.fr/honoraires",
+  "nb_montants": 35,
+  "lat": 49.2477744,
+  "lon": 4.0511257,
+  "code_postal": "51100",
+  "telephone": "03 26 85 85 85"
+ },
+ "ChIJOzMG-RRi7UcRJRuoXPwfHeg": {
+  "nom": "ARGOVET",
+  "ville": "Dijon",
+  "url_tarifs": "http://www.argovet.fr/honoraires",
+  "nb_montants": 16,
+  "lat": 47.3550782,
+  "lon": 5.0410511,
+  "code_postal": "21000",
+  "telephone": "03 80 30 75 75"
+ },
+ "ChIJHXChJEwstBIR4oe1L1Fu_IY": {
+  "nom": "Cabinet vétérinaire Hermanni",
+  "ville": "Nîmes",
+  "url_tarifs": "https://www.veterinaire-nimes-hermanni.fr/tarifs",
+  "nb_montants": 17,
+  "lat": 43.818884,
+  "lon": 4.3428639,
+  "code_postal": "30900",
+  "telephone": "04 66 29 88 38"
+ },
+ "ChIJj4wHDOKg1oURd3WTmKn5lVY": {
+  "nom": "SudVetia",
+  "ville": "Aix-en-Provence",
+  "url_tarifs": "http://www.sudvetia.com/tarifs",
+  "nb_montants": 39,
+  "lat": 43.4908541,
+  "lon": 5.3810937999999995,
+  "code_postal": "13290",
+  "telephone": "04 42 95 21 88"
+ },
+ "ChIJsUVytm7JzWERIW3yW_CMvvs": {
+  "nom": "Marion Dubois - Pet Sitter à Aix-en-Provence",
+  "ville": "Aix-en-Provence",
+  "url_tarifs": "https://www.rover.com/members/marion-d-infirmiere-veterinaire/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRleARylZtleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadPQubT1zevbb10oZ0KMSTA683P_kpb-T2nXQxlpppZCbj_4Eow2WA_uywbhw_aem_eFAEATeVeZCgYbGgxh8B8A/tarifs",
+  "nb_montants": 8,
+  "lat": 43.5169486,
+  "lon": 5.4454708,
+  "code_postal": "13090",
+  "telephone": "06 30 95 83 13"
+ },
+ "ChIJJ7iUgVOTyRIRvw81n6gzpYI": {
+  "nom": "Bembo Fabrizio Vétérinaire équin",
+  "ville": "Aix-en-Provence",
+  "url_tarifs": "https://www.centre-medecine-orthobiologique-dr-bembo.com/tarifs",
+  "nb_montants": 13,
+  "lat": 43.5007448,
+  "lon": 5.4260081,
+  "code_postal": "13080",
+  "telephone": "06 09 30 26 22"
+ },
+ "ChIJxZscCZif8kcRwVoP9g4RPIs": {
+  "nom": "Clinique vétérinaire Saint Sauveur",
+  "ville": "Chevigny-Saint-Sauveur",
+  "url_tarifs": "https://www.cliniquesaintsauveur.com/honoraires",
+  "nb_montants": 29,
+  "lat": 47.304456599999995,
+  "lon": 5.1202251,
+  "code_postal": "21800",
+  "telephone": "03 80 46 36 31"
+ },
+ "ChIJvRw8IbxYikcR5HQnIr33J0Q": {
+  "nom": "Clinique Vétérinaire du Saint-Eynard - Drs Faudou - Jacquemin - Ribière",
+  "ville": "Saint-Ismier",
+  "url_tarifs": "https://www.vetismier.fr/nos-tarifs",
+  "nb_montants": 20,
+  "lat": 45.241878799999995,
+  "lon": 5.823542499999999,
+  "code_postal": "38330",
+  "telephone": "04 76 52 12 69"
+ },
+ "ChIJxQe9m-4b90cRV_DREWo5ZkQ": {
+  "nom": "Clinique Vétérinaire Gergovia",
+  "ville": "Clermont-Ferrand",
+  "url_tarifs": "http://www.gergoviavet.fr/les-tarifs",
+  "nb_montants": 31,
+  "lat": 45.772510100000005,
+  "lon": 3.0904195999999997,
+  "code_postal": "63000",
+  "telephone": "04 73 92 27 42"
+ },
+ "ChIJOXtdyNAY90cRgTvkpItnW3k": {
+  "nom": "Ma Clinique Vétérinaire à Cébazat",
+  "ville": "Cébazat",
+  "url_tarifs": "http://www.macliniqueveterinaire.fr/tarifs",
+  "nb_montants": 43,
+  "lat": 45.8302729,
+  "lon": 3.1183261,
+  "code_postal": "63118",
+  "telephone": "04 73 24 98 44"
+ },
+ "ChIJjaD3Ee-7FkgRZgrHjXiZoQ0": {
+  "nom": "Sweety Pets",
+  "ville": "Brest",
+  "url_tarifs": "http://www.sweetypets.fr/tarifs",
+  "nb_montants": 32,
+  "lat": 48.4049209,
+  "lon": -4.4898248,
+  "code_postal": "29200",
+  "telephone": "06 61 22 14 35"
+ },
+ "ChIJtdwCX0WEi0cRzov_bvlJ_gU": {
+  "nom": "Clinique vétérinaire Nac et Compagnie",
+  "ville": "Sillingy",
+  "url_tarifs": "http://www.nacetcompagnie.fr/nos-tarifs",
+  "nb_montants": 45,
+  "lat": 45.9438655,
+  "lon": 6.0741513,
+  "code_postal": "74330",
+  "telephone": "04 50 22 18 00"
+ },
+ "ChIJTWRnEPdusBIRpZ7xHM00_Ks": {
+  "nom": "Clinique Véterinaire Catalane",
+  "ville": "Perpignan",
+  "url_tarifs": "https://www.vetocatalane.fr/tarifs",
+  "nb_montants": 13,
+  "lat": 42.717109199999996,
+  "lon": 2.8797918,
+  "code_postal": "66000",
+  "telephone": "04 68 61 30 22"
+ },
+ "ChIJWTr-1VTd4EcRgqTl-hMQQ9c": {
+  "nom": "Indivisa - Centre Hospitalier de l’École Vétérinaire UniLaSalle",
+  "ville": "Mont-Saint-Aignan",
+  "url_tarifs": "https://indivisa.unilasalle.fr/tarifs",
+  "nb_montants": 5,
+  "lat": 49.468122099999995,
+  "lon": 1.0725034,
+  "code_postal": "76130",
+  "telephone": "02 79 18 34 00"
+ },
+ "ChIJm6obxJff4EcR6EfTQmR0jLE": {
+  "nom": "SUPVETO Rouen - École Auxiliaire Spécialisé Vétérinaire",
+  "ville": "Rouen",
+  "url_tarifs": "http://www.supveto-rouen.com/tarifs",
+  "nb_montants": 3,
+  "lat": 49.438373299999995,
+  "lon": 1.1017164,
+  "code_postal": "76000",
+  "telephone": "02 35 70 03 03"
+ },
+ "ChIJ3XoJZyLl5EcRpxhGCnPNvaY": {
+  "nom": "Clinique Vétérinaire des Glycines",
+  "ville": "Orléans",
+  "url_tarifs": "http://www.cliniqueveterinaire-lesglycines.com/tarifs",
+  "nb_montants": 45,
+  "lat": 47.887649499999995,
+  "lon": 1.8904337,
+  "code_postal": "45100",
+  "telephone": "02 38 51 15 39"
+ },
+ "ChIJEdmMreoS5kcRsj3HhkiogBM": {
+  "nom": "Clinique vétérinaire Lesson LesVets",
+  "ville": "Rosny-sous-Bois",
+  "url_tarifs": "https://lesvets.fr/tarifs",
+  "nb_montants": 20,
+  "lat": 48.873672199999994,
+  "lon": 2.4818778000000004,
+  "code_postal": "93110",
+  "telephone": "01 45 28 14 17"
+ },
+ "ChIJbavfjgZpCkgR6Y9UQC23dG0": {
+  "nom": "Cabinet Vétérinaire Porte d'Espagne 7j/7 IFS Caen sud Urgences Chirurgie Hospitalisation Chien Chat Lapin",
+  "ville": "Ifs",
+  "url_tarifs": "https://veterinaireifscaen.com/tarifs",
+  "nb_montants": 38,
+  "lat": 49.148291799999996,
+  "lon": -0.3418887,
+  "code_postal": "14123",
+  "telephone": "02 31 72 92 46"
+ },
+ "ChIJ_cDDWkBECkgRupjW487wQ10": {
+  "nom": "Clinique vétérinaire de l'Odon",
+  "ville": "Fontaine-Étoupefour",
+  "url_tarifs": "http://www.veterinaire-odon.fr/tarifs",
+  "nb_montants": 41,
+  "lat": 49.1439686,
+  "lon": -0.45578820000000003,
+  "code_postal": "14790",
+  "telephone": "02 31 71 29 10"
+ },
+ "ChIJ6xIRt8FoCkgRPcfPpGr4RTM": {
+  "nom": "Clinique Vétérinaire Univet Caen Pasteur Nac.Vet",
+  "ville": "Giberville",
+  "url_tarifs": "https://www.veterinaire-caen-pasteur.fr/nos-tarifs",
+  "nb_montants": 148,
+  "lat": 49.1728653,
+  "lon": -0.27824709999999997,
+  "code_postal": "14730",
+  "telephone": "02 31 83 62 96"
+ },
+ "ChIJC_maiw9DCkgRhFbaV8nvgLU": {
+  "nom": "Clinique vétérinaire l'Arche de Venoix à CAEN",
+  "ville": "Caen",
+  "url_tarifs": "http://www.arche-de-venoix.fr/tarifs",
+  "nb_montants": 47,
+  "lat": 49.170344199999995,
+  "lon": -0.40142340000000004,
+  "code_postal": "14000",
+  "telephone": "02 31 75 20 97"
+ },
+ "ChIJxwTTb6KckUcR-ltLAzhvRMg": {
+  "nom": "Clinique vétérinaire Dr. Desmettre & Fath",
+  "ville": "Mulhouse",
+  "url_tarifs": "https://www.clinique-veterinaire-desmettre-fath.fr/honoraires",
+  "nb_montants": 73,
+  "lat": 47.774552,
+  "lon": 7.3238645,
+  "code_postal": "68200",
+  "telephone": "03 89 50 42 11"
+ },
+ "ChIJhb1SWalTAUgRYUPJiA0CrgM": {
+  "nom": "Cabinet Vétérinaire du Dr WITTERSHEIM",
+  "ville": "La Rochelle",
+  "url_tarifs": "http://cabinetveterinairewittersheim.com/tarifs",
+  "nb_montants": 11,
+  "lat": 46.161239699999996,
+  "lon": -1.147803,
+  "code_postal": "17000",
+  "telephone": "05 46 07 20 95"
+ },
+ "ChIJY9eEXNLZVA0RgX8vEzYImW8": {
+  "nom": "Dr Marie-Paule GARSON",
+  "ville": "Mérignac",
+  "url_tarifs": "https://www.garsonvet.com/tarifs",
+  "nb_montants": 13,
+  "lat": 44.851453,
+  "lon": -0.6456839999999999,
+  "code_postal": "33700",
+  "telephone": "05 56 97 03 83"
+ },
+ "ChIJH89LLlRvBUgR8qizAhXyGxc": {
+  "nom": "Vétérinaire Saint-Nazaire - Clinique du Dr Guise",
+  "ville": "Saint-Nazaire",
+  "url_tarifs": "https://www.cabinet-veterinaire-saint-nazaire.fr/tarifs",
+  "nb_montants": 7,
+  "lat": 47.268097,
+  "lon": -2.235112,
+  "code_postal": "44600",
+  "telephone": "02 40 53 47 47"
+ },
+ "ChIJhdPkqQYN5kcRj595NfNjl8w": {
+  "nom": "Clinique Vétérinaire du Plant SELARL",
+  "ville": "Champigny-sur-Marne",
+  "url_tarifs": "http://www.vetochampigny.com/tarifs",
+  "nb_montants": 35,
+  "lat": 48.818218599999994,
+  "lon": 2.49313,
+  "code_postal": "94500",
+  "telephone": "01 45 16 51 51"
+ },
+ "ChIJKTWwqjvZVA0RsN3DsBVeWBU": {
+  "nom": "Cabinet Vétérinaire de Pessac Centre (anciennement Dr Grand Moursel)",
+  "ville": "Pessac",
+  "url_tarifs": "https://vetopessac.fr/tarifs",
+  "nb_montants": 38,
+  "lat": 44.8051969,
+  "lon": -0.6360007999999999,
+  "code_postal": "33600",
+  "telephone": "05 56 45 79 99"
+ },
+ "ChIJD3lSJnVv5kcRfoGiAPrGxJE": {
+  "nom": "Clinique du Colibri Vétérinaire Levallois Neuilly",
+  "ville": "Levallois-Perret",
+  "url_tarifs": "https://veterinaire-colibri.fr/tarifs-veterinaire",
+  "nb_montants": 46,
+  "lat": 48.889795899999996,
+  "lon": 2.2819784999999997,
+  "code_postal": "92300",
+  "telephone": "01 74 55 82 20"
+ },
+ "ChIJjWUE5fuV-kcRSiOtHo3_Tes": {
+  "nom": "Clinique Vétérinaire de Saint-Doulchard, Dr.Asumu",
+  "ville": "Saint-Doulchard",
+  "url_tarifs": "http://www.cliniqueveterinaireotet-saintdoulchard.fr/tarifs",
+  "nb_montants": 19,
+  "lat": 47.106035399999996,
+  "lon": 2.3785705,
+  "code_postal": "18230",
+  "telephone": "02 48 70 18 58"
+ },
+ "ChIJFTgFDGQSrBIReNjIzughvBE": {
+  "nom": "VETALBANORD",
+  "ville": "Montauban",
+  "url_tarifs": "http://www.vetoalbanord.fr/tarifs",
+  "nb_montants": 20,
+  "lat": 44.0446886,
+  "lon": 1.3798869,
+  "code_postal": "82000",
+  "telephone": "05 63 67 78 55"
+ },
+ "ChIJaWe4JzbfVA0R-_OjapgPOtU": {
+  "nom": "Clinique Vétérinaire Les Eglantines",
+  "ville": "Gradignan",
+  "url_tarifs": "https://veterinaire-leseglantines.fr/honoraires",
+  "nb_montants": 15,
+  "lat": 44.767585000000004,
+  "lon": -0.6201843,
+  "code_postal": "33170",
+  "telephone": "05 56 75 52 55"
+ },
+ "ChIJMxRgGwQSrBIRKIh8gkMrwjY": {
+  "nom": "Clinique Vétérinaire des Docteurs Mellerin et Chanteloube",
+  "ville": "Montauban",
+  "url_tarifs": "http://clinique-veterinaire-montauban.fr/clinique.php/tarifs",
+  "nb_montants": 41,
+  "lat": 44.016959199999995,
+  "lon": 1.3712286,
+  "code_postal": "82000",
+  "telephone": "05 63 63 38 81"
+ },
+ "ChIJuwE04HUxB0gR35jAvuzSE_g": {
+  "nom": "Clinique Vétérinaire Artemis",
+  "ville": "Aiffres",
+  "url_tarifs": "https://www.clinique-artemis-aiffres.fr/tarifs",
+  "nb_montants": 33,
+  "lat": 46.2992901,
+  "lon": -0.43040029999999996,
+  "code_postal": "79230",
+  "telephone": "05 49 32 17 02"
+ },
+ "ChIJibMddbdfEEgRLIpGohaSw7Q": {
+  "nom": "Complici’Vet - Vétérinaire Lorient",
+  "ville": "Lorient",
+  "url_tarifs": "https://www.complicivet.com/tarifs",
+  "nb_montants": 18,
+  "lat": 47.748717,
+  "lon": -3.365367,
+  "code_postal": "56100",
+  "telephone": "02 30 91 96 20"
+ },
+ "ChIJQxO0VR4YyRIR6aGfH_kYqMc": {
+  "nom": "Dr. Cabello Vétérinaire Consultation à Domicile et au Cabinet",
+  "ville": "Hyères",
+  "url_tarifs": "http://www.vetochezmoi.com/tarifs",
+  "nb_montants": 19,
+  "lat": 43.113792,
+  "lon": 6.1291575,
+  "code_postal": "83400",
+  "telephone": "07 68 08 94 93"
+ },
+ "ChIJSbSRs37orRIRZO4uXDhV220": {
+  "nom": "Clinique Vétérinaire De Jarlard - SELARL Marache Némoz Gayraud",
+  "ville": "Albi",
+  "url_tarifs": "http://www.veterinairejarlard.com/les-tarifs",
+  "nb_montants": 17,
+  "lat": 43.9271087,
+  "lon": 2.1798973999999998,
+  "code_postal": "81000",
+  "telephone": "05 63 60 45 13"
+ },
+ "ChIJO-4PzCgFrhIRuBzosEEU9qg": {
+  "nom": "Soins corporels et énergétiques pour animaux Dr Elodie Bigot",
+  "ville": "Burlats",
+  "url_tarifs": "https://www.aucentredeletre.com/tarifs",
+  "nb_montants": 8,
+  "lat": 43.6163671,
+  "lon": 2.3155091,
+  "code_postal": "81100",
+  "telephone": "07 83 41 31 62"
+ },
+ "ChIJsyQAVQbU50cRTJ8ixiKIWlY": {
+  "nom": "Clinique Vétérinaire de l'Arche de Bois",
+  "ville": "Venette",
+  "url_tarifs": "https://www.veterinaire-archedebois.fr/nos-tarifs",
+  "nb_montants": 3,
+  "lat": 49.4063522,
+  "lon": 2.7851228999999997,
+  "code_postal": "60280",
+  "telephone": "03 44 36 30 50"
+ },
+ "ChIJy6Kfv3IP5kcRbzLZTNB9978": {
+  "nom": "Clinique vétérinaire de Pontault-Combault - Sevetys",
+  "ville": "Pontault-Combault",
+  "url_tarifs": "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-de-pontault-combault-pco/?utm_source=gmb/tarifs",
+  "nb_montants": 3,
+  "lat": 48.801434,
+  "lon": 2.6113122,
+  "code_postal": "77340",
+  "telephone": "01 60 29 77 33"
+ },
+ "ChIJLdIxdv6K5kcRUzBNuxJPj7c": {
+  "nom": "Clinique vétérinaire Confluvet de Maurecourt – Andrésy",
+  "ville": "Maurecourt",
+  "url_tarifs": "http://confluvet.com/clinique-maurecourt-andresy/nos-tarifs",
+  "nb_montants": 28,
+  "lat": 48.990545499999996,
+  "lon": 2.0663549999999997,
+  "code_postal": "78780",
+  "telephone": "01 39 74 18 20"
+ },
+ "ChIJ-ekL92jqlkcRncUB_Qvocs8": {
+  "nom": "Clinique Vétérinaire de Kaltenhouse",
+  "ville": "Kaltenhouse",
+  "url_tarifs": "https://www.clubvetshop.fr/mon-veterinaire/clinique-veterinaire-de-kaltenhouse/tarifs",
+  "nb_montants": 29,
+  "lat": 48.792801499999996,
+  "lon": 7.831974,
+  "code_postal": "67240",
+  "telephone": "03 88 63 14 22"
+ },
+ "ChIJgVvEffHMwkcRXmHWkUPrly4": {
+  "nom": "Clinique Saint Hubert",
+  "ville": "Lens",
+  "url_tarifs": "http://www.sainthubert.vet/tarifs",
+  "nb_montants": 34,
+  "lat": 50.433439,
+  "lon": 2.8384720999999997,
+  "code_postal": "62300",
+  "telephone": "03 21 28 49 40"
+ },
+ "ChIJg1vSvC3A9EcRskdbYC6ccQA": {
+  "nom": "Cabinet vétérinaire",
+  "ville": "Villeurbanne",
+  "code_postal": "69100",
+  "lat": 45.7649076,
+  "lon": 4.8815896,
+  "telephone": "04 78 85 78 62",
+  "url_tarifs": "https://www.vetorino.com/veterinaire/villeurbanne/nos-tarifs",
+  "nb_montants": 10
+ },
+ "ChIJZdVcEUiJZW0RnydDIEuw2Vk": {
+  "nom": "Cabinet vétérinaire",
+  "ville": "Chindrieux",
+  "code_postal": "73310",
+  "lat": 45.8186156,
+  "lon": 5.8482543,
+  "telephone": "06 31 53 92 69",
+  "url_tarifs": "https://www.savoivet.fr/tarifs-et-services",
+  "nb_montants": 64
+ },
+ "ChIJ880ZVgXOzRIRrr11kxe3XWg": {
+  "nom": "Clinique Vétérinaire Lingostière",
+  "ville": "Nice",
+  "code_postal": "06200",
+  "lat": 43.7264543,
+  "lon": 7.1901871,
+  "telephone": "04 93 29 84 11",
+  "url_tarifs": "http://www.lingostiereveterinaires.fr/nos-tarifs",
+  "nb_montants": 1687
+ },
+ "ChIJwULmr1W-yRIRkK-qY8TKYkM": {
+  "nom": "Clinique vétérinaire Montolivet",
+  "ville": "Marseille",
+  "code_postal": "13012",
+  "lat": 43.3179149,
+  "lon": 5.4392026,
+  "telephone": "04 91 88 18 24",
+  "url_tarifs": "https://www.cabinetveterinairemontolivet.fr",
+  "nb_montants": 6
+ },
+ "ChIJKy3DdMTNyxIRu8rzXlT5oD0": {
+  "nom": "veterinaire",
+  "ville": "Manosque",
+  "code_postal": "04100",
+  "lat": 43.8194242,
+  "lon": 5.7986959,
+  "telephone": "04 92 72 26 27",
+  "url_tarifs": "https://sites.google.com/view/tarifsdefab/accueil",
+  "nb_montants": 22
+ },
+ "ChIJS039z2TctRIR8KvWM2u6IGY": {
+  "nom": "Cabinet vétérinaire",
+  "ville": "Tarascon",
+  "code_postal": "13150",
+  "lat": 43.8044364,
+  "lon": 4.6558944,
+  "telephone": "04 90 91 38 85",
+  "url_tarifs": "http://www.cabinet-veterinaire-tarascon.com",
+  "nb_montants": 10
+ },
+ "ChIJDTuvdhZV5UcRoswhcmxWdcM": {
+  "nom": "Cabinet Vétérinaire du Viaduc",
+  "ville": "Vailly-sur-Sauldre",
+  "code_postal": "18260",
+  "lat": 47.4581465,
+  "lon": 2.6496725,
+  "telephone": "02 48 73 73 03",
+  "url_tarifs": "https://clinique-viaduc-saint-satur.fr/tarifs.php",
+  "nb_montants": 32
+ },
+ "ChIJo8BNseyD5kcRqo2i0abjEwM": {
+  "nom": "SQYVET",
+  "ville": "Trappes",
+  "code_postal": "78190",
+  "lat": 48.7712471,
+  "lon": 1.9869486,
+  "telephone": "01 30 62 96 79",
+  "url_tarifs": "http://sqyvet.fr",
+  "nb_montants": 69
+ },
+ "ChIJBTV4nNvQFkgRMXhUn85d6wU": {
+  "nom": "L'école des chiens",
+  "ville": "Douarnenez",
+  "code_postal": "29100",
+  "lat": 48.0927701,
+  "lon": -4.3258277,
+  "telephone": "06 18 16 80 63",
+  "url_tarifs": "http://www.ecole-chien-chat.com",
+  "nb_montants": 9
+ },
+ "ChIJ4_J1qXD6EEgRLz9tBVFNh7k": {
+  "nom": "Clinique Vétérinaire Laïta",
+  "ville": "Quimperlé",
+  "code_postal": "29300",
+  "lat": 47.868205,
+  "lon": -3.5757546,
+  "telephone": "02 98 96 01 00",
+  "url_tarifs": "https://www.cliniqueveterinairelaita.fr",
+  "nb_montants": 9
+ },
+ "ChIJ57L4oriirhIR9uKS_u6jJ_M": {
+  "nom": "Cabinet vétérinaire",
+  "ville": "L'Union",
+  "code_postal": "31240",
+  "lat": 43.640895,
+  "lon": 1.5017889,
+  "telephone": "05 34 25 61 11",
+  "url_tarifs": "http://cabinet-veterinaire-montredon.fr",
+  "nb_montants": 59
+ },
+ "ChIJywprQTi7rhIR0HYjjO3MLIA": {
+  "nom": "Vetokine",
+  "ville": "Toulouse",
+  "code_postal": "31300",
+  "lat": 43.5970673,
+  "lon": 1.3957118,
+  "telephone": "05 61 32 00 92",
+  "url_tarifs": "https://www.vetokine.com/home/tarifs-2022/",
+  "nb_montants": 8
+ },
+ "ChIJgQheOluxrhIR6dO4deEExqM": {
+  "nom": "La Bonne Patte",
+  "ville": "Plaisance-du-Touch",
+  "code_postal": "31830",
+  "lat": 43.563369,
+  "lon": 1.2954764,
+  "telephone": "05 61 07 37 97",
+  "url_tarifs": "https://xn--cliniquevtrinairelabonnepatte-jucb.fr/contact/",
+  "nb_montants": 48
+ },
+ "ChIJm2606zVJVQ0RgVBYgyNYBPI": {
+  "nom": "Cabinet Vétérinaire des Gabarres",
+  "ville": "Libourne",
+  "code_postal": "",
+  "lat": 44.905561,
+  "lon": -0.2282295,
+  "telephone": "05 57 25 19 47",
+  "url_tarifs": "http://www.cabinetveterinairedesgabarres-libourne.fr",
+  "nb_montants": 9
+ },
+ "ChIJybRYWeyP9EcR1fHdhsnkAbY": {
+  "nom": "Cabinet vétérinaire",
+  "ville": "Anse",
+  "code_postal": "69480",
+  "lat": 45.9456656,
+  "lon": 4.7122031,
+  "telephone": "04 74 60 24 96",
+  "url_tarifs": "http://www.vetoavenue.fr",
+  "nb_montants": 12
+ },
+ "ChIJOyn6CACF9EcR0nTtq98Rg5A": {
+  "nom": "Clinique vétérinaire des Ursulines",
+  "ville": "Villefranche-sur-Saône",
+  "code_postal": "69400",
+  "lat": 45.9911856,
+  "lon": 4.7204576,
+  "telephone": "04 80 80 64 75",
+  "url_tarifs": "https://veterinaire-villefranche.fr/tarif-veterinaire-villefranche/",
+  "nb_montants": 11
+ },
+ "ChIJr4dQXxjz9UcR3ZzvJOxuMWQ": {
+  "nom": "Altilivet",
+  "ville": "Saint-Julien-Chapteuil",
+  "code_postal": "43260",
+  "lat": 45.0360845,
+  "lon": 4.0585162,
+  "telephone": "04 71 08 40 91",
+  "url_tarifs": "https://www.altilivet.com/nos-services-nos-tarifs",
+  "nb_montants": 24
+ },
+ "ChIJfYaAVJ9nBUgRQAtcnUA-D2g": {
+  "nom": "Clinique Vetbrière",
+  "ville": "Saint-André-des-Eaux",
+  "code_postal": "44117",
+  "lat": 47.3027501,
+  "lon": -2.30533,
+  "telephone": "02 40 01 28 21",
+  "url_tarifs": "http://cliniquevetbriere.fr/tarifs",
+  "nb_montants": 39
+ },
+ "ChIJly4ChGJ-CEgRJnKdWYnTGEM": {
+  "nom": "Clinique EspaceVet",
+  "ville": "Avrillé",
+  "code_postal": "49240",
+  "lat": 47.5144754,
+  "lon": -0.6159712,
+  "telephone": "02 41 34 75 01",
+  "url_tarifs": "https://www.espace-vet.fr/a-propos-de-nous/clinique-veterinaire-avrille/nos-tarifs",
+  "nb_montants": 17
+ },
+ "ChIJ-TYwTc3XB0gRiu66TVQbmOA": {
+  "nom": "Clinique vétérinaire Mouneyrac-Breton-Loyer-Navel",
+  "ville": "Les Ponts de Cé",
+  "code_postal": "49130",
+  "lat": 47.438913,
+  "lon": -0.5319947,
+  "telephone": "02 41 44 87 00",
+  "url_tarifs": "https://www.c-vet.fr/la-clinique/#nos-tarifs",
+  "nb_montants": 25
+ },
+ "ChIJRwOhGhxVCUgRdun3gl4Dk20": {
+  "nom": "Clinique vétérinaire du Mascaret",
+  "ville": "Avranches",
+  "code_postal": "50300",
+  "lat": 48.6758208,
+  "lon": -1.3507704,
+  "telephone": "02 33 68 35 00",
+  "url_tarifs": "https://www.symbioveto.fr/prix-chien-boo-2025-tarif-moyen-et-conseils-dachat-fiable/",
+  "nb_montants": 34
+ },
+ "ChIJ2927BKJy5kcR5MD8J8EuNmk": {
+  "nom": "Cabinet Vétérinaire du Château",
+  "ville": "Vincennes",
+  "code_postal": "94300",
+  "lat": 48.8487164,
+  "lon": 2.4345039,
+  "telephone": "01 43 28 01 93",
+  "url_tarifs": "https://www.vetovincennes.fr",
+  "nb_montants": 8
+ },
+ "ChIJJ_q60cBv5kcR1_-gbD4EQXE": {
+  "nom": "Clinique vétérinaire Metivet",
+  "ville": "Paris",
+  "code_postal": "75008",
+  "lat": 48.8752042,
+  "lon": 2.3059871,
+  "telephone": "01 45 63 41 39",
+  "url_tarifs": "https://www.cliniqueveterinairemetivetparis.com",
+  "nb_montants": 9
+ },
+ "ChIJG6MY9x9l5kcRhyF30JTq3HE": {
+  "nom": "Clinique Vétérinaire Belvédère",
+  "ville": "Suresnes",
+  "code_postal": "92150",
+  "lat": 48.8788009,
+  "lon": 2.234693,
+  "telephone": "01 55 02 10 40",
+  "url_tarifs": "http://veterinaire-belvedere.fr",
+  "nb_montants": 20
+ },
+ "ChIJAQDkWoh65kcR5gopP93_-64": {
+  "nom": "Clinique vétérinaire des Épinettes",
+  "ville": "Issy-les-Moulineaux",
+  "code_postal": "92130",
+  "lat": 48.8195639,
+  "lon": 2.2608501,
+  "telephone": "01 45 29 06 08",
+  "url_tarifs": "https://veto-epinettes-issy.fr/#tarifs",
+  "nb_montants": 4
+ },
+ "ChIJ4b6JBIR65kcR8AjNn21-wlE": {
+  "nom": "Clinique vétérinaire du Dr S. Mahroug",
+  "ville": "Issy-les-Moulineaux",
+  "code_postal": "92130",
+  "lat": 48.822792,
+  "lon": 2.268423,
+  "telephone": "01 46 45 89 00",
+  "url_tarifs": "https://www.cliniqueveterinairecresson.clubvet.fr",
+  "nb_montants": 16
+ },
+ "ChIJGWtvIBRw5kcR2rlaekvlVbM": {
+  "nom": "Cabinet vétérinaire",
+  "ville": "Paris",
+  "code_postal": "75015",
+  "lat": 48.8420212,
+  "lon": 2.2942282,
+  "telephone": "01 45 31 30 98",
+  "url_tarifs": "http://www.clinique-veterinaire-paris15.fr",
+  "nb_montants": 11
+ },
+ "ChIJUcq8OnFy5kcR0DpQgZnjp7o": {
+  "nom": "VétoNation",
+  "ville": "Paris",
+  "code_postal": "75011",
+  "lat": 48.8494676,
+  "lon": 2.3966677,
+  "telephone": "01 43 73 67 04",
+  "url_tarifs": "http://www.vetonation.fr",
+  "nb_montants": 7
+ },
+ "ChIJiSbY9yUN5kcRhbEc_0bp854": {
+  "nom": "Clinique Vétérinaire des Cerisiers",
+  "ville": "Joinville-le-Pont",
+  "code_postal": "94340",
+  "lat": 48.8192428,
+  "lon": 2.4648914,
+  "telephone": "01 45 11 22 77",
+  "url_tarifs": "https://www.clinique-veterinaire-joinville.fr/#section-tarifs",
+  "nb_montants": 5
+ },
+ "ChIJ5xuX46ty5kcRhrNL9mc-o14": {
+  "nom": "Dr Guylaine Collas",
+  "ville": "Vincennes",
+  "code_postal": "94300",
+  "lat": 48.8497595,
+  "lon": 2.4511902,
+  "telephone": "01 43 65 80 81",
+  "url_tarifs": "http://www.clinique-veterinaire-vincennes-drcollas.fr",
+  "nb_montants": 8
+ },
+ "ChIJBWe9Qiac7kcR56ULrQTTvZo": {
+  "nom": "Christophe Robert",
+  "ville": "Verrières",
+  "code_postal": "10390",
+  "lat": 48.2399659,
+  "lon": 4.1431442,
+  "telephone": "03 25 46 05 33",
+  "url_tarifs": "https://www.cabinet-veterinaire-verrieres.fr",
+  "nb_montants": 6
+ },
+ "ChIJF7qqirl-5kcRLNDV8jy3itg": {
+  "nom": "Cabinet vétérinaire",
+  "ville": "Jouy-en-Josas",
+  "code_postal": "78350",
+  "lat": 48.7640852,
+  "lon": 2.1676897,
+  "telephone": "01 39 56 57 57",
+  "url_tarifs": "https://www.cliniqueveterinairejouy-en-josas.fr",
+  "nb_montants": 15
+ },
+ "ChIJCX5jquPa5UcRa1umf7LUanA": {
+  "nom": "Cabinet vétérinaire",
+  "ville": "Marolles-en-Hurepoix",
+  "code_postal": "91630",
+  "lat": 48.5634548,
+  "lon": 2.2952964,
+  "telephone": "01 64 56 05 05",
+  "url_tarifs": "https://www.vethurepoix.fr",
+  "nb_montants": 22
+ },
+ "ChIJdw1D7gZ05kcRHkXHutYo6_0": {
+  "nom": "Clinique Vétérinaire",
+  "ville": "Chevilly-Larue",
+  "code_postal": "94550",
+  "lat": 48.7713125,
+  "lon": 2.3675157,
+  "telephone": "01 46 75 95 15",
+  "url_tarifs": "http://www.cliniqueveterinaireancer.fr",
+  "nb_montants": 9
+ },
+ "ChIJmTjpZuHV5UcRf465xx2ayzE": {
+  "nom": "Ulisvet",
+  "ville": "Les Ulis",
+  "code_postal": "91940",
+  "lat": 48.6838261,
+  "lon": 2.1702644,
+  "telephone": "01 69 07 54 06",
+  "url_tarifs": "http://www.ulisvet.fr/#section-tarifs",
+  "nb_montants": 5
+ },
+ "ChIJoexvMB535kcRVGSkPJ8Qyl8": {
+  "nom": "Cabinet médicochirurgical Vétérinaire du Dr ML FASTIER",
+  "ville": "Fresnes",
+  "code_postal": "94260",
+  "lat": 48.7531593,
+  "lon": 2.3127554,
+  "telephone": "01 46 66 35 55",
+  "url_tarifs": "https://vetofresnes.fr",
+  "nb_montants": 44
+ },
+ "ChIJe7GoKfvf5UcR6apfAUO8i48": {
+  "nom": "Clinique Vétérinaire Carré Saint Rémy",
+  "ville": "Draveil",
+  "code_postal": "91210",
+  "lat": 48.6868246,
+  "lon": 2.4096273,
+  "telephone": "01 83 53 94 64",
+  "url_tarifs": "https://vetodraveil.fr",
+  "nb_montants": 20
+ },
+ "ChIJk8wbV-lC5kcRmcQZAf4SHVk": {
+  "nom": "Cabinet vétérinaire",
+  "ville": "Bouffémont",
+  "code_postal": "95570",
+  "lat": 49.043727,
+  "lon": 2.3199552,
+  "telephone": "01 39 35 07 76",
+  "url_tarifs": "http://www.cabinet-veterinaire-bouffemont.fr",
+  "nb_montants": 56
+ },
+ "ChIJNXvntInY5UcReUtOrgvSZC4": {
+  "nom": "Clinique vétérinaire des Templiers",
+  "ville": "Longjumeau",
+  "code_postal": "91160",
+  "lat": 48.6834056,
+  "lon": 2.3094918,
+  "telephone": "01 64 48 57 50",
+  "url_tarifs": "https://www.clinvet-templiers.fr",
+  "nb_montants": 21
+ },
+ "ChIJu4flozU55kcRDAFaitV2QTw": {
+  "nom": "Clinique vétérinaire des Portes de l'Oise",
+  "ville": "Survilliers",
+  "code_postal": "95470",
+  "lat": 49.0969657,
+  "lon": 2.5441984,
+  "telephone": "01 85 52 01 00",
+  "url_tarifs": "http://www.veterinaire-portes-oise.fr",
+  "nb_montants": 13
+ },
+ "ChIJJZhn6Sxw5kcRVGUkgwn5BkA": {
+  "nom": "Clinique vétérinaire Vaneau",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.8500918,
+  "lon": 2.3199269,
+  "telephone": "01 45 48 91 58",
+  "url_tarifs": "http://veterinairevaneau.fr",
+  "nb_montants": 10
+ },
+ "ChIJD1nEAhuvthIRW-vpzSKmQaQ": {
+  "nom": "Clinique Veterinaire Vet'Ecusson",
+  "ville": "",
+  "code_postal": "",
+  "lat": 43.6090863,
+  "lon": 3.8729142000000003,
+  "telephone": "04 11 93 04 01",
+  "url_tarifs": "http://www.vetecusson.fr",
+  "nb_montants": 10
+ },
+ "ChIJ1xDUOl2lthIRhwfiiep3mVE": {
+  "nom": "Cabinet vétérinaire LAK",
+  "ville": "",
+  "code_postal": "",
+  "lat": 43.588084,
+  "lon": 3.9155982999999996,
+  "telephone": "04 11 93 49 51",
+  "url_tarifs": "https://www.lakvet.fr",
+  "nb_montants": 23
+ },
+ "ChIJVRdVqpMnVQ0RJwM5r8rukkA": {
+  "nom": "Clinique Vétérinaire du Tondu",
+  "ville": "",
+  "code_postal": "",
+  "lat": 44.8278373,
+  "lon": -0.5894809,
+  "telephone": "05 56 96 54 30",
+  "url_tarifs": "http://www.veterinaire-bordeaux.fr/la-clinique/nos-tarifs/",
+  "nb_montants": 50
+ },
+ "ChIJyxR7Et_JlkcRURIabybo8SQ": {
+  "nom": "Clinique Vétérinaire de la Montagne Verte",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.5650268,
+  "lon": 7.706851899999999,
+  "telephone": "03 88 28 24 08",
+  "url_tarifs": "https://www.cliniquemontagneverte.fr/informations-pratiques#tarifs",
+  "nb_montants": 10
+ },
+ "ChIJTaE8uyMvVQ0RFoZ5k3w30yw": {
+  "nom": "Humanea - Clinique Vétérinaire",
+  "ville": "",
+  "code_postal": "",
+  "lat": 44.869871499999995,
+  "lon": -0.5073567999999999,
+  "telephone": "05 35 54 25 94",
+  "url_tarifs": "https://www.humanea-veterinaire.fr/fiches-sante/physiotherapie-chien-tarif/",
+  "nb_montants": 4
+ },
+ "ChIJiy3eM_jJlkcRMTtWGS-7QBk": {
+  "nom": "Cabinet Vétérinaire du Centre",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.5437606,
+  "lon": 7.710560999999998,
+  "telephone": "03 88 66 69 48",
+  "url_tarifs": "https://www.cliniquemontagneverte.fr/informations-pratiques#tarifs",
+  "nb_montants": 10
+ },
+ "ChIJkcmy9pHVwkcROBpsFL2bKzA": {
+  "nom": "Vétérinaires A Domicile",
+  "ville": "",
+  "code_postal": "",
+  "lat": 50.6205456,
+  "lon": 3.0572394999999997,
+  "telephone": "03 20 53 23 23",
+  "url_tarifs": "https://www.vetoadomicile-nord.com//./zone-intervention.php",
+  "nb_montants": 3
+ },
+ "ChIJ8QhR4nIqw0cRjH0CQeSaJYA": {
+  "nom": "Vétérinaire à domicile Dr. Gronostay, comportementaliste",
+  "ville": "",
+  "code_postal": "",
+  "lat": 50.646843,
+  "lon": 3.0741772999999997,
+  "telephone": "06 77 58 09 48",
+  "url_tarifs": "http://www.veto-comportement-animalier.fr/mes-services/tarifs",
+  "nb_montants": 12
+ },
+ "ChIJV3k1ehsbyRIR_bEHyu9eNTw": {
+  "nom": "Vétérinaire à Toulon - Cabinet Les Pattounes du Dr Goubron",
+  "ville": "",
+  "code_postal": "",
+  "lat": 43.131471999999995,
+  "lon": 5.9326383,
+  "telephone": "04 94 31 27 19",
+  "url_tarifs": "https://www.lespattounesvet.fr/details-tarifs+actes+veterinaire+pour+chats-26",
+  "nb_montants": 23
+ },
+ "ChIJQ2ON_dmSC0ER2wIWyC5xyb8": {
+  "nom": "Clinique Vétérinaire du Docteur Lustman",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.9405511,
+  "lon": 2.371464,
+  "telephone": "01 48 22 43 43",
+  "url_tarifs": "http://www.clinique-veterinaire-lustman.squarespace.com/nos-tarifs-clinique-veterinaire-lustman",
+  "nb_montants": 51
+ },
+ "ChIJQ2WIq5Di9kcRAQyehqFsJnI": {
+  "nom": "Clinique Vétérinaire Avenue des Dômes à Cournon",
+  "ville": "",
+  "code_postal": "",
+  "lat": 45.7316066,
+  "lon": 3.1929032999999998,
+  "telephone": "04 73 84 89 31",
+  "url_tarifs": "http://www.veterinaire-cournon.fr",
+  "nb_montants": 18
+ },
+ "ChIJK4tbLwaE50cRZUKszs9GoJY": {
+  "nom": "Le Carré Vétérinaire",
+  "ville": "",
+  "code_postal": "",
+  "lat": 49.906748099999994,
+  "lon": 2.2674277,
+  "telephone": "03 22 66 28 99",
+  "url_tarifs": "http://carrevet.fr/?Les-Tarifs",
+  "nb_montants": 20
+ },
+ "ChIJd0wrOy9t5kcRsxb3bGZHh9o": {
+  "nom": "Cabinet vétérinaire du Dr Chaurand",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.888569999999994,
+  "lon": 2.4506539,
+  "telephone": "01 48 44 15 26",
+  "url_tarifs": "https://www.cabinet-veterinaire-noisy-le-sec.fr",
+  "nb_montants": 10
+ },
+ "ChIJ6WiOG6qckUcROHPxaJ9JlJk": {
+  "nom": "Clinique Vétérinaire de l'Ill",
+  "ville": "",
+  "code_postal": "",
+  "lat": 47.769118399999996,
+  "lon": 7.304418799999999,
+  "telephone": "03 89 51 00 29",
+  "url_tarifs": "http://www.cliniqueveterinairedelill.fr/#section-tarifs",
+  "nb_montants": 3
+ },
+ "ChIJ3dEE9Y-jlEcR0vY6RLqjqU4": {
+  "nom": "Clinique Vétérinaire Vet'Ouest",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.69236720000001,
+  "lon": 6.137088800000001,
+  "telephone": "03 83 98 10 10",
+  "url_tarifs": "http://www.chronovet.fr",
+  "nb_montants": 11
+ },
+ "ChIJ8WHvHZ_ZVA0RBh9XiNgjUWw": {
+  "nom": "Atout Véto - Dr Nathalie Lèbe",
+  "ville": "",
+  "code_postal": "",
+  "lat": 44.843417099999996,
+  "lon": -0.670356,
+  "telephone": "05 33 09 72 70",
+  "url_tarifs": "https://www.cabinet-veterinaire-merignac.fr",
+  "nb_montants": 7
+ },
+ "ChIJKXeGCfIM5kcRxm4u8oPj2tc": {
+  "nom": "Clinique vétérinaire du Dr Christine Salomon-Boulert",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.7969648,
+  "lon": 2.4856567,
+  "telephone": "01 48 83 38 00",
+  "url_tarifs": "http://www.cliniqueveterinaireadamville.fr",
+  "nb_montants": 11
+ },
+ "ChIJwaqrHqqBzCsRmqlqlihvfrc": {
+  "nom": "Point Vet consultation à domicile",
+  "ville": "",
+  "code_postal": "",
+  "lat": 43.5567973,
+  "lon": 7.006757500000001,
+  "telephone": "06 95 04 25 09",
+  "url_tarifs": "http://www.pointvet.fr",
+  "nb_montants": 12
+ },
+ "ChIJ1ecIQggN5kcRBWOXR2X0Xq0": {
+  "nom": "Clinique vétérinaire du Tremblay - Dr Teulié - Dr Gadreaud - Dr Seguin",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.824093999999995,
+  "lon": 2.4974469999999998,
+  "telephone": "01 48 81 83 53",
+  "url_tarifs": "https://mesveterinaires.fr",
+  "nb_montants": 40
+ },
+ "ChIJr475gY9c3EcRbP-btc1LF6s": {
+  "nom": "Clinique veterinaire Saint Antoine, marck, 62",
+  "ville": "",
+  "code_postal": "",
+  "lat": 50.9463035,
+  "lon": 1.9399095000000002,
+  "telephone": "03 21 46 53 53",
+  "url_tarifs": "https://www.veterinairemarck.fr/tarifs-veterinaire-calais-marck/",
+  "nb_montants": 28
+ },
+ "ChIJwaFmc3wN5kcRqXEOqmq-TKw": {
+  "nom": "Clinique vétérinaire: Veto34 URGENCES VÉTÉRINAIRES 24/24H",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.8484042,
+  "lon": 2.4942105,
+  "telephone": "01 48 71 34 34",
+  "url_tarifs": "http://veto34.com",
+  "nb_montants": 36
+ },
+ "ChIJM1wgE-WZ7kcR5ZiUhklkiO4": {
+  "nom": "Docteurs vétérinaires De la Fontaine, Duchesne et Bourcier",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.26076880000001,
+  "lon": 4.0328006,
+  "telephone": "03 25 45 26 45",
+  "url_tarifs": "http://www.cliniqueveterinairesaintgermain.fr",
+  "nb_montants": 21
+ },
+ "ChIJeUN6WlY_UQ0RJW3Mkm_jGK8": {
+  "nom": "Clinique Vétérinaire Saint Pierre",
+  "ville": "",
+  "code_postal": "",
+  "lat": 43.472486499999995,
+  "lon": -1.4502997,
+  "telephone": "05 59 44 09 17",
+  "url_tarifs": "http://cliniqueveterinairemourlan.fr/fr/article/tarifs",
+  "nb_montants": 16
+ },
+ "ChIJ69uppANAUQ0R2_5Lpu7AR9E": {
+  "nom": "Clinique Vétérinaire Saint-Jean",
+  "ville": "",
+  "code_postal": "",
+  "lat": 43.4803192,
+  "lon": -1.5219026,
+  "telephone": "05 59 52 16 68",
+  "url_tarifs": "http://www.cliniqueveterinairesaintjean.com//clinique-veterinaire-St-Jean.php#tarifs",
+  "nb_montants": 17
+ },
+ "ChIJHWm4aBQnVQ0RgyjHWCvjwao": {
+  "nom": "VET'alence",
+  "ville": "",
+  "code_postal": "",
+  "lat": 44.796770699999996,
+  "lon": -0.5794958,
+  "telephone": "05 56 04 25 70",
+  "url_tarifs": "http://www.vetalence.fr",
+  "nb_montants": 11
+ },
+ "ChIJi2IIRn69-EcRFPYe0MiofGw": {
+  "nom": "Clinique vétérinaire de la Pigeonnie / Marcos Burguet Hyam",
+  "ville": "",
+  "code_postal": "",
+  "lat": 45.179794,
+  "lon": 1.529547,
+  "telephone": "05 55 23 26 31",
+  "url_tarifs": "http://www.veterinaire19.com/la-clinique/tarifs",
+  "nb_montants": 9
+ },
+ "ChIJj48-Vey7-EcRTS70tNaRZOk": {
+  "nom": "Lac Christine",
+  "ville": "",
+  "code_postal": "",
+  "lat": 45.1989178,
+  "lon": 1.4416981,
+  "telephone": "05 55 85 01 40",
+  "url_tarifs": "http://vetoavenue.fr",
+  "nb_montants": 12
+ },
+ "ChIJmZy--jwdDkgRdGy-xNilk9E": {
+  "nom": "Clinique Vétérinaire de Gouédic",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.5091258,
+  "lon": -2.7529611,
+  "telephone": "02 96 33 63 59",
+  "url_tarifs": "http://www.vetogouedic.fr",
+  "nb_montants": 22
+ },
+ "ChIJvT2izxYO6kcRIFUJ7e7uyKI": {
+  "nom": "CLINIQUE VETERINAIRE AMIVETO 2 SELARL DOCTEURS MICHON et FAURE",
+  "ville": "",
+  "code_postal": "",
+  "lat": 49.7732162,
+  "lon": 4.7053726,
+  "telephone": "03 24 58 26 94",
+  "url_tarifs": "https://www.amiveto.eu/prestations/#tarifs",
+  "nb_montants": 17
+ },
+ "ChIJgfAF2kwVUQ0RB9s5L40TOto": {
+  "nom": "L'Animal et SoA",
+  "ville": "",
+  "code_postal": "",
+  "lat": 43.4732037,
+  "lon": -1.5330796,
+  "telephone": "06 02 32 12 09",
+  "url_tarifs": "http://lanimaletsoa.com/tarifs-et-paiements/",
+  "nb_montants": 5
+ },
+ "ChIJOavXf61J3UcRcmTOZy0Gluw": {
+  "nom": "Dupont Marielle",
+  "ville": "",
+  "code_postal": "",
+  "lat": 50.2862321,
+  "lon": 2.7765698,
+  "telephone": "03 21 51 68 68",
+  "url_tarifs": "https://www.veterinairedupontmarielle.fr",
+  "nb_montants": 12
+ },
+ "ChIJ8zC-di4llUcRg5HKetBQDzQ": {
+  "nom": "Clinique vétérinaire FSG à Thionville",
+  "ville": "",
+  "code_postal": "",
+  "lat": 49.358833999999995,
+  "lon": 6.1565085999999996,
+  "telephone": "03 82 34 26 63",
+  "url_tarifs": "https://www.clubvetshop.fr",
+  "nb_montants": 29
+ },
+ "ChIJE_NdEmvMwkcRzDxNNuSh48I": {
+  "nom": "Clinique Vétérinaire Sainte Barbe",
+  "ville": "",
+  "code_postal": "",
+  "lat": 50.4077467,
+  "lon": 3.0478123,
+  "telephone": "03 27 90 75 65",
+  "url_tarifs": "http://www.veterinaire-sainte-barbe.com",
+  "nb_montants": 10
+ },
+ "ChIJZ-GntmGvyRIR4feSsv51vI8": {
+  "nom": "Ciotavet",
+  "ville": "",
+  "code_postal": "",
+  "lat": 43.190469,
+  "lon": 5.6216463999999995,
+  "telephone": "04 42 08 52 74",
+  "url_tarifs": "http://www.ciotavet.fr",
+  "nb_montants": 90
+ },
+ "ChIJ4RC4Ac2q5kcRC-crm6W0hxo": {
+  "nom": "Clinique Vétérinaire Pasteur Dreux",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.738068999999996,
+  "lon": 1.3838017999999999,
+  "telephone": "02 37 46 05 29",
+  "url_tarifs": "http://www.cliniqueveterinairepasteur.com/tarifs",
+  "nb_montants": 6
+ },
+ "ChIJ97WhMzRx5kcRLUo9ZSH-fzs": {
+  "nom": "Clinique VÉTÉRINAIRE des JARDINS Dr KARSENTY",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.7803124,
+  "lon": 2.335533,
+  "telephone": "01 45 47 27 28",
+  "url_tarifs": "http://www.genevievekarsenty.fr",
+  "nb_montants": 8
+ },
+ "ChIJJXuc2MTrzRIRC6w0tB2IWfI": {
+  "nom": "Cabinet Vétérinaire du Careï",
+  "ville": "",
+  "code_postal": "",
+  "lat": 43.784586999999995,
+  "lon": 7.494999600000001,
+  "telephone": "04 92 10 03 00",
+  "url_tarifs": "http://www.vetocareicarnoles.fr/nos-tarifs",
+  "nb_montants": 18
+ },
+ "ChIJNf_FW_Bi5kcRr13m8z0Gex4": {
+  "nom": "Clinique Veterinaire du Centre",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.8927711,
+  "lon": 2.1321350999999997,
+  "telephone": "01 39 76 38 88",
+  "url_tarifs": "http://www.cliniqueducentre.fr/tarifs",
+  "nb_montants": 20
+ },
+ "ChIJfRBguyXf5UcRD7P93fEb78g": {
+  "nom": "Clinique Vétérinaire Leabad Le Gal et Denorre",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.6616971,
+  "lon": 2.363676,
+  "telephone": "01 69 21 11 00",
+  "url_tarifs": "http://www.clinique-veterinaire-viry-chatillon-legal-denorre.fr",
+  "nb_montants": 11
+ },
+ "ChIJJdGzzezf5UcRKlcc51Z0bqw": {
+  "nom": "Clinique Vétérinaire du Docteur Vachon Guillaume",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.6802171,
+  "lon": 2.4199265,
+  "telephone": "01 69 03 70 84",
+  "url_tarifs": "http://www.veterinairevachon.fr/tarifs",
+  "nb_montants": 18
+ },
+ "ChIJuaLXTdYT5kcRUq9rkZxp2u4": {
+  "nom": "Clinique Vétérinaire des 7 Iles",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.899552,
+  "lon": 2.5491324,
+  "telephone": "01 43 51 25 71",
+  "url_tarifs": "https://www.veterinaire7iles.com/contact-acces-clinique-veterinaire-7iles-montfermeil/tarifs",
+  "nb_montants": 57
+ },
+ "ChIJP2IAkYhd5kcRIx7ctuQJeWQ": {
+  "nom": "Clinique Vétérinaire du Dr Foucon-Ledogard",
+  "ville": "",
+  "code_postal": "",
+  "lat": 49.023389599999994,
+  "lon": 2.2321874,
+  "telephone": "01 39 60 06 10",
+  "url_tarifs": "https://www.clinique-veterinaire-taverny.fr/tarifs",
+  "nb_montants": 27
+ },
+ "ChIJ11mfE0_b5UcR5fDefOQr5dc": {
+  "nom": "Clinique vétérinaire Bréti'vet",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.5953871,
+  "lon": 2.3032054,
+  "telephone": "01 60 85 01 00",
+  "url_tarifs": "http://www.bretivet.fr/nos-tarifs",
+  "nb_montants": 17
+ },
+ "ChIJO6DUSv2bVA0RHItYto4ORns": {
+  "nom": "ALPHAVET, Clinique Vétérinaire (Scanner, CES Orthopédie, CEAV Médecine interne, CES Ophtalmologie, DE NAC, Acupuncture)",
+  "ville": "",
+  "code_postal": "",
+  "lat": 44.619047300000005,
+  "lon": -1.125564,
+  "telephone": "05 56 54 46 29",
+  "url_tarifs": "https://www.alpha-vet.fr/tarifs",
+  "nb_montants": 37
+ },
+ "ChIJIVCjKejPqhIRPn1k0DbqpbE": {
+  "nom": "Ma'Veto - Docteure Marion Boidot - Vétérinaire Equin (chevaux, ânes, poneys)",
+  "ville": "",
+  "code_postal": "",
+  "lat": 44.8827208,
+  "lon": 0.4372026,
+  "telephone": "06 33 82 15 45",
+  "url_tarifs": "https://maveto-equine.fr/grille-tarifaire/",
+  "nb_montants": 24
+ },
+ "ChIJxZkg-AsT5kcRUq0wNcCW3pg": {
+  "nom": "Cabinet vétérinaire du Dr DUPRAT Sophie",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.904457,
+  "lon": 2.5054004,
+  "telephone": "01 48 48 48 08",
+  "url_tarifs": "https://www.cabinetveterinairepavillons-sous-bois.fr",
+  "nb_montants": 7
+ },
+ "ChIJ-WNLh4oM4kcRywVLgQYPnx4": {
+  "nom": "Clinique Vétérinaire Coubertin",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.4383207,
+  "lon": 0.10224659999999999,
+  "telephone": "02 33 27 60 29",
+  "url_tarifs": "http://clinique-coubertin.fr/tarifs",
+  "nb_montants": 71
+ },
+ "ChIJaQUNgFNz4kcRU1W6mWenUyA": {
+  "nom": "Clinique Vétérinaire Coubertin",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.3963275,
+  "lon": 0.0892039,
+  "telephone": "09 52 39 24 35",
+  "url_tarifs": "http://clinique-coubertin.fr/tarifs",
+  "nb_montants": 71
+ },
+ "ChIJVZlA8ll9shIRA6YGS6TU-d0": {
+  "nom": "Vétérinaire du Yin Yang (acupuncture, phytothérapie)",
+  "ville": "",
+  "code_postal": "",
+  "lat": 44.3738737,
+  "lon": 2.5406334999999998,
+  "telephone": "06 25 52 25 81",
+  "url_tarifs": "https://www.cbayol.fr/index.php/tarif-bayol-veterinaire/",
+  "nb_montants": 10
+ },
+ "ChIJRTCYh9fY5UcRHKx8_OByjeI": {
+  "nom": "Clinique Vétérinaire du Grand Cèdre, Dr Dora Wouters et Dr Catherine Wouters",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.6571662,
+  "lon": 2.339613,
+  "telephone": "01 69 46 24 27",
+  "url_tarifs": "http://www.vetodugrandcedre.com/tarifs",
+  "nb_montants": 24
+ },
+ "ChIJ65n3zKHLlkcRFGql6VvUJ6o": {
+  "nom": "Cabinet Vétérinaire Physiovéto",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.545384399999996,
+  "lon": 7.6515483999999985,
+  "telephone": "06 71 59 03 39",
+  "url_tarifs": "https://www.cabinetphysioveto.com/tarifs",
+  "nb_montants": 20
+ },
+ "ChIJC7dpZWty5kcRaJBQbvd1wQ4": {
+  "nom": "AniCura ADVETIA Centre Hospitalier Vétérinaire",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.780273099999995,
+  "lon": 2.1891913,
+  "telephone": "01 75 45 91 09",
+  "url_tarifs": "http://www.advetia.fr",
+  "nb_montants": 108
+ },
+ "ChIJva-uviR95kcR5Ge9agOvy9Q": {
+  "nom": "Clinique vétérinaire Valérie Larrieu",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.8448584,
+  "lon": 2.1321007,
+  "telephone": "01 39 69 50 03",
+  "url_tarifs": "http://www.cliniqueveterinairedelaqueduc.fr",
+  "nb_montants": 23
+ },
+ "ChIJTRQN034uEkgRcCngl54t8OY": {
+  "nom": "Clinique Vétérinaire Sylvie Sahores",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.7689093,
+  "lon": -3.4478307999999998,
+  "telephone": "02 96 05 00 12",
+  "url_tarifs": "https://www.clinique-saint-quay-perros.fr/tarifs",
+  "nb_montants": 23
+ },
+ "ChIJGwE5tgg1lEcR01VVGFtTk6U": {
+  "nom": "Cabinet vétérinaire RIVE DROITE",
+  "ville": "",
+  "code_postal": "",
+  "lat": 49.1120774,
+  "lon": 7.0884798,
+  "telephone": "03 87 98 86 50",
+  "url_tarifs": "http://www.vetorivedroite.fr/tarifs",
+  "nb_montants": 42
+ },
+ "ChIJM5v3lV-JrBIRp6nJmazzuu0": {
+  "nom": "Catherine Dec",
+  "ville": "",
+  "code_postal": "",
+  "lat": 44.457012399999996,
+  "lon": 1.4357065999999998,
+  "telephone": "05 65 35 55 59",
+  "url_tarifs": "https://www.clubvetshop.fr/mon-veterinaire/cabinet-veterinaire-catherine-dec/nos-tarifs",
+  "nb_montants": 29
+ },
+ "ChIJP-Y6s3rE4UcRimCSllP6B_Q": {
+  "nom": "Sanders Laetitia",
+  "ville": "",
+  "code_postal": "",
+  "lat": 49.132533599999995,
+  "lon": 0.22513289999999997,
+  "telephone": "02 31 61 21 92",
+  "url_tarifs": "https://www.clubvetshop.fr/mon-veterinaire/sanders/nos-tarifs",
+  "nb_montants": 29
+ },
+ "ChIJJbSaKbpEkUcRNpctbdyvyj4": {
+  "nom": "Dr Gerber Céline ostéopathie acupuncture phytotherapie veterinaire",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.257296,
+  "lon": 7.432849999999999,
+  "telephone": "06 42 11 20 85",
+  "url_tarifs": "http://www.phytosteo.com",
+  "nb_montants": 15
+ },
+ "ChIJ74DtRcr89UcR7BU6sXzUK3g": {
+  "nom": "Clinique vétérinaire Altilivet de Polignac",
+  "ville": "",
+  "code_postal": "",
+  "lat": 45.0781067,
+  "lon": 3.8381803000000003,
+  "telephone": "04 71 57 09 27",
+  "url_tarifs": "https://www.altilivet.com/nos-services-nos-tarifs",
+  "nb_montants": 24
+ },
+ "ChIJl6gBQ602-0cRCsuvaML1-hw": {
+  "nom": "Clinique du Château Dr Atemezem Bertrand",
+  "ville": "",
+  "code_postal": "",
+  "lat": 47.3486331,
+  "lon": 1.7344552,
+  "telephone": "02 54 76 06 31",
+  "url_tarifs": "https://www.clubvetshop.fr/mon-veterinaire/clinique-du-chateau/nos-tarifs",
+  "nb_montants": 29
+ },
+ "ChIJUwl5gRkM5kcRwkRp7CXCbyU": {
+  "nom": "SELARL Vet'Orm",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.787008900000004,
+  "lon": 2.5324603,
+  "telephone": "01 45 94 76 06",
+  "url_tarifs": "https://www.cabinetvetorm.fr",
+  "nb_montants": 15
+ },
+ "ChIJYyKMhPrXjEcRt9piiXg6Tgk": {
+  "nom": "Clinique Vétérinaire du Solvan",
+  "ville": "",
+  "code_postal": "",
+  "lat": 46.6813374,
+  "lon": 5.5578786,
+  "telephone": "03 84 24 14 10",
+  "url_tarifs": "https://www.clinique-veterinaire-du-solvan.fr",
+  "nb_montants": 10
+ },
+ "ChIJmwNTbyu080cRDKcNFCL2Ljc": {
+  "nom": "Cabinet vétérinaire Dr Ideler - SELARL FILVET",
+  "ville": "",
+  "code_postal": "",
+  "lat": 46.669019500000005,
+  "lon": 4.3707885,
+  "telephone": "03 85 57 99 10",
+  "url_tarifs": "https://www.clubvetshop.fr",
+  "nb_montants": 29
+ },
+ "ChIJZzaAC2Dd5UcR57-89YTpn38": {
+  "nom": "Clinique vétérinaire de Mennecy - Sevetys",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.561974,
+  "lon": 2.4448600000000003,
+  "telephone": "01 64 99 98 39",
+  "url_tarifs": "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-de-mennecy-men//nos-tarifs",
+  "nb_montants": 5
+ },
+ "ChIJw0L6TbNn5kcR8h21bzfLMkA": {
+  "nom": "Clinique vétérinaire Elma Vet",
+  "ville": "",
+  "code_postal": "",
+  "lat": 49.013443099999996,
+  "lon": 2.2513674,
+  "telephone": "01 30 26 33 35",
+  "url_tarifs": "https://www.elmavet.fr/tarifs",
+  "nb_montants": 14
+ },
+ "ChIJkx9-MI7owkcRsAJfS9cwUUc": {
+  "nom": "Clinique Vétérinaire de la Tour",
+  "ville": "",
+  "code_postal": "",
+  "lat": 50.454991799999995,
+  "lon": 3.4340406999999997,
+  "telephone": "03 27 48 11 60",
+  "url_tarifs": "http://www.clinvetdelatour.fr/tarifs",
+  "nb_montants": 14
+ },
+ "ChIJIfTlmXXbtRIRwutOfT4r-cM": {
+  "nom": "Clinique vétérinaire des Genêts",
+  "ville": "",
+  "code_postal": "",
+  "lat": 43.813239,
+  "lon": 4.6275897,
+  "telephone": "04 66 59 13 06",
+  "url_tarifs": "http://www.clinique-veterinaire-beaucaire.com/tarifs",
+  "nb_montants": 15
+ },
+ "ChIJZ_JghPEP5kcRHUx_ZyWGZ3w": {
+  "nom": "Perigaud Sonia",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.8355362,
+  "lon": 2.6263814,
+  "telephone": "01 64 80 51 99",
+  "url_tarifs": "http://www.cliniqueveterinairedelognes.fr",
+  "nb_montants": 13
+ },
+ "ChIJEdssPh9W9kcRhFd6qZFnqDM": {
+  "nom": "Clinique Veterinaire Des Près",
+  "ville": "",
+  "code_postal": "",
+  "lat": 45.5506059,
+  "lon": 3.2637924999999997,
+  "telephone": "04 73 55 14 02",
+  "url_tarifs": "https://cliniqueveterinairedespres-issoire.fr/soins-et-tarifs/",
+  "nb_montants": 35
+ },
+ "ChIJ_VqZ0dpD5kcR2JaUj99So_U": {
+  "nom": "Cabinet Vétérinaire de l'île - Dr.Vet. Rossfelder",
+  "ville": "",
+  "code_postal": "",
+  "lat": 49.0312355,
+  "lon": 2.3542236,
+  "telephone": "01 39 35 14 97",
+  "url_tarifs": "https://veto-95.fr/index.php/tarifs/",
+  "nb_montants": 15
+ },
+ "ChIJU8jluSsSUQ0RUNx2rPaVh74": {
+  "nom": "Clinique Vétérinaire Animalia Ttikiak",
+  "ville": "",
+  "code_postal": "",
+  "lat": 43.3872195,
+  "lon": -1.6581736,
+  "telephone": "05 59 26 20 26",
+  "url_tarifs": "http://veterinaire-animaliattikiak.com/honoraires",
+  "nb_montants": 13
+ },
+ "ChIJ6aXPtMHHlEcRQbUBJSuyAi8": {
+  "nom": "Clinique Vétérinaire de Puvenelle",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.9024688,
+  "lon": 6.038539699999999,
+  "telephone": "03 83 80 02 00",
+  "url_tarifs": "https://animoverifie.fr/veterinaire/pont-a-mousson/clinique-veterinaire-de-puvenelle",
+  "nb_montants": 6
+ },
+ "ChIJQcZVtMUnw0cRYSFKFzYKZL4": {
+  "nom": "Vétérinaire Lys-lez-Lannoy - Cabinet Vétérinaire du Lys",
+  "ville": "",
+  "code_postal": "",
+  "lat": 50.668653299999995,
+  "lon": 3.2082569000000003,
+  "telephone": "03 20 72 84 12",
+  "url_tarifs": "http://www.veterinaire-du-lys.fr/tarifs",
+  "nb_montants": 7
+ },
+ "ChIJWcKPj7mMqxIRu2n7mJWB5ws": {
+  "nom": "Clinique Vétérinaire St Pierre des Docteurs Kervern Moles Olivier",
+  "ville": "",
+  "code_postal": "",
+  "lat": 44.1135194,
+  "lon": 1.1138073,
+  "telephone": "05 63 32 70 40",
+  "url_tarifs": "https://veterinairestpierre.fr/grille-tarifaire/",
+  "nb_montants": 18
+ },
+ "ChIJU_SEU3-A70cRoASSqMBXbww": {
+  "nom": "Kim Alexandra",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.012986299999994,
+  "lon": 2.7369789,
+  "telephone": "02 38 93 25 61",
+  "url_tarifs": "http://www.veterinaire-chalette-orchidee.fr",
+  "nb_montants": 10
+ },
+ "ChIJs3Wf4IwXyRIReIY3R8QyXhk": {
+  "nom": "Vétérinaire des Laugiers - Dr Estelle Tournois",
+  "ville": "",
+  "code_postal": "",
+  "lat": 43.1899571,
+  "lon": 6.0522371999999995,
+  "telephone": "04 83 73 98 93",
+  "url_tarifs": "https://www.veterinairedeslaugiers.fr/blank-3",
+  "nb_montants": 32
+ },
+ "ChIJeZQXxkzn5kcRY2sEkwzdkeM": {
+  "nom": "Clinique Vétérinaire de L'Epte",
+  "ville": "",
+  "code_postal": "",
+  "lat": 49.276083299999996,
+  "lon": 1.7565723,
+  "telephone": "02 32 55 25 50",
+  "url_tarifs": "https://veterinaire-epte.com",
+  "nb_montants": 15
+ },
+ "ChIJ_1T-snbh9kcR_R11FDrZpVg": {
+  "nom": "Clinique Vétérinaire Godefroid",
+  "ville": "",
+  "code_postal": "",
+  "lat": 45.7971161,
+  "lon": 3.2374323,
+  "telephone": "04 73 83 56 09",
+  "url_tarifs": "http://www.clinique-veterinaire-godefroid.fr",
+  "nb_montants": 14
+ },
+ "ChIJ3alzuK5LD0gRMf4lCEBlkzg": {
+  "nom": "Clinique vétérinaire de la Fontaine",
+  "ville": "",
+  "code_postal": "",
+  "lat": 47.7098908,
+  "lon": -1.3809612999999998,
+  "telephone": "02 40 28 18 84",
+  "url_tarifs": "http://www.clinique-veterinaire-de-la-fontaine.com/tarifs",
+  "nb_montants": 9
+ },
+ "ChIJka1L18ft9EcRoOepWInQBZ4": {
+  "nom": "Clinique vétérinaire de L'Yzeron",
+  "ville": "",
+  "code_postal": "",
+  "lat": 45.747451999999996,
+  "lon": 4.7294196,
+  "telephone": "04 78 57 12 18",
+  "url_tarifs": "https://www.vet-lyzeron.com/clinique-veterinaire-lyzeron-equipe-craponne/tarifs",
+  "nb_montants": 27
+ },
+ "ChIJs7RNLfUO904R6J_jOcxcp3w": {
+  "nom": "vetokineosteo - Dr Vet Fleur MARCEL",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.7023365,
+  "lon": 2.5440221,
+  "telephone": "06 26 36 39 06",
+  "url_tarifs": "https://vetokineosteo.fr",
+  "nb_montants": 17
+ },
+ "ChIJP1FwA3575kcRghDk799eqDc": {
+  "nom": "SAS NATUROVET - Dr Hervé JEAMBOURQUIN",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.8236217,
+  "lon": 2.1851903,
+  "telephone": "01 47 50 89 68",
+  "url_tarifs": "https://www.cabinet-naturovet-jeambourquin.fr/tarifs",
+  "nb_montants": 20
+ },
+ "ChIJEUQCgtVv_0cR8Gpncvu34bI": {
+  "nom": "CLINIQUE VETERINAIRE DES AMAZONES",
+  "ville": "",
+  "code_postal": "",
+  "lat": 45.183907100000006,
+  "lon": 0.7808769,
+  "telephone": "05 53 45 75 98",
+  "url_tarifs": "http://www.clinique-veterinaire-des-amazones.com/tarifs",
+  "nb_montants": 6
+ },
+ "ChIJ7UnmQUIoD0gRWu-M8Szz_cA": {
+  "nom": "Clinique Vétérinaire Sainte-Croix",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.0443199,
+  "lon": -1.4973363,
+  "telephone": "02 99 37 40 41",
+  "url_tarifs": "https://www.veterinairesaintecroix.com/tarifs",
+  "nb_montants": 30
+ },
+ "ChIJn9zM98hH5kcRLwHLgjmAm2Q": {
+  "nom": "Clinique vétérinaire des Aigles - Lamorlaye - Sevetys",
+  "ville": "",
+  "code_postal": "",
+  "lat": 49.159256,
+  "lon": 2.447435,
+  "telephone": "03 44 21 97 97",
+  "url_tarifs": "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-des-aigles-lamorlaye-lam//nos-tarifs",
+  "nb_montants": 3
+ },
+ "ChIJATHyZhq_lkcRgGSZcKxAukU": {
+  "nom": "Clinique vétérinaire Katz&Dogz - Drs Olivier CLAUDE, Sylvie HOFMANN, Matthieu FOURNILLOU, Timothée BOUVIER et Ophélie LAHAIE",
+  "ville": "",
+  "code_postal": "",
+  "lat": 48.7091071,
+  "lon": 7.707897299999999,
+  "telephone": "03 88 59 36 37",
+  "url_tarifs": "https://www.cv-katzndogz-brumath.fr/tarifs",
+  "nb_montants": 64
+ },
+ "ChIJdeQTHNdtB0gRmK_fYIzECOM": {
+  "nom": "Clinique Vétérinaire Les Charmilles",
+  "ville": "",
+  "code_postal": "",
+  "lat": 46.6392296,
+  "lon": -0.24111549999999998,
+  "telephone": "05 49 64 33 64",
+  "url_tarifs": "https://veto-charmilles.com/tarifs",
+  "nb_montants": 24
+ },
+ "ChIJc8CoM7c0lUcRWVM-4r57Mzc": {
+  "nom": "Clinique Vétérinaire de l'Alzette",
+  "ville": "",
+  "code_postal": "",
+  "lat": 49.472095700000004,
+  "lon": 5.9545333,
+  "telephone": "03 82 86 09 89",
+  "url_tarifs": "http://www.veterinaire-alzette.com",
+  "nb_montants": 11
+ },
+ "ChIJDe0Cmaze4EcRFy6yMY9zv8A": {
+  "nom": "Clinique Vétérinaire Poissonnet",
+  "ville": "Darnétal",
+  "code_postal": "76160",
+  "lat": 49.435892599999995,
+  "lon": 1.1436757,
+  "telephone": "02 35 07 34 77",
+  "url_tarifs": "http://www.cliniqueveterinairepoissonnet.com/tarifs",
+  "nb_montants": 28
+ },
+ "ChIJI9GJB5hxsBIRYSHwMcfKTJo": {
+  "nom": "Clinique Vétérinaire la Devèze-Dr Patrick PONS - Dr Sophie HOO-PARIS",
+  "ville": "Pollestres",
+  "code_postal": "66450",
+  "lat": 42.641739699999995,
+  "lon": 2.8776623,
+  "telephone": "04 68 81 27 55",
+  "url_tarifs": "http://www.cliniqueveterinaireladeveze.fr",
+  "nb_montants": 14
+ },
+ "ChIJbcoiENR95kcRvbPJtPCYn-Q": {
+  "nom": "Clinique Vétérinaire des Arcades",
+  "ville": "Buc",
+  "code_postal": "78530",
+  "lat": 48.7841655,
+  "lon": 2.1322989999999997,
+  "telephone": "01 39 67 08 03",
+  "url_tarifs": "http://www.vetobuc.fr",
+  "nb_montants": 16
+ },
+ "ChIJt2BC16RBUQ0RuGIS6c7ELTY": {
+  "nom": "Cabinet vétérinaire André Adrien",
+  "ville": "Boucau",
+  "code_postal": "64340",
+  "lat": 43.5247537,
+  "lon": -1.491171,
+  "telephone": "05 59 45 73 48",
+  "url_tarifs": "https://theonlyvet.wixsite.com/website/tarifs",
+  "nb_montants": 13
+ },
+ "ChIJraH8hNkQ5kcRkdsCRVP98B0": {
+  "nom": "Exovet SELARL",
+  "ville": "Courtry",
+  "code_postal": "77181",
+  "lat": 48.9112229,
+  "lon": 2.605206,
+  "telephone": "01 64 21 65 84",
+  "url_tarifs": "https://www.clinique-veterinaire-exovet.fr//tarifs",
+  "nb_montants": 30
+ },
+ "ChIJtcMR7-wUUQ0RyhOAJmvss18": {
+  "nom": "Clinique vétérinaire Zatozte - Drs de Odriozola, Deullin, Inghilleri, O'Sullivan, Ranedo",
+  "ville": "Bidart",
+  "code_postal": "64210",
+  "lat": 43.4276688,
+  "lon": -1.6022968,
+  "telephone": "05 59 54 93 50",
+  "url_tarifs": "https://www.zatozte.fr/tarifs",
+  "nb_montants": 26
+ },
+ "ChIJP0p6eqNe5kcRTYBS1XDy_a8": {
+  "nom": "CLINIQUE VETERINAIRE Drs ROGEAU & WEHNER sur rendez-vous uniquement",
+  "ville": "Butry-sur-Oise",
+  "code_postal": "95430",
+  "lat": 49.085240299999995,
+  "lon": 2.1961057999999998,
+  "telephone": "01 34 73 10 22",
+  "url_tarifs": "http://www.veterinairerogeauwehner.com",
+  "nb_montants": 43
+ },
+ "ChIJwfJR9i_8yRIRGC_wOSMCzto": {
+  "nom": "Clinique vétérinaire la Provençale",
+  "ville": "Lançon-Provence",
+  "code_postal": "13680",
+  "lat": 43.5912715,
+  "lon": 5.1112338,
+  "telephone": "04 90 42 73 56",
+  "url_tarifs": "http://www.veterinairekrief.fr",
+  "nb_montants": 31
+ },
+ "ChIJVR6h-n7q9EcRkmTuIuaRMA8": {
+  "nom": "Clinique vétérinaire Saint-Roch",
+  "ville": "Lyon",
+  "code_postal": "69003",
+  "lat": 45.7595453,
+  "lon": 4.8683263,
+  "telephone": "04 72 36 99 99",
+  "url_tarifs": "https://www.cvsaintroch.fr/services-et-honoraires",
+  "nb_montants": 12
+ },
+ "ChIJ70P2ChDL9EcR2ryv-RI1weU": {
+  "nom": "Vetopia",
+  "ville": "Tignieu-Jameyzieu",
+  "code_postal": "38230",
+  "lat": 45.7541443,
+  "lon": 5.1969619,
+  "telephone": "04 78 32 24 58",
+  "url_tarifs": "http://www.orikavet.fr/services-et-honoraires",
+  "nb_montants": 5
+ },
+ "ChIJmbI5vwhO80cRelfezSwQAT8": {
+  "nom": "Clinique Vétérinaire de la Neuve",
+  "ville": "Viriat",
+  "code_postal": "01440",
+  "lat": 46.2177453,
+  "lon": 5.2131261,
+  "telephone": "04 74 25 35 17",
+  "url_tarifs": "https://www.clinique-vet-artemis.fr/services-et-honoraires",
+  "nb_montants": 19
+ },
+ "ChIJpzicINCai0cRXCqixWkFhNg": {
+  "nom": "Clinique Vétérinaire Le Semnoz",
+  "ville": "Annecy",
+  "code_postal": "74600",
+  "lat": 45.8626783,
+  "lon": 6.0680817,
+  "telephone": "04 50 05 07 20",
+  "url_tarifs": "http://www.veterinairelesemnoz.fr/bareme-dhonoraires",
+  "nb_montants": 51
+ },
+ "ChIJI-51Ez9L90cRhy7V_kWvbXA": {
+  "nom": "Vétérinaire",
+  "ville": "Saint-Éloy-les-Mines",
+  "code_postal": "63700",
+  "lat": 46.1587636,
+  "lon": 2.8346304,
+  "telephone": "04 73 85 08 15",
+  "url_tarifs": "http://www.veteloy.fr/services-et-honoraires",
+  "nb_montants": 17
+ },
+ "ChIJzzErDlIezBIR0zlFLMM_k88": {
+  "nom": "Dr Simonnet",
+  "ville": "Tourrettes",
+  "code_postal": "83440",
+  "lat": 43.6087199,
+  "lon": 6.7325425,
+  "telephone": "04 94 99 11 40",
+  "url_tarifs": "https://www.veto-simonnet.fr/services-et-honoraires",
+  "nb_montants": 8
+ },
+ "ChIJr8lk9w4ozBIR4SU6DuhzcjI": {
+  "nom": "Cabinet vétérinaire",
+  "ville": "Pégomas",
+  "code_postal": "06580",
+  "lat": 43.5941118,
+  "lon": 6.9285268,
+  "telephone": "04 93 42 35 10",
+  "url_tarifs": "http://www.vetosiagne.com/services-et-honoraires",
+  "nb_montants": 14
+ },
+ "ChIJDdEd6_YpzBIRsWMZT__diIc": {
+  "nom": "Clinique vétérinaire Passionvet",
+  "ville": "Mougins",
+  "code_postal": "06250",
+  "lat": 43.5895097,
+  "lon": 7.0031244,
+  "telephone": "09 86 31 59 19",
+  "url_tarifs": "https://www.passion-vet.fr/services-et-honoraires",
+  "nb_montants": 12
+ },
+ "ChIJbROvv05vsBIREYQF9X7OhrY": {
+  "nom": "Clinique vétérinaire de Pia",
+  "ville": "Pia",
+  "code_postal": "66380",
+  "lat": 42.7425902,
+  "lon": 2.9235058,
+  "telephone": "04 68 61 42 15",
+  "url_tarifs": "https://www.cabinetveterinairepia.fr/services-et-honoraires",
+  "nb_montants": 13
+ },
+ "ChIJXw6OOb-HshIRp6BDBuwqiZk": {
+  "nom": "Clinique Vétérinaire de l'Astragale",
+  "ville": "Onet-le-Château",
+  "code_postal": "12850",
+  "lat": 44.3928112,
+  "lon": 2.5974553,
+  "telephone": "05 65 46 94 00",
+  "url_tarifs": "https://www.cliniqueastragale.fr/services-et-honoraires",
+  "nb_montants": 7
+ },
+ "ChIJla62vojqyRIRTahxSObVqmU": {
+  "nom": "Clinique vétérinaire Saint-Antoine",
+  "ville": "Marseille",
+  "code_postal": "13015",
+  "lat": 43.369098,
+  "lon": 5.3560251,
+  "telephone": "04 91 96 25 96",
+  "url_tarifs": "http://www.clinique-veterinaire-saint-antoine-marseille.fr/services-et-honoraires",
+  "nb_montants": 16
+ },
+ "ChIJzYaPZ2y_yRIRiQ_oJ-_JLA4": {
+  "nom": "Clinique Vétérinaire de Saint-Barnabé",
+  "ville": "Marseille",
+  "code_postal": "13012",
+  "lat": 43.3033689,
+  "lon": 5.4119931,
+  "telephone": "04 91 49 60 11",
+  "url_tarifs": "http://www.veterinairesaintbarnabe.fr/services",
+  "nb_montants": 8
+ },
+ "ChIJxQk07EkAyhIR5CMoaTJ0Dwo": {
+  "nom": "Cabinet vétérinaire",
+  "ville": "Lamanon",
+  "code_postal": "13113",
+  "lat": 43.6975015,
+  "lon": 5.0956041,
+  "telephone": "04 90 53 34 20",
+  "url_tarifs": "http://www.arcadiavet.fr/services-et-honoraires",
+  "nb_montants": 7
+ },
+ "ChIJcZ7I7QobyRIR7E9KXSB_CGA": {
+  "nom": "Cabinet vétérinaire",
+  "ville": "Saint-Cyr-sur-Mer",
+  "code_postal": "83270",
+  "lat": 43.1833295,
+  "lon": 5.696795,
+  "telephone": "04 94 26 16 80",
+  "url_tarifs": "https://www.veterinairedespradeaux.fr/services-et-honoraires",
+  "nb_montants": 9
+ },
+ "ChIJIXLDfQEttBIRA3EBhVyrbQo": {
+  "nom": "Nemovet",
+  "ville": "Nîmes",
+  "code_postal": "30900",
+  "lat": 43.8150569,
+  "lon": 4.355973,
+  "telephone": "04 66 27 87 90",
+  "url_tarifs": "http://www.nemovet.fr/services-et-honoraires",
+  "nb_montants": 13
+ },
+ "ChIJHeG9dH7w2RIRPUaNrrUMCIg": {
+  "nom": "Cabinet vétérinaire",
+  "ville": "Prunelli-di-Fiumorbo",
+  "code_postal": "20243",
+  "lat": 41.9994959,
+  "lon": 9.3982217,
+  "telephone": "04 95 57 36 27",
+  "url_tarifs": "https://www.amalthea-vet-fiumorbo.fr/services-et-honoraires",
+  "nb_montants": 15
+ },
+ "ChIJYYerB-95EUgRF6qLTXttz6k": {
+  "nom": "Cabinet Veterinaire Ti Loened",
+  "ville": "Guerlesquin",
+  "code_postal": "29650",
+  "lat": 48.5154996,
+  "lon": -3.5864305,
+  "telephone": "02 98 72 88 63",
+  "url_tarifs": "http://www.veterinaire-tiloened-guerlesquin.fr/services-et-honoraires",
+  "nb_montants": 8
+ },
+ "ChIJn11qtMs2EUgR2Psq0ABzNBM": {
+  "nom": "Clinique Vétérinaire Kervet",
+  "ville": "Pont-de-Buis-lès-Quimerch",
+  "code_postal": "29590",
+  "lat": 48.2500778,
+  "lon": -4.0861488,
+  "telephone": "02 98 73 16 12",
+  "url_tarifs": "https://www.cabinetveterinairekervet.fr/services-et-honoraires",
+  "nb_montants": 5
+ },
+ "ChIJDyYeHJa7rhIRrhnS07P86A0": {
+  "nom": "Jean-Yves Gauchet",
+  "ville": "Toulouse",
+  "code_postal": "31100",
+  "lat": 43.57685,
+  "lon": 1.4245403,
+  "telephone": "05 61 40 23 66",
+  "url_tarifs": "http://www.veterinairetoulouse.com/chat.html",
+  "nb_montants": 12
+ },
+ "ChIJq6omSzy9rhIRybPszfeIl10": {
+  "nom": "Clinique Vétérinaire des Açores",
+  "ville": "Balma",
+  "code_postal": "31130",
+  "lat": 43.6110062,
+  "lon": 1.49531,
+  "telephone": "05 61 36 55 55",
+  "url_tarifs": "http://www.veterinaire-balma-acores.com/services-et-honoraires",
+  "nb_montants": 6
+ },
+ "ChIJ8-dz9r3NqBIR0AXtUbIvJac": {
+  "nom": "Vétérinaires-du-chat-perché",
+  "ville": "Montjoie-en-Couserans",
+  "code_postal": "09200",
+  "lat": 42.9937286,
+  "lon": 1.1603602,
+  "telephone": "05 61 66 01 66",
+  "url_tarifs": "http://www.veterinaires-du-chat-perche.eu/services-et-honoraires",
+  "nb_montants": 7
+ },
+ "ChIJS2zh8MgWqRIR1kFNa9wj208": {
+  "nom": "Clinique vétérinaire",
+  "ville": "L'Isle-en-Dodon",
+  "code_postal": "31230",
+  "lat": 43.3804207,
+  "lon": 0.8354841,
+  "telephone": "05 61 94 44 32",
+  "url_tarifs": "https://www.cabinetveterinairecalot.fr/services-et-honoraires",
+  "nb_montants": 8
+ },
+ "ChIJoe73eT94qRIRFsH2ZcCGqOI": {
+  "nom": "Cabinet vétérinaire",
+  "ville": "Auch",
+  "code_postal": "32000",
+  "lat": 43.6529287,
+  "lon": 0.6134501,
+  "telephone": "05 62 05 38 02",
+  "url_tarifs": "http://www.veterinaire-croix-bleue.com/conditions-de-fonctionnement",
+  "nb_montants": 9
+ },
+ "ChIJUYehw1ujrhIRoUs0W83QYhQ": {
+  "nom": "Clinique Vétérinaire La Borde Rouge",
+  "ville": "Toulouse",
+  "code_postal": "31200",
+  "lat": 43.6437662,
+  "lon": 1.4538856,
+  "telephone": "05 62 73 17 58",
+  "url_tarifs": "http://www.laborderouge.com/services-et-honoraires",
+  "nb_montants": 8
+ },
+ "ChIJ16lymRyjrhIRmm-_nZtN4Nw": {
+  "nom": "Clinique vétérinaire Saint-Caprais",
+  "ville": "L'Union",
+  "code_postal": "31240",
+  "lat": 43.6562841,
+  "lon": 1.478595,
+  "telephone": "05 67 11 15 46",
+  "url_tarifs": "http://www.veterinairesaintcaprais.fr/services-et-honoraires",
+  "nb_montants": 5
+ },
+ "ChIJy5FHEXIfqRIRxZT1jF45Kl8": {
+  "nom": "Clinique Vétérinaire du Cap d'armas",
+  "ville": "Aurignac",
+  "code_postal": "31420",
+  "lat": 43.2188163,
+  "lon": 0.8886383,
+  "telephone": "05 61 98 91 41",
+  "url_tarifs": "https://www.vetaurignac.fr/services-et-honoraires",
+  "nb_montants": 18
+ },
+ "ChIJD0U4lfm6rhIRjZRFzzPIKe4": {
+  "nom": "Clinique des NAC",
+  "ville": "Toulouse",
+  "code_postal": "31100",
+  "lat": 43.5940968,
+  "lon": 1.39578,
+  "telephone": "05 61 57 99 63",
+  "url_tarifs": "https://www.clinique-nac.com/consulation-nac/",
+  "nb_montants": 9
+ },
+ "ChIJSwHa9q3XVA0RhUy7p4U_M8Q": {
+  "nom": "Clinique vétérinaire Vetoval",
+  "ville": "Eysines",
+  "code_postal": "33320",
+  "lat": 44.8823301,
+  "lon": -0.6300217,
+  "telephone": "05 56 28 61 41",
+  "url_tarifs": "http://www.cliniqueveterinairevetoval.com/services-et-honoraires",
+  "nb_montants": 8
+ },
+ "ChIJqfLqPPuN9EcRAORBXx7_bgg": {
+  "nom": "Clinique Vétérinaire de Chazay",
+  "ville": "Chazay-d'Azergues",
+  "code_postal": "69380",
+  "lat": 45.8763616,
+  "lon": 4.7100212,
+  "telephone": "04 78 43 18 98",
+  "url_tarifs": "https://www.canispedia.com/guides/avant-adoption/pret-avoir-chien/",
+  "nb_montants": 62
+ },
+ "ChIJrUgm9_RbBUgR0Apc5EYjwic": {
+  "nom": "Clinique vétérinaire de la Presqu'île",
+  "ville": "Guérande",
+  "code_postal": "44350",
+  "lat": 47.3234173,
+  "lon": -2.4131726,
+  "telephone": "02 51 10 25 18",
+  "url_tarifs": "http://www.veterinaireguerande.fr/services-et-honoraires",
+  "nb_montants": 5
+ },
+ "ChIJQxsqogD4BUgR8cEoN-7nfJI": {
+  "nom": "Clinique Vétérinaire de la Varenne",
+  "ville": "Nort-sur-Erdre",
+  "code_postal": "44390",
+  "lat": 47.4391759,
+  "lon": -1.4842587,
+  "telephone": "02 40 72 22 57",
+  "url_tarifs": "https://www.cliniqueveterinairedelavarenne.fr/services-et-honoraires",
+  "nb_montants": 8
+ },
+ "ChIJvxoxIp6sCEgRdrJXIKScmlo": {
+  "nom": "Clinique Vétérinaire - Buret, Jamin, Card, Wild, Bonmort",
+  "ville": "Riaillé",
+  "code_postal": "44440",
+  "lat": 47.5206011,
+  "lon": -1.2993903,
+  "telephone": "02 40 97 80 26",
+  "url_tarifs": "https://www.veto-riantevallee.fr/animaux-de-compagnie",
+  "nb_montants": 30
+ },
+ "ChIJs1P8K-P6BUgRBiVpauD-lSk": {
+  "nom": "SPA de Loire-Atlantique",
+  "ville": "Carquefou",
+  "code_postal": "44470",
+  "lat": 47.3128743,
+  "lon": -1.4434134,
+  "telephone": "02 40 93 76 61",
+  "url_tarifs": "https://spa-de-loire-atlantique.fr/faire-un-don/",
+  "nb_montants": 10
+ },
+ "ChIJgwg9xvxcD0gRNKrCJpiiwuI": {
+  "nom": "Clinique de la Pierre Bleue (C. Clerambault / F. Ménard / C. Foliard / J. Brouwer / M. Gaire / L. Blanchard / T. Boissinot)",
+  "ville": "Nozay",
+  "code_postal": "44170",
+  "lat": 47.5624705,
+  "lon": -1.625091,
+  "telephone": "02 40 79 40 65",
+  "url_tarifs": "https://www.cliniqueveterinairedelapierrebleue.fr/services-et-honoraires",
+  "nb_montants": 9
+ },
+ "ChIJO8diF8dCBkgRHZGupPMqxAY": {
+  "nom": "Clinique Vétérinaire du Haut Bocage",
+  "ville": "Mortagne-sur-Sèvre",
+  "code_postal": "85290",
+  "lat": 46.9906866,
+  "lon": -0.9508458,
+  "telephone": "02 51 63 08 88",
+  "url_tarifs": "https://www.canispedia.com/guides/avant-adoption/pret-avoir-chien/",
+  "nb_montants": 62
+ },
+ "ChIJo5Uj-fFO8EcRb60h33MH-TI": {
+  "nom": "Clinique vétérinaire de la Sablière",
+  "ville": "Saint Eloi",
+  "code_postal": "58000",
+  "lat": 46.9831052,
+  "lon": 3.2151559,
+  "telephone": "03 86 59 36 25",
+  "url_tarifs": "https://www.veterinairedelasabliere.fr/services-et-honoraires",
+  "nb_montants": 32
+ },
+ "ChIJxVlP0Iyz8UcRDnEzCUoKuf8": {
+  "nom": "Cabinet Vétérinaire",
+  "ville": "Saint-Benin-d'Azy",
+  "code_postal": "58270",
+  "lat": 47.0035144,
+  "lon": 3.4009321,
+  "telephone": "03 86 68 74 00",
+  "url_tarifs": "https://www.cabinetveterinairedesamognes.fr/services-et-honoraires",
+  "nb_montants": 13
+ },
+ "ChIJZZ2N-MnqCUgR5E-765w90cY": {
+  "nom": "Clinique Vétérinaire du Lac",
+  "ville": "Javron-les-Chapelles",
+  "code_postal": "53250",
+  "lat": 48.418398,
+  "lon": -0.332785,
+  "telephone": "02 43 04 21 30",
+  "url_tarifs": "http://www.veterinairedulac-javron.fr/services-et-honoraires",
+  "nb_montants": 6
+ },
+ "ChIJO4f510pipRIRGgpryXFUDGw": {
+  "nom": "Pyrévet Rico Clavell",
+  "ville": "Targasonne",
+  "code_postal": "66120",
+  "lat": 42.4983731,
+  "lon": 1.9939604,
+  "telephone": "04 68 30 35 66",
+  "url_tarifs": "https://www.clinique-veterinaire-cerdagne-capcir.fr/services-et-honoraires",
+  "nb_montants": 17
+ },
+ "ChIJHy9D_viIi0cRjNxwcvbee9c": {
+  "nom": "Vétérinaire",
+  "ville": "Groisy",
+  "code_postal": "74570",
+  "lat": 46.0006378,
+  "lon": 6.180636,
+  "telephone": "04 50 77 36 36",
+  "url_tarifs": "http://www.cliniqueveterinairedudahut.fr/services-et-honoraires",
+  "nb_montants": 11
+ },
+ "ChIJxxSAiPaUi0cRBVc-0E-S8i8": {
+  "nom": "Clinique Vétérinaire du Bout du Lac",
+  "ville": "Doussard",
+  "code_postal": "74210",
+  "lat": 45.785459,
+  "lon": 6.2308859,
+  "telephone": "04 50 32 93 77",
+  "url_tarifs": "https://www.veterinairedoussard.fr/services-et-honoraires",
+  "nb_montants": 7
+ },
+ "ChIJtUr26inDi0cRkqobzqrgQpI": {
+  "nom": "Cabinet vétérinaire Au delà des maux",
+  "ville": "Doussard",
+  "code_postal": "74210",
+  "lat": 45.7768867,
+  "lon": 6.2339339,
+  "telephone": "07 44 43 51 30",
+  "url_tarifs": "https://www.audeladesmaux.eu/veterinaire-acupuncture-phytotherapie-implants-or/",
+  "nb_montants": 6
+ },
+ "ChIJvUvl2sJx5kcRaTYMoZ-Iv2I": {
+  "nom": "Dr Mireille Boller",
+  "ville": "Paris",
+  "code_postal": "75005",
+  "lat": 48.8455015,
+  "lon": 2.3412656,
+  "telephone": "01 43 26 23 28",
+  "url_tarifs": "https://www.veterinaireparis5.fr/services-et-honoraires",
+  "nb_montants": 14
+ },
+ "ChIJtRrJSgZv5kcR5Aqhx0Yff48": {
+  "nom": "Cabinet vétérinaire Neko&Co",
+  "ville": "Clichy",
+  "code_postal": "92110",
+  "lat": 48.9013519,
+  "lon": 2.3092592,
+  "telephone": "01 72 61 15 84",
+  "url_tarifs": "https://www.neko-veto-clichy.fr/meetings",
+  "nb_montants": 5
+ },
+ "ChIJQ5FmOAIj50cR_A4wvjSskfk": {
+  "nom": "Clinique vétérinaire Seuil de Bray",
+  "ville": "Ferrières-en-Bray",
+  "code_postal": "76220",
+  "lat": 49.4807377,
+  "lon": 1.7325538,
+  "telephone": "02 35 09 35 00",
+  "url_tarifs": "http://www.cvsb.fr/services-et-honoraires",
+  "nb_montants": 11
+ },
+ "ChIJ_TsTiizj_EcRyyPoEDTssI8": {
+  "nom": "Vivaveto",
+  "ville": "Descartes",
+  "code_postal": "37160",
+  "lat": 46.9806674,
+  "lon": 0.691594,
+  "telephone": "02 47 59 79 79",
+  "url_tarifs": "https://www.vivaveto.fr/services-et-honoraires",
+  "nb_montants": 7
+ },
+ "ChIJUcH9y0W87kcR2vE-NcQoJoU": {
+  "nom": "Clinique vétérinaire Les Templiers",
+  "ville": "Payns",
+  "code_postal": "10600",
+  "lat": 48.3840885,
+  "lon": 3.9571829,
+  "telephone": "03 25 76 61 11",
+  "url_tarifs": "https://veterinaire-templiers.com/la-clinique/",
+  "nb_montants": 11
+ },
+ "ChIJw0QJ63MK5kcRt4_2xfANdKA": {
+  "nom": "Clinique Vétérinaire De Brunoy Centre",
+  "ville": "Brunoy",
+  "code_postal": "91800",
+  "lat": 48.6981056,
+  "lon": 2.5059628,
+  "telephone": "01 60 46 96 24",
+  "url_tarifs": "https://www.cliniqueveterinairebrunoycentre.fr/services-et-honoraires",
+  "nb_montants": 5
+ },
+ "ChIJM3RvrspI7kcRQxk0ilarJs0": {
+  "nom": "Clinique Vétérinaire Des Piedalloues",
+  "ville": "Auxerre",
+  "code_postal": "89000",
+  "lat": 47.7867098,
+  "lon": 3.5754239,
+  "telephone": "03 86 34 51 43",
+  "url_tarifs": "https://veterinaires-piedalloues.fr/questions-frequentes/",
+  "nb_montants": 27
+ },
+ "ChIJowMJpevbzRIRgA3lHQTDw6g": {
+  "nom": "Clinique Vétérinaire Chahuahua (Nice) - Dr ALBOUY, HAAS & SCANNAVINO",
+  "ville": "Nice",
+  "code_postal": "06300",
+  "lat": 43.6996444,
+  "lon": 7.2832982999999984,
+  "telephone": "04 93 89 40 49",
+  "url_tarifs": "https://www.chahuahua.fr/nos-services/",
+  "nb_montants": 14
+ },
+ "ChIJITNrR0DQzRIRBYE8JS7UHro": {
+  "nom": "Vétérinaire Nice -Clinique Vétérinaire Carlone",
+  "ville": "Nice",
+  "code_postal": "06200",
+  "lat": 43.6938216,
+  "lon": 7.2422366,
+  "telephone": "04 93 44 21 21",
+  "url_tarifs": "http://www.veterinairesducentre.com/services-et-honoraires",
+  "nb_montants": 14
+ },
+ "ChIJbaCy1a7RzRIRHEW_qRRyoj8": {
+  "nom": "Holi-Vet Azur",
+  "ville": "Nice",
+  "code_postal": "06200",
+  "lat": 43.674619,
+  "lon": 7.214648599999999,
+  "telephone": "06 23 48 02 89",
+  "url_tarifs": "http://www.holi-vet-azur.fr/medecine-preventive/",
+  "nb_montants": 6
+ },
+ "ChIJp31mFanJlkcR9Q0U9YPr14A": {
+  "nom": "Clinique vétérinaire AGORAVET",
+  "ville": "Strasbourg",
+  "code_postal": "67200",
+  "lat": 48.5999127,
+  "lon": 7.7338614,
+  "telephone": "03 67 34 08 94",
+  "url_tarifs": "https://www.agoravet.fr/liste-de-nos-prestations/ophtalmologie",
+  "nb_montants": 7
+ },
+ "ChIJU-7sr4rYVA0RhioKPJlQ8bs": {
+  "nom": "Clinique vétérinaire Haut-Brion",
+  "ville": "Pessac",
+  "code_postal": "33600",
+  "lat": 44.8112142,
+  "lon": -0.6195094,
+  "telephone": "05 56 45 04 75",
+  "url_tarifs": "https://www.cliniqueveterinairehautbrion.fr/services-et-honoraires",
+  "nb_montants": 11
+ },
+ "ChIJ1SsIhKcqw0cR6pMsvUoxK8g": {
+  "nom": "Clinique Du Coeur Joyeux",
+  "ville": "Lille",
+  "code_postal": "59160",
+  "lat": 50.640853199999995,
+  "lon": 3.0175804,
+  "telephone": "03 20 09 09 50",
+  "url_tarifs": "https://www.cliniqueveterinaireducoeurjoyeux.fr/services-et-honoraires",
+  "nb_montants": 15
+ },
+ "ChIJQX_Bf3_gDkgRAMR67qQZLGs": {
+  "nom": "Clinique Vétérinaire de l'Arsenal",
+  "ville": "Rennes",
+  "code_postal": "35000",
+  "lat": 48.1049802,
+  "lon": -1.6960978999999998,
+  "telephone": "02 99 30 54 62",
+  "url_tarifs": "http://www.cliniqueveterinairearsenal.fr/services-et-honoraires",
+  "nb_montants": 11
+ },
+ "ChIJEera2_zfDkgRE_cv7cLCcmY": {
+  "nom": "Refnac vétérinaire NAC et exotiques",
+  "ville": "Rennes",
+  "code_postal": "35000",
+  "lat": 48.108992,
+  "lon": -1.645859,
+  "telephone": "02 23 45 07 10",
+  "url_tarifs": "https://refnac.com/price-list/",
+  "nb_montants": 51
+ },
+ "ChIJB85l2YOLyRIRL5DW8flT9v8": {
+  "nom": "Aixiance Vet - Clinique Vétérinaire",
+  "ville": "Aix-en-Provence",
+  "code_postal": "13540",
+  "lat": 43.576398999999995,
+  "lon": 5.428884000000001,
+  "telephone": "04 42 50 08 08",
+  "url_tarifs": "https://aixiancevet.com/medecine-generale/",
+  "nb_montants": 22
+ },
+ "ChIJVWvnNbk1-UcR65frOD00VNc": {
+  "nom": "Clinique vétérinaire du Palais",
+  "ville": "Le Palais-sur-Vienne",
+  "code_postal": "87410",
+  "lat": 45.872609499999996,
+  "lon": 1.3055767,
+  "telephone": "05 55 35 43 99",
+  "url_tarifs": "https://www.clinique-veterinaire-palais.com/services-et-honoraires",
+  "nb_montants": 18
+ },
+ "ChIJTSNxXEndlEcR68m2X5p8xww": {
+  "nom": "Clinique vétérinaire Véto'bépine",
+  "ville": "Peltre",
+  "code_postal": "57245",
+  "lat": 49.0716815,
+  "lon": 6.2318093999999995,
+  "telephone": "03 87 78 68 36",
+  "url_tarifs": "http://www.vetobepine.fr/services-et-honoraires",
+  "nb_montants": 18
+ },
+ "ChIJM611dIxvsBIRxpi3d7LvULE": {
+  "nom": "Clinique vétérinaire de Médipôle",
+  "ville": "Cabestany",
+  "code_postal": "66330",
+  "lat": 42.6930177,
+  "lon": 2.9322342999999997,
+  "telephone": "04 68 66 60 42",
+  "url_tarifs": "http://www.veterinaire-cabestany.com/services-et-honoraires",
+  "nb_montants": 10
+ },
+ "ChIJ0dCi-w375EcRXilKDdmQWz4": {
+  "nom": "Clinique Vétérinaire de la Tangentielle - Docteur Bruno GASPAR",
+  "ville": "Fleury-les-Aubrais",
+  "code_postal": "45400",
+  "lat": 47.935837799999995,
+  "lon": 1.9179438999999996,
+  "telephone": "02 38 83 76 66",
+  "url_tarifs": "http://www.clinique-veterinaire-de-la-tangentielle.fr/services-et-honoraires",
+  "nb_montants": 20
+ },
+ "ChIJ4Rl1BYBoCkgRUco7ddtxPxo": {
+  "nom": "Clinique Vétérinaire Lazzaro",
+  "ville": "Colombelles",
+  "code_postal": "14460",
+  "lat": 49.201986399999996,
+  "lon": -0.3031453,
+  "telephone": "02 31 72 20 91",
+  "url_tarifs": "https://www.cliniqueveterinairelazzaro.com/services-et-honoraires",
+  "nb_montants": 9
+ },
+ "ChIJdSC0yFmYlEcR2ri1qgz3DZU": {
+  "nom": "Clinique Vétérinaire Lécuyer Anne",
+  "ville": "Nancy",
+  "code_postal": "54000",
+  "lat": 48.6768608,
+  "lon": 6.1996515,
+  "telephone": "03 83 19 18 22",
+  "url_tarifs": "http://www.veterinaire-lecuyer.com/services-et-honoraires",
+  "nb_montants": 9
+ },
+ "ChIJhwaokfCYlEcRGg1Cx-AvAn0": {
+  "nom": "Clinique Vétérinaire de la Malgrange",
+  "ville": "Jarville-la-Malgrange",
+  "code_postal": "54140",
+  "lat": 48.666477799999996,
+  "lon": 6.197882099999999,
+  "telephone": "03 83 51 15 27",
+  "url_tarifs": "http://www.cliniqueveterinairedelamalgrange.com/services-et-honoraires",
+  "nb_montants": 9
+ },
+ "ChIJhy-yn-nttRIRqVqjGwThWfs": {
+  "nom": "Clinique vétérinaire de Montfavet",
+  "ville": "Avignon",
+  "code_postal": "84140",
+  "lat": 43.929756700000006,
+  "lon": 4.874805500000001,
+  "telephone": "04 90 32 40 95",
+  "url_tarifs": "https://www.vetosdemontfavet.fr/services-et-honoraires",
+  "nb_montants": 15
+ },
+ "ChIJuxUwAXTptRIRWsCv4O4OAGw": {
+  "nom": "Dr Chetcuti Patrick vétérinaire",
+  "ville": "Barbentane",
+  "code_postal": "13570",
+  "lat": 43.9091121,
+  "lon": 4.7868474999999995,
+  "telephone": "04 90 94 99 62",
+  "url_tarifs": "http://www.cabinetveterinairedelamontagnette.fr/services-et-honoraires",
+  "nb_montants": 10
+ },
+ "ChIJz3yzpr3bVA0RAp8TVxcA0is": {
+  "nom": "Cabinet vétérinaire médico-chirurgical des Drs PLOT et FOULON",
+  "ville": "Pessac",
+  "code_postal": "33600",
+  "lat": 44.7938519,
+  "lon": -0.703158,
+  "telephone": "05 56 04 45 48",
+  "url_tarifs": "http://www.veterinairemagonty.com/services-et-honoraires",
+  "nb_montants": 16
+ },
+ "ChIJo_FiCU5pBUgRrAtgpf4mSRU": {
+  "nom": "Kerveto",
+  "ville": "Saint-Nazaire",
+  "code_postal": "44600",
+  "lat": 47.2588933,
+  "lon": -2.2821695,
+  "telephone": "02 40 66 04 70",
+  "url_tarifs": "https://www.kerveto.fr/services-et-honoraires",
+  "nb_montants": 30
+ },
+ "ChIJsVvdG-5lkUcR_bGN9PmJrnI": {
+  "nom": "Clinique Vétérinaire des Maraichers",
+  "ville": "Colmar",
+  "code_postal": "68000",
+  "lat": 48.0694335,
+  "lon": 7.3636666,
+  "telephone": "03 89 41 70 60",
+  "url_tarifs": "https://www.cliniquedesmaraichers.fr/services-et-honoraires",
+  "nb_montants": 7
+ },
+ "ChIJy7W-aQsSrBIRKB8njq10qW4": {
+  "nom": "Clinique Vétérinaire du Futuropôle",
+  "ville": "Montauban",
+  "code_postal": "82000",
+  "lat": 44.0294217,
+  "lon": 1.3701358000000001,
+  "telephone": "05 63 91 36 36",
+  "url_tarifs": "https://www.vetofuturopole.com/services-et-honoraires",
+  "nb_montants": 14
+ },
+ "ChIJ9QN_Y8rXwkcRHaWRzxK_q4A": {
+  "nom": "Vilain Marc Pierre",
+  "ville": "Villeneuve-d'Ascq",
+  "code_postal": "59493",
+  "lat": 50.616639199999995,
+  "lon": 3.149216,
+  "telephone": "03 20 64 07 08",
+  "url_tarifs": "http://www.cliniquedesalizes.com/services-et-honoraires",
+  "nb_montants": 22
+ },
+ "ChIJ7bQDKwkEyRIR8g_neJFItog": {
+  "nom": "Clinique Vétérinaire Des Lavandes",
+  "ville": "Six-Fours-les-Plages",
+  "code_postal": "83140",
+  "lat": 43.1085461,
+  "lon": 5.8272172,
+  "telephone": "04 94 25 76 93",
+  "url_tarifs": "http://www.cliniquedeslavandes.fr/services-et-honoraires",
+  "nb_montants": 12
+ },
+ "ChIJxf32z6CXzhIRraJxV4b9LQM": {
+  "nom": "Clinique vétérinaire de l'Oustalet à Saint-Raphaël",
+  "ville": "Saint-Raphaël",
+  "code_postal": "83700",
+  "lat": 43.412881299999995,
+  "lon": 6.7902711,
+  "telephone": "04 94 95 66 20",
+  "url_tarifs": "http://www.cliniqueveterinairekerdelhuevaldebouze.com/services-et-honoraires",
+  "nb_montants": 6
+ },
+ "ChIJlysM6ldeEEgRAnki42k5Ff8": {
+  "nom": "Clinique Vétérinaire de Chazelles",
+  "ville": "Lorient",
+  "code_postal": "56100",
+  "lat": 47.753167,
+  "lon": -3.36164,
+  "telephone": "02 97 21 83 84",
+  "url_tarifs": "https://www.cliniquechazelles.fr/services-et-honoraires",
+  "nb_montants": 17
+ },
+ "ChIJs0so8pE_UQ0R5gU4hPcyxbM": {
+  "nom": "ChatDOC Clinique Vétérinaire Féline",
+  "ville": "Bayonne",
+  "code_postal": "64100",
+  "lat": 43.463457299999995,
+  "lon": -1.4961522999999999,
+  "telephone": "05 59 63 14 58",
+  "url_tarifs": "https://chatdoc.fr/fr/nos-prestations/",
+  "nb_montants": 19
+ },
+ "ChIJu5-xF15H4UcR1kv2KZNUo5A": {
+  "nom": "Clinique Vétérinaire Mon Véto Evreux Saint-Louis",
+  "ville": "Évreux",
+  "code_postal": "27000",
+  "lat": 49.0366925,
+  "lon": 1.1569169,
+  "telephone": "02 32 33 56 65",
+  "url_tarifs": "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-devreux-saint-louis/",
+  "nb_montants": 6
+ },
+ "ChIJEYseyb_G9EcR7x4Ff1RABeo": {
+  "nom": "Clinique Vétérinaire du Luminier",
+  "ville": "Chassieu",
+  "code_postal": "69680",
+  "lat": 45.737072500000004,
+  "lon": 4.9741329,
+  "telephone": "04 72 47 04 04",
+  "url_tarifs": "https://www.clinique-veto-luminier.com/services-et-honoraires",
+  "nb_montants": 11
+ },
+ "ChIJ22vsatyDDkgRvmYQiDzOkAI": {
+  "nom": "Clinique Vétérinaire La Rose des Vents",
+  "ville": "Saint-Malo",
+  "code_postal": "35400",
+  "lat": 48.6463621,
+  "lon": -1.9877688999999998,
+  "telephone": "02 99 81 75 54",
+  "url_tarifs": "https://veterinaire-larosedesvents.fr/contact/",
+  "nb_montants": 19
+ },
+ "ChIJRfiKittH3UcRuWcfvVeDHdg": {
+  "nom": "Coronas Philippe",
+  "ville": "Arras",
+  "code_postal": "62000",
+  "lat": 50.289372,
+  "lon": 2.7673533,
+  "telephone": "03 21 71 33 48",
+  "url_tarifs": "https://www.clinvetdesallees.fr/services-et-honoraires",
+  "nb_montants": 10
+ },
+ "ChIJSQVvLltS80cRBjOB-ZiNeZU": {
+  "nom": "Clinique Vétérinaire du Clair Matin",
+  "ville": "Bourg-en-Bresse",
+  "code_postal": "01000",
+  "lat": 46.2164195,
+  "lon": 5.2468699,
+  "telephone": "04 74 45 10 08",
+  "url_tarifs": "http://www.veterinaire-clairmatin.com/services-et-honoraires",
+  "nb_montants": 13
+ },
+ "ChIJI4365zsS5kcREZeaxDvmZr0": {
+  "nom": "Clinique Vétérinaire de Gagny",
+  "ville": "Gagny",
+  "code_postal": "93220",
+  "lat": 48.8786942,
+  "lon": 2.5327908,
+  "telephone": "01 43 81 08 07",
+  "url_tarifs": "https://www.veterinairegagny.fr/services-et-honoraires",
+  "nb_montants": 12
+ },
+ "ChIJ4-F_OhmDzhIRSgFdKtEKJR8": {
+  "nom": "Clinique Vétérinaire Mimo'Vet Dr. Caroline Charles et Dr. Gaëlle Thierry",
+  "ville": "Mandelieu-la-Napoule",
+  "code_postal": "06210",
+  "lat": 43.5661263,
+  "lon": 6.940429099999999,
+  "telephone": "04 92 97 33 29",
+  "url_tarifs": "https://www.mimovet.fr/services-et-honoraires",
+  "nb_montants": 13
+ },
+ "ChIJ66sOeBdrtRIRqsNdxQy4_Ak": {
+  "nom": "Clinique Vétérinaire Des Tilleuls",
+  "ville": "Montélimar",
+  "code_postal": "26200",
+  "lat": 44.535803099999995,
+  "lon": 4.7589096,
+  "telephone": "04 75 01 06 34",
+  "url_tarifs": "http://www.cliniqueveterinairedestilleuls.com/services-et-honoraires",
+  "nb_montants": 8
+ },
+ "ChIJ4YafJWnp9EcRPVY9gNxH1HA": {
+  "nom": "Clinique Vétérinaire Dr GAMAND, Dr JEANNIN, Dr NOGUER",
+  "ville": "Oullins-Pierre-Bénite",
+  "code_postal": "69600",
+  "lat": 45.7148708,
+  "lon": 4.8043715,
+  "telephone": "04 78 51 23 90",
+  "url_tarifs": "https://www.cliniqueveterinaireoullins.com/services-et-honoraires",
+  "nb_montants": 7
+ },
+ "ChIJ5-foGUJ0yhIR7ixeWKYzk00": {
+  "nom": "Clinique vétérinaire des chênes",
+  "ville": "Mazan",
+  "code_postal": "84380",
+  "lat": 44.057689599999996,
+  "lon": 5.1224107,
+  "telephone": "04 90 69 69 13",
+  "url_tarifs": "http://www.cliniqueveterinairedeschenes.com/services-et-honoraires",
+  "nb_montants": 42
+ },
+ "ChIJoaTY56yJtRIRAO_sYReVpok": {
+  "nom": "Cabinet Vétérinaire des Dentelles",
+  "ville": "Aubignan",
+  "code_postal": "84810",
+  "lat": 44.1059379,
+  "lon": 5.0209879,
+  "telephone": "04 90 62 76 27",
+  "url_tarifs": "http://www.cabinetveterinairedesdentelles.fr/services-et-honoraires",
+  "nb_montants": 48
+ },
+ "ChIJ1fKxxy8si0cRvxTOttyZND0": {
+  "nom": "Clinique vétérinaire de la Maladière",
+  "ville": "Bourgoin-Jallieu",
+  "code_postal": "38300",
+  "lat": 45.585578999999996,
+  "lon": 5.2618979999999995,
+  "telephone": "04 74 28 12 22",
+  "url_tarifs": "https://www.veterinaire-maladiere-bourgoin.fr/services-et-honoraires",
+  "nb_montants": 16
+ },
+ "ChIJ_VZI424ti0cRu1sn6YCoaw0": {
+  "nom": "Clinique Vétérinaire LilotVet",
+  "ville": "L'Isle-d'Abeau",
+  "code_postal": "38080",
+  "lat": 45.613844799999995,
+  "lon": 5.2163585999999995,
+  "telephone": "04 74 27 16 76",
+  "url_tarifs": "https://www.veterinaire-lilotvet.fr/services-et-honoraires",
+  "nb_montants": 12
+ },
+ "ChIJP4tepE6XtRIR-yxTzcTAEj8": {
+  "nom": "Clinique vétérinaire Saint Eutrope",
+  "ville": "Orange",
+  "code_postal": "84100",
+  "lat": 44.1338246,
+  "lon": 4.8046654,
+  "telephone": "04 90 51 60 25",
+  "url_tarifs": "http://www.vet-eutrope.com/services-et-honoraires",
+  "nb_montants": 7
+ },
+ "ChIJKZgZTZHh5UcR6C2yLT6cbBY": {
+  "nom": "Clinique vétérinaire Petvetclinic Boussy",
+  "ville": "Boussy-Saint-Antoine",
+  "code_postal": "91800",
+  "lat": 48.6907849,
+  "lon": 2.5286502,
+  "telephone": "01 69 54 13 50",
+  "url_tarifs": "https://www.petvetclinic-boussy.fr/services-et-honoraires",
+  "nb_montants": 12
+ },
+ "ChIJ3_kAvIwIyhIRS3esw1rttL0": {
+  "nom": "Robert Agnès",
+  "ville": "Cavaillon",
+  "code_postal": "84300",
+  "lat": 43.8357666,
+  "lon": 5.0414118,
+  "telephone": "04 90 78 00 33",
+  "url_tarifs": "http://www.cabinetrobertagnescavaillon.fr/services-et-honoraires",
+  "nb_montants": 9
+ },
+ "ChIJqR0azVnh3EcRUPpMkBUqIEI": {
+  "nom": "Clinique Vet Flandres",
+  "ville": "Hazebrouck",
+  "code_postal": "59190",
+  "lat": 50.7252965,
+  "lon": 2.5371788,
+  "telephone": "03 28 41 96 52",
+  "url_tarifs": "https://www.cliniquevetflandres.fr/services-et-honoraires",
+  "nb_montants": 5
+ },
+ "ChIJi_ArNUxo5kcRYvtz9FlJGgI": {
+  "nom": "Clinique vétérinaire de la Fontaine, à Montmorency",
+  "ville": "Montmorency",
+  "code_postal": "95160",
+  "lat": 48.9901516,
+  "lon": 2.3287869,
+  "telephone": "01 39 64 51 26",
+  "url_tarifs": "https://www.cliniqueveterinairedelafontaine.fr/services-et-honoraires",
+  "nb_montants": 10
+ },
+ "ChIJ_fPKc1bNzRIRFHesutvMTHE": {
+  "nom": "Clinique Vétérinaire des Jasmins",
+  "ville": "Vence",
+  "code_postal": "06140",
+  "lat": 43.724949699999996,
+  "lon": 7.0985849,
+  "telephone": "04 93 58 39 72",
+  "url_tarifs": "http://www.cliniqueveterinairedesjasmins.com/services-et-honoraires",
+  "nb_montants": 12
+ },
+ "ChIJgWh938REkUcRyT2cuR-eLBQ": {
+  "nom": "Clinique vétérinaire Heiligenmatt",
+  "ville": "Sélestat",
+  "code_postal": "67600",
+  "lat": 48.249777599999994,
+  "lon": 7.4340403,
+  "telephone": "03 88 82 28 11",
+  "url_tarifs": "https://clinique-veterinaire-heiligenmatt.fr/soins/",
+  "nb_montants": 38
+ },
+ "ChIJQX0ABrsGyRIRSgYs2bZpFzc": {
+  "nom": "Cabinet vétérinaire Le Thalassa",
+  "ville": "Sanary-sur-Mer",
+  "code_postal": "83110",
+  "lat": 43.1168676,
+  "lon": 5.8046292,
+  "telephone": "04 94 32 43 04",
+  "url_tarifs": "https://www.cabinetlethalassa.fr/services-et-honoraires",
+  "nb_montants": 9
+ },
+ "ChIJ6VH5cx1JVEARx2yI8ut2YGE": {
+  "nom": "Dr Sophie Le Bouc",
+  "ville": "Floirac",
+  "code_postal": "33270",
+  "lat": 44.8274426,
+  "lon": -0.5327772,
+  "telephone": "05 56 32 47 02",
+  "url_tarifs": "http://veterinaire-floirac.fr",
+  "nb_montants": 5
+ },
+ "ChIJBRe1CPv1CEgRpLa6iPuJoas": {
+  "nom": "Clinique Vétérinaire Du Haut Anjou",
+  "ville": "Château-Gontier-sur-Mayenne",
+  "code_postal": "53200",
+  "lat": 47.8312642,
+  "lon": -0.6845038,
+  "telephone": "02 43 70 14 00",
+  "url_tarifs": "http://www.veterinairesduhautanjou.fr/services-et-honoraires",
+  "nb_montants": 14
+ },
+ "ChIJq6qmhPGM5kcR98BeFfEV318": {
+  "nom": "VETERINAIRE DR GIORGI DIDIER",
+  "ville": "Triel-sur-Seine",
+  "code_postal": "78510",
+  "lat": 48.991727999999995,
+  "lon": 1.9894035,
+  "telephone": "01 39 70 62 90",
+  "url_tarifs": "https://www.canispedia.com/guides/avant-adoption/pret-avoir-chien/",
+  "nb_montants": 62
+ },
+ "ChIJT9NlfeNV9kcRtKdTbY4O5p0": {
+  "nom": "Clinique vétérinaire des Dômes",
+  "ville": "Le Broc",
+  "code_postal": "63500",
+  "lat": 45.520669,
+  "lon": 3.2585862000000003,
+  "telephone": "04 73 89 21 63",
+  "url_tarifs": "https://www.veterinaire-desdomes.fr/nos-soins/",
+  "nb_montants": 28
+ },
+ "ChIJR0U9pvrb3EcRWoIsmkHlVZE": {
+  "nom": "Cabinet vétérinaire La Melusine",
+  "ville": "Bailleul",
+  "code_postal": "59270",
+  "lat": 50.7413616,
+  "lon": 2.7338125,
+  "telephone": "03 28 48 73 20",
+  "url_tarifs": "https://www.cabinetveterinairelamelusine.fr/services-et-honoraires",
+  "nb_montants": 19
+ },
+ "ChIJ0X5MmVr43EcRCiYe_dohOxU": {
+  "nom": "Cabinet Vétérinaire Équin du Dr Kuper",
+  "ville": "Nieurlet",
+  "code_postal": "59143",
+  "lat": 50.790371,
+  "lon": 2.2822023,
+  "telephone": "06 13 09 75 99",
+  "url_tarifs": "https://www.veterinaire-equin-kuper.fr/services-et-honoraires",
+  "nb_montants": 11
+ },
+ "ChIJi8plaUIUEEgREheh30ypL3U": {
+  "nom": "Clinique Vétérinaire de la Libération",
+  "ville": "Auray",
+  "code_postal": "56400",
+  "lat": 47.666702,
+  "lon": -2.9947600999999997,
+  "telephone": "02 97 24 22 12",
+  "url_tarifs": "https://www.veterinaire-liberation.fr/services-et-honoraires",
+  "nb_montants": 8
+ },
+ "ChIJ1Y8MI9dnwkcR1WVmDnaEs34": {
+  "nom": "Deulin Alix",
+  "ville": "Hautmont",
+  "code_postal": "59330",
+  "lat": 50.2493452,
+  "lon": 3.9205559,
+  "telephone": "03 27 63 80 77",
+  "url_tarifs": "https://www.cliniqueveterinairedelabbayedudrdeulin.fr/services-et-honoraires",
+  "nb_montants": 7
+ },
+ "ChIJBZBRsIK5zhIRj5PG4ysqfzM": {
+  "nom": "Riviera Vet",
+  "ville": "Sainte-Maxime",
+  "code_postal": "83120",
+  "lat": 43.3201869,
+  "lon": 6.6270796999999995,
+  "telephone": "04 94 49 24 99",
+  "url_tarifs": "https://www.rivieravet.fr/nos-services",
+  "nb_montants": 7
+ },
+ "ChIJkXcOOJHj5UcR_btDi9OMIU0": {
+  "nom": "Clinique Vétérinaire PetVetClinic Lieusaint",
+  "ville": "Lieusaint",
+  "code_postal": "77127",
+  "lat": 48.6276699,
+  "lon": 2.5621768,
+  "telephone": "01 60 64 17 13",
+  "url_tarifs": "https://www.petvetclinic-lieusaint.fr/services-et-honoraires",
+  "nb_montants": 18
+ },
+ "ChIJiWRhtZWftRIRavvctnKhIV0": {
+  "nom": "Clinique vétérinaire Vet Aeria",
+  "ville": "Bollène",
+  "code_postal": "84500",
+  "lat": 44.2621484,
+  "lon": 4.7400823,
+  "telephone": "04 90 30 10 49",
+  "url_tarifs": "http://www.vetaeria.fr/services-et-honoraires",
+  "nb_montants": 10
+ },
+ "ChIJpXEL_ctX5kcRvP5a0P9Jcq0": {
+  "nom": "Clinique Vétérinaire MéruVet, à Méru",
+  "ville": "Méru",
+  "code_postal": "60110",
+  "lat": 49.2207139,
+  "lon": 2.1415873999999997,
+  "telephone": "03 44 22 36 46",
+  "url_tarifs": "https://www.clinvetmeru.fr/services-et-honoraires",
+  "nb_montants": 13
+ },
+ "ChIJy_rZJc3twkcRMXb4GclcLyc": {
+  "nom": "Clinique Vétérinaire de Valmont, Docteur Sohier Elsa et Docteur Vaziaga Emmanuel",
+  "ville": "Anzin",
+  "code_postal": "59410",
+  "lat": 50.365418600000005,
+  "lon": 3.5044983,
+  "telephone": "03 27 46 53 70",
+  "url_tarifs": "http://cliniqueveterinairedevalmont.fr/services-et-honoraires",
+  "nb_montants": 14
+ },
+ "ChIJ9wfbgmk58kcRZcVU9rFmrRg": {
+  "nom": "Clinique Vétérinaire des Eduens",
+  "ville": "Autun",
+  "code_postal": "71400",
+  "lat": 46.955926299999994,
+  "lon": 4.2970407999999995,
+  "telephone": "03 85 52 18 09",
+  "url_tarifs": "http://www.cliniqueveterinairedeseduens.com/services-et-honoraires",
+  "nb_montants": 7
+ },
+ "ChIJ5T15Jxzc3UcRLS3ON5JOzR4": {
+  "nom": "Cabinet vétérinaire de la Côte d'Opale",
+  "ville": "Berck",
+  "code_postal": "62600",
+  "lat": 50.4049038,
+  "lon": 1.5619693,
+  "telephone": "03 21 09 13 14",
+  "url_tarifs": "http://www.cliniqueveterinairedelacotedopale.fr/services-et-honoraires",
+  "nb_montants": 19
+ },
+ "ChIJQw7cGPib7kcRtuXW0NYoA7Y": {
+  "nom": "Clinique vétérinaire Dr Gilloz Caroline",
+  "ville": "Bréviandes",
+  "code_postal": "10450",
+  "lat": 48.2550697,
+  "lon": 4.0956806,
+  "telephone": "03 25 28 45 75",
+  "url_tarifs": "http://veto-bucheres.fr/services-et-honoraires",
+  "nb_montants": 10
+ },
+ "ChIJ1UWzm6xACEgR-o67rkL9-oc": {
+  "nom": "DR Jan - Cabinet vétérinaire du Champ de Foire",
+  "ville": "Sablé-sur-Sarthe",
+  "code_postal": "72300",
+  "lat": 47.8405944,
+  "lon": -0.33653839999999996,
+  "telephone": "02 43 92 08 08",
+  "url_tarifs": "https://www.vetochampdefoire.fr/la-clinique",
+  "nb_montants": 17
+ },
+ "ChIJO2lEH5ruwkcR0vXR0mDCwLc": {
+  "nom": "Clinique Vétérinaire de l'Etoile",
+  "ville": "Raismes",
+  "code_postal": "59590",
+  "lat": 50.3876784,
+  "lon": 3.4882940000000002,
+  "telephone": "03 27 25 43 06",
+  "url_tarifs": "https://www.veterinaire-etoile-raismes.fr/services-et-honoraires",
+  "nb_montants": 26
+ },
+ "ChIJVR9N0FOHD0gR2EIi64LWpmM": {
+  "nom": "Clinique vétérinaire de l'Hermine - Pontchâteau",
+  "ville": "Pontchâteau",
+  "code_postal": "44160",
+  "lat": 47.435374499999995,
+  "lon": -2.0807693,
+  "telephone": "02 40 01 60 49",
+  "url_tarifs": "http://www.cliniqueveterinairedelhermine.fr/services-et-honoraires",
+  "nb_montants": 12
+ },
+ "ChIJB10rDul-kUcRxvfiv2bQ8JA": {
+  "nom": "Clinique Vétérinaire de la Lauch GUEBWILLER - Docteurs Julianne KLEIN et Thomas DRENDEL",
+  "ville": "Guebwiller",
+  "code_postal": "68500",
+  "lat": 47.902816699999995,
+  "lon": 7.2143264999999985,
+  "telephone": "03 89 74 14 90",
+  "url_tarifs": "http://www.cliniqueveterinairedelalauch.fr/services-et-honoraires",
+  "nb_montants": 7
+ },
+ "ChIJvxmY5B2fVA0RGTFdr1RJMMQ": {
+  "nom": "Clinique Vétérinaire ArcaVet - Drs Delahaut et Gree",
+  "ville": "Arcachon",
+  "code_postal": "33120",
+  "lat": 44.657860899999996,
+  "lon": -1.1595845,
+  "telephone": "05 56 83 27 71",
+  "url_tarifs": "http://clinique-veterinaire-arcavet.fr/services-et-honoraires",
+  "nb_montants": 13
+ },
+ "ChIJYWHU5COntRIRkuz4ttRHCWc": {
+  "nom": "Clinique vétérinaire de la Porte d'Or",
+  "ville": "Saint-Alexandre",
+  "code_postal": "30130",
+  "lat": 44.2318839,
+  "lon": 4.6324917999999995,
+  "telephone": "04 66 39 09 14",
+  "url_tarifs": "https://www.cliniquedelaportedor.fr/services-et-honoraires",
+  "nb_montants": 5
+ },
+ "ChIJ9UnFInp75kcR87j1PfRHmwg": {
+  "nom": "Navarre -Colin",
+  "ville": "Ville-d'Avray",
+  "code_postal": "92410",
+  "lat": 48.8244671,
+  "lon": 2.1946342,
+  "telephone": "06 65 96 70 31",
+  "url_tarifs": "https://beatricenavarre-veterinaire.fr/veterinaire-a-domicile/",
+  "nb_montants": 18
+ },
+ "ChIJ99tYPyp5sBIRtYD_oN7sNR8": {
+  "nom": "Cabinet Vétérinaire Albères-Vet",
+  "ville": "Saint-André",
+  "code_postal": "66690",
+  "lat": 42.5508899,
+  "lon": 2.9926559,
+  "telephone": "04 68 88 25 05",
+  "url_tarifs": "http://www.alberesvet.com/services-et-honoraires",
+  "nb_montants": 12
+ },
+ "ChIJPxmKg28a3UcRtLxZVgK4Zbk": {
+  "nom": "Clinique vétérinaire d'Auchel",
+  "ville": "Auchel",
+  "code_postal": "62260",
+  "lat": 50.500364999999995,
+  "lon": 2.473767,
+  "telephone": "03 21 65 35 32",
+  "url_tarifs": "https://www.cliniqueveterinaire-auchel.fr/services-et-honoraires",
+  "nb_montants": 13
+ },
+ "ChIJjYT2Uo6vzhIR6xwzDxpZ0Aw": {
+  "nom": "Clinique Vétérinaire du Micocoulier",
+  "ville": "Le Muy",
+  "code_postal": "83490",
+  "lat": 43.4754283,
+  "lon": 6.5699404,
+  "telephone": "04 94 45 87 87",
+  "url_tarifs": "https://www.vetodumuy.com/ophtalmologie",
+  "nb_montants": 25
+ },
+ "ChIJFbMN4Ln3yRIRhHTP-Bo-UtI": {
+  "nom": "Clinique Vétérinaire l'Espigaou, Dr Olivier Porcher, Dr Samy Abdellich",
+  "ville": "Lambesc",
+  "code_postal": "13410",
+  "lat": 43.6475058,
+  "lon": 5.257867999999999,
+  "telephone": "04 42 57 02 02",
+  "url_tarifs": "http://www.espigaou.fr/services-et-honoraires",
+  "nb_montants": 8
+ },
+ "ChIJ3eO8wK0TtRIRJnVK-RU89CM": {
+  "nom": "Clinique Vétérinaire de Viviers",
+  "ville": "Viviers",
+  "code_postal": "07220",
+  "lat": 44.493837899999995,
+  "lon": 4.6796239,
+  "telephone": "04 75 52 37 24",
+  "url_tarifs": "https://www.cliniqueveterinairedeviviers.fr/services-et-honoraires",
+  "nb_montants": 7
+ },
+ "ChIJr-nYMh6UC0gRh0ntsWU8lUM": {
+  "nom": "Cabinet vétérinaire de la Palière",
+  "ville": "Agneaux",
+  "code_postal": "50180",
+  "lat": 49.1160204,
+  "lon": -1.1151627,
+  "telephone": "02 33 72 25 18",
+  "url_tarifs": "http://www.cabinetveterinairepaliere.fr/services-et-honoraires",
+  "nb_montants": 6
+ }
+}

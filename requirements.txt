@@ -1,1 +1,7 @@
+# Génération du site
 Jinja2==3.1.6
+
+# Collecte de données (scripts/collecte_*.py, decouvrir_*.py, explorer_*.py)
+requests>=2.32,<3
+beautifulsoup4>=4.12,<5
+lxml>=5.3,<7

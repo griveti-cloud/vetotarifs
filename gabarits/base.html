@@ -66,5 +66,11 @@
   </div>
 </footer>
 
+{% if jeton_analytique %}
+<!-- Cloudflare Web Analytics : sans cookie ni identifiant, donc sans
+     bandeau de consentement à afficher. -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "{{ jeton_analytique }}"}'></script>
+{% endif %}
 </body>
 </html>

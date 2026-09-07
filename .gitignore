@@ -3,15 +3,15 @@ dist/
 
 # Fichiers de travail des collecteurs : état local, non versionné
 data/*_avancement.json
-data/*_faites.json
 data/*_progress.json
 data/sites_trouves.json
-data/places.json
-data/cliniques_places.json
-data/tarifs_france.json
-data/pages_tarifs.json
 data/sources_osm_trouvees.json
 data/bbox_departements.json
+
+# Note : places.json, cliniques_places.json, tarifs_france.json et
+# pages_tarifs.json SONT versionnés. Ils représentent ~5800 requêtes
+# Google Places et des semaines d'exploration : les perdre imposerait
+# de tout recollecter.
 
 # Python
 __pycache__/

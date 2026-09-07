@@ -198,6 +198,7 @@ def main():
 
     commun = dict(annee=ANNEE, mois=MOIS, domaine=DOMAINE,
                   css_version=empreinte_css(),
+                  jeton_analytique=os.environ.get('CF_ANALYTICS_TOKEN', ''),
                   nb_cliniques=nb_cliniques, nb_villes=nb_villes,
                   nb_pages=nb_pages, actes=actes, stats=stats,
                   villes_top=villes_top)
@@ -269,6 +270,12 @@ def main():
            json.dumps({'v': index}, ensure_ascii=False, separators=(',', ':')),
            minif=False)
     print(f'  ✓ villes-index.json ({len(index)} villes)')
+
+    # ── En-têtes HTTP : Cloudflare Pages lit /_headers à la racine ──
+    src_h = REP_PROJET / 'static' / '_headers'
+    if src_h.exists():
+        (REP_SORTIE / '_headers').write_text(src_h.read_text(encoding='utf-8'), encoding='utf-8')
+        print('  ✓ _headers')
 
     # ── favicon.ico à la racine (attendu par défaut par les navigateurs) ──
     import shutil as _sh

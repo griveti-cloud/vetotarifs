@@ -380,6 +380,7 @@ def preparer_contexte(
         'cartes_par_page':       CARTES_PAR_PAGE,
         'css_inline':            CSS_INLINE,
         'css_version':           CSS_VERSION,
+        'jeton_analytique':      os.environ.get('CF_ANALYTICS_TOKEN', ''),
         'formspree_alerte':      FORMSPREE_ALERTE,
         'formspree_contribution': FORMSPREE_CONTRIBUTION,
         'url_canonique':         f"/tarifs/{acte['id']}/{ville['slug']}/",
