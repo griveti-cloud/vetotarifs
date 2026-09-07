@@ -166,11 +166,18 @@ def distance_km(lat1, lon1, lat2, lon2):
     return R * 2 * math.asin(math.sqrt(a))
 
 
-def pages_indexables(villes, actes, tarifs, toutes=None) -> set:
+# Sur un domaine jeune, Google explore peu : lui soumettre des milliers d'URL
+# le conduit à n'en explorer aucune. Le sitemap ne retient donc que les pages
+# les plus riches ; les autres restent indexables mais ne sollicitent pas
+# l'exploration. Ce seuil sera abaissé à mesure que l'autorité progressera.
+SEUIL_SITEMAP = 10
+
+
+def pages_indexables(villes, actes, tarifs, toutes=None, seuil=1, rayon=None) -> set:
     """
-    Couples (acte, ville) affichant au moins un prix. Les autres reçoivent
-    un noindex : proposer à l'indexation une page qui promet un comparatif
-    sans livrer aucun tarif dessert le site entier.
+    Couples (acte, ville) comptant au moins `seuil` cliniques tarifées.
+    Avec seuil=1, on obtient les pages indexables ; avec SEUIL_SITEMAP,
+    le sous-ensemble proposé à l'exploration.
     """
     par_acte = {}
     for c in tarifs:
@@ -186,8 +193,11 @@ def pages_indexables(villes, actes, tarifs, toutes=None) -> set:
     for a in actes:
         points = joignables if a.get('sans_tarif') else par_acte.get(a['id'], [])
         for v in villes:
-            if any(distance_km(v['lat'], v['lon'], la, lo) <= PALIERS_INDEX[-1]
-                   for la, lo in points):
+            portee = rayon or PALIERS_INDEX[-1]
+            n = sum(1 for la, lo in points
+                    if distance_km(v['lat'], v['lon'], la, lo) <= portee)
+            # Les pages annuaire n'ont pas de prix : un seul repère suffit
+            if n >= (1 if a.get('sans_tarif') else seuil):
                 ok.add((a['id'], v['slug']))
     return ok
 
@@ -212,6 +222,11 @@ def main():
                   villes_top=villes_top)
 
     # ── Pages HTML ────────────────────────────────────────────────────────
+    # Seuil apprécié sur le rayon d'affichage par défaut, pas sur le plus large
+    indexables = pages_indexables(villes, actes, tarifs, osm,
+                                  seuil=SEUIL_SITEMAP, rayon=PALIERS_INDEX[0])
+    n_exclues = len(villes) * len(actes) - len(indexables)
+
     ecrire('index.html', env.get_template('accueil.html').render(**commun))
     print('  ✓ /')
 
@@ -220,8 +235,11 @@ def main():
 
     gab_va = env.get_template('index_villes_acte.html')
     for a in actes:
+        # Les liens d'exploration ne pointent que vers les pages du sitemap :
+        # 984 liens par page dilueraient un budget d'exploration déjà rare.
+        villes_liees = [v for v in villes if (a['id'], v['slug']) in indexables]
         ecrire(f"tarifs/{a['id']}/index.html",
-               gab_va.render(acte=a, villes=villes, st=stats[a['id']],
+               gab_va.render(acte=a, villes=villes_liees or villes[:60], st=stats[a['id']],
                              detail=detail_acte(a['id'], tarifs),
                              facteurs=FACTEURS.get(a['id'], []), **commun))
     print(f"  ✓ /tarifs/<acte>/ ({len(actes)} pages)")
@@ -242,9 +260,6 @@ def main():
     noms_sitemaps = []
 
     # Un sitemap par acte
-    indexables = pages_indexables(villes, actes, tarifs, osm)
-    n_exclues = len(villes) * len(actes) - len(indexables)
-
     for a in actes:
         urls = [f"{DOMAINE}/tarifs/{a['id']}/{v['slug']}/" for v in villes
                 if (a['id'], v['slug']) in indexables]
@@ -268,7 +283,7 @@ def main():
     ecrire('sitemap.xml', '\n'.join(idx), minif=False)
     n_urls = len(indexables) + len(actes) + 5
     print(f'  ✓ sitemap.xml ({len(noms_sitemaps)} sitemaps, {n_urls} URL — '
-          f'{n_exclues} pages sans prix exclues)')
+          f'{n_exclues} pages moins riches écartées)')
 
     # ── Index des villes pour la recherche côté navigateur ───────────────
     # Format compact : [nom, code_postal, slug, lat, lon] pour limiter le poids
