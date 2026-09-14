@@ -479,3 +479,28 @@ img, svg, iframe { max-width:100%; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
   outline:3px solid var(--or); outline-offset:2px; border-radius:4px;
 }
+
+/* ── Listes déroulantes ──
+   Le chevron natif est trop discret pour signaler qu'un choix est possible.
+   Tout est déclaré dans le raccourci `background` : une règle plus spécifique
+   posant `background:#fff` réinitialiserait sinon répétition et position. */
+select {
+  -webkit-appearance:none; -moz-appearance:none; appearance:none;
+  cursor:pointer;
+}
+
+.champ-recherche select,
+.form-contrib select,
+.modal-boite select {
+  background:#fff url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='7' fill='%23D2542F'/%3E%3Cpath d='M8 11l5 5 5-5' fill='none' stroke='%23FFF1E9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center;
+  background-size:24px 24px;
+  padding-right:44px;
+}
+.form-contrib select, .modal-boite select { background-color:var(--creme); }
+
+.champ-recherche select:hover,
+.form-contrib select:hover { border-color:var(--or-bouton); }
+
+@media (max-width:720px) {
+  .champ-recherche select { background-size:28px 28px; padding-right:50px; }
+}
