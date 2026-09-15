@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block titre %}VétoTarifs — Comparez les prix des vétérinaires en France{% endblock %}
-{% block description %}Comparez les tarifs vétérinaires dans {{ nb_villes }} villes de France. {{ nb_cliniques }} cliniques référencées avec adresse et téléphone. Consultation, castration, stérilisation, vaccination.{% endblock %}
+{% block description %}Comparez les tarifs vétérinaires partout en France. {{ nb_cliniques }} cliniques référencées avec adresse, téléphone et itinéraire. Consultation, castration, stérilisation, vaccination, détartrage.{% endblock %}
 {% block meta_extra %}<link rel="canonical" href="{{ domaine }}/">{% endblock %}
 
 {% block contenu %}
@@ -9,17 +9,12 @@
     <div class="etiquette-ville">🇫🇷 France entière</div>
     <h1>Combien coûte<br><em>votre vétérinaire ?</em></h1>
     <p class="sous-titre">
-      {{ nb_cliniques }} cliniques référencées dans {{ nb_villes }} villes,
+      {{ nb_cliniques }} cliniques vétérinaires référencées partout en France,
       avec adresse, téléphone et itinéraire.
     </p>
 
     {% include "_recherche.html" %}
 
-    <div class="chiffres">
-      <div class="chiffre"><div class="valeur">{{ nb_cliniques }}</div><div class="libelle">Cliniques</div></div>
-      <div class="chiffre"><div class="valeur">{{ nb_villes }}</div><div class="libelle">Villes</div></div>
-      <div class="chiffre"><div class="valeur">{{ actes|length }}</div><div class="libelle">Actes</div></div>
-    </div>
   </div>
 </section>
 
