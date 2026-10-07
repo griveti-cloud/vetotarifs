@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block titre %}Contact | VétoTarifs{% endblock %}
+{% block description %}Contacter VétoTarifs : signaler un tarif erroné, demander le retrait d'une clinique, proposer une correction ou poser une question.{% endblock %}
+{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/contact/">{% endblock %}
+{% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span>Contact</div></div>{% endblock %}
+{% block contenu %}
+<section class="heros"><div class="heros-centre">
+  <h1>Nous<br><em>contacter</em></h1>
+  <p class="sous-titre">Une erreur à signaler, une correction à demander, une question : écrivez-nous.</p>
+</div></section>
+<div class="conteneur">
+  <div class="colonne-principale">
+
+    <h2 class="titre-section">Par courriel</h2>
+    <p>Une seule adresse pour tout :
+    <a href="mailto:contact@vetotarifs.fr"><strong>contact@vetotarifs.fr</strong></a>.
+    Les messages sont traités par une personne, pas par un service : comptez
+    quelques jours ouvrés.</p>
+
+    <h2 class="titre-section">Signaler un tarif erroné</h2>
+    <p>Les prix affichés sont relevés sur les sites publics des cliniques et peuvent
+    avoir changé depuis. Indiquez le nom de la clinique, sa ville et l'acte concerné :
+    le tarif est retiré dès le signalement, puis revérifié.</p>
+
+    <h2 class="titre-section">Vous êtes vétérinaire</h2>
+    <p>Pour corriger les informations de votre établissement, publier vos tarifs ou
+    demander votre retrait du site, la page
+    <a href="/referencer-votre-clinique/">référencer votre clinique</a> détaille
+    la procédure. Un retrait sur simple demande, sans justification à fournir.</p>
+
+    <h2 class="titre-section">Ce à quoi nous ne répondons pas</h2>
+    <ul class="liste-texte">
+      <li><strong>Les questions médicales.</strong> Nous comparons des prix, nous ne
+      diagnostiquons rien. Pour l'animal, seul un vétérinaire peut répondre.</li>
+      <li><strong>Les demandes de rendez-vous.</strong> VétoTarifs n'est pas une clinique
+      et ne prend aucun rendez-vous : appelez directement l'établissement.</li>
+      <li><strong>Les propositions de partenariat payant.</strong> Le classement des
+      cliniques ne s'achète pas.</li>
+    </ul>
+
+    <h2 class="titre-section">Données personnelles</h2>
+    <p>Pour exercer vos droits d'accès, de rectification ou d'effacement, la même adresse
+    suffit. Les conditions sont détaillées dans les
+    <a href="/mentions-legales/">mentions légales</a>.</p>
+
+  </div>
+
+  <aside class="laterale">
+    <div class="bloc bloc-alerte">
+      <h3>✉️ Écrire maintenant</h3>
+      <p>Le formulaire arrive dans la même boîte que le courriel.</p>
+      <form action="https://formspree.io/f/{{ formspree_contribution }}" method="POST" class="form-contrib">
+        <input type="hidden" name="type" value="contact">
+        <label for="c-email">Votre courriel</label>
+        <input id="c-email" type="email" name="email" required>
+        <label for="c-sujet">Sujet</label>
+        <input id="c-sujet" type="text" name="sujet" placeholder="Tarif erroné, correction, autre" required>
+        <label for="c-message">Votre message</label>
+        <input id="c-message" type="text" name="message" required>
+        <button type="submit" class="btn-submit">Envoyer →</button>
+      </form>
+      <p class="note">Aucune inscription, aucune revente d'adresse.</p>
+    </div>
+
+    <div class="bloc">
+      <div class="bloc-entete">🔎 Avant d'écrire</div>
+      <div class="bloc-corps">
+        <p class="intro">La page <a href="/methode/">notre méthode</a> explique d'où
+        viennent les prix et pourquoi certaines cliniques n'en affichent aucun.</p>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

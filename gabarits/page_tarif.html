@@ -6,58 +6,8 @@
 
 {% block meta_extra %}
 {% if not indexable %}<meta name="robots" content="noindex,follow">{% endif %}
-<link rel="canonical" href="https://vetotarifs.fr{{ url_canonique }}">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "name": "Prix {{ acte.libelle_long }} à {{ ville.nom }}",
-      "description": "Comparatif des tarifs sur {{ nb_total }} cliniques vétérinaires à {{ ville.nom }}",
-      "dateModified": "{{ date_maj }}",
-      "inLanguage": "fr-FR"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {"@type":"ListItem","position":1,"name":"Accueil","item":"https://vetotarifs.fr/"},
-        {"@type":"ListItem","position":2,"name":"{{ acte.libelle }}","item":"https://vetotarifs.fr/tarifs/{{ acte.id }}/"},
-        {"@type":"ListItem","position":3,"name":"{{ ville.nom }}"}
-      ]
-    }{% if nb_avec_tarif %},
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Combien coûte {{ acte.libelle_long | lower }} à {{ ville.nom }} ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Les tarifs relevés autour de {{ ville.nom }} vont de {{ prix_min }} € à {{ prix_max }} €, pour une médiane de {{ prix_median }} €, sur {{ nb_avec_tarif }} clinique{{ 's' if nb_avec_tarif > 1 }} publiant ses prix dans un rayon de {{ rayon_km }} km."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Quelle est la clinique la moins chère près de {{ ville.nom }} ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "{% if clinique_moins_chere %}Le tarif le plus bas relevé est de {{ clinique_moins_chere.prix_bas }} €, à {{ clinique_moins_chere.ville }}, soit {{ clinique_moins_chere.distance_km }} km de {{ ville.nom }}. Un tarif bas ne présume ni de la qualité des soins ni des prestations incluses.{% endif %}"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "D'où proviennent ces tarifs ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Les prix sont relevés sur les sites internet publics des cliniques vétérinaires. Ils sont indicatifs et non contractuels : demandez toujours un devis écrit avant intervention."
-          }
-        }
-      ]
-    }{% endif %}
-  ]
-}
-</script>
+<link rel="canonical" href="{{ domaine }}{{ url_canonique }}">
+<script type="application/ld+json">{{ donnees_structurees | tojson }}</script>
 {% endblock %}
 
 {% block fil %}
@@ -263,6 +213,18 @@
       <div class="facteur">
         <h3>{{ titre }}</h3>
         <p>{{ texte }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if faq %}
+    <h2 class="titre-section">Questions fréquentes</h2>
+    <div class="faq">
+      {% for q, r in faq %}
+      <div class="faq-item">
+        <h3>{{ q }}</h3>
+        <p>{{ r }}</p>
       </div>
       {% endfor %}
     </div>

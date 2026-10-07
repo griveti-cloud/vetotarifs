@@ -1,14 +1,16 @@
 {% extends "base.html" %}
-{% block titre %}Prix {{ acte.libelle_long|lower }} en France — Tarifs {{ annee }} | VétoTarifs{% endblock %}
-{% block description %}Prix de {{ acte.libelle_long|lower }} en France{% if st.n %} : de {{ st.min }}€ à {{ st.max }}€, médiane {{ st.med }}€ sur {{ st.n }} cliniques{% endif %}. Cliniques les moins chères et facteurs de variation.{% endblock %}
-{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/tarifs/{{ acte.id }}/">{% endblock %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block description %}{{ description }}{% endblock %}
+{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/tarifs/{{ acte.id }}/">
+<script type="application/ld+json">{{ donnees_structurees | tojson }}</script>{% endblock %}
 {% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span><a href="/tarifs/">Actes</a><span>›</span>{{ acte.libelle }}</div></div>{% endblock %}
 {% block contenu %}
 
 <section class="heros"><div class="heros-centre">
-  <h1>{{ acte.libelle_long }}<br><em>prix en France</em></h1>
+  <h1>Prix {{ acte.libelle_national }}<br><em>en France en {{ annee }}</em></h1>
   <p class="sous-titre">
-    {% if st.n %}Tarifs relevés sur {{ st.n }} clinique{{ 's' if st.n > 1 }} publiant leurs prix.
+    {% if st.n %}De <strong>{{ st.min }} €</strong> à <strong>{{ st.max }} €</strong>,
+    médiane <strong>{{ st.med }} €</strong> — relevés sur {{ st.n }} clinique{{ 's' if st.n > 1 }} publiant leurs prix.
     {% else %}Aucun tarif public relevé pour cet acte à ce jour.{% endif %}
   </p>
   {% with acte_defaut = acte.id, suit_acte = true %}{% include "_recherche.html" %}{% endwith %}
@@ -82,6 +84,18 @@
     </div>
     {% endif %}
 
+    {% if faq %}
+    <h2 class="titre-section">Questions fréquentes</h2>
+    <div class="faq">
+      {% for q, r in faq %}
+      <div class="faq-item">
+        <h3>{{ q }}</h3>
+        <p>{{ r }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
     <h2 class="titre-section">Trouver une clinique près de chez vous</h2>
     <p class="intro-section">
       Les tarifs ci-dessus concernent l'ensemble du territoire. Utilisez la recherche
@@ -109,7 +123,7 @@
     <div class="bloc bloc-alerte">
       <h3>🔔 Suivre l'évolution des prix</h3>
       <p>Recevez un courriel quand de nouveaux tarifs sont publiés.</p>
-      <form action="https://formspree.io/f/{{ formspree_alerte | default('xwlenlkz') }}" method="POST">
+      <form action="https://formspree.io/f/{{ formspree_alerte }}" method="POST">
         <input type="hidden" name="acte" value="{{ acte.id }}">
         <div class="ligne-form">
           <input type="email" name="email" placeholder="vous@exemple.fr" required>
@@ -123,7 +137,7 @@
       <div class="bloc-entete">💬 Vous connaissez un tarif ?</div>
       <div class="bloc-corps">
         <p class="intro">Partagez le prix payé pour {{ acte.libelle_long|lower }}. Anonyme.</p>
-        <form action="https://formspree.io/f/xnpabpqe" method="POST" class="form-contrib">
+        <form action="https://formspree.io/f/{{ formspree_contribution }}" method="POST" class="form-contrib">
           <input type="hidden" name="acte" value="{{ acte.id }}">
           <div class="grille2">
             <div><label>Prix (€)</label><input type="number" name="prix" min="5" max="5000" required></div>

@@ -362,6 +362,42 @@ footer { background:var(--vert-fonce); padding:32px 20px 24px; margin-top:44px; 
 
 @media (max-width:760px) { .facteurs { grid-template-columns:1fr; } }
 
+/* Tableau des prix nationaux (/tarifs/) */
+.tableau-enveloppe { overflow-x:auto; background:#fff; border:1px solid var(--bordure); border-radius:11px; }
+.tableau-prix { width:100%; border-collapse:collapse; font-size:.86rem; }
+.tableau-prix thead th { text-align:right; font-family:'Fraunces',serif; font-size:.78rem; font-weight:600;
+  color:var(--vert-fonce); background:var(--creme-fonce); padding:10px 14px; white-space:nowrap; }
+.tableau-prix thead th:first-child { text-align:left; }
+.tableau-prix tbody tr + tr { border-top:1px solid var(--bordure); }
+.tableau-prix tbody th { text-align:left; font-weight:500; padding:11px 14px; }
+.tableau-prix tbody th a { color:var(--vert-moyen); text-decoration:none; border-bottom:1px solid transparent; }
+.tableau-prix tbody th a:hover { border-bottom-color:var(--vert-clair); }
+.tableau-prix td { text-align:right; padding:11px 14px; white-space:nowrap; color:var(--texte-doux); }
+.tableau-prix td strong { color:var(--texte); }
+.prix-bas { color:var(--vert-moyen); font-weight:600; }
+/* La cellule « pas de prix » couvre trois colonnes : sans retour à la ligne,
+   son texte imposait sa largeur à tout le tableau. */
+.tableau-prix td.prix-absent { text-align:left; font-size:.8rem; font-style:italic; white-space:normal; }
+.sr-seul { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* Près de neuf visiteurs sur dix arrivent sur mobile : les quatre colonnes
+   doivent y tenir sans défilement latéral. */
+.col-court { display:none; }
+@media (max-width:560px) {
+  .tableau-prix { font-size:.76rem; }
+  .tableau-prix thead th { padding:8px 6px; font-size:.68rem; }
+  .tableau-prix tbody th { padding:9px 6px; }
+  .tableau-prix td { padding:9px 6px; }
+  .col-long { display:none; }
+  .col-court { display:inline; }
+}
+
+/* Questions fréquentes : une colonne, les réponses sont longues */
+.faq { display:flex; flex-direction:column; gap:10px; }
+.faq-item { background:#fff; border:1px solid var(--bordure); border-radius:11px; padding:15px 17px; }
+.faq-item h3 { font-family:'Fraunces',serif; font-size:.95rem; font-weight:600; color:var(--vert-fonce); margin-bottom:6px; }
+.faq-item p { font-size:.85rem; color:var(--texte-doux); line-height:1.6; }
+
 /* Lien vers le site de la clinique */
 .btn-site {
   background:transparent; color:var(--texte-doux);

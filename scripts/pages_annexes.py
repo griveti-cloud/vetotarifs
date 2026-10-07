@@ -30,6 +30,11 @@ REP_GAB     = REP_PROJET / 'gabarits'
 REP_SORTIE  = Path(os.environ.get('VETO_SORTIE', REP_PROJET / 'dist'))
 
 DOMAINE = 'https://vetotarifs.fr'
+
+# Identifiants des formulaires Formspree — mêmes valeurs que dans generation.py
+FORMSPREE_ALERTE       = 'xwlenlkz'
+FORMSPREE_CONTRIBUTION = 'xnpabpqe'
+
 MOIS_FR = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
            'août', 'septembre', 'octobre', 'novembre', 'décembre']
 
@@ -152,6 +157,231 @@ def detail_acte(acte_id: str, tarifs: list) -> dict:
     }
 
 
+# Limite d'affichage de Google : au-delà, le titre est tronqué et le prix —
+# l'information qui décide du clic — disparaît. Même borne que titre_page().
+LIMITE_TITRE = 60
+
+
+def titre_national(acte: dict, st: dict) -> str:
+    """
+    Titre d'une page nationale : prix réel en clair, espèce nommée, année.
+
+    Les pages ville × acte portent leur fourchette dans le titre et obtenaient
+    2,83 % de clics ; les pages nationales n'en portaient aucune et plafonnaient
+    à 0,66 % pour 2 288 impressions. On dégrade par paliers plutôt que de
+    laisser tronquer.
+    """
+    lib = acte.get('libelle_national', acte['libelle'].lower())
+    if not st.get('n'):
+        # Pages annuaire (urgences) : aucun prix à annoncer, la promesse est
+        # de trouver vite un praticien joignable.
+        return (f"{acte.get('libelle_seo', acte['libelle'])} : "
+                f"trouver une clinique ouverte")
+    montant = (f"{st['min']} €" if st['min'] == st['max']
+               else f"{st['min']} à {st['max']} €")
+    essais = [
+        f"Prix {lib} : {montant} ({ANNEE})",
+        f"Prix {lib} : {montant}",
+        f"Prix {lib} : dès {st['min']} €",
+        f"Prix {lib} {ANNEE}",
+    ]
+    for e in essais:
+        if len(e) <= LIMITE_TITRE:
+            return e
+    return essais[-1]
+
+
+def description_nationale(acte: dict, st: dict) -> str:
+    """Description affichée sous le titre dans les résultats de recherche."""
+    lib = acte.get('libelle_national', acte['libelle'].lower())
+    if not st.get('n'):
+        return (f"{lib[0].upper()}{lib[1:]} : cliniques joignables partout en France, "
+                f"avec téléphone, adresse et itinéraire. Trouvez la plus proche "
+                f"de chez vous.")
+    # Pas d'article devant le libellé : son genre n'est pas dérivable du
+    # libellé, et le mot-clé gagne à être en tête de description.
+    return (f"{lib[0].upper()}{lib[1:]} : de {st['min']} € à {st['max']} €, "
+            f"médiane {st['med']} € sur {st['n']} cliniques françaises. "
+            f"Classement des moins chères et prix commune par commune.")
+
+
+def contexte_index_actes(actes: list, stats: dict, nb_cliniques: int) -> dict:
+    """
+    Page /tarifs/ : tableau national de tous les actes.
+
+    Les requêtes génériques — « tarifs vétérinaire », « prix vétérinaire »,
+    « frais vétérinaire » — totalisaient 752 impressions sans aucun clic, en
+    position 60 et au-delà : aucune page du site ne les visait. Cette page
+    devient leur cible, avec un tableau de prix comme contenu principal.
+    """
+    # Ordre de actes.json — consultations, chirurgie, prévention, imagerie —
+    # plutôt que par nombre de relevés : un lecteur qui cherche « castration
+    # chien » doit la trouver à côté de « castration chat », pas dispersée.
+    # Seuls les actes sans aucun prix passent en fin de tableau.
+    actes_tries = sorted(actes, key=lambda a: 0 if stats[a['id']]['n'] else 1)
+    documentes = [a for a in actes_tries if stats[a['id']]['n']]
+    if documentes:
+        bas = min(stats[a['id']]['min'] for a in documentes)
+        haut = max(stats[a['id']]['max'] for a in documentes)
+        releves = sum(stats[a['id']]['n'] for a in documentes)
+    else:
+        bas = haut = releves = 0
+
+    titre = f"Tarifs vétérinaires {ANNEE} : tous les prix chien et chat"
+    # Pour la description : les trois actes les mieux documentés, qui portent
+    # les fourchettes les plus solides — ordre indépendant de celui du tableau.
+    vitrine = sorted(documentes, key=lambda a: -stats[a['id']]['n'])
+    tete = "Prix des actes vétérinaires en France : "
+    queue = ". Fourchettes relevées clinique par clinique."
+    exemples: list[str] = []
+    for a in vitrine:
+        essai = exemples + [f"{a['libelle_national']} "
+                            f"{stats[a['id']]['min']}-{stats[a['id']]['max']} €"]
+        # Au-delà d'environ 160 caractères, Google coupe la description.
+        if len(tete + ', '.join(essai) + queue) > 160:
+            break
+        exemples = essai
+    description = tete + ', '.join(exemples) + queue
+
+    faq = []
+    if documentes:
+        faq = [
+            ("Combien coûte une visite chez le vétérinaire ?",
+             f"Une consultation simple se situe entre "
+             f"{stats['consultation']['min']} € et "
+             f"{stats['consultation']['max']} €, pour une médiane de "
+             f"{stats['consultation']['med']} €. S'y ajoutent les actes réalisés "
+             f"pendant la visite — vaccin, identification, examens — facturés "
+             f"séparément."
+             if stats.get('consultation', {}).get('n') else
+             "Le montant dépend de l'acte réalisé : le tableau ci-dessus donne "
+             "la fourchette relevée pour chacun."),
+            ("Les tarifs vétérinaires sont-ils réglementés ?",
+             "Non. Les honoraires vétérinaires sont libres en France depuis 1987. "
+             "Il n'existe ni barème officiel, ni plafond, ni remboursement par "
+             "l'Assurance maladie. Chaque praticien fixe ses prix, ce qui explique "
+             "des écarts importants pour un même acte."),
+            ("Peut-on demander un devis à son vétérinaire ?",
+             "Oui, et c'est vivement conseillé avant toute intervention "
+             "chirurgicale. Le devis écrit détaille ce que le forfait comprend : "
+             "anesthésie, examens préalables, médicaments, suivi. Deux prix ne "
+             "sont comparables qu'à contenu égal."),
+            ("D'où viennent les prix affichés sur ce site ?",
+             f"Ils sont relevés sur les sites internet publics des cliniques "
+             f"vétérinaires, puis rattachés à leur commune. "
+             f"{releves} relevés de prix alimentent aujourd'hui les fourchettes "
+             f"présentées, sur {nb_cliniques} établissements référencés. Les "
+             f"cliniques qui ne publient pas leurs tarifs apparaissent sans prix."),
+        ]
+
+    graphe = [
+        {'@type': 'WebPage', 'name': titre, 'description': description,
+         'dateModified': AUJ.isoformat(), 'inLanguage': 'fr-FR'},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Accueil',
+             'item': f'{DOMAINE}/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Tarifs vétérinaires'},
+        ]},
+    ]
+    if faq:
+        graphe.append({'@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': q,
+             'acceptedAnswer': {'@type': 'Answer', 'text': r}} for q, r in faq]})
+
+    return {'titre': titre, 'description': description, 'faq': faq,
+            'actes_tries': actes_tries, 'prix_bas': bas, 'prix_haut': haut,
+            'nb_releves': releves,
+            'donnees_structurees': {'@context': 'https://schema.org',
+                                    '@graph': graphe}}
+
+
+def faq_nationale(acte: dict, st: dict, detail: dict) -> list[tuple[str, str]]:
+    """
+    Questions-réponses d'une page nationale, en couples (question, réponse).
+
+    Même source pour le JSON-LD et pour la section visible : le balisage FAQPage
+    n'est admis par Google que si les réponses figurent telles quelles dans la
+    page. Aucun chiffre n'est écrit en dur, tous viennent des tarifs relevés.
+    """
+    if not st.get('n'):
+        return []
+    lib = acte.get('libelle_national', acte['libelle'].lower())
+    art = "une" if lib[0] in 'aeéiouh' else "un"
+    faq = [
+        (f"Quel est le prix d'{art} {lib} en France ?",
+         f"Les tarifs relevés vont de {st['min']} € à {st['max']} €, pour une "
+         f"médiane de {st['med']} €, sur {st['n']} clinique"
+         f"{'s' if st['n'] > 1 else ''} vétérinaire"
+         f"{'s' if st['n'] > 1 else ''} française"
+         f"{'s' if st['n'] > 1 else ''} publiant leurs prix. "
+         f"L'écart entre le moins cher et le plus cher atteint "
+         f"{st['max'] - st['min']} €, soit "
+         f"{round(st['max'] / st['min'], 1)} fois le tarif le plus bas."),
+    ]
+    if detail.get('moins_cheres'):
+        c = detail['moins_cheres'][0]
+        faq.append((
+            f"Où trouver le tarif le plus bas ?",
+            f"Le prix le plus bas relevé est de {c['prix']} €, à "
+            f"{c['ville']}. Un tarif bas ne présume ni de la qualité des soins "
+            f"ni des prestations comprises : vérifiez ce que le forfait inclut "
+            f"avant de comparer deux montants."))
+    faq += [
+        ("Pourquoi les prix varient-ils autant d'une clinique à l'autre ?",
+         "Les honoraires vétérinaires sont libres depuis 1987 : chaque praticien "
+         "fixe ses tarifs. S'y ajoutent la région, le poids et l'âge de l'animal, "
+         "l'équipement de la clinique et le contenu du forfait — un prix affiché "
+         "n'inclut pas toujours l'anesthésie, les examens préalables ni le suivi "
+         "postopératoire."),
+        ("Ces tarifs sont-ils contractuels ?",
+         "Non. Ils sont relevés sur les sites publics des cliniques et servent de "
+         "repère. Le prix réel dépend de l'animal et de son état de santé. "
+         "Demandez toujours un devis écrit avant intervention : il est obligatoire "
+         "au-delà d'un certain montant et vous pouvez l'exiger en toutes "
+         "circonstances."),
+    ]
+    return faq
+
+
+def donnees_structurees_nationales(acte: dict, st: dict, detail: dict) -> dict:
+    """
+    JSON-LD d'une page nationale. Construit en Python, pas dans le gabarit :
+    écrit à la main, l'échappement HTML de Jinja transformait les apostrophes
+    en « &#39; » à l'intérieur du JSON. Le filtre tojson produit un échappement
+    conforme.
+    """
+    graphe = [
+        {
+            '@type': 'WebPage',
+            'name': titre_national(acte, st),
+            'description': description_nationale(acte, st),
+            'dateModified': AUJ.isoformat(),
+            'inLanguage': 'fr-FR',
+        },
+        {
+            '@type': 'BreadcrumbList',
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'Accueil',
+                 'item': f'{DOMAINE}/'},
+                {'@type': 'ListItem', 'position': 2, 'name': 'Tarifs vétérinaires',
+                 'item': f'{DOMAINE}/tarifs/'},
+                {'@type': 'ListItem', 'position': 3, 'name': acte['libelle']},
+            ],
+        },
+    ]
+    faq = faq_nationale(acte, st, detail)
+    if faq:
+        graphe.append({
+            '@type': 'FAQPage',
+            'mainEntity': [
+                {'@type': 'Question', 'name': q,
+                 'acceptedAnswer': {'@type': 'Answer', 'text': r}}
+                for q, r in faq
+            ],
+        })
+    return {'@context': 'https://schema.org', '@graph': graphe}
+
+
 # Le générateur élargit le rayon par paliers quand aucun prix n'est proche :
 # le sitemap doit retenir le même critère, sinon il omet des pages indexables.
 PALIERS_INDEX = (30, 50, 80)
@@ -202,6 +432,20 @@ def pages_indexables(villes, actes, tarifs, toutes=None, seuil=1, rayon=None) ->
     return ok
 
 
+# Pages éditoriales : (slug, titre, gabarit, dans_le_sitemap).
+# Source unique — la génération ET le sitemap lisent cette liste, pour qu'une
+# page ajoutée ici ne puisse pas rester absente de l'un des deux.
+# Les pages en noindex (mentions légales) sont exclues du sitemap : soumettre
+# à l'exploration une URL qu'on demande de ne pas indexer gaspille le budget
+# d'exploration et alimente le rapport « exclue par la balise noindex ».
+PAGES_FIXES = [
+    ('methode',                   'Notre méthode',             'methode.html',    True),
+    ('referencer-votre-clinique', 'Référencer votre clinique', 'referencer.html', True),
+    ('contact',                   'Contact',                   'contact.html',    True),
+    ('mentions-legales',          'Mentions légales',          'mentions.html',   False),
+]
+
+
 def main():
     villes, actes, tarifs, osm = charger()
     env = Environment(loader=FileSystemLoader(REP_GAB),
@@ -219,7 +463,9 @@ def main():
                   js_version=empreinte_js(),
                   nb_cliniques=nb_cliniques, nb_villes=nb_villes,
                   nb_pages=nb_pages, actes=actes, stats=stats,
-                  villes_top=villes_top)
+                  villes_top=villes_top,
+                  formspree_alerte=FORMSPREE_ALERTE,
+                  formspree_contribution=FORMSPREE_CONTRIBUTION)
 
     # ── Pages HTML ────────────────────────────────────────────────────────
     # Seuil apprécié sur le rayon d'affichage par défaut, pas sur le plus large
@@ -230,7 +476,8 @@ def main():
     ecrire('index.html', env.get_template('accueil.html').render(**commun))
     print('  ✓ /')
 
-    ecrire('tarifs/index.html', env.get_template('index_actes.html').render(**commun))
+    ecrire('tarifs/index.html', env.get_template('index_actes.html').render(
+        **contexte_index_actes(actes, stats, nb_cliniques), **commun))
     print('  ✓ /tarifs/')
 
     gab_va = env.get_template('index_villes_acte.html')
@@ -238,17 +485,19 @@ def main():
         # Les liens d'exploration ne pointent que vers les pages du sitemap :
         # 984 liens par page dilueraient un budget d'exploration déjà rare.
         villes_liees = [v for v in villes if (a['id'], v['slug']) in indexables]
+        det = detail_acte(a['id'], tarifs)
         ecrire(f"tarifs/{a['id']}/index.html",
                gab_va.render(acte=a, villes=villes_liees or villes[:60], st=stats[a['id']],
-                             detail=detail_acte(a['id'], tarifs),
+                             detail=det,
+                             titre=titre_national(a, stats[a['id']]),
+                             description=description_nationale(a, stats[a['id']]),
+                             donnees_structurees=donnees_structurees_nationales(
+                                 a, stats[a['id']], det),
+                             faq=faq_nationale(a, stats[a['id']], det),
                              facteurs=FACTEURS.get(a['id'], []), **commun))
     print(f"  ✓ /tarifs/<acte>/ ({len(actes)} pages)")
 
-    for slug, titre, gab in [
-        ('mentions-legales', 'Mentions légales', 'mentions.html'),
-        ('methode', 'Notre méthode', 'methode.html'),
-        ('referencer-votre-clinique', 'Référencer votre clinique', 'referencer.html'),
-    ]:
+    for slug, titre, gab, _ in PAGES_FIXES:
         ecrire(f'{slug}/index.html', env.get_template(gab).render(titre=titre, **commun))
         print(f'  ✓ /{slug}/')
 
@@ -268,9 +517,8 @@ def main():
         noms_sitemaps.append(f"sitemaps/{a['id']}.xml")
 
     # Sitemap des pages fixes
-    fixes = [f"{DOMAINE}/", f"{DOMAINE}/tarifs/",
-             f"{DOMAINE}/methode/", f"{DOMAINE}/mentions-legales/",
-             f"{DOMAINE}/referencer-votre-clinique/"]
+    fixes = [f"{DOMAINE}/", f"{DOMAINE}/tarifs/"] + [
+        f"{DOMAINE}/{slug}/" for slug, _, _, au_sitemap in PAGES_FIXES if au_sitemap]
     ecrire('sitemaps/pages.xml', sitemap_xml(fixes, aujourd, prio='0.9'), minif=False)
     noms_sitemaps.append('sitemaps/pages.xml')
 
@@ -281,7 +529,7 @@ def main():
         idx.append(f'<sitemap><loc>{DOMAINE}/{nom}</loc><lastmod>{aujourd}</lastmod></sitemap>')
     idx.append('</sitemapindex>')
     ecrire('sitemap.xml', '\n'.join(idx), minif=False)
-    n_urls = len(indexables) + len(actes) + 5
+    n_urls = len(indexables) + len(actes) + len(fixes)
     print(f'  ✓ sitemap.xml ({len(noms_sitemaps)} sitemaps, {n_urls} URL — '
           f'{n_exclues} pages moins riches écartées)')
 

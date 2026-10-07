@@ -1,38 +1,127 @@
 {% extends "base.html" %}
-{% block titre %}Tarifs vétérinaires par acte — Prix constatés {{ annee }} | VétoTarifs{% endblock %}
-{% block description %}Prix constatés en France pour {{ actes|length }} actes vétérinaires : consultation, castration, stérilisation, vaccination, radiographie, détartrage.{% endblock %}
-{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/tarifs/">{% endblock %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block description %}{{ description }}{% endblock %}
+{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/tarifs/">
+<script type="application/ld+json">{{ donnees_structurees | tojson }}</script>{% endblock %}
 {% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span>Tous les actes</div></div>{% endblock %}
 {% block contenu %}
 <section class="heros"><div class="heros-centre">
-  <h1>Tarifs vétérinaires<br><em>par acte</em></h1>
-  <p class="sous-titre">Fourchettes constatées sur les sites publics des cliniques françaises.</p>
+  <h1>Tarifs vétérinaires<br><em>en France en {{ annee }}</em></h1>
+  <p class="sous-titre">
+    Prix relevés pour le chien et le chat sur les sites publics des cliniques françaises.
+    Les honoraires vétérinaires sont libres : ils varient d'un praticien à l'autre.
+  </p>
   {% include "_recherche.html" %}
 </div></section>
+
 <div class="conteneur">
   <div class="colonne-principale">
-    <div class="liste-cliniques">
-      {% for a in actes %}
-      <a class="carte carte-acte" href="/tarifs/{{ a.id }}/">
-        <div class="carte-gauche">
-          <div class="carte-nom">{{ a.libelle_long }}</div>
-          {% if stats[a.id].n %}
-          <div class="carte-adresse">{{ stats[a.id].n }} clinique{{ 's' if stats[a.id].n > 1 }} documentée{{ 's' if stats[a.id].n > 1 }}</div>
-          <div class="badge-prix"><span>De</span><span class="montant">{{ stats[a.id].min }}€</span><span>à</span><span class="montant">{{ stats[a.id].max }}€</span></div>
-          {% else %}
-          <div class="badge-vide">⚪ Pas encore de tarif documenté</div>
-          {% endif %}
-        </div>
-        <div class="carte-actions"><span class="btn-itineraire">Voir →</span></div>
-      </a>
+
+    <h2 class="titre-section">Combien coûte chaque acte</h2>
+    <p class="intro-section">
+      Les montants ci-dessous sont les prix les plus bas et les plus hauts
+      effectivement relevés, acte par acte. La médiane sépare les tarifs en deux
+      moitiés égales : c'est le repère le plus fiable, car elle n'est pas déformée
+      par les extrêmes.
+    </p>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix">
+        <caption class="sr-seul">Fourchettes de prix relevées par acte vétérinaire en France</caption>
+        <thead>
+          <tr>
+            <th scope="col">Acte</th>
+            <th scope="col"><span class="col-long">Le moins cher</span><span class="col-court">Mini</span></th>
+            <th scope="col">Médiane</th>
+            <th scope="col"><span class="col-long">Le plus cher</span><span class="col-court">Maxi</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in actes_tries %}
+          {% set s = stats[a.id] %}
+          <tr>
+            <th scope="row"><a href="/tarifs/{{ a.id }}/">{{ a.libelle_national|capitalize }}</a></th>
+            {% if s.n %}
+            <td><span class="prix-bas">{{ s.min }} €</span></td>
+            <td><strong>{{ s.med }} €</strong></td>
+            <td>{{ s.max }} €</td>
+            {% else %}
+            <td colspan="3" class="prix-absent">Prix communiqué par les cliniques sur demande</td>
+            {% endif %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      Fourchettes établies à partir des prix publiés par les cliniques elles-mêmes.
+      Mise à jour : {{ mois }} {{ annee }}.
+    </p>
+
+    <h2 class="titre-section">Pourquoi deux cliniques affichent des prix si différents</h2>
+    <div class="facteurs">
+      <div class="facteur">
+        <h3>Des honoraires libres</h3>
+        <p>Depuis 1987, chaque vétérinaire fixe lui-même ses tarifs. Il n'existe
+        aucun barème officiel, aucun plafond, aucun remboursement par la Sécurité
+        sociale. L'écart entre deux cabinets d'une même ville peut dépasser du
+        simple au double pour un acte identique.</p>
+      </div>
+      <div class="facteur">
+        <h3>Ce que le forfait contient</h3>
+        <p>Un prix de stérilisation annoncé bas n'inclut pas toujours le bilan
+        préopératoire, l'anesthésie, les antidouleurs, la collerette ni la visite
+        de contrôle. Comparer deux montants sans comparer leur contenu conduit
+        régulièrement à se tromper.</p>
+      </div>
+      <div class="facteur">
+        <h3>Le poids et l'âge de l'animal</h3>
+        <p>La plupart des actes chirurgicaux sont facturés par tranche de poids :
+        la dose d'anesthésique et le temps opératoire en dépendent. Un chien de
+        40 kg coûte couramment deux fois le prix d'un chien de 8 kg.</p>
+      </div>
+      <div class="facteur">
+        <h3>L'équipement et la région</h3>
+        <p>Un plateau technique complet — échographe, radiologie numérique,
+        laboratoire sur place — se répercute sur les honoraires. Les loyers et les
+        salaires font le reste : les tarifs urbains dépassent généralement
+        ceux des zones rurales.</p>
+      </div>
+    </div>
+
+    <h2 class="titre-section">Questions fréquentes</h2>
+    <div class="faq">
+      {% for q, r in faq %}
+      <div class="faq-item">
+        <h3>{{ q }}</h3>
+        <p>{{ r }}</p>
+      </div>
       {% endfor %}
     </div>
+
+    <h2 class="titre-section">Voir les prix près de chez vous</h2>
+    <p class="intro-section">
+      Les fourchettes ci-dessus sont nationales. Pour les cliniques de votre commune —
+      avec adresse, téléphone et itinéraire — entrez votre ville ou votre code postal
+      dans la recherche en haut de page.
+    </p>
+    <div class="grille-villes">
+      {% for v in villes_top[:18] %}<a class="lien-acte" href="/tarifs/consultation/{{ v.slug }}/">Vétérinaire {{ v.nom }}</a>{% endfor %}
+    </div>
+
+    <div class="avertissement">
+      <strong>Données indicatives.</strong> Ces prix sont relevés sur les sites
+      internet publics des cliniques et peuvent avoir changé depuis. Ils ne sont pas
+      contractuels : le montant réel dépend de l'animal, de son état de santé et des
+      examens complémentaires. Demandez toujours un devis écrit avant intervention —
+      vous êtes en droit de l'exiger.
+    </div>
   </div>
+
   <aside class="laterale">
     <div class="bloc bloc-alerte">
       <h3>🔔 Restez informé</h3>
       <p>Recevez un courriel quand de nouveaux tarifs sont publiés près de chez vous.</p>
-      <form action="https://formspree.io/f/xwlenlkz" method="POST">
+      <form action="https://formspree.io/f/{{ formspree_alerte }}" method="POST">
         <input type="hidden" name="source" value="index-actes">
         <div class="ligne-form">
           <input type="email" name="email" placeholder="vous@exemple.fr" required>
@@ -40,6 +129,30 @@
         </div>
       </form>
       <p class="note">Désabonnement en un clic.</p>
+    </div>
+
+    <div class="bloc">
+      <div class="bloc-entete">🗂️ Détail par acte</div>
+      <div class="bloc-corps">
+        <div class="grille-actes">
+          {% for a in actes %}<a class="lien-acte" href="/tarifs/{{ a.id }}/">{{ a.libelle }}</a>{% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="bloc">
+      <div class="bloc-entete">💬 Vous connaissez un tarif ?</div>
+      <div class="bloc-corps">
+        <p class="intro">Partagez le prix que vous avez payé. Anonyme, en deux champs.</p>
+        <form action="https://formspree.io/f/{{ formspree_contribution }}" method="POST" class="form-contrib">
+          <input type="hidden" name="source" value="index-actes">
+          <div class="grille2">
+            <div><label for="t-prix">Prix (€)</label><input id="t-prix" type="number" name="prix" min="5" max="5000" required></div>
+            <div><label for="t-ville">Ville</label><input id="t-ville" type="text" name="ville" required></div>
+          </div>
+          <button type="submit" class="btn-submit">Partager →</button>
+        </form>
+      </div>
     </div>
   </aside>
 </div>

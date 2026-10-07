@@ -48,6 +48,8 @@ MAX_AVEC_TARIF    = 30   # cliniques tarifées écrites dans la page    # cliniq
 MOIS_FR = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
            'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 
+DOMAINE = 'https://vetotarifs.fr'   # même valeur que dans pages_annexes.py
+
 FORMSPREE_ALERTE      = 'xwlenlkz'
 FORMSPREE_CONTRIBUTION = 'xnpabpqe'
 
@@ -347,6 +349,110 @@ def titre_page(acte: dict, ville: str, prix_min: int, prix_max: int, nb: int) ->
     return essais[-1]
 
 
+def faq_locale(acte: dict, ville: dict, ctx: dict) -> list[tuple[str, str]]:
+    """
+    Questions-réponses d'une page ville × acte, en couples (question, réponse).
+
+    Même source pour le JSON-LD et pour la section visible de la page : Google
+    n'admet le balisage FAQPage que si les réponses figurent telles quelles
+    dans le contenu. Elles étaient balisées sans être affichées.
+    """
+    nom, cp = ville['nom'], ville.get('code_postal', '')
+    lib = acte.get('libelle_national', acte['libelle'].lower())
+    art = "une" if lib[0] in 'aeéiouh' else "un"
+    n, rayon = ctx['nb_avec_tarif'], ctx['rayon_km']
+    faq: list[tuple[str, str]] = []
+
+    if n:
+        pmin, pmax, pmed = ctx['prix_min'], ctx['prix_max'], ctx['prix_median']
+        if pmin == pmax:
+            chiffres = (f"Un seul tarif a pu être relevé autour de {nom} : "
+                        f"{pmin} €.")
+        else:
+            chiffres = (f"Les tarifs relevés autour de {nom} vont de {pmin} € "
+                        f"à {pmax} €, pour une médiane de {pmed} €, sur "
+                        f"{n} clinique{'s' if n > 1 else ''} publiant "
+                        f"{'leurs' if n > 1 else 'ses'} prix dans un rayon de "
+                        f"{rayon} km.")
+        faq.append((f"Combien coûte {art} {lib} à {nom} ?", chiffres))
+
+        c = ctx.get('clinique_moins_chere')
+        if c:
+            ou = (f"à {nom} même" if c.get('distance_km', 0) < 1
+                  else f"à {c.get('ville', '')}, soit {c['distance_km']} km de {nom}")
+            faq.append((
+                f"Quelle est la clinique la moins chère près de {nom} ?",
+                f"Le tarif le plus bas relevé est de {c['prix_bas']} €, {ou}. "
+                f"Un tarif bas ne présume ni de la qualité des soins ni des "
+                f"prestations comprises : vérifiez ce que le forfait inclut."))
+    else:
+        faq.append((
+            f"Combien coûte {art} {lib} à {nom} ?",
+            f"Aucune clinique autour de {nom} ne publie son tarif pour cet acte. "
+            f"Les {ctx['nb_total']} établissement"
+            f"{'s' if ctx['nb_total'] > 1 else ''} référencé"
+            f"{'s' if ctx['nb_total'] > 1 else ''} dans un rayon de {rayon} km "
+            f"renseignent leur prix par téléphone : demandez un devis avant "
+            f"de prendre rendez-vous."))
+
+    faq.append((
+        f"Comment trouver un vétérinaire à {nom}{f' ({cp})' if cp else ''} ?",
+        f"Cette page rassemble les {ctx['nb_total']} clinique"
+        f"{'s' if ctx['nb_total'] > 1 else ''} vétérinaire"
+        f"{'s' if ctx['nb_total'] > 1 else ''} situé"
+        f"{'es' if ctx['nb_total'] > 1 else 'e'} dans un rayon de {rayon} km "
+        f"autour de {nom}, avec adresse, téléphone et itinéraire. Le rayon de "
+        f"recherche est ajustable de 10 à 80 km."))
+    faq.append((
+        "D'où proviennent ces tarifs ?",
+        "Les prix sont relevés sur les sites internet publics des cliniques "
+        "vétérinaires. Les honoraires étant libres en France, ils varient d'un "
+        "praticien à l'autre. Ils sont indicatifs et non contractuels : "
+        "demandez toujours un devis écrit avant intervention."))
+    return faq
+
+
+def donnees_structurees_locales(acte: dict, ville: dict, ctx: dict) -> dict:
+    """
+    JSON-LD d'une page ville × acte. Construit en Python plutôt qu'écrit dans
+    le gabarit : l'échappement HTML de Jinja transformait les apostrophes en
+    « &#39; » à l'intérieur du JSON, qui partait ainsi vers Google.
+    """
+    graphe = [
+        {
+            '@type': 'WebPage',
+            'name': ctx['titre_page'],
+            'description': (f"Tarifs et coordonnées de {ctx['nb_total']} clinique"
+                            f"{'s' if ctx['nb_total'] > 1 else ''} vétérinaire"
+                            f"{'s' if ctx['nb_total'] > 1 else ''} autour de "
+                            f"{ville['nom']}"),
+            'dateModified': ctx['date_maj'],
+            'inLanguage': 'fr-FR',
+        },
+        {
+            '@type': 'BreadcrumbList',
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'Accueil',
+                 'item': f'{DOMAINE}/'},
+                {'@type': 'ListItem', 'position': 2, 'name': 'Tarifs vétérinaires',
+                 'item': f'{DOMAINE}/tarifs/'},
+                {'@type': 'ListItem', 'position': 3, 'name': acte['libelle'],
+                 'item': f"{DOMAINE}/tarifs/{acte['id']}/"},
+                {'@type': 'ListItem', 'position': 4, 'name': ville['nom']},
+            ],
+        },
+        {
+            '@type': 'FAQPage',
+            'mainEntity': [
+                {'@type': 'Question', 'name': q,
+                 'acceptedAnswer': {'@type': 'Answer', 'text': r}}
+                for q, r in ctx['faq']
+            ],
+        },
+    ]
+    return {'@context': 'https://schema.org', '@graph': graphe}
+
+
 def preparer_contexte(
     acte: dict, ville: dict,
     cliniques: list[dict], osm: list[dict],
@@ -359,7 +465,7 @@ def preparer_contexte(
     prix = [c['prix_bas'] for c in dans_rayon]
     actes_connexes = [a for a in actes if a['id'] != acte['id']][:6]
 
-    return {
+    ctx = {
         'acte':                  acte,
         'ville':                 ville,
         'cliniques_avec_tarif':  avec,
@@ -394,7 +500,13 @@ def preparer_contexte(
         'formspree_alerte':      FORMSPREE_ALERTE,
         'formspree_contribution': FORMSPREE_CONTRIBUTION,
         'url_canonique':         f"/tarifs/{acte['id']}/{ville['slug']}/",
+        'domaine':               DOMAINE,
     }
+    # La FAQ nourrit à la fois le JSON-LD et la section visible : construite
+    # une seule fois, après le contexte dont elle tire ses chiffres.
+    ctx['faq'] = faq_locale(acte, ville, ctx)
+    ctx['donnees_structurees'] = donnees_structurees_locales(acte, ville, ctx)
+    return ctx
 
 
 # ── Génération ─────────────────────────────────────────────────────────────────

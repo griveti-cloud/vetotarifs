@@ -107,11 +107,102 @@ def test_indexation(sortie: Path):
              "une page sans prix ne doit pas solliciter l'indexation")
 
 
+def _texte_visible(html: str) -> str:
+    """Texte réellement lu par un visiteur : scripts et balises retirés."""
+    import html as _h
+    h = re.sub(r'<script.*?</script>', '', html, flags=re.S)
+    h = re.sub(r'<style.*?</style>', '', h, flags=re.S)
+    return _h.unescape(re.sub(r'<[^>]+>', ' ', h))
+
+
+def _json_ld(html: str):
+    m = re.search(r'application/ld\+json[^>]*>(.*?)</script>', html, re.S)
+    return json.loads(m.group(1)) if m else None
+
+
+def test_donnees_structurees(html: str):
+    """
+    Le JSON-LD était écrit à la main dans le gabarit : Jinja y échappait les
+    apostrophes en « &#39; », qui partaient telles quelles vers Google. Et le
+    balisage FAQPage annonçait des questions absentes de la page, ce que les
+    consignes Google interdisent.
+    """
+    brut = re.search(r'application/ld\+json[^>]*>(.*?)</script>', html, re.S)
+    verifier(brut is not None, "Données structurées présentes")
+    if not brut:
+        return
+    entites = sorted(set(re.findall(r'&#?\w+;', brut.group(1))))
+    verifier(not entites, "JSON-LD sans entité HTML échappée",
+             f"entités trouvées : {entites}")
+
+    donnees = _json_ld(html)
+    types = {b.get('@type') for b in donnees.get('@graph', [])}
+    verifier('BreadcrumbList' in types, "Fil d'Ariane balisé")
+
+    visible = _texte_visible(html)
+    faq = next((b for b in donnees.get('@graph', [])
+                if b.get('@type') == 'FAQPage'), None)
+    if faq:
+        absents = [q['name'] for q in faq['mainEntity']
+                   if q['name'] not in visible
+                   or q['acceptedAnswer']['text'] not in visible]
+        verifier(not absents,
+                 "Chaque question balisée figure dans la page visible",
+                 f"{len(absents)} absente(s) : {absents[:2]}")
+
+
+def test_liens_internes(sortie: Path):
+    """
+    Le pied de page renvoyait vers /contact/, page jamais générée : une 404
+    liée depuis les 14 760 pages du site.
+    """
+    gabarits = (REP / 'gabarits').glob('*.html')
+    cibles = set()
+    for g in gabarits:
+        cibles |= set(re.findall(r'href="(/[a-z0-9/-]*)"',
+                                 g.read_text(encoding='utf-8')))
+    morts = []
+    for c in sorted(cibles):
+        chemin = sortie / c.strip('/') / 'index.html' if c != '/' else sortie / 'index.html'
+        if not chemin.exists():
+            morts.append(c)
+    verifier(not morts, "Aucun lien interne vers une page absente",
+             f"introuvable(s) : {morts}")
+
+
+def test_titres_seo(sortie: Path):
+    """
+    Les pages nationales portaient un titre sans prix, tronqué à 76 caractères :
+    0,66 % de clics contre 2,83 % pour les pages locales, qui affichent le leur.
+    """
+    pages = sorted((sortie / 'tarifs').glob('*/index.html'))
+    verifier(len(pages) >= 10, f"Pages nationales générées ({len(pages)})")
+    trop_longs, sans_prix = [], []
+    import html as _h
+    for p in pages:
+        t = re.search(r'<title>(.*?)</title>', p.read_text(encoding='utf-8'), re.S)
+        if not t:
+            continue
+        titre = _h.unescape(t.group(1))
+        if len(titre) > 60:
+            trop_longs.append((p.parent.name, len(titre)))
+        if '€' not in titre and p.parent.name != 'garde-veterinaire':
+            sans_prix.append(p.parent.name)
+    verifier(not trop_longs, "Titres nationaux sous 60 caractères", str(trop_longs))
+    verifier(not sans_prix, "Titres nationaux portant un prix", str(sans_prix))
+
+
 def test_donnees_sources():
     """Les fichiers de données doivent rester cohérents entre eux."""
     cl = json.loads((REP / 'data' / 'cliniques_france.json').read_text(encoding='utf-8'))
     actes = json.loads((REP / 'data' / 'actes.json').read_text(encoding='utf-8'))
     ids_actes = {a['id'] for a in actes}
+
+    # Le titre des pages nationales est construit à partir de libelle_national :
+    # un acte sans ce champ retomberait sur un titre dégradé, sans espèce.
+    sans_libelle = [a['id'] for a in actes if not a.get('libelle_national')]
+    verifier(not sans_libelle, "Chaque acte a un libellé national",
+             str(sans_libelle))
 
     verifier(len(cl) > 3000, f"Base de cliniques peuplée ({len(cl)})")
     verifier(all(c.get('lat') and c.get('lon') for c in cl),
@@ -179,6 +270,22 @@ def main():
         test_formulaires(html)
         print("\nIndexation")
         test_indexation(sortie)
+        print("\nDonnées structurées")
+        test_donnees_structurees(html)
+
+        # Les contrôles suivants portent sur les pages d'index : il faut les
+        # produire. Quelques secondes, sans les 14 760 pages locales.
+        import os
+        subprocess.run([sys.executable, str(REP / 'scripts' / 'pages_annexes.py')],
+                       check=True, capture_output=True,
+                       env=dict(os.environ, VETO_SORTIE=str(sortie)))
+        print("\nTitres des pages nationales")
+        test_titres_seo(sortie)
+        print("\nMaillage interne")
+        test_liens_internes(sortie)
+        print("\nDonnées structurées des pages d'index")
+        test_donnees_structurees(
+            (sortie / 'tarifs' / 'index.html').read_text(encoding='utf-8'))
         print("\nSécurité")
         test_securite(html)
         print("\nAccessibilité")

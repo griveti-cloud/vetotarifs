@@ -61,7 +61,7 @@
     <div class="bloc bloc-alerte">
       <h3>🔔 Restez informé</h3>
       <p>Recevez un courriel quand de nouveaux tarifs sont publiés près de chez vous.</p>
-      <form action="https://formspree.io/f/xwlenlkz" method="POST">
+      <form action="https://formspree.io/f/{{ formspree_alerte }}" method="POST">
         <input type="hidden" name="source" value="accueil">
         <div class="ligne-form">
           <input type="email" name="email" placeholder="vous@exemple.fr" required>
