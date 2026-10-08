@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block titre %}Baromètre des prix vétérinaires {{ annee_donnees }} | VétoTarifs{% endblock %}
+{% block description %}Prix vétérinaires en France : médiane de chaque acte, écarts entre régions, Île-de-France et reste du pays. {{ nb_releves|nombre }} prix relevés dans {{ nb_cliniques_tarifees }} cliniques, mis à jour chaque mois.{% endblock %}
+{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/barometre-prix-veterinaires/">
+<script type="application/ld+json">{{ donnees_structurees | tojson }}</script>{% endblock %}
+{% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span>Baromètre des prix</div></div>{% endblock %}
+{% block contenu %}
+<section class="heros"><div class="heros-centre">
+  <h1>Baromètre des prix<br><em>vétérinaires {{ annee_donnees }}</em></h1>
+  <p class="sous-titre">
+    {{ nb_releves|nombre }} prix publiés par {{ nb_cliniques_tarifees }} cliniques françaises,
+    relevés {{ periode_donnees }} et revérifiés chaque mois.
+  </p>
+</div></section>
+
+<div class="conteneur">
+  <div class="colonne-principale">
+
+    {% if constats %}
+    <h2 class="titre-section">Ce que disent les chiffres</h2>
+    <ul class="liste-texte">
+      {% for c in constats %}<li>{{ c }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+
+    <h2 class="titre-section">Le prix de chaque acte</h2>
+    <p class="intro-section">
+      La médiane coupe les prix relevés en deux moitiés égales. La colonne centrale donne
+      l'intervalle où se situe la moitié des cliniques : c'est le prix « courant », à l'abri
+      des extrêmes.
+    </p>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix">
+        <caption class="sr-seul">Prix médian et intervalle central des actes vétérinaires en France</caption>
+        <thead>
+          <tr>
+            <th scope="col">Acte</th>
+            <th scope="col">Médiane</th>
+            <th scope="col"><span class="col-long">Moitié des prix entre</span><span class="col-court">Courant</span></th>
+            <th scope="col"><span class="col-long">Cliniques</span><span class="col-court">Nb</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for l in lignes_actes %}
+          <tr>
+            <th scope="row"><a href="/tarifs/{{ l.acte.id }}/">{{ l.acte.libelle_national|capitalize }}</a></th>
+            <td><strong>{{ l.med }}&nbsp;€</strong></td>
+            <td>{{ l.q1 }} à {{ l.q3 }}&nbsp;€</td>
+            <td>{{ l.n }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if regions_consult|length >= 3 %}
+    <h2 class="titre-section">La consultation, région par région</h2>
+    <p class="intro-section">
+      Régions comptant au moins {{ seuil_region }} cliniques dont le prix de consultation est
+      publié, de la plus chère à la moins chère.
+    </p>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix">
+        <caption class="sr-seul">Prix médian de la consultation vétérinaire par région</caption>
+        <thead>
+          <tr>
+            <th scope="col">Région</th>
+            <th scope="col">Médiane</th>
+            <th scope="col"><span class="col-long">Du moins cher au plus cher</span><span class="col-court">Écart</span></th>
+            <th scope="col"><span class="col-long">Cliniques</span><span class="col-court">Nb</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in regions_consult %}
+          <tr>
+            <th scope="row">{{ r.nom }}</th>
+            <td><strong>{{ r.med }}&nbsp;€</strong></td>
+            <td>{{ r.min }} à {{ r.max }}&nbsp;€</td>
+            <td>{{ r.n }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if capitale %}
+    <h2 class="titre-section">Île-de-France et reste de la France</h2>
+    <p class="intro-section">
+      Actes pour lesquels chacune des deux zones compte au moins {{ seuil_region }} prix relevés.
+    </p>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix">
+        <caption class="sr-seul">Prix médians en Île-de-France et dans le reste de la France</caption>
+        <thead>
+          <tr>
+            <th scope="col">Acte</th>
+            <th scope="col"><span class="col-long">Île-de-France</span><span class="col-court">IDF</span></th>
+            <th scope="col"><span class="col-long">Reste de la France</span><span class="col-court">Ailleurs</span></th>
+            <th scope="col">Écart</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in capitale %}
+          <tr>
+            <th scope="row"><a href="/tarifs/{{ c.acte.id }}/">{{ c.acte.libelle_national|capitalize }}</a></th>
+            <td>{{ c.idf }}&nbsp;€</td>
+            <td>{{ c.reste }}&nbsp;€</td>
+            <td><strong>{% if c.ecart_pct > 0 %}+{% endif %}{{ c.ecart_pct }}&nbsp;%</strong></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    <h2 class="titre-section">Méthode et limites</h2>
+    <ul class="liste-texte">
+      <li><strong>Source.</strong> Prix publiés par les cliniques sur leur propre site,
+      relevés automatiquement puis filtrés par les règles décrites sur la page
+      <a href="/methode/">notre méthode</a>. Un prix par acte et par clinique.</li>
+      <li><strong>Représentativité.</strong> Seules {{ part_tarifees }}&nbsp;% des cliniques
+      référencées publient leurs prix. Rien ne garantit qu'elles pratiquent les mêmes
+      tarifs que les autres : ce baromètre décrit les prix affichés, pas l'ensemble du marché.</li>
+      <li><strong>Régions.</strong> Une clinique est rattachée à sa région par son code postal.
+      Aucune médiane n'est publiée en dessous de {{ seuil_region }} prix.</li>
+      <li><strong>Prix affichés.</strong> Il s'agit du prix de base annoncé, sans les examens,
+      médicaments ou suppléments éventuels. Les prix « à partir de » ne sont pas retenus.</li>
+      <li><strong>Contenu des actes.</strong> Un même intitulé recouvre des prestations
+      différentes d'une clinique à l'autre : une échographie peut porter sur un organe ou sur
+      tout l'abdomen, une stérilisation inclure ou non l'anesthésie. Un écart de médiane entre
+      deux zones peut refléter cette différence de contenu autant qu'une différence de prix.</li>
+      <li><strong>Mise à jour.</strong> Les prix sont revérifiés chaque mois ; un prix non revu
+      depuis un an est retiré. Les chiffres de cette page suivent automatiquement.</li>
+    </ul>
+
+    <h2 class="titre-section">Reprendre ces chiffres</h2>
+    <p>Journalistes, associations, vétérinaires : ces chiffres peuvent être cités librement,
+    avec un lien vers cette page. Formulation suggérée :</p>
+    <p class="citation">« Source : baromètre des prix vétérinaires VétoTarifs, prix relevés
+    {{ periode_donnees }} », avec un lien vers {{ domaine }}/barometre-prix-veterinaires/</p>
+    <p>Pour une question sur la méthode ou un besoin de données plus détaillées :
+    <a href="mailto:contact@vetotarifs.fr">contact@vetotarifs.fr</a>.</p>
+  </div>
+
+  <aside class="laterale">
+    <div class="bloc">
+      <div class="bloc-entete">🗂️ Détail par acte</div>
+      <div class="bloc-corps">
+        <div class="grille-actes">
+          {% for a in actes %}<a class="lien-acte" href="/tarifs/{{ a.id }}/">{{ a.libelle }}</a>{% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="bloc">
+      <div class="bloc-entete">📍 Les prix près de chez vous</div>
+      <div class="bloc-corps">
+        <p class="intro">Cliniques de votre commune, avec adresse, téléphone et date de relevé de chaque prix.</p>
+        <div class="grille-actes">
+          {% for v in villes_top[:8] %}<a class="lien-acte" href="/tarifs/consultation/{{ v.slug }}/">{{ v.nom }}</a>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

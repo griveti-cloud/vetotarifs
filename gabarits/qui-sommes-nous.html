@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block titre %}Qui sommes-nous | VétoTarifs{% endblock %}
+{% block description %}VétoTarifs, comparateur indépendant des tarifs vétérinaires : qui l'édite, d'où viennent les prix, comment le site est financé et comment corriger une information.{% endblock %}
+{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/qui-sommes-nous/">{% endblock %}
+{% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span>Qui sommes-nous</div></div>{% endblock %}
+{% block contenu %}
+<div class="conteneur conteneur-texte">
+  <div class="colonne-principale">
+    <h1 class="titre-page">Qui sommes-nous</h1>
+    <p class="chapeau">VétoTarifs rassemble les prix que les cliniques vétérinaires publient
+    elles-mêmes, pour que chacun puisse comparer avant de prendre rendez-vous.</p>
+
+    <h2 class="titre-section">Pourquoi ce site</h2>
+    <p>En France, les honoraires vétérinaires sont libres : chaque praticien fixe ses prix,
+    sans barème ni plafond. Rares sont pourtant les cliniques qui les affichent en ligne :
+    sur les {{ nb_cliniques|nombre }} établissements référencés ici, {{ nb_cliniques_tarifees }}
+    publient leurs tarifs, soit {{ part_tarifees }} %. Comparer suppose donc d'appeler
+    clinique après clinique. VétoTarifs fait ce travail une fois pour tous et le refait
+    chaque mois.</p>
+
+    <h2 class="titre-section">Qui édite le site</h2>
+    <p>VétoTarifs est édité par Gilles, un particulier installé à Chatou, dans les Yvelines,
+    à titre non professionnel. Le site n'est adossé à aucune société, aucune clinique,
+    aucun groupe vétérinaire ni aucun assureur. Les informations légales complètes figurent
+    dans les <a href="/mentions-legales/">mentions légales</a>.</p>
+
+    <h2 class="titre-section">D'où viennent les prix</h2>
+    <p>Uniquement des sites internet des cliniques. {{ nb_releves|nombre }} prix sont publiés
+    aujourd'hui, relevés {{ periode_donnees }}. Chaque prix indique la date de son dernier
+    relevé, et il est revérifié chaque mois. Aucun prix n'est estimé ni extrapolé :
+    lorsqu'une clinique ne publie rien, la page l'écrit. Le détail des règles, y compris
+    celles qui écartent les montants douteux, est sur la page
+    <a href="/methode/">notre méthode</a>.</p>
+
+    <h2 class="titre-section">Comment le site est financé</h2>
+    <p>Il ne l'est pas. VétoTarifs ne perçoit aucune rémunération des cliniques,
+    n'exploite aucun lien d'affiliation et ne vend aucune mise en avant : les cliniques
+    sont classées par prix ou par distance, rien d'autre. Si cela devait changer, ce serait annoncé sur cette page
+    et dans les mentions légales.</p>
+
+    <h2 class="titre-section">Ce que VétoTarifs ne fait pas</h2>
+    <ul class="liste-texte">
+      <li>Il ne juge pas la qualité des soins : un prix bas n'est ni une recommandation,
+      ni un avertissement.</li>
+      <li>Il ne donne aucun avis médical : pour la santé de votre animal, seul un
+      vétérinaire peut répondre.</li>
+      <li>Il ne revend ni ne cède vos coordonnées, et ne les transmet pas aux cliniques.</li>
+    </ul>
+
+    <h2 class="titre-section">Corriger une information</h2>
+    <p>Un prix a changé, une clinique a fermé, vous êtes vétérinaire et souhaitez corriger
+    votre fiche ou la retirer : écrivez à
+    <a href="mailto:contact@vetotarifs.fr">contact@vetotarifs.fr</a> ou passez par la page
+    <a href="/contact/">contact</a>. Les retraits se font sur simple demande.</p>
+
+    <p class="note">Les chiffres de cette page sont calculés à chaque mise à jour des données.</p>
+  </div>
+</div>
+{% endblock %}

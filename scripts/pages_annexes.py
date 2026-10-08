@@ -26,7 +26,9 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from regles_tarifs import periode_fr, tarifs_affichables
+from regles_tarifs import periode_fr, premier_par_acte, tarifs_affichables
+from statistiques import (SEUIL_REGION, contexte_barometre, essentiel_acte,
+                          prix_par_acte, stats_regions)
 
 REP_PROJET  = Path(__file__).parent.parent
 REP_DONNEES = REP_PROJET / 'data'
@@ -40,6 +42,7 @@ FORMSPREE_ALERTE       = 'xwlenlkz'
 FORMSPREE_CONTRIBUTION = 'xnpabpqe'
 
 FICHIER_DATES = '_dates_pages.json'  # écrit par generation.py
+SLUG_BAROMETRE = 'barometre-prix-veterinaires'
 
 # Ce qui fait varier le prix, par acte. Texte explicatif, aucune donnée chiffrée
 # inventée : les chiffres affichés proviennent tous des tarifs collectés.
@@ -471,6 +474,7 @@ def pages_indexables(villes, actes, tarifs, toutes=None, seuil=1, rayon=None) ->
 # à l'exploration une URL qu'on demande de ne pas indexer gaspille le budget
 # d'exploration et alimente le rapport « exclue par la balise noindex ».
 PAGES_FIXES = [
+    ('qui-sommes-nous',           'Qui sommes-nous',           'qui-sommes-nous.html', True),
     ('methode',                   'Notre méthode',             'methode.html',    True),
     ('referencer-votre-clinique', 'Référencer votre clinique', 'referencer.html', True),
     ('contact',                   'Contact',                   'contact.html',    True),
@@ -483,6 +487,8 @@ def main():
     env = Environment(loader=FileSystemLoader(REP_GAB),
                       autoescape=select_autoescape(['html']),
                       trim_blocks=True, lstrip_blocks=True)
+    # 3945 → « 3 945 », avec une espace insécable : le nombre ne se coupe pas
+    env.filters['nombre'] = lambda n: f"{n:,}".replace(',', '\u00a0')
 
     nb_cliniques = len(osm)
     nb_villes    = len(villes)
@@ -496,8 +502,11 @@ def main():
     annee_donnees = int(max(releves)[:4]) if releves else ANNEE
     modif_tout = dd['tout']['modif']
 
+    nb_releves = sum(len(premier_par_acte(c['tarifs'])) for c in tarifs)
     commun = dict(annee=ANNEE, annee_donnees=annee_donnees,
                   periode_donnees=periode_fr(releves), domaine=DOMAINE,
+                  nb_releves=nb_releves, nb_cliniques_tarifees=len(tarifs),
+                  part_tarifees=round(len(tarifs) * 100 / len(osm)),
                   css_version=empreinte_css(),
                   js_version=empreinte_js(),
                   nb_cliniques=nb_cliniques, nb_villes=nb_villes,
@@ -516,10 +525,11 @@ def main():
     print('  ✓ /')
 
     ecrire('tarifs/index.html', env.get_template('index_actes.html').render(
-        **contexte_index_actes(actes, stats, nb_cliniques, annee_donnees, modif_tout),
-        **commun))
+        **{**contexte_index_actes(actes, stats, nb_cliniques, annee_donnees, modif_tout),
+           **commun}))
     print('  ✓ /tarifs/')
 
+    pa = prix_par_acte(tarifs)
     gab_va = env.get_template('index_villes_acte.html')
     for a in actes:
         # Les liens d'exploration ne pointent que vers les pages du sitemap :
@@ -527,10 +537,14 @@ def main():
         villes_liees = [v for v in villes if (a['id'], v['slug']) in indexables]
         det = detail_acte(a['id'], tarifs)
         da = dd['actes'][a['id']]
+        prix_a = pa.get(a['id'], [])
         ecrire(f"tarifs/{a['id']}/index.html",
                gab_va.render(acte=a, villes=villes_liees or villes[:60], st=stats[a['id']],
                              detail=det,
                              periode_acte=periode_fr(da['releves']),
+                             essentiel=essentiel_acte(a, stats[a['id']], prix_a,
+                                                      periode_fr(da['releves'])),
+                             regions=stats_regions(prix_a), seuil_region=SEUIL_REGION,
                              titre=titre_national(a, stats[a['id']], annee_donnees),
                              description=description_nationale(a, stats[a['id']]),
                              donnees_structurees=donnees_structurees_nationales(
@@ -542,6 +556,18 @@ def main():
     for slug, titre, gab, _ in PAGES_FIXES:
         ecrire(f'{slug}/index.html', env.get_template(gab).render(titre=titre, **commun))
         print(f'  ✓ /{slug}/')
+
+    # Baromètre : la page à proposer aux journalistes et aux associations
+    ctx_b = contexte_barometre(actes, stats, tarifs, commun['periode_donnees'])
+    ctx_b['donnees_structurees'] = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebPage', 'name': f"Baromètre des prix vétérinaires {annee_donnees}",
+         'inLanguage': 'fr-FR', **({'dateModified': modif_tout} if modif_tout else {})},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': f'{DOMAINE}/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Baromètre des prix vétérinaires'}]}]}
+    ecrire(f'{SLUG_BAROMETRE}/index.html',
+           env.get_template('barometre.html').render(**ctx_b, **commun))
+    print(f'  ✓ /{SLUG_BAROMETRE}/')
 
     ecrire('404.html', env.get_template('404.html').render(**commun))
     print('  ✓ /404.html')
@@ -569,7 +595,8 @@ def main():
 
     # Sitemap des pages fixes : les pages éditoriales n'ont pas de date de
     # données, elles n'en déclarent pas.
-    fixes = [(f"{DOMAINE}/", modif_tout), (f"{DOMAINE}/tarifs/", modif_tout)] + [
+    fixes = [(f"{DOMAINE}/", modif_tout), (f"{DOMAINE}/tarifs/", modif_tout),
+             (f"{DOMAINE}/{SLUG_BAROMETRE}/", modif_tout)] + [
         (f"{DOMAINE}/{slug}/", None) for slug, _, _, au_sitemap in PAGES_FIXES if au_sitemap]
     ecrire('sitemaps/pages.xml', sitemap_xml(fixes, prio='0.9'), minif=False)
     noms_sitemaps.append(('sitemaps/pages.xml', max_date(fixes)))

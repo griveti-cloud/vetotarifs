@@ -394,6 +394,9 @@ footer { background:var(--vert-fonce); padding:32px 20px 24px; margin-top:44px; 
   .col-court { display:inline; }
 }
 
+/* Formulation de citation proposée sur le baromètre */
+.citation { background:var(--creme-fonce); border-left:3px solid var(--vert-clair); padding:10px 14px; font-size:.85rem; overflow-wrap:anywhere; }
+
 /* Questions fréquentes : une colonne, les réponses sont longues */
 .faq { display:flex; flex-direction:column; gap:10px; }
 .faq-item { background:#fff; border:1px solid var(--bordure); border-radius:11px; padding:15px 17px; }

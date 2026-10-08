@@ -26,6 +26,13 @@
 <div class="conteneur">
   <div class="colonne-principale">
 
+    {% if essentiel %}
+    <h2 class="titre-section">L'essentiel</h2>
+    <ul class="liste-texte essentiel">
+      {% for e in essentiel %}<li>{{ e }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+
     {% if detail.moins_cheres %}
     <h2 class="titre-section">Les tarifs les plus bas relevés en France</h2>
     <p class="intro-section">
@@ -70,6 +77,38 @@
       {% endfor %}
     </div>
     <p class="note">Sur {{ detail.total }} clinique{{ 's' if detail.total > 1 }} dont le tarif a pu être relevé.</p>
+    {% endif %}
+
+    {% if regions|length >= 3 %}
+    <h2 class="titre-section">Prix par région</h2>
+    <p class="intro-section">
+      Régions comptant au moins {{ seuil_region }} cliniques dont le prix est publié pour cet acte,
+      de la plus chère à la moins chère. Comparaison de toutes les régions et de tous les actes
+      dans le <a href="/barometre-prix-veterinaires/">baromètre des prix vétérinaires</a>.
+    </p>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix">
+        <caption class="sr-seul">Prix médian par région : {{ acte.libelle_national }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Région</th>
+            <th scope="col">Médiane</th>
+            <th scope="col"><span class="col-long">Du moins cher au plus cher</span><span class="col-court">Écart</span></th>
+            <th scope="col"><span class="col-long">Cliniques</span><span class="col-court">Nb</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in regions %}
+          <tr>
+            <th scope="row">{{ r.nom }}</th>
+            <td><strong>{{ r.med }} €</strong></td>
+            <td>{{ r.min }} à {{ r.max }} €</td>
+            <td>{{ r.n }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
     {% endif %}
 
     {% if facteurs %}

@@ -287,6 +287,27 @@ def test_dates_reelles(sortie: Path, html: str):
              "Fichier de travail des dates non publié")
 
 
+def test_barometre(sortie: Path):
+    """
+    Le baromètre est la page proposée à la presse : chaque chiffre y est
+    calculé, et aucune médiane régionale ne repose sur moins de 10 prix.
+    """
+    chemin = sortie / 'barometre-prix-veterinaires' / 'index.html'
+    verifier(chemin.exists(), "Baromètre des prix généré")
+    if not chemin.exists():
+        return
+    h = chemin.read_text(encoding='utf-8')
+    verifier('{{' not in h and '}}' not in h, "Aucune variable de gabarit non résolue")
+    region = re.search(r'région par région.*?<tbody>(.*?)</tbody>', h, re.S)
+    nb = [int(x) for x in re.findall(r'<td>(\d+)</td></tr>', region.group(1))] if region else []
+    verifier(nb and min(nb) >= 10, f"Médianes régionales fondées sur au moins 10 prix ({min(nb) if nb else 0})")
+    verifier(not re.search(r'\d [€%]', _texte_visible(h)),
+             "Montants et pourcentages insécables")
+    sitemap = (sortie / 'sitemaps' / 'pages.xml').read_text(encoding='utf-8')
+    verifier('/barometre-prix-veterinaires/' in sitemap and '/qui-sommes-nous/' in sitemap,
+             "Baromètre et page « Qui sommes-nous » soumis au sitemap")
+
+
 def test_donnees_sources():
     """Les fichiers de données doivent rester cohérents entre eux."""
     cl = json.loads((REP / 'data' / 'cliniques_france.json').read_text(encoding='utf-8'))
@@ -381,6 +402,8 @@ def main():
         print("\nDonnées structurées des pages d'index")
         test_donnees_structurees(
             (sortie / 'tarifs' / 'index.html').read_text(encoding='utf-8'))
+        print("\nBaromètre des prix")
+        test_barometre(sortie)
         print("\nDates des données")
         test_dates_reelles(sortie, html)
         print("\nRègles de l'actualisation automatique")
