@@ -24,6 +24,10 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+import sys
+sys.path.insert(0, str(Path(__file__).parent))
+from regles_tarifs import periode_fr, tarifs_affichables
+
 REP_PROJET  = Path(__file__).parent.parent
 REP_DONNEES = REP_PROJET / 'data'
 REP_GAB     = REP_PROJET / 'gabarits'
@@ -35,9 +39,7 @@ DOMAINE = 'https://vetotarifs.fr'
 FORMSPREE_ALERTE       = 'xwlenlkz'
 FORMSPREE_CONTRIBUTION = 'xnpabpqe'
 
-MOIS_FR = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
-           'août', 'septembre', 'octobre', 'novembre', 'décembre']
-
+FICHIER_DATES = '_dates_pages.json'  # écrit par generation.py
 
 # Ce qui fait varier le prix, par acte. Texte explicatif, aucune donnée chiffrée
 # inventée : les chiffres affichés proviennent tous des tarifs collectés.
@@ -45,9 +47,11 @@ MOIS_FR = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
 with open(Path(__file__).parent.parent / 'data' / 'facteurs.json', encoding='utf-8') as _f:
     FACTEURS = {k: [tuple(x) for x in v] for k, v in json.load(_f).items()}
 
+# Date de construction : ne sert qu'au filtre d'ancienneté des prix et à la
+# mention de copyright. Toute date présentée comme celle des données vient
+# des relevés eux-mêmes (voir dates_donnees).
 AUJ   = date.today()
 ANNEE = AUJ.year
-MOIS  = MOIS_FR[AUJ.month]
 
 
 def minifier(html: str) -> str:
@@ -88,8 +92,34 @@ def charger():
     # Base unifiée : contacts, notes Google et tarifs dans un seul fichier
     with open(REP_DONNEES / 'cliniques_france.json', encoding='utf-8') as f:
         osm = json.load(f)
-    tarifs = [dict(c, statut='ok') for c in osm if c.get('tarifs')]
+    # Un prix non revu depuis un an n'est plus publié (regles_tarifs.py)
+    tarifs = []
+    for c in osm:
+        valides = tarifs_affichables(c, AUJ)
+        if valides:
+            tarifs.append(dict(c, statut='ok', tarifs=valides))
     return villes, actes, tarifs, osm
+
+
+def dates_donnees(tarifs: list, actes: list) -> dict:
+    """
+    Dates réelles des prix publiés, globalement et acte par acte :
+    'releves' (dates de dernier relevé) et 'modif' (dernière variation).
+    """
+    par_acte = {a['id']: {'releves': [], 'modif': None} for a in actes}
+    tout = {'releves': [], 'modif': None}
+    for c in tarifs:
+        vus = set()
+        for t in c.get('tarifs', []):
+            a = t.get('acte_id')
+            if not a or a in vus or a not in par_acte:
+                continue
+            vus.add(a)
+            for cible in (par_acte[a], tout):
+                cible['releves'].append(t['date_releve'])
+                m = t.get('date_modif', t['date_releve'])
+                cible['modif'] = max(filter(None, (cible['modif'], m)))
+    return {'tout': tout, 'actes': par_acte}
 
 
 def stats_acte(acte_id: str, tarifs: list) -> dict:
@@ -162,7 +192,7 @@ def detail_acte(acte_id: str, tarifs: list) -> dict:
 LIMITE_TITRE = 60
 
 
-def titre_national(acte: dict, st: dict) -> str:
+def titre_national(acte: dict, st: dict, annee: int) -> str:
     """
     Titre d'une page nationale : prix réel en clair, espèce nommée, année.
 
@@ -180,10 +210,10 @@ def titre_national(acte: dict, st: dict) -> str:
     montant = (f"{st['min']} €" if st['min'] == st['max']
                else f"{st['min']} à {st['max']} €")
     essais = [
-        f"Prix {lib} : {montant} ({ANNEE})",
+        f"Prix {lib} : {montant} ({annee})",
         f"Prix {lib} : {montant}",
         f"Prix {lib} : dès {st['min']} €",
-        f"Prix {lib} {ANNEE}",
+        f"Prix {lib} {annee}",
     ]
     for e in essais:
         if len(e) <= LIMITE_TITRE:
@@ -205,7 +235,8 @@ def description_nationale(acte: dict, st: dict) -> str:
             f"Classement des moins chères et prix commune par commune.")
 
 
-def contexte_index_actes(actes: list, stats: dict, nb_cliniques: int) -> dict:
+def contexte_index_actes(actes: list, stats: dict, nb_cliniques: int,
+                         annee: int, date_modif: str | None) -> dict:
     """
     Page /tarifs/ : tableau national de tous les actes.
 
@@ -227,7 +258,7 @@ def contexte_index_actes(actes: list, stats: dict, nb_cliniques: int) -> dict:
     else:
         bas = haut = releves = 0
 
-    titre = f"Tarifs vétérinaires {ANNEE} : tous les prix chien et chat"
+    titre = f"Tarifs vétérinaires {annee} : tous les prix chien et chat"
     # Pour la description : les trois actes les mieux documentés, qui portent
     # les fourchettes les plus solides — ordre indépendant de celui du tableau.
     vitrine = sorted(documentes, key=lambda a: -stats[a['id']]['n'])
@@ -276,7 +307,7 @@ def contexte_index_actes(actes: list, stats: dict, nb_cliniques: int) -> dict:
 
     graphe = [
         {'@type': 'WebPage', 'name': titre, 'description': description,
-         'dateModified': AUJ.isoformat(), 'inLanguage': 'fr-FR'},
+         'inLanguage': 'fr-FR', **({'dateModified': date_modif} if date_modif else {})},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Accueil',
              'item': f'{DOMAINE}/'},
@@ -343,7 +374,8 @@ def faq_nationale(acte: dict, st: dict, detail: dict) -> list[tuple[str, str]]:
     return faq
 
 
-def donnees_structurees_nationales(acte: dict, st: dict, detail: dict) -> dict:
+def donnees_structurees_nationales(acte: dict, st: dict, detail: dict,
+                                   annee: int, date_modif: str | None) -> dict:
     """
     JSON-LD d'une page nationale. Construit en Python, pas dans le gabarit :
     écrit à la main, l'échappement HTML de Jinja transformait les apostrophes
@@ -353,10 +385,10 @@ def donnees_structurees_nationales(acte: dict, st: dict, detail: dict) -> dict:
     graphe = [
         {
             '@type': 'WebPage',
-            'name': titre_national(acte, st),
+            'name': titre_national(acte, st, annee),
             'description': description_nationale(acte, st),
-            'dateModified': AUJ.isoformat(),
             'inLanguage': 'fr-FR',
+            **({'dateModified': date_modif} if date_modif else {}),
         },
         {
             '@type': 'BreadcrumbList',
@@ -458,7 +490,14 @@ def main():
     stats = {a['id']: stats_acte(a['id'], tarifs) for a in actes}
     villes_top = sorted(villes, key=lambda v: -v.get('population', 0))[:60]
 
-    commun = dict(annee=ANNEE, mois=MOIS, domaine=DOMAINE,
+    # Dates des données : celles des relevés, jamais celle de la construction
+    dd = dates_donnees(tarifs, actes)
+    releves = dd['tout']['releves']
+    annee_donnees = int(max(releves)[:4]) if releves else ANNEE
+    modif_tout = dd['tout']['modif']
+
+    commun = dict(annee=ANNEE, annee_donnees=annee_donnees,
+                  periode_donnees=periode_fr(releves), domaine=DOMAINE,
                   css_version=empreinte_css(),
                   js_version=empreinte_js(),
                   nb_cliniques=nb_cliniques, nb_villes=nb_villes,
@@ -477,7 +516,8 @@ def main():
     print('  ✓ /')
 
     ecrire('tarifs/index.html', env.get_template('index_actes.html').render(
-        **contexte_index_actes(actes, stats, nb_cliniques), **commun))
+        **contexte_index_actes(actes, stats, nb_cliniques, annee_donnees, modif_tout),
+        **commun))
     print('  ✓ /tarifs/')
 
     gab_va = env.get_template('index_villes_acte.html')
@@ -486,13 +526,15 @@ def main():
         # 984 liens par page dilueraient un budget d'exploration déjà rare.
         villes_liees = [v for v in villes if (a['id'], v['slug']) in indexables]
         det = detail_acte(a['id'], tarifs)
+        da = dd['actes'][a['id']]
         ecrire(f"tarifs/{a['id']}/index.html",
                gab_va.render(acte=a, villes=villes_liees or villes[:60], st=stats[a['id']],
                              detail=det,
-                             titre=titre_national(a, stats[a['id']]),
+                             periode_acte=periode_fr(da['releves']),
+                             titre=titre_national(a, stats[a['id']], annee_donnees),
                              description=description_nationale(a, stats[a['id']]),
                              donnees_structurees=donnees_structurees_nationales(
-                                 a, stats[a['id']], det),
+                                 a, stats[a['id']], det, annee_donnees, da['modif']),
                              faq=faq_nationale(a, stats[a['id']], det),
                              facteurs=FACTEURS.get(a['id'], []), **commun))
     print(f"  ✓ /tarifs/<acte>/ ({len(actes)} pages)")
@@ -505,28 +547,39 @@ def main():
     print('  ✓ /404.html')
 
     # ── Sitemaps ──────────────────────────────────────────────────────────
-    aujourd = AUJ.isoformat()
-    noms_sitemaps = []
+    # Chaque adresse porte la date de la dernière variation de ses prix, celle
+    # de son JSON-LD. Google n'utilise lastmod que s'il est exact de façon
+    # constante : la date du jour sur toutes les pages le lui faisait ignorer.
+    manifeste = REP_SORTIE / FICHIER_DATES
+    dates_pages = json.loads(manifeste.read_text(encoding='utf-8')) if manifeste.exists() else {}
+    if manifeste.exists():
+        manifeste.unlink()          # fichier de travail, à ne pas publier
+    noms_sitemaps = []              # (nom, date la plus récente)
 
-    # Un sitemap par acte
+    # Un sitemap par acte. Sans le manifeste (génération partielle), une page
+    # locale reprend la date de son acte.
     for a in actes:
-        urls = [f"{DOMAINE}/tarifs/{a['id']}/{v['slug']}/" for v in villes
-                if (a['id'], v['slug']) in indexables]
-        urls.insert(0, f"{DOMAINE}/tarifs/{a['id']}/")
-        ecrire(f"sitemaps/{a['id']}.xml", sitemap_xml(urls, aujourd), minif=False)
-        noms_sitemaps.append(f"sitemaps/{a['id']}.xml")
+        modif_acte = dd['actes'][a['id']]['modif']
+        urls = [(f"{DOMAINE}/tarifs/{a['id']}/", modif_acte)] + [
+            (f"{DOMAINE}/tarifs/{a['id']}/{v['slug']}/",
+             dates_pages.get(f"/tarifs/{a['id']}/{v['slug']}/", modif_acte))
+            for v in villes if (a['id'], v['slug']) in indexables]
+        ecrire(f"sitemaps/{a['id']}.xml", sitemap_xml(urls), minif=False)
+        noms_sitemaps.append((f"sitemaps/{a['id']}.xml", max_date(urls)))
 
-    # Sitemap des pages fixes
-    fixes = [f"{DOMAINE}/", f"{DOMAINE}/tarifs/"] + [
-        f"{DOMAINE}/{slug}/" for slug, _, _, au_sitemap in PAGES_FIXES if au_sitemap]
-    ecrire('sitemaps/pages.xml', sitemap_xml(fixes, aujourd, prio='0.9'), minif=False)
-    noms_sitemaps.append('sitemaps/pages.xml')
+    # Sitemap des pages fixes : les pages éditoriales n'ont pas de date de
+    # données, elles n'en déclarent pas.
+    fixes = [(f"{DOMAINE}/", modif_tout), (f"{DOMAINE}/tarifs/", modif_tout)] + [
+        (f"{DOMAINE}/{slug}/", None) for slug, _, _, au_sitemap in PAGES_FIXES if au_sitemap]
+    ecrire('sitemaps/pages.xml', sitemap_xml(fixes, prio='0.9'), minif=False)
+    noms_sitemaps.append(('sitemaps/pages.xml', max_date(fixes)))
 
     # Index des sitemaps
     idx = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for nom in noms_sitemaps:
-        idx.append(f'<sitemap><loc>{DOMAINE}/{nom}</loc><lastmod>{aujourd}</lastmod></sitemap>')
+    for nom, d in noms_sitemaps:
+        idx.append(f'<sitemap><loc>{DOMAINE}/{nom}</loc>'
+                   + (f'<lastmod>{d}</lastmod>' if d else '') + '</sitemap>')
     idx.append('</sitemapindex>')
     ecrire('sitemap.xml', '\n'.join(idx), minif=False)
     n_urls = len(indexables) + len(actes) + len(fixes)
@@ -561,13 +614,18 @@ def main():
     print('  ✓ robots.txt')
 
 
-def sitemap_xml(urls: list[str], lastmod: str, prio: str = '0.7') -> str:
+def max_date(urls: list[tuple[str, str | None]]) -> str | None:
+    return max((d for _, d in urls if d), default=None)
+
+
+def sitemap_xml(urls: list[tuple[str, str | None]], prio: str = '0.7') -> str:
+    """urls : couples (adresse, date de dernière modification ou None)."""
     lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for u in urls:
+    for u, d in urls:
         lignes.append(
-            f'<url><loc>{u}</loc><lastmod>{lastmod}</lastmod>'
-            f'<changefreq>monthly</changefreq><priority>{prio}</priority></url>')
+            f'<url><loc>{u}</loc>' + (f'<lastmod>{d}</lastmod>' if d else '')
+            + f'<changefreq>monthly</changefreq><priority>{prio}</priority></url>')
     lignes.append('</urlset>')
     return '\n'.join(lignes)
 

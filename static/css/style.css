@@ -156,6 +156,8 @@ h1 em { font-style:italic; font-weight:300; color:var(--vert-clair); }
 .badge-prix .montant { font-family:'Fraunces',serif; font-size:.96rem; font-weight:700; color:var(--vert-moyen); }
 .badge-top .montant { color:var(--or); }
 .badge-prix .fourchette { font-size:.72rem; color:var(--texte-doux); }
+/* Date du dernier relevé : la fraîcheur du prix, prix par prix */
+.carte-releve { font-size:.66rem; color:var(--texte-doux); margin-top:4px; }
 .badge-vide { display:inline-flex; align-items:center; gap:4px; background:#f0f0f0; border:1px solid #ddd; color:var(--texte-doux); border-radius:6px; padding:3px 9px; font-size:.72rem; margin-top:6px; }
 
 .carte-actions { display:flex; flex-direction:column; gap:5px; align-items:flex-end; }

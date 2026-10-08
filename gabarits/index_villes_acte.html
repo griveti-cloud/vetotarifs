@@ -7,7 +7,7 @@
 {% block contenu %}
 
 <section class="heros"><div class="heros-centre">
-  <h1>Prix {{ acte.libelle_national }}<br><em>en France en {{ annee }}</em></h1>
+  <h1>Prix {{ acte.libelle_national }}<br><em>en France en {{ annee_donnees }}</em></h1>
   <p class="sous-titre">
     {% if st.n %}De <strong>{{ st.min }} €</strong> à <strong>{{ st.max }} €</strong>,
     médiane <strong>{{ st.med }} €</strong> — relevés sur {{ st.n }} clinique{{ 's' if st.n > 1 }} publiant leurs prix.
@@ -110,7 +110,7 @@
       <strong>Source des données :</strong> tarifs relevés sur les sites publics des cliniques
       vétérinaires. Ils sont indicatifs et non contractuels : le prix réel dépend de l'animal,
       de son état de santé et des examens complémentaires. Demandez toujours un devis écrit
-      avant intervention. Dernière mise à jour : <strong>{{ mois }} {{ annee }}</strong>.
+      avant intervention.{% if periode_acte %} Prix relevés <strong>{{ periode_acte }}</strong>, revérifiés chaque mois.{% endif %}
     </div>
 
     {# Liens conservés pour l'exploration par les moteurs de recherche #}

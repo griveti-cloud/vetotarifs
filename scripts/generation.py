@@ -26,6 +26,10 @@ from typing import Optional
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+import sys
+sys.path.insert(0, str(Path(__file__).parent))
+from regles_tarifs import date_fr, periode_fr, tarifs_affichables
+
 # ── Configuration ──────────────────────────────────────────────────────────────
 
 REP_PROJET   = Path(__file__).parent.parent
@@ -45,10 +49,8 @@ CARTES_PAR_PAGE   = 20
 MAX_SANS_TARIF    = 30   # cliniques sans tarif écrites dans la page
 MAX_AVEC_TARIF    = 30   # cliniques tarifées écrites dans la page    # cliniques sans tarif rendues dans le HTML    # pagination côté client
 
-MOIS_FR = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
-           'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
-
 DOMAINE = 'https://vetotarifs.fr'   # même valeur que dans pages_annexes.py
+FICHIER_DATES = '_dates_pages.json'  # même valeur que dans pages_annexes.py
 
 FORMSPREE_ALERTE      = 'xwlenlkz'
 FORMSPREE_CONTRIBUTION = 'xnpabpqe'
@@ -111,8 +113,14 @@ def charger_donnees() -> tuple[list, list, list, list]:
     with open(REP_DONNEES / 'cliniques_france.json', encoding='utf-8') as f:
         osm = json.load(f)
 
-    # Les cliniques porteuses de tarifs alimentent les statistiques de prix
-    cliniques = [dict(c, statut='ok') for c in osm if c.get('tarifs')]
+    # Les cliniques porteuses de tarifs alimentent les statistiques de prix.
+    # Un prix non revu depuis un an n'est plus publié : il a pu changer.
+    aujourd = date.today()
+    cliniques = []
+    for c in osm:
+        valides = tarifs_affichables(c, aujourd)
+        if valides:
+            cliniques.append(dict(c, statut='ok', tarifs=valides))
 
     return villes, actes, cliniques, osm
 
@@ -162,7 +170,8 @@ def _index_tarifs(acte_id: str, cliniques_tarifs: list[dict]) -> list[dict]:
                     'lon':           c['lon'],
                     'prix_bas':      t['prix_bas'],
                     'prix_haut':     t.get('prix_haut'),
-                    'date_collecte': c.get('date_collecte', ''),
+                    'date_releve':   t['date_releve'],
+                    'date_modif':    t.get('date_modif', t['date_releve']),
                 })
                 break
     _CACHE_TARIFS[acte_id] = index
@@ -251,7 +260,9 @@ def fusionner_cliniques_zone(
             fiche['nom']           = t['nom_source'] if générique else o['nom']
             fiche['prix_bas']      = t['prix_bas']
             fiche['prix_haut']     = t.get('prix_haut')
-            fiche['date_collecte'] = t['date_collecte']
+            fiche['date_releve']   = t['date_releve']
+            fiche['date_modif']    = t['date_modif']
+            fiche['releve_fr']     = date_fr(t['date_releve'])
             avec_tarif.append(fiche)
         else:
             sans_tarif.append(fiche)
@@ -270,7 +281,9 @@ def fusionner_cliniques_zone(
             'distance_km':   round(distance_km(lat_v, lon_v, t['lat'], t['lon']), 1),
             'prix_bas':      t['prix_bas'],
             'prix_haut':     t.get('prix_haut'),
-            'date_collecte': t['date_collecte'],
+            'date_releve':   t['date_releve'],
+            'date_modif':    t['date_modif'],
+            'releve_fr':     date_fr(t['date_releve']),
         })
 
     # Rayon effectivement retenu : le plus petit palier qui contient un tarif.
@@ -426,7 +439,6 @@ def donnees_structurees_locales(acte: dict, ville: dict, ctx: dict) -> dict:
                             f"{'s' if ctx['nb_total'] > 1 else ''} vétérinaire"
                             f"{'s' if ctx['nb_total'] > 1 else ''} autour de "
                             f"{ville['nom']}"),
-            'dateModified': ctx['date_maj'],
             'inLanguage': 'fr-FR',
         },
         {
@@ -450,6 +462,10 @@ def donnees_structurees_locales(acte: dict, ville: dict, ctx: dict) -> dict:
             ],
         },
     ]
+    # Date de la dernière variation d'un prix affiché, jamais la date de
+    # construction : Google n'accorde de crédit qu'aux dates exactes.
+    if ctx['date_maj']:
+        graphe[0]['dateModified'] = ctx['date_maj']
     return {'@context': 'https://schema.org', '@graph': graphe}
 
 
@@ -458,7 +474,7 @@ def preparer_contexte(
     cliniques: list[dict], osm: list[dict],
     actes: list[dict], villes: list[dict],
 ) -> dict:
-    aujourd_hui = date.today()
+    aujourd_hui = date.today()   # année proposée dans le formulaire de contribution
     avec, sans, rayon = fusionner_cliniques_zone(acte['id'], ville, cliniques, osm)
 
     dans_rayon = [c for c in avec if c['distance_km'] <= rayon]
@@ -490,9 +506,11 @@ def preparer_contexte(
         'prix_median':           mediane(prix),
         'actes_connexes':        actes_connexes,
         'villes_proches':        villes_proches(ville, villes),
-        'mois_collecte':         MOIS_FR[aujourd_hui.month],
         'annee':                 aujourd_hui.year,
-        'date_maj':              aujourd_hui.isoformat(),
+        # Dates des prix affichés dans le rayon : période des relevés et
+        # dernière variation. Aucune sans prix (pages annuaire).
+        'periode_releve':        periode_fr([c['date_releve'] for c in dans_rayon]),
+        'date_maj':              max((c['date_modif'] for c in dans_rayon), default=None),
         'cartes_par_page':       CARTES_PAR_PAGE,
         'css_inline':            CSS_INLINE,
         'css_version':           CSS_VERSION,
@@ -529,6 +547,7 @@ def generer(
 ) -> int:
     gabarit = env.get_template('page_tarif.html')
     compteur = 0
+    dates_pages: dict[str, str] = {}
 
     actes_t  = [a for a in actes  if not filtre_acte  or a['id']   == filtre_acte]
     villes_t = [v for v in villes if not filtre_ville or v['slug'] == filtre_ville]
@@ -542,6 +561,8 @@ def generer(
             dossier = REP_SORTIE / 'tarifs' / acte['id'] / ville['slug']
             dossier.mkdir(parents=True, exist_ok=True)
             (dossier / 'index.html').write_text(html, encoding='utf-8')
+            if ctx['date_maj']:
+                dates_pages[ctx['url_canonique']] = ctx['date_maj']
             compteur += 1
 
             if compteur % 1000 == 0:
@@ -550,6 +571,11 @@ def generer(
         _CACHE_ZONES.pop(ville['slug'], None)   # libère la mémoire
         _CACHE_PROCHES.pop(ville['slug'], None)
 
+    # Relu puis supprimé par pages_annexes.py : le sitemap reprend pour chaque
+    # page la date de son JSON-LD, au lieu de la date du jour pour toutes.
+    REP_SORTIE.mkdir(parents=True, exist_ok=True)
+    (REP_SORTIE / FICHIER_DATES).write_text(
+        json.dumps(dates_pages, separators=(',', ':')), encoding='utf-8')
     return compteur
 
 

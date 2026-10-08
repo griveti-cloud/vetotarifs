@@ -1,0 +1,207 @@
+"""
+regles_tarifs.py — Règles de publication des prix et calendrier des relevés
+===========================================================================
+Module partagé par l'actualisation mensuelle (actualiser_tarifs.py) et par
+les deux générateurs. Aucune dépendance réseau : tout se teste hors ligne.
+
+Trois responsabilités :
+  1. Écarter les prix douteux avant publication (les cinq règles annoncées
+     sur la page « Notre méthode », plus un plafond pour les ajouts).
+  2. Fusionner un nouveau relevé avec les prix déjà publiés, sans jamais
+     laisser une erreur de lecture remplacer un prix crédible.
+  3. Dater honnêtement : chaque prix porte la date à laquelle il a été vu
+     pour la dernière fois sur le site de la clinique (date_releve) et celle
+     à laquelle sa valeur a changé (date_modif). Les pages affichent ces
+     dates, jamais la date de construction du site.
+"""
+from __future__ import annotations
+
+import re
+from datetime import date, timedelta
+from typing import Optional
+
+MOIS_FR = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
+           'août', 'septembre', 'octobre', 'novembre', 'décembre']
+
+# Un prix non revu sur le site de la clinique depuis ce délai n'est plus
+# affiché : il a pu changer sans que nous le sachions.
+JOURS_VALIDITE = 365
+
+# Variation admise d'un relevé à l'autre pour un même acte d'une même
+# clinique. Une revalorisation annuelle dépasse rarement quelques dizaines de
+# pour cent ; au-delà de +50 % ou de -33 %, l'écart vient plus probablement
+# d'une erreur de lecture (autre ligne du tableau, seuil de poids) : l'ancien
+# prix est conservé et l'écart signalé dans le rapport.
+RATIO_VARIATION_MAX = 1.5
+
+# Bornes relatives à la médiane nationale de l'acte. La borne basse est la
+# règle « quart de la médiane » de la page méthode ; la borne haute protège
+# les ajouts automatiques (aucun prix publié ne dépasse aujourd'hui 4 fois
+# la médiane de son acte).
+FACTEUR_MEDIANE = 4
+
+# Libellé qui s'arrête sur un mot de liaison : le montant lu précède le vrai
+# prix (« Remise immédiate jusqu'à 14 € »). « dès » et « à partir de »
+# annoncent au contraire le prix lui-même (« Radiographie : dès 60 € »).
+_LIAISON = re.compile(
+    r"(?:^|\s)(?:de|du|des|d['’]|à|a|au|aux|pour|par|et|ou|en|sur|avec|sans|"
+    r"le|la|les|l['’]|un|une|jusqu['’]à|entre|moins|plus|que|selon)$", re.I)
+_PRIX_ANNONCE = re.compile(r"(?:à|a) partir d['’]?e?$", re.I)
+# Fragment de numéro de téléphone dans le libellé.
+_TELEPHONE = re.compile(r'(?:\d{2}[ .]){2,}\d{2}|\bt[ée]l\b|t[ée]l[ée]phone', re.I)
+
+
+# ── Règles de publication ─────────────────────────────────────────────────────
+
+def motif_rejet(tarif: dict, medianes: dict[str, int]) -> Optional[str]:
+    """Raison d'écarter un prix, ou None s'il est publiable."""
+    lib = (tarif.get('libelle_brut') or '').strip().rstrip(' :')
+    bas, haut = tarif.get('prix_bas'), tarif.get('prix_haut')
+    if not isinstance(bas, int) or bas <= 0:
+        return 'montant illisible'
+    if _LIAISON.search(lib) and not _PRIX_ANNONCE.search(lib):
+        return 'libellé interrompu'
+    if any(v and 1990 <= v <= 2040 for v in (bas, haut)):
+        return 'millésime'
+    if _TELEPHONE.search(lib):
+        return 'numéro de téléphone'
+    med = medianes.get(tarif.get('acte_id') or '')
+    if med:
+        if bas * FACTEUR_MEDIANE < med:
+            return 'fragmentaire (moins du quart de la médiane)'
+        if bas > med * FACTEUR_MEDIANE:
+            return 'hors échelle (plus de 4 fois la médiane)'
+    return None
+
+
+def premier_par_acte(tarifs: list[dict]) -> dict[str, dict]:
+    """Premier prix de chaque acte : la règle que suivent les générateurs."""
+    vus: dict[str, dict] = {}
+    for t in tarifs:
+        a = t.get('acte_id')
+        if a and a not in vus:
+            vus[a] = t
+    return vus
+
+
+def medianes_par_acte(cliniques: list[dict]) -> dict[str, int]:
+    """Médiane nationale des prix publiés, acte par acte."""
+    prix: dict[str, list[int]] = {}
+    for c in cliniques:
+        for a, t in premier_par_acte(c.get('tarifs', [])).items():
+            prix.setdefault(a, []).append(t['prix_bas'])
+    return {a: sorted(v)[len(v) // 2] for a, v in prix.items() if v}
+
+
+# ── Fusion d'un nouveau relevé ────────────────────────────────────────────────
+
+def _cle_prix(t: dict) -> tuple:
+    return (t.get('prix_bas'), t.get('prix_haut'))
+
+
+def fusionner_clinique(anciens: list[dict], extraits: Optional[list[dict]],
+                       medianes: dict[str, int], jour: str) -> tuple[list[dict], list[dict]]:
+    """
+    Fusionne les prix publiés d'une clinique avec un nouveau relevé.
+
+    `extraits` vaut None quand la page n'a pas pu être lue : rien ne change,
+    ni les prix ni leurs dates. Un prix n'est jamais supprimé ici ; seul son
+    âge, apprécié à la génération, le retire de l'affichage.
+
+    Retourne (tarifs fusionnés, événements pour le rapport).
+    """
+    evenements: list[dict] = []
+    if extraits is None:
+        return anciens, [{'type': 'injoignable'}]
+
+    nouveaux: dict[str, dict] = {}
+    for a, t in premier_par_acte(extraits).items():
+        motif = motif_rejet(t, medianes)
+        if motif:
+            evenements.append({'type': 'rejeté', 'acte': a, 'prix': t.get('prix_bas'),
+                               'motif': motif})
+        else:
+            nouveaux[a] = t
+
+    anciens_actes = premier_par_acte(anciens)
+    resultat: list[dict] = []
+    for t in anciens:
+        a = t.get('acte_id')
+        if not a or anciens_actes.get(a) is not t:
+            resultat.append(t)          # libellés non rattachés : inchangés
+            continue
+        n = nouveaux.get(a)
+        if n is None:
+            evenements.append({'type': 'absent', 'acte': a, 'prix': t['prix_bas']})
+            resultat.append(t)
+            continue
+        if _cle_prix(n) == _cle_prix(t):
+            resultat.append(dict(t, date_releve=jour))
+            evenements.append({'type': 'confirmé', 'acte': a, 'prix': t['prix_bas']})
+            continue
+        ratio = n['prix_bas'] / t['prix_bas']
+        if 1 / RATIO_VARIATION_MAX <= ratio <= RATIO_VARIATION_MAX:
+            resultat.append({**t, 'libelle_brut': n.get('libelle_brut', t.get('libelle_brut')),
+                             'prix_bas': n['prix_bas'], 'prix_haut': n.get('prix_haut'),
+                             'source_extraction': n.get('source_extraction', t.get('source_extraction')),
+                             'date_releve': jour, 'date_modif': jour})
+            evenements.append({'type': 'modifié', 'acte': a, 'ancien': t['prix_bas'],
+                               'nouveau': n['prix_bas']})
+        else:
+            resultat.append(t)
+            evenements.append({'type': 'écart suspect', 'acte': a, 'ancien': t['prix_bas'],
+                               'nouveau': n['prix_bas']})
+
+    for a, n in nouveaux.items():
+        if a not in anciens_actes:
+            resultat.append({'libelle_brut': n.get('libelle_brut', ''), 'acte_id': a,
+                             'prix_bas': n['prix_bas'], 'prix_haut': n.get('prix_haut'),
+                             'source_extraction': n.get('source_extraction', ''),
+                             'date_releve': jour, 'date_modif': jour})
+            evenements.append({'type': 'ajouté', 'acte': a, 'prix': n['prix_bas']})
+    return resultat, evenements
+
+
+# ── Validité et dates ─────────────────────────────────────────────────────────
+
+def tarif_valide(t: dict, aujourd: date) -> bool:
+    """Un prix reste affiché tant qu'il a été revu depuis moins d'un an."""
+    d = t.get('date_releve')
+    if not d:
+        return False
+    return date.fromisoformat(d) >= aujourd - timedelta(days=JOURS_VALIDITE)
+
+
+def tarifs_affichables(clinique: dict, aujourd: date) -> list[dict]:
+    """Prix d'une clinique encore assez récents pour être publiés."""
+    return [t for t in clinique.get('tarifs', []) if tarif_valide(t, aujourd)]
+
+
+def date_fr(iso: str) -> str:
+    """'2026-09-05' → '5 septembre 2026' ; le premier du mois s'écrit « 1er »."""
+    d = date.fromisoformat(iso)
+    jour = '1er' if d.day == 1 else str(d.day)
+    return f"{jour} {MOIS_FR[d.month]} {d.year}"
+
+
+def mois_fr(iso: str) -> str:
+    """'2026-09-05' → 'septembre 2026'."""
+    d = date.fromisoformat(iso)
+    return f"{MOIS_FR[d.month]} {d.year}"
+
+
+def periode_fr(dates: list[str]) -> str:
+    """
+    Période couverte par un ensemble de relevés, prête à suivre « relevés » :
+    « en septembre 2026 », « entre août et septembre 2026 »,
+    « entre décembre 2026 et janvier 2027 ». Chaîne vide sans date.
+    """
+    ds = sorted(date.fromisoformat(d) for d in dates if d)
+    if not ds:
+        return ''
+    a, b = ds[0], ds[-1]
+    if (a.year, a.month) == (b.year, b.month):
+        return f"en {MOIS_FR[a.month]} {a.year}"
+    if a.year == b.year:
+        return f"entre {MOIS_FR[a.month]} et {MOIS_FR[b.month]} {a.year}"
+    return f"entre {MOIS_FR[a.month]} {a.year} et {MOIS_FR[b.month]} {b.year}"

@@ -147,6 +147,7 @@
             <span class="montant">{{ c.prix_bas }}€</span>
             {% if c.prix_haut %}<span class="fourchette">– {{ c.prix_haut }}€</span>{% endif %}
           </div>
+          {% if c.releve_fr %}<div class="carte-releve">Prix relevé le {{ c.releve_fr }}</div>{% endif %}
         </div>
         <div class="carte-actions">
           {% if c.telephone %}
@@ -250,7 +251,8 @@
       <strong>Source des données :</strong> cartographie OpenStreetMap, tarifs extraits des sites
       publics des cliniques. Les prix sont indicatifs et varient selon l'animal et les examens
       complémentaires. Demandez toujours un devis écrit avant intervention.
-      Dernière mise à jour : <strong>{{ mois_collecte }} {{ annee }}</strong>.
+      {% if periode_releve %}Prix relevés <strong>{{ periode_releve }}</strong>, revérifiés chaque mois ;
+      chaque fiche indique la date de son dernier relevé.{% endif %}
     </div>
 
   </div>
@@ -281,7 +283,7 @@
         <div class="stat"><span>Prix le plus haut</span><span class="stat-val">{{ prix_max }} €</span></div>
         <div class="stat"><span>Cliniques documentées</span><span class="stat-val">{{ nb_avec_tarif }}</span></div>
         <div class="stat"><span>Cliniques dans la zone</span><span class="stat-val">{{ nb_total }}</span></div>
-        <p class="note">Tarifs publics · {{ mois_collecte | capitalize }} {{ annee }}</p>
+        <p class="note">Tarifs publics relevés {{ periode_releve }}</p>
       </div>
     </div>
     {% endif %}
