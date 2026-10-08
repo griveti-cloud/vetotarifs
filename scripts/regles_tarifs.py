@@ -40,15 +40,37 @@ RATIO_VARIATION_MAX = 1.5
 # la médiane de son acte).
 FACTEUR_MEDIANE = 4
 
-# Libellé qui s'arrête sur un mot de liaison : le montant lu précède le vrai
-# prix (« Remise immédiate jusqu'à 14 € »). « dès » et « à partir de »
-# annoncent au contraire le prix lui-même (« Radiographie : dès 60 € »).
+# Libellé qui s'arrête sur un mot de liaison : le montant lu n'est pas le
+# prix de l'acte (« Remise immédiate jusqu'à 14 € »). La règle écarte aussi
+# les prix « à partir de » : un plancher, souvent pour le plus petit animal,
+# tirerait les fourchettes vers le bas. C'est le choix fait pour la base de
+# septembre 2026 ; « dès 60 € » y a été conservé, « dès » n'est donc pas listé.
 _LIAISON = re.compile(
     r"(?:^|\s)(?:de|du|des|d['’]|à|a|au|aux|pour|par|et|ou|en|sur|avec|sans|"
     r"le|la|les|l['’]|un|une|jusqu['’]à|entre|moins|plus|que|selon)$", re.I)
-_PRIX_ANNONCE = re.compile(r"(?:à|a) partir d['’]?e?$", re.I)
 # Fragment de numéro de téléphone dans le libellé.
 _TELEPHONE = re.compile(r'(?:\d{2}[ .]){2,}\d{2}|\bt[ée]l\b|t[ée]l[ée]phone', re.I)
+
+# Ajouts automatiques : plus prudents que la publication d'origine, relue à la
+# main. Le premier essai mensuel a montré ce que l'extraction rattache à tort
+# à un acte courant : une consultation de comportement classée consultation,
+# un supplément de jour férié classé urgence. Ces libellés ne sont jamais
+# publiés automatiquement, ni en ajout ni en remplacement.
+_LIBELLES_EXCLUS = re.compile(
+    r'comportement|ost[ée]opath|acupunct|hom[ée]opath|physioth|r[ée][ée]ducation|'
+    r'sp[ée]cialis|r[ée]f[ée]r[ée]|domicile|d[ée]placement|kilom|\bkm\b|'
+    r'suppl[ée]ment|\bsuppl?\b|majoration|hospitalisation|par jour|/\s*jour|'
+    r'\bnac\b|lapin|furet|rongeur|oiseau|reptile|[ée]quin|cheval|chevaux|bovin|ovin|caprin',
+    re.I)
+# Bornes des ajouts, relatives à la médiane de l'acte : les prix publiés
+# aujourd'hui vont de 0,33 à 3,9 fois la médiane, les ajouts automatiques
+# restent dans [0,4 ; 3].
+BORNES_AJOUT = (0.4, 3.0)
+# Un libellé qui cite plusieurs actes (« Imagerie : radiographie,
+# échographie… 50 € ») ne dit pas à quel acte le montant appartient.
+_FAMILLES_ACTES = [re.compile(m, re.I) for m in (
+    r'radio', r'[ée]chograph', r'vaccin', r'castration', r'st[ée]rilis|ovari',
+    r'd[ée]tartrage', r'identification|puce|transpondeur', r'bilan|prise de sang|analyse')]
 
 
 # ── Règles de publication ─────────────────────────────────────────────────────
@@ -59,7 +81,7 @@ def motif_rejet(tarif: dict, medianes: dict[str, int]) -> Optional[str]:
     bas, haut = tarif.get('prix_bas'), tarif.get('prix_haut')
     if not isinstance(bas, int) or bas <= 0:
         return 'montant illisible'
-    if _LIAISON.search(lib) and not _PRIX_ANNONCE.search(lib):
+    if _LIAISON.search(lib):
         return 'libellé interrompu'
     if any(v and 1990 <= v <= 2040 for v in (bas, haut)):
         return 'millésime'
@@ -71,6 +93,27 @@ def motif_rejet(tarif: dict, medianes: dict[str, int]) -> Optional[str]:
             return 'fragmentaire (moins du quart de la médiane)'
         if bas > med * FACTEUR_MEDIANE:
             return 'hors échelle (plus de 4 fois la médiane)'
+    return None
+
+
+def motif_rejet_automatique(tarif: dict, medianes: dict[str, int],
+                            ajout: bool) -> Optional[str]:
+    """
+    Raison de ne pas publier sans relecture un prix lu automatiquement.
+    `ajout` : l'acte n'avait encore aucun prix publié pour cette clinique.
+    """
+    motif = motif_rejet(tarif, medianes)
+    if motif:
+        return motif
+    if _LIBELLES_EXCLUS.search(tarif.get('libelle_brut') or ''):
+        return 'libellé hors acte courant'
+    if ajout and sum(1 for f in _FAMILLES_ACTES if f.search(tarif.get('libelle_brut') or '')) > 1:
+        return 'libellé citant plusieurs actes'
+    med = medianes.get(tarif.get('acte_id') or '')
+    if ajout and med:
+        bas, haut = BORNES_AJOUT
+        if not bas * med <= tarif['prix_bas'] <= haut * med:
+            return f"ajout hors de [{bas} ; {haut}] fois la médiane"
     return None
 
 
@@ -114,16 +157,16 @@ def fusionner_clinique(anciens: list[dict], extraits: Optional[list[dict]],
     if extraits is None:
         return anciens, [{'type': 'injoignable'}]
 
+    anciens_actes = premier_par_acte(anciens)
     nouveaux: dict[str, dict] = {}
     for a, t in premier_par_acte(extraits).items():
-        motif = motif_rejet(t, medianes)
+        motif = motif_rejet_automatique(t, medianes, ajout=a not in anciens_actes)
         if motif:
             evenements.append({'type': 'rejeté', 'acte': a, 'prix': t.get('prix_bas'),
                                'motif': motif})
         else:
             nouveaux[a] = t
 
-    anciens_actes = premier_par_acte(anciens)
     resultat: list[dict] = []
     for t in anciens:
         a = t.get('acte_id')

@@ -74,9 +74,35 @@ Configuration dans le tableau de bord Cloudflare :
 
 ## Mise à jour des données
 
+### Prix : automatique, chaque mois
+
+`.github/workflows/actualisation-tarifs.yml` lance le 2 de chaque mois
+`scripts/actualiser_tarifs.py`, qui relit les ~400 pages de tarifs connues,
+fusionne les prix selon `scripts/regles_tarifs.py`, passe les contrôles de
+non-régression puis pousse `data/` sur `main` (Cloudflare reconstruit le site).
+
+- Chaque prix porte `date_releve` (dernière fois vu) et `date_modif` (dernière
+  variation). Les pages, le JSON-LD et le sitemap n'affichent que ces dates.
+- Variation de plus de 50 % : ancien prix conservé, écart signalé dans le rapport.
+- Page illisible : rien ne change. Prix non revu depuis 365 jours : plus affiché.
+- Garde-fous : moins de 60 % de pages lues, ou plus de 50 % de prix modifiés,
+  ou contrôle en échec → rien n'est publié, un ticket GitHub est ouvert.
+- Historique des variations : `data/historique_tarifs.jsonl`.
+- Rapport de chaque exécution : onglet *Actions* du dépôt.
+
+Lancement manuel (avec option simulation) : onglet *Actions*, « Actualisation
+des tarifs », *Run workflow*. En local :
+
+```bash
+python3 scripts/actualiser_tarifs.py --lot 20 --simulation
+```
+
+### Cartographie et découverte de nouvelles pages : manuelle
+
 ```bash
 python3 scripts/telecharger_osm_france.py    # cartographie (long)
-python3 scripts/collecte_tarifs.py           # tarifs
+python3 scripts/chercher_pages_tarifs.py     # nouvelles pages de tarifs
+python3 scripts/explorer_tarifs.py
 git add data/ && git commit -m "Mise à jour des données" && git push
 ```
 

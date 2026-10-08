@@ -1,0 +1,78 @@
+name: Actualisation des tarifs
+
+# Revérifie chaque mois les prix publiés sur les sites des cliniques, sans
+# intervention. Les nouvelles données sont poussées sur main, ce qui déclenche
+# la reconstruction Cloudflare Pages. En cas d'anomalie (trop de pages
+# illisibles, trop de prix modifiés d'un coup, contrôle en échec), rien n'est
+# publié et un ticket est ouvert : le propriétaire du dépôt reçoit un courriel.
+on:
+  schedule:
+    - cron: '17 2 2 * *'   # le 2 de chaque mois, 2 h 17 UTC
+  workflow_dispatch:
+    inputs:
+      simulation:
+        description: "Simulation : relever sans rien publier"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: actualisation-tarifs
+  cancel-in-progress: false
+
+jobs:
+  actualiser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Revérifier les prix sur les sites des cliniques
+        run: >
+          python3 scripts/actualiser_tarifs.py --rapport rapport.md --message message.txt
+          ${{ inputs.simulation && '--simulation' || '' }}
+
+      - name: Contrôles de non-régression sur les nouvelles données
+        run: python3 scripts/test_generation.py
+
+      - name: Publier
+        if: ${{ !inputs.simulation }}
+        run: |
+          if git diff --quiet -- data/; then
+            echo "Aucune donnée modifiée."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -F message.txt
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Signaler l'anomalie par un ticket
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PROPRIETAIRE: ${{ github.repository_owner }}
+        run: |
+          {
+            echo "@$PROPRIETAIRE l'actualisation mensuelle des tarifs s'est arrêtée sans rien publier : le site continue d'afficher les prix précédents."
+            echo
+            echo "Détail de l'exécution : $LIEN"
+            echo
+            if [ -f rapport.md ]; then cat rapport.md; fi
+          } > ticket.md
+          gh issue create --title "Actualisation des tarifs : anomalie du $(date +%F)" --body-file ticket.md

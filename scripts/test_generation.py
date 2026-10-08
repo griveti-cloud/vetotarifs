@@ -192,6 +192,101 @@ def test_titres_seo(sortie: Path):
     verifier(not sans_prix, "Titres nationaux portant un prix", str(sans_prix))
 
 
+def test_regles_tarifs():
+    """
+    L'actualisation mensuelle publie sans relecture : une erreur de lecture
+    ne doit jamais remplacer un prix crédible, ni une date mentir.
+    """
+    sys.path.insert(0, str(REP / 'scripts'))
+    from datetime import date
+    from regles_tarifs import (fusionner_clinique, motif_rejet, periode_fr,
+                               tarif_valide)
+    med = {'consultation': 43, 'castration-chien': 217, 'bilan-sanguin': 58}
+    rejete = lambda lib, acte, prix: motif_rejet(
+        {'libelle_brut': lib, 'acte_id': acte, 'prix_bas': prix}, med) is not None
+    verifier(rejete('Remise immédiate jusqu’à', None, 14), "Règle : libellé interrompu")
+    verifier(rejete('Identification obligatoire depuis', 'puce-electronique', 2012),
+             "Règle : millésime")
+    verifier(rejete('Urgences tél 01 23 45 67', 'consultation', 45), "Règle : téléphone")
+    verifier(rejete('Bilan sanguin', 'bilan-sanguin', 10), "Règle : quart de la médiane")
+    verifier(not rejete('Consultation', 'consultation', 43), "Un prix ordinaire est publiable")
+
+    ancien = [{'libelle_brut': 'Consultation', 'acte_id': 'consultation', 'prix_bas': 40,
+               'prix_haut': None, 'date_releve': '2026-09-05', 'date_modif': '2026-09-05'}]
+    lu = lambda prix: [{'libelle_brut': 'Consultation', 'acte_id': 'consultation',
+                        'prix_bas': prix, 'prix_haut': None}]
+    r, _ = fusionner_clinique(ancien, None, med, '2026-11-02')
+    verifier(r == ancien, "Page illisible : ni prix ni date ne changent")
+    r, _ = fusionner_clinique(ancien, lu(40), med, '2026-11-02')
+    verifier(r[0]['date_releve'] == '2026-11-02' and r[0]['date_modif'] == '2026-09-05',
+             "Prix confirmé : date de relevé rafraîchie, date de modification conservée")
+    r, _ = fusionner_clinique(ancien, lu(44), med, '2026-11-02')
+    verifier(r[0]['prix_bas'] == 44 and r[0]['date_modif'] == '2026-11-02',
+             "Hausse crédible publiée et datée")
+    r, _ = fusionner_clinique(ancien, lu(120), med, '2026-11-02')
+    verifier(r[0]['prix_bas'] == 40 and r[0]['date_releve'] == '2026-09-05',
+             "Variation invraisemblable : ancien prix et ancienne date conservés")
+    r, _ = fusionner_clinique(ancien, lu(40) + [
+        {'libelle_brut': 'Castration chien à partir de', 'acte_id': 'castration-chien',
+         'prix_bas': 150, 'prix_haut': None},
+        {'libelle_brut': 'Consultation de comportement', 'acte_id': 'consultation',
+         'prix_bas': 89, 'prix_haut': None}], med, '2026-11-02')
+    verifier([t['acte_id'] for t in r] == ['consultation'] and r[0]['prix_bas'] == 40,
+             "Ajouts douteux écartés (prix plancher, acte hors périmètre)")
+    verifier(tarif_valide({'date_releve': '2026-09-05'}, date(2026, 10, 8))
+             and not tarif_valide({'date_releve': '2025-09-01'}, date(2026, 10, 8)),
+             "Un prix non revu depuis un an n'est plus affiché")
+    verifier(periode_fr(['2026-09-05', '2026-09-06']) == 'en septembre 2026'
+             and periode_fr(['2026-08-30', '2026-09-06']) == 'entre août et septembre 2026',
+             "Période des relevés rédigée correctement")
+
+
+MOIS = ('janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
+        'septembre', 'octobre', 'novembre', 'décembre')
+
+
+def test_dates_reelles(sortie: Path, html: str):
+    """
+    Les pages affichaient la date de construction (« mise à jour : octobre
+    2026 ») et la transmettaient à Google sur 3 331 adresses, alors que les
+    prix dataient de septembre. Toute date doit venir des relevés.
+    """
+    sys.path.insert(0, str(REP / 'scripts'))
+    from datetime import date
+    from regles_tarifs import MOIS_FR, tarifs_affichables
+    cl = json.loads((REP / 'data' / 'cliniques_france.json').read_text(encoding='utf-8'))
+    valides = [t for c in cl for t in tarifs_affichables(c, date.today())]
+    mois_donnees = {f"{MOIS_FR[int(t['date_releve'][5:7])]} {t['date_releve'][:4]}"
+                    for t in valides}
+    modifs = {t.get('date_modif', t['date_releve']) for t in valides}
+
+    pages = {'locale': html}
+    for p in ('index.html', 'tarifs/index.html', 'tarifs/consultation/index.html',
+              'methode/index.html'):
+        pages[p] = (sortie / p).read_text(encoding='utf-8')
+    hors_donnees, dates_jsonld = [], []
+    for nom, h in pages.items():
+        visible = _texte_visible(h)
+        for m, a in re.findall(rf"\b({'|'.join(MOIS)}) (20\d\d)\b", visible, re.I):
+            if f"{m.lower()} {a}" not in mois_donnees:
+                hors_donnees.append((nom, f"{m} {a}"))
+        dates_jsonld += re.findall(r'"dateModified":\s*"([^"]+)"', h)
+    verifier(not hors_donnees, "Aucune date affichée étrangère aux relevés",
+             str(hors_donnees[:3]))
+    verifier(dates_jsonld and set(dates_jsonld) <= modifs,
+             "dateModified = date réelle d'une variation de prix", str(dates_jsonld[:3]))
+    lastmod = set()
+    for f in (sortie / 'sitemaps').glob('*.xml'):
+        lastmod |= set(re.findall(r'<lastmod>(.*?)</lastmod>', f.read_text(encoding='utf-8')))
+    verifier(lastmod and lastmod <= modifs, "Sitemap daté par les relevés, pas par la construction",
+             str(sorted(lastmod - modifs)[:3]))
+    cartes = len(re.findall(r'class="carte" data-dist', html))
+    verifier(cartes and html.count('Prix relevé le') == cartes,
+             f"Chaque fiche tarifée affiche sa date de relevé ({cartes})")
+    verifier(not (sortie / '_dates_pages.json').exists(),
+             "Fichier de travail des dates non publié")
+
+
 def test_donnees_sources():
     """Les fichiers de données doivent rester cohérents entre eux."""
     cl = json.loads((REP / 'data' / 'cliniques_france.json').read_text(encoding='utf-8'))
@@ -286,6 +381,10 @@ def main():
         print("\nDonnées structurées des pages d'index")
         test_donnees_structurees(
             (sortie / 'tarifs' / 'index.html').read_text(encoding='utf-8'))
+        print("\nDates des données")
+        test_dates_reelles(sortie, html)
+        print("\nRègles de l'actualisation automatique")
+        test_regles_tarifs()
         print("\nSécurité")
         test_securite(html)
         print("\nAccessibilité")
