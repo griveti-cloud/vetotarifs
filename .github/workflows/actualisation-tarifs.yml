@@ -14,6 +14,10 @@ on:
         description: "Simulation : relever sans rien publier"
         type: boolean
         default: false
+      tester_alerte:
+        description: "Tester l'alerte : échouer volontairement et ouvrir un ticket"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -29,6 +33,12 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+
+      - name: Échec volontaire (test de l'alerte)
+        if: ${{ inputs.tester_alerte }}
+        run: |
+          echo "Test de l'alerte demandé : aucune donnée ne sera relevée ni publiée." > rapport.md
+          exit 1
 
       - name: Installer Python
         uses: actions/setup-python@v5
