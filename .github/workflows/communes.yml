@@ -1,0 +1,59 @@
+name: Liste des communes
+
+# Télécharge la liste officielle des communes (geo.api.gouv.fr) utilisée par
+# la recherche du site. Une fois par an suffit : les fusions de communes
+# prennent effet au 1er janvier. En cas d'échec, rien n'est publié et un
+# ticket prévient le propriétaire du dépôt.
+on:
+  schedule:
+    - cron: '23 4 15 1 *'   # chaque 15 janvier, 4 h 23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  communes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Télécharger les communes
+        run: python3 scripts/telecharger_communes.py
+
+      - name: Contrôles de non-régression
+        run: python3 scripts/test_generation.py
+
+      - name: Publier
+        run: |
+          if git diff --quiet -- data/communes_france.json && git ls-files --error-unmatch data/communes_france.json > /dev/null 2>&1; then
+            echo "Liste des communes inchangée."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/communes_france.json
+          git commit -m "Liste des communes mise à jour le $(date +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Signaler l'anomalie par un ticket
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PROPRIETAIRE: ${{ github.repository_owner }}
+        run: |
+          gh issue create --title "Liste des communes : échec du $(date +%F)" \
+            --body "@$PROPRIETAIRE la mise à jour annuelle de la liste des communes a échoué ; la recherche continue d'utiliser la liste précédente. Détail : $LIEN"
