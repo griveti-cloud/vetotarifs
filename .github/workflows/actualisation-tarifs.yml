@@ -29,10 +29,10 @@ concurrency:
 
 jobs:
   actualiser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # figé : ubuntu-latest passe à Ubuntu 26 à partir du 19 octobre 2026
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Échec volontaire (test de l'alerte)
         if: ${{ inputs.tester_alerte }}
@@ -41,7 +41,7 @@ jobs:
           exit 1
 
       - name: Installer Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: pip
