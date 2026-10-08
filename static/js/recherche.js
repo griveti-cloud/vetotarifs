@@ -148,7 +148,10 @@
 
   function charger(cb) {
     if (chargé) { cb(); return; }
-    fetch('/villes-index.json')
+    // Adresse versionnée par le générateur : un index mis à jour n'est
+    // jamais masqué par la copie que le navigateur garde en cache.
+    var bloc = document.querySelector('.recherche');
+    fetch((bloc && bloc.getAttribute('data-index')) || '/villes-index.json')
       .then(function (r) { return r.json(); })
       .then(function (d) {
         villes = d.v; entrees = preparer(d); chargé = true; cb();

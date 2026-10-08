@@ -503,7 +503,15 @@ def main():
     modif_tout = dd['tout']['modif']
 
     nb_releves = sum(len(premier_par_acte(c['tarifs'])) for c in tarifs)
-    commun = dict(annee=ANNEE, annee_donnees=annee_donnees,
+
+    # Index de la recherche, adressé par son empreinte : le navigateur garde
+    # /villes-index.json un jour en cache, et un script neuf associé à un index
+    # périmé ne trouvait pas les communes ajoutées (signalé le 8 octobre).
+    index = index_recherche(villes, REP_DONNEES / 'communes_france.json')
+    index_json = json.dumps(index, ensure_ascii=False, separators=(',', ':'))
+    url_index = '/villes-index.json?v=' + hashlib.md5(index_json.encode()).hexdigest()[:8]
+
+    commun = dict(annee=ANNEE, annee_donnees=annee_donnees, url_index=url_index,
                   periode_donnees=periode_fr(releves), domaine=DOMAINE,
                   nb_releves=nb_releves, nb_cliniques_tarifees=len(tarifs),
                   part_tarifees=round(len(tarifs) * 100 / len(osm)),
@@ -614,10 +622,7 @@ def main():
           f'{n_exclues} pages moins riches écartées)')
 
     # ── Index de la recherche côté navigateur ────────────────────────────
-    index = index_recherche(villes, REP_DONNEES / 'communes_france.json')
-    ecrire('villes-index.json',
-           json.dumps(index, ensure_ascii=False, separators=(',', ':')),
-           minif=False)
+    ecrire('villes-index.json', index_json, minif=False)
     print(f"  ✓ villes-index.json ({len(index['v'])} villes, "
           f"{len(index['c'])} autres communes et codes postaux)")
 

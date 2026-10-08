@@ -314,8 +314,15 @@ def test_recherche_communes(sortie: Path):
     « Villiers-Saint-Frédéric » ne donnait rien. Toute commune doit être
     trouvée, fautes de frappe comprises, et mener à la ville la plus proche.
     """
-    index = json.loads((sortie / 'villes-index.json').read_text(encoding='utf-8'))
+    brut = (sortie / 'villes-index.json').read_text(encoding='utf-8')
+    index = json.loads(brut)
     v, c = index['v'], index['c']
+    import hashlib
+    attendu = '/villes-index.json?v=' + hashlib.md5(brut.encode()).hexdigest()[:8]
+    accueil = (sortie / 'index.html').read_text(encoding='utf-8')
+    verifier(f'data-index="{attendu}"' in accueil,
+             "Index adressé par son empreinte (aucune copie périmée en cache)",
+             str(re.findall(r'data-index="[^"]*"', accueil)))
     verifier(len(c) > 30000, f"Index de recherche : toutes les communes ({len(v) + len(c)} entrées)")
     verifier(all(0 <= e[2] < len(v) and 0 <= e[3] <= 60 for e in c),
              "Chaque commune mène à une ville dotée d'une page, à 60 km au plus")

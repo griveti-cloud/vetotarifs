@@ -1,6 +1,6 @@
 {# Bloc de recherche réutilisable.
    Variable optionnelle : acte_defaut (id de l'acte présélectionné) #}
-<div class="recherche"{% if suit_acte %} data-suit-acte="1"{% endif %}>
+<div class="recherche" data-index="{{ url_index }}"{% if suit_acte %} data-suit-acte="1"{% endif %}>
   <div class="recherche-champs">
     <div class="champ-recherche">
       <label for="acte">Quel soin ?</label>
