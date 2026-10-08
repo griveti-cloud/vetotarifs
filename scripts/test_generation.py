@@ -308,6 +308,46 @@ def test_barometre(sortie: Path):
              "Baromètre et page « Qui sommes-nous » soumis au sitemap")
 
 
+def test_recherche_communes(sortie: Path):
+    """
+    La recherche ne connaissait que les 984 villes dotées d'une page :
+    « Villiers-Saint-Frédéric » ne donnait rien. Toute commune doit être
+    trouvée, fautes de frappe comprises, et mener à la ville la plus proche.
+    """
+    index = json.loads((sortie / 'villes-index.json').read_text(encoding='utf-8'))
+    v, c = index['v'], index['c']
+    verifier(len(c) > 30000, f"Index de recherche : toutes les communes ({len(v) + len(c)} entrées)")
+    verifier(all(0 <= e[2] < len(v) and 0 <= e[3] <= 60 for e in c),
+             "Chaque commune mène à une ville dotée d'une page, à 60 km au plus")
+    import shutil
+    if not shutil.which('node'):
+        print("  · Node absent : essai de la recherche en JavaScript non exécuté")
+        return
+    essai = """
+const R = require(process.argv[1]);
+const e = R.preparer(require(process.argv[2]));
+const premier = q => (R.chercher(e, q)[0] || {}).nom || null;
+console.log(JSON.stringify({
+  faute: premier('Villiers saint frédreric'),
+  abrege: premier('villiers st frederic'),
+  postal: R.chercher(e, '78640').map(x => x.nom),
+  ville: premier('chatou'),
+  adresse: R.adresse('consultation', R.chercher(e, 'Villiers-Saint-Frédéric')[0])
+}));"""
+    r = subprocess.run(['node', '-e', essai, str(REP / 'static' / 'js' / 'recherche.js'),
+                        str(sortie / 'villes-index.json')], capture_output=True, text=True)
+    if r.returncode:
+        verifier(False, "Recherche JavaScript exécutable", r.stderr[-300:])
+        return
+    res = json.loads(r.stdout)
+    verifier(res['faute'] == 'Villiers-Saint-Frédéric', "Faute de frappe tolérée (« frédreric »)", str(res['faute']))
+    verifier(res['abrege'] == 'Villiers-Saint-Frédéric', "« st » lu comme « saint »", str(res['abrege']))
+    verifier('Villiers-Saint-Frédéric' in res['postal'], "Recherche par code postal (78640)")
+    verifier(res['ville'] == 'Chatou', "Une ville dotée d'une page reste en tête", str(res['ville']))
+    verifier('?depuis=' in res['adresse'], "Commune sans page : la ville la plus proche l'annonce",
+             res['adresse'])
+
+
 def test_donnees_sources():
     """Les fichiers de données doivent rester cohérents entre eux."""
     cl = json.loads((REP / 'data' / 'cliniques_france.json').read_text(encoding='utf-8'))
@@ -402,6 +442,8 @@ def main():
         print("\nDonnées structurées des pages d'index")
         test_donnees_structurees(
             (sortie / 'tarifs' / 'index.html').read_text(encoding='utf-8'))
+        print("\nRecherche de commune")
+        test_recherche_communes(sortie)
         print("\nBaromètre des prix")
         test_barometre(sortie)
         print("\nDates des données")

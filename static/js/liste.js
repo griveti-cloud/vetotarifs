@@ -1,3 +1,20 @@
+// Arrivée depuis la recherche pour une commune sans page dédiée
+// (?depuis=Villiers-Saint-Frédéric&km=6) : on le dit avant la liste.
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var depuis = params.get('depuis');
+  var colonne = document.querySelector('[data-ville-page]');
+  if (!depuis || !colonne) return;
+  var ville = colonne.getAttribute('data-ville-page');
+  var km = parseInt(params.get('km'), 10);
+  var avis = document.createElement('p');
+  avis.className = 'avis-depuis';
+  avis.textContent = depuis + ' n\'a pas de page dédiée : voici les cliniques autour de ' +
+    ville + (km > 0 ? ', la ville la plus proche (' + km + ' km)' : '') +
+    '. Les distances indiquées sont calculées depuis ' + ville + '.';
+  colonne.insertBefore(avis, colonne.firstChild);
+})();
+
 (function () {
   var racine = document.getElementById('liste');
   var PAR_PAGE = parseInt(racine.dataset.parPage, 10);

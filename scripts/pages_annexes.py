@@ -613,14 +613,13 @@ def main():
     print(f'  ✓ sitemap.xml ({len(noms_sitemaps)} sitemaps, {n_urls} URL — '
           f'{n_exclues} pages moins riches écartées)')
 
-    # ── Index des villes pour la recherche côté navigateur ───────────────
-    # Format compact : [nom, code_postal, slug, lat, lon] pour limiter le poids
-    index = [[v['nom'], v['code_postal'], v['slug'],
-              round(v['lat'], 4), round(v['lon'], 4)] for v in villes]
+    # ── Index de la recherche côté navigateur ────────────────────────────
+    index = index_recherche(villes, REP_DONNEES / 'communes_france.json')
     ecrire('villes-index.json',
-           json.dumps({'v': index}, ensure_ascii=False, separators=(',', ':')),
+           json.dumps(index, ensure_ascii=False, separators=(',', ':')),
            minif=False)
-    print(f'  ✓ villes-index.json ({len(index)} villes)')
+    print(f"  ✓ villes-index.json ({len(index['v'])} villes, "
+          f"{len(index['c'])} autres communes et codes postaux)")
 
     # ── En-têtes HTTP : Cloudflare Pages lit /_headers à la racine ──
     src_h = REP_PROJET / 'static' / '_headers'
@@ -639,6 +638,56 @@ def main():
     ecrire('robots.txt',
            f"User-agent: *\nAllow: /\n\nSitemap: {DOMAINE}/sitemap.xml\n", minif=False)
     print('  ✓ robots.txt')
+
+
+# Au-delà, la ville dotée d'une page la plus proche est trop loin pour être
+# utile : la commune n'est pas proposée (outre-mer sans page, notamment).
+DISTANCE_MAX_COMMUNE_KM = 60
+
+
+def index_recherche(villes: list, chemin_communes: Path) -> dict:
+    """
+    Index de la recherche, format compact pour limiter le poids :
+      v : villes dotées d'une page [nom, code postal, slug, lat, lon] ;
+          servent aussi à la géolocalisation ;
+      c : toutes les autres communes, plus les autres codes postaux des villes
+          [nom, code postal, rang dans v de la ville la plus proche, km],
+          par population décroissante : les plus peuplées sortent en premier.
+    """
+    import bisect
+    v = [[x['nom'], x['code_postal'], x['slug'], round(x['lat'], 4), round(x['lon'], 4)]
+         for x in villes]
+    if not chemin_communes.exists():
+        return {'v': v, 'c': []}
+    communes = json.loads(chemin_communes.read_text(encoding='utf-8'))
+    rang_insee = {x.get('code_insee'): i for i, x in enumerate(villes)}
+    # Recherche de la ville la plus proche limitée à ±1° : au-delà, plus de
+    # 60 km séparent forcément la commune de la ville.
+    par_lat = sorted((x['lat'], i) for i, x in enumerate(villes))
+    lats = [la for la, _ in par_lat]
+
+    def plus_proche(lat: float, lon: float):
+        meilleur = None
+        for _, i in par_lat[bisect.bisect_left(lats, lat - 1):bisect.bisect_right(lats, lat + 1)]:
+            if abs(villes[i]['lon'] - lon) > 1:
+                continue
+            d = distance_km(lat, lon, villes[i]['lat'], villes[i]['lon'])
+            if meilleur is None or d < meilleur[0]:
+                meilleur = (d, i)
+        return meilleur
+
+    lignes = []
+    for insee, nom, cps, lat, lon, pop in communes:
+        if insee in rang_insee:
+            i = rang_insee[insee]
+            lignes += [(pop, [nom, cp, i, 0]) for cp in cps if cp != villes[i]['code_postal']]
+            continue
+        p = plus_proche(lat, lon)
+        if not p or p[0] > DISTANCE_MAX_COMMUNE_KM:
+            continue
+        lignes += [(pop, [nom, cp, p[1], round(p[0])]) for cp in cps]
+    lignes.sort(key=lambda x: (-x[0], x[1][0], x[1][1]))
+    return {'v': v, 'c': [l for _, l in lignes]}
 
 
 def max_date(urls: list[tuple[str, str | None]]) -> str | None:

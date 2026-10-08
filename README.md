@@ -11,6 +11,10 @@ Comparateur de tarifs vétérinaires en France — site statique généré progr
 ```
 data/                          Données sources versionnées (~2 Mo)
   villes.json                  1038 villes avec coordonnées GPS
+  communes_france.json         Toutes les communes (geo.api.gouv.fr) : la recherche
+                               propose chacune et mène à la ville dotée d'une page
+                               la plus proche ; rafraîchi chaque 15 janvier par
+                               .github/workflows/communes.yml
   actes.json                   15 actes vétérinaires
   cliniques_france.json        4021 cliniques : contacts, notes Google, tarifs
   cliniques_osm_france.json    Cartographie OpenStreetMap brute (source)
