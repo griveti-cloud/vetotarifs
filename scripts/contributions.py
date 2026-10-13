@@ -31,6 +31,9 @@ FICHIER = Path(__file__).parent.parent / 'data' / 'contributions.json'
 FICHIER_COMMUNES = Path(__file__).parent.parent / 'data' / 'communes_france.json'
 ANCIENNETE_MAX_ANS = 2        # un prix payé il y a plus de deux ans n'aide plus personne
 MAX_PAR_PAGE = 10
+# Au-delà, une même journée, un même acte et une même commune ressemblent à un
+# envoi en rafale : seuls les premiers signalements sont retenus.
+MAX_PAR_JOUR_COMMUNE = 3
 
 
 def normaliser(s: str) -> str:
@@ -116,10 +119,14 @@ def publiables(contributions: list[dict], actes: list[dict], medianes: dict,
                localisateur: Localisateur, aujourd: date) -> list[dict]:
     """Signalements publiables, localisés et datés pour l'affichage."""
     par_id = {a['id']: a for a in actes}
-    out = []
-    for c in contributions:
+    out, par_jour = [], {}
+    for c in sorted(contributions, key=lambda c: c['date']):
         lieu = localisateur.localiser(c)
         if motif_rejet(c, par_id, medianes, lieu, aujourd) is None:
+            groupe = (c['acte'], lieu[0], c['date'][:10])
+            par_jour[groupe] = par_jour.get(groupe, 0) + 1
+            if par_jour[groupe] > MAX_PAR_JOUR_COMMUNE:
+                continue
             out.append({'acte': c['acte'], 'prix': c['prix'], 'annee': c['annee'],
                         'date': c['date'], 'date_fr': date_fr(c['date']),
                         'commune': lieu[0], 'lat': lieu[1], 'lon': lieu[2]})

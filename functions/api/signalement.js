@@ -4,7 +4,10 @@
  * Fonction Cloudflare Pages : le formulaire est envoyé au site lui-même.
  *   1. contrôle minimal (acte, prix, année, ville ou page d'origine) ;
  *   2. piège à robots (champ invisible) et une seule soumission par minute
- *      et par adresse IP, sans jamais stocker l'adresse IP en clair ;
+ *      et par adresse IP, tenue dans le cache du centre Cloudflare qui répond
+ *      (Workers KV met jusqu'à une minute à voir ses propres écritures, ce qui
+ *      laissait passer les envois rapprochés) ; l'adresse IP n'est jamais
+ *      stockée, seule une empreinte sert de clé de cache ;
  *   3. enregistrement dans l'espace de stockage SIGNALEMENTS (Workers KV),
  *      lu chaque nuit par .github/workflows/signalements.yml, qui applique
  *      les règles de publication (scripts/contributions.py) ;
@@ -35,6 +38,15 @@ export function valider(champs, maintenant = new Date()) {
       ...(champs.essai ? { essai: true } : {}),
     },
   };
+}
+
+// Vrai si cette adresse a déjà envoyé un signalement dans la dernière minute.
+async function dejaVu(context, cle) {
+  const requete = new Request(new URL('/__limite/' + cle, context.request.url).toString());
+  if (await caches.default.match(requete)) return true;
+  context.waitUntil(caches.default.put(requete,
+    new Response('1', { headers: { 'Cache-Control': 'max-age=60' } })));
+  return false;
 }
 
 async function empreinte(texte) {
@@ -68,11 +80,11 @@ export async function onRequestPost(context) {
   }
   const s = resultat.signalement;
 
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+  if (await dejaVu(context, await empreinte(ip + (env.SEL || 'vetotarifs')))) {
+    return Response.redirect(merci, 303);
+  }
   if (env.SIGNALEMENTS) {
-    const ip = request.headers.get('CF-Connecting-IP') || '';
-    const cleIp = 'ip:' + await empreinte(ip + (env.SEL || 'vetotarifs'));
-    if (await env.SIGNALEMENTS.get(cleIp)) return Response.redirect(merci, 303);
-    await env.SIGNALEMENTS.put(cleIp, '1', { expirationTtl: 60 });
     const cle = 's:' + s.date + ':' + crypto.randomUUID().slice(0, 8);
     await env.SIGNALEMENTS.put(cle, '1', { metadata: s });
   }

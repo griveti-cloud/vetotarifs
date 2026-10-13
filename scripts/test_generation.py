@@ -387,6 +387,10 @@ def test_contributions(sortie: Path):
                                'prix': '60 €', 'ville': 'Beauvais', 'annee': '2026',
                                'email': 'a@b.fr', 'clinique': 'X'})
     verifier(c and 'email' not in c and c['prix'] == 60, "Adresse électronique jamais conservée")
+    rafale = [{**base, 'prix': 60 + i} for i in range(5)]
+    loc = type('L', (), {'localiser': lambda self, c: lieu})()
+    verifier(len(ct.publiables(rafale, list(actes.values()), med, loc, auj)) == ct.MAX_PAR_JOUR_COMMUNE,
+             f"Rafale limitée à {ct.MAX_PAR_JOUR_COMMUNE} signalements par jour, acte et commune")
     stockees = ct.charger()
     verifier(not any('email' in s for s in stockees), "Aucune adresse dans data/contributions.json")
 
