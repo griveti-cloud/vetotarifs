@@ -480,6 +480,7 @@ PAGES_FIXES = [
     ('referencer-votre-clinique', 'Référencer votre clinique', 'referencer.html', True),
     ('contact',                   'Contact',                   'contact.html',    True),
     ('mentions-legales',          'Mentions légales',          'mentions.html',   False),
+    ('merci',                     'Merci',                     'merci.html',      False),
 ]
 
 

@@ -1,0 +1,96 @@
+/*
+ * POST /api/signalement — reçoit un prix signalé par un propriétaire.
+ *
+ * Fonction Cloudflare Pages : le formulaire est envoyé au site lui-même.
+ *   1. contrôle minimal (acte, prix, année, ville ou page d'origine) ;
+ *   2. piège à robots (champ invisible) et une seule soumission par minute
+ *      et par adresse IP, sans jamais stocker l'adresse IP en clair ;
+ *   3. enregistrement dans l'espace de stockage SIGNALEMENTS (Workers KV),
+ *      lu chaque nuit par .github/workflows/signalements.yml, qui applique
+ *      les règles de publication (scripts/contributions.py) ;
+ *   4. copie à Formspree, pour que le propriétaire du site reçoive toujours
+ *      un courriel par signalement.
+ * Sans espace de stockage configuré, seule la copie par courriel est faite :
+ * le formulaire fonctionne comme avant.
+ */
+
+const FORMSPREE = 'https://formspree.io/f/xnpabpqe';
+
+// Contrôle de forme ; les règles de fond (médiane, commune) viennent à l'import.
+export function valider(champs, maintenant = new Date()) {
+  const annee = maintenant.getUTCFullYear();
+  const acte = String(champs.acte || '').trim();
+  const prix = parseInt(String(champs.prix || '').replace(/[^\d]/g, ''), 10);
+  const anneePaiement = parseInt(champs.annee || annee, 10);
+  const ville = String(champs.ville || '').trim().slice(0, 80);
+  const page = String(champs.page || '').slice(0, 120);
+  if (!/^[a-z][a-z-]{2,39}$/.test(acte)) return { erreur: 'acte' };
+  if (!(prix >= 5 && prix <= 5000)) return { erreur: 'prix' };
+  if (!(anneePaiement >= annee - 3 && anneePaiement <= annee)) return { erreur: 'annee' };
+  if (!ville && !page.startsWith('/tarifs/')) return { erreur: 'ville' };
+  return {
+    signalement: {
+      date: maintenant.toISOString().slice(0, 19) + 'Z',
+      acte, prix, ville, annee: anneePaiement, page,
+      ...(champs.essai ? { essai: true } : {}),
+    },
+  };
+}
+
+async function empreinte(texte) {
+  const octets = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texte));
+  return [...new Uint8Array(octets)].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+export async function onRequestPost(context) {
+  const { request, env } = context;
+  const merci = new URL('/merci/', request.url).toString();
+  let champs;
+  try {
+    champs = Object.fromEntries(await request.formData());
+  } catch {
+    return new Response('Formulaire illisible', { status: 400 });
+  }
+  // Page d'origine : seul son chemin est gardé
+  try {
+    champs.page = new URL(request.headers.get('Referer') || '').pathname;
+  } catch {
+    champs.page = '';
+  }
+
+  // Robot : le champ invisible a été rempli. On répond comme si de rien n'était.
+  if (champs.site_web) return Response.redirect(merci, 303);
+
+  const resultat = valider(champs);
+  if (resultat.erreur) {
+    return new Response(`Signalement incomplet (${resultat.erreur}). Revenez en arrière pour le corriger.`,
+                        { status: 400, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  }
+  const s = resultat.signalement;
+
+  if (env.SIGNALEMENTS) {
+    const ip = request.headers.get('CF-Connecting-IP') || '';
+    const cleIp = 'ip:' + await empreinte(ip + (env.SEL || 'vetotarifs'));
+    if (await env.SIGNALEMENTS.get(cleIp)) return Response.redirect(merci, 303);
+    await env.SIGNALEMENTS.put(cleIp, '1', { expirationTtl: 60 });
+    const cle = 's:' + s.date + ':' + crypto.randomUUID().slice(0, 8);
+    await env.SIGNALEMENTS.put(cle, '1', { metadata: s });
+  }
+
+  // Copie par courriel, sans retarder la réponse ; l'adresse facultative du
+  // visiteur et le nom de clinique ne vont qu'au courriel, jamais au stockage.
+  // Un essai (champ essai=1) suit tout le circuit, courriel compris, mais
+  // l'import le laisse de côté : il n'est jamais publié.
+  const copie = { ...s, _subject: (s.essai ? '[ESSAI] ' : '') + 'Signalement de prix VétoTarifs' };
+  if (champs.email) copie.email = String(champs.email).slice(0, 120);
+  if (champs.clinique) copie.clinique = String(champs.clinique).slice(0, 120);
+  context.waitUntil(fetch(FORMSPREE, {
+    method: 'POST',
+    // Formspree peut n'accepter que les envois provenant du domaine du site
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json',
+               'Origin': new URL(request.url).origin,
+               'Referer': new URL(s.page || '/', request.url).toString() },
+    body: JSON.stringify(copie),
+  }).catch(() => {}));
+  return Response.redirect(merci, 303);
+}

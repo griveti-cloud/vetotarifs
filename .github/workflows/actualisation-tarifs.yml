@@ -24,7 +24,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: actualisation-tarifs
+  group: donnees-du-site
   cancel-in-progress: false
 
 jobs:

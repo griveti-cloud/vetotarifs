@@ -101,13 +101,22 @@ des tarifs », *Run workflow*. En local :
 python3 scripts/actualiser_tarifs.py --lot 20 --simulation
 ```
 
-### Prix signalés par les propriétaires : import manuel
+### Prix signalés par les propriétaires : automatique, chaque nuit
 
-Les formulaires « Vous connaissez un tarif ? » arrivent par Formspree dans la
-boîte contact@vetotarifs.fr. Ils sont affichés à part (« prix signalés par des
+Les formulaires « Vous connaissez un tarif ? » sont envoyés au site lui-même
+(`functions/api/signalement.js`, fonction Cloudflare Pages) : contrôle de forme,
+piège à robots, une soumission par minute et par IP (empreinte, jamais l'IP en
+clair), enregistrement dans l'espace de stockage Workers KV lié au projet sous
+le nom `SIGNALEMENTS`, et copie par courriel via Formspree.
+`.github/workflows/signalements.yml` lit chaque nuit `/api/signalements` et
+importe. Sans stockage lié, seule la copie par courriel est faite.
+
+Les signalements sont affichés à part (« prix signalés par des
 propriétaires »), jamais mêlés aux prix des cliniques, après filtrage
 (`scripts/contributions.py` : acte connu, commune reconnue, année récente,
 prix entre 0,4 et 3 fois la médiane). Ni adresse ni nom de clinique affichés.
+
+Import manuel, toujours possible :
 
 ```bash
 # Depuis le courriel de notification

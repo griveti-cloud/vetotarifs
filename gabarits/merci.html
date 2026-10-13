@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titre %}Merci pour votre signalement | VétoTarifs{% endblock %}
+{% block description %}Votre prix a bien été reçu.{% endblock %}
+{% block meta_extra %}<meta name="robots" content="noindex,follow">{% endblock %}
+{% block contenu %}
+<div class="conteneur conteneur-texte">
+  <div class="colonne-principale">
+    <h1 class="titre-page">Merci, votre prix est bien reçu</h1>
+    <p class="chapeau">Il aidera les propriétaires de votre secteur à savoir à quoi s'attendre.</p>
+    <p>Les prix signalés sont examinés chaque nuit. S'il passe nos contrôles de
+    vraisemblance, le vôtre apparaîtra sur la page de votre commune, dans la rubrique
+    « Prix signalés par des propriétaires », à part des prix publiés par les cliniques.
+    Ni votre adresse électronique ni le nom de la clinique ne sont affichés.</p>
+    <p>Les règles appliquées sont détaillées sur la page <a href="/methode/">notre méthode</a>.</p>
+    <p><a href="/">Revenir à l'accueil</a> · <a href="/tarifs/">Voir tous les prix</a></p>
+  </div>
+</div>
+{% endblock %}

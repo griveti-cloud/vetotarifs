@@ -145,13 +145,19 @@
     <div class="bloc">
       <div class="bloc-entete">💬 Vous connaissez un tarif ?</div>
       <div class="bloc-corps">
-        <p class="intro">Partagez le prix que vous avez payé. Anonyme, en deux champs.</p>
-        <form action="https://formspree.io/f/{{ formspree_contribution }}" method="POST" class="form-contrib">
-          <input type="hidden" name="source" value="index-actes">
+        <p class="intro">Partagez le prix que vous avez payé. Anonyme : il sera affiché à part, comme prix signalé par un propriétaire.</p>
+        <form action="/api/signalement" method="POST" class="form-contrib">
+          <div class="piege" aria-hidden="true"><label>Laissez ce champ vide<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+          <label for="t-acte">Soin</label>
+          <select id="t-acte" name="acte" required>
+            {% for a in actes %}{% if not a.sans_tarif %}<option value="{{ a.id }}">{{ a.libelle_long }}</option>{% endif %}{% endfor %}
+          </select>
           <div class="grille2">
             <div><label for="t-prix">Prix (€)</label><input id="t-prix" type="number" name="prix" min="5" max="5000" required></div>
             <div><label for="t-ville">Ville</label><input id="t-ville" type="text" name="ville" required></div>
           </div>
+          <label for="t-annee">Année</label>
+          <select id="t-annee" name="annee"><option>{{ annee }}</option><option>{{ annee - 1 }}</option><option>{{ annee - 2 }}</option></select>
           <button type="submit" class="btn-submit">Partager →</button>
         </form>
       </div>

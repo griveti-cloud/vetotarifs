@@ -306,8 +306,9 @@
       <div class="bloc-entete">💬 Vous connaissez un tarif ?</div>
       <div class="bloc-corps">
         <p class="intro">Partagez le prix que vous avez payé. Anonyme : il sera affiché à part, comme prix signalé par un propriétaire.</p>
-        <form action="https://formspree.io/f/{{ formspree_contribution }}" method="POST" class="form-contrib">
+        <form action="/api/signalement" method="POST" class="form-contrib">
           <input type="hidden" name="acte" value="{{ acte.id }}">
+          <div class="piege" aria-hidden="true"><label>Laissez ce champ vide<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
           <div class="grille2">
             <div>
               <label>Prix (€)</label>
@@ -365,8 +366,9 @@
     <button class="modal-fermer" data-action="fermer-modal" aria-label="Fermer">✕</button>
     <h3 id="modal-titre">Renseigner le prix</h3>
     <p>Vous avez utilisé cette clinique ? Aidez les propriétaires du secteur.</p>
-    <form action="https://formspree.io/f/{{ formspree_contribution }}" method="POST">
+    <form action="/api/signalement" method="POST">
       <input type="hidden" name="acte" value="{{ acte.id }}">
+      <div class="piege" aria-hidden="true"><label>Laissez ce champ vide<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="clinique" id="modal-clinique" value="">
       <label>Prix payé (€)</label>
       <input type="number" name="prix" placeholder="110" min="5" max="5000" required>
@@ -376,7 +378,7 @@
       <input type="email" name="email" placeholder="vous@exemple.fr">
       <button type="submit" class="btn-submit">Envoyer →</button>
     </form>
-    <p class="note">Anonyme. Jamais affiché ni revendu.</p>
+    <p class="note">Anonyme : le nom de la clinique et votre courriel ne sont jamais affichés.</p>
   </div>
 </div>
 

@@ -391,6 +391,40 @@ def test_contributions(sortie: Path):
     verifier(not any('email' in s for s in stockees), "Aucune adresse dans data/contributions.json")
 
     # Rendu : bloc séparé, après la liste des cliniques, sans nom de clinique
+    # Les formulaires de signalement vont au site lui-même, piège à robots compris
+    for g in ('page_tarif.html', 'index_villes_acte.html', 'index_actes.html'):
+        t = (REP / 'gabarits' / g).read_text(encoding='utf-8')
+        n = t.count('action="/api/signalement"')
+        verifier(n >= 1 and t.count('name="site_web"') == n,
+                 f"{g} : signalements envoyés au site, avec piège à robots ({n})")
+    entetes = (REP / 'static' / '_headers').read_text(encoding='utf-8')
+    verifier("form-action 'self'" in entetes, "Politique de sécurité : envoi de formulaire au site autorisé")
+    import shutil
+    if shutil.which('node'):
+        with tempfile.TemporaryDirectory() as tmp:
+            module = Path(tmp) / 'signalement.mjs'
+            shutil.copy(REP / 'functions' / 'api' / 'signalement.js', module)
+            essai = (f"const m = await import({json.dumps(module.as_uri())});"
+                     "const d = new Date('2026-10-13T12:00:00Z');"
+                     "console.log(JSON.stringify(["
+                     "m.valider({acte:'vaccination-chien',prix:'60',ville:'Beauvais',annee:'2026'}, d),"
+                     "m.valider({acte:'vaccination-chien',prix:'2',ville:'Beauvais'}, d),"
+                     "m.valider({acte:'<b>',prix:'60',ville:'Beauvais'}, d),"
+                     "m.valider({acte:'vaccination-chien',prix:'60',ville:'',page:'/'}, d)]));")
+            r = subprocess.run(['node', '--input-type=module', '-e', essai], capture_output=True, text=True)
+            if r.returncode:
+                verifier(False, "Fonction de réception exécutable", r.stderr[-300:])
+            else:
+                ok, bas, acte, lieu = json.loads(r.stdout)
+                verifier(ok.get('signalement', {}).get('prix') == 60 and 'email' not in ok['signalement'],
+                         "Réception : signalement valide accepté, sans adresse")
+                verifier(bas.get('erreur') == 'prix' and acte.get('erreur') == 'acte'
+                         and lieu.get('erreur') == 'ville', "Réception : saisies invalides refusées")
+    merci = sortie / 'merci' / 'index.html'
+    verifier(merci.exists() and 'noindex' in merci.read_text(encoding='utf-8')
+             and '/merci/' not in (sortie / 'sitemaps' / 'pages.xml').read_text(encoding='utf-8'),
+             "Page de remerciement générée, hors index et hors sitemap")
+
     if any(s['acte'] == 'vaccination-chien' and s['ville'] == 'Beauvais' for s in stockees):
         # Dossier à part : la génération écrit son propre fichier de dates
         with tempfile.TemporaryDirectory() as autre:

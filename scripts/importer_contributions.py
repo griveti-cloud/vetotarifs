@@ -46,6 +46,8 @@ def normaliser_soumission(s: dict) -> dict | None:
     """Une soumission Formspree, ou une saisie, au format du fichier."""
     if not s.get('prix') or not s.get('acte'):
         return None                              # contact, référencement…
+    if s.get('essai'):
+        return None                              # essai du circuit, jamais publié
     jour = str(s.get('date') or s.get('_date') or s.get('Date') or '')[:10]
     if len(jour) != 10:
         return None
@@ -63,7 +65,9 @@ def normaliser_soumission(s: dict) -> dict | None:
 def lire_export(chemin: Path) -> list[dict]:
     if chemin.suffix.lower() == '.json':
         d = json.loads(chemin.read_text(encoding='utf-8'))
-        return d.get('submissions', d) if isinstance(d, dict) else d
+        if isinstance(d, dict):     # export Formspree, ou /api/signalements du site
+            return d.get('submissions') or d.get('signalements') or []
+        return d
     with open(chemin, encoding='utf-8-sig', newline='') as f:
         return list(csv.DictReader(f))
 
