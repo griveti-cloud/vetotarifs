@@ -30,6 +30,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).parent))
 from regles_tarifs import date_fr, medianes_par_acte, periode_fr, tarifs_affichables
 import contributions
+from francais import a_lieu, de_lieu
 
 # ── Configuration ──────────────────────────────────────────────────────────────
 
@@ -381,29 +382,29 @@ def faq_locale(acte: dict, ville: dict, ctx: dict) -> list[tuple[str, str]]:
     if n:
         pmin, pmax, pmed = ctx['prix_min'], ctx['prix_max'], ctx['prix_median']
         if pmin == pmax:
-            chiffres = (f"Un seul tarif a pu être relevé autour de {nom} : "
+            chiffres = (f"Un seul tarif a pu être relevé autour {de_lieu(nom)} : "
                         f"{pmin} €.")
         else:
-            chiffres = (f"Les tarifs relevés autour de {nom} vont de {pmin} € "
+            chiffres = (f"Les tarifs relevés autour {de_lieu(nom)} vont de {pmin} € "
                         f"à {pmax} €, pour une médiane de {pmed} €, sur "
                         f"{n} clinique{'s' if n > 1 else ''} publiant "
                         f"{'leurs' if n > 1 else 'ses'} prix dans un rayon de "
                         f"{rayon} km.")
-        faq.append((f"Combien coûte {art} {lib} à {nom} ?", chiffres))
+        faq.append((f"Combien coûte {art} {lib} {a_lieu(nom)} ?", chiffres))
 
         c = ctx.get('clinique_moins_chere')
         if c:
-            ou = (f"à {nom} même" if c.get('distance_km', 0) < 1
-                  else f"à {c.get('ville', '')}, soit {c['distance_km']} km de {nom}")
+            ou = (f"{a_lieu(nom)} même" if c.get('distance_km', 0) < 1
+                  else f"{a_lieu(c.get('ville', ''))}, soit {c['distance_km']} km {de_lieu(nom)}")
             faq.append((
-                f"Quelle est la clinique la moins chère près de {nom} ?",
+                f"Quelle est la clinique la moins chère près {de_lieu(nom)} ?",
                 f"Le tarif le plus bas relevé est de {c['prix_bas']} €, {ou}. "
                 f"Un tarif bas ne présume ni de la qualité des soins ni des "
                 f"prestations comprises : vérifiez ce que le forfait inclut."))
     else:
         faq.append((
-            f"Combien coûte {art} {lib} à {nom} ?",
-            f"Aucune clinique autour de {nom} ne publie son tarif pour cet acte. "
+            f"Combien coûte {art} {lib} {a_lieu(nom)} ?",
+            f"Aucune clinique autour {de_lieu(nom)} ne publie son tarif pour cet acte. "
             f"Les {ctx['nb_total']} établissement"
             f"{'s' if ctx['nb_total'] > 1 else ''} référencé"
             f"{'s' if ctx['nb_total'] > 1 else ''} dans un rayon de {rayon} km "
@@ -411,12 +412,12 @@ def faq_locale(acte: dict, ville: dict, ctx: dict) -> list[tuple[str, str]]:
             f"de prendre rendez-vous."))
 
     faq.append((
-        f"Comment trouver un vétérinaire à {nom}{f' ({cp})' if cp else ''} ?",
+        f"Comment trouver un vétérinaire {a_lieu(nom)}{f' ({cp})' if cp else ''} ?",
         f"Cette page rassemble les {ctx['nb_total']} clinique"
         f"{'s' if ctx['nb_total'] > 1 else ''} vétérinaire"
         f"{'s' if ctx['nb_total'] > 1 else ''} situé"
         f"{'es' if ctx['nb_total'] > 1 else 'e'} dans un rayon de {rayon} km "
-        f"autour de {nom}, avec adresse, téléphone et itinéraire. Le rayon de "
+        f"autour {de_lieu(nom)}, avec adresse, téléphone et itinéraire. Le rayon de "
         f"recherche est ajustable de 10 à 80 km."))
     faq.append((
         "D'où proviennent ces tarifs ?",
@@ -439,8 +440,8 @@ def donnees_structurees_locales(acte: dict, ville: dict, ctx: dict) -> dict:
             'name': ctx['titre_page'],
             'description': (f"Tarifs et coordonnées de {ctx['nb_total']} clinique"
                             f"{'s' if ctx['nb_total'] > 1 else ''} vétérinaire"
-                            f"{'s' if ctx['nb_total'] > 1 else ''} autour de "
-                            f"{ville['nom']}"),
+                            f"{'s' if ctx['nb_total'] > 1 else ''} autour "
+                            f"{de_lieu(ville['nom'])}"),
             'inLanguage': 'fr-FR',
         },
         {
@@ -616,6 +617,8 @@ def main():
         autoescape=select_autoescape(['html']),
         trim_blocks=True, lstrip_blocks=True,
     )
+    env.filters['a_lieu'] = a_lieu
+    env.filters['de_lieu'] = de_lieu
 
     # Copier les fichiers statiques (CSS, images...) dans dist/
     if REP_STATIC.exists():

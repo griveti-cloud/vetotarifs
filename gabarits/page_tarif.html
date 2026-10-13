@@ -2,7 +2,7 @@
 
 {% block titre %}{{ titre_page }}{% endblock %}
 
-{% block description %}{% if prix_min %}{{ nb_avec_tarif }} clinique{{ 's' if nb_avec_tarif > 1 }} comparée{{ 's' if nb_avec_tarif > 1 }} autour de {{ ville.nom }}. {% if prix_min == prix_max %}Tarif relevé : {{ prix_min }} €. {% else %}Prix médian {{ prix_median }} €, le moins cher à {{ prix_min }} €. {% endif %}Adresses, téléphones et itinéraires.{% else %}{{ nb_total }} clinique{{ 's' if nb_total > 1 }} vétérinaire{{ 's' if nb_total > 1 }} près de {{ ville.nom }} ({{ ville.code_postal }}) pour {{ acte.libelle_long | lower }}. Adresses, téléphones et itinéraires.{% endif %}{% endblock %}
+{% block description %}{% if prix_min %}{{ nb_avec_tarif }} clinique{{ 's' if nb_avec_tarif > 1 }} comparée{{ 's' if nb_avec_tarif > 1 }} autour {{ ville.nom | de_lieu }}. {% if prix_min == prix_max %}Tarif relevé : {{ prix_min }} €. {% else %}Prix médian {{ prix_median }} €, le moins cher à {{ prix_min }} €. {% endif %}Adresses, téléphones et itinéraires.{% else %}{{ nb_total }} clinique{{ 's' if nb_total > 1 }} vétérinaire{{ 's' if nb_total > 1 }} près {{ ville.nom | de_lieu }} ({{ ville.code_postal }}) pour {{ acte.libelle_long | lower }}. Adresses, téléphones et itinéraires.{% endif %}{% endblock %}
 
 {% block meta_extra %}
 {% if not indexable %}<meta name="robots" content="noindex,follow">{% endif %}
@@ -27,7 +27,7 @@
   <div class="heros-centre">
 
     <div class="etiquette-ville">📍 {{ ville.nom }} ({{ ville.code_postal }})</div>
-    <h1>{{ acte.libelle_long }}<br><em>à {{ ville.nom }}</em></h1>
+    <h1>{{ acte.libelle_long }}<br><em>{{ ville.nom | a_lieu }}</em></h1>
     <p class="sous-titre">
       {% if page_annuaire %}
       {{ nb_total }} clinique{{ 's' if nb_total > 1 }} vétérinaire{{ 's' if nb_total > 1 }} dans un rayon de <span id="rayon-texte">{{ rayon_km }}</span> km, avec leur numéro de téléphone.
@@ -39,7 +39,7 @@
 
     {% if clinique_moins_chere %}
     <div class="encart-prix" id="encart">
-      <div class="encart-label">🏆 Clinique la moins chère documentée près de {{ ville.nom }}</div>
+      <div class="encart-label">🏆 Clinique la moins chère documentée près {{ ville.nom | de_lieu }}</div>
       <div class="encart-corps">
         <div class="encart-infos">
           <div class="encart-nom" id="enc-nom">{{ clinique_moins_chere.nom }}</div>
@@ -88,7 +88,7 @@
     {% if nb_total %}
 
     <h2 class="titre-section">
-      {{ acte.libelle_long }} : {{ nb_total }} clinique{{ 's' if nb_total > 1 }} près de {{ ville.nom }}
+      {{ acte.libelle_long }} : {{ nb_total }} clinique{{ 's' if nb_total > 1 }} près {{ ville.nom | de_lieu }}
     </h2>
 
     <div class="commandes">
@@ -140,7 +140,7 @@
           <a class="carte-tel" href="tel:{{ c.telephone | replace(' ', '') }}">📞 {{ c.telephone }}</a>
           {% endif %}
           <div class="carte-dist">
-            📍 {{ c.distance_km }} km de {{ ville.nom }}
+            📍 {{ c.distance_km }} km {{ ville.nom | de_lieu }}
           </div>
           <div class="badge-prix">
             <span class="libelle-prix">Tarif documenté :</span>
@@ -173,7 +173,7 @@
           <a class="carte-tel" href="tel:{{ c.telephone | replace(' ', '') }}">📞 {{ c.telephone }}</a>
           {% endif %}
           <div class="carte-dist">
-            📍 {{ c.distance_km }} km de {{ ville.nom }}
+            📍 {{ c.distance_km }} km {{ ville.nom | de_lieu }}
           </div>
           <div class="badge-vide">⚪ Prix non renseigné</div>
         </div>
@@ -202,7 +202,7 @@
 
     {% else %}
     <div class="bloc-vide">
-      <p>Aucune clinique vétérinaire répertoriée autour de {{ ville.nom }}.</p>
+      <p>Aucune clinique vétérinaire répertoriée autour {{ ville.nom | de_lieu }}.</p>
       <p><a href="/referencer-votre-clinique/">Vous êtes vétérinaire ? Référencez votre clinique gratuitement.</a></p>
     </div>
     {% endif %}
@@ -239,7 +239,7 @@
       {% endfor %}
     </div>
 
-    <h2 class="titre-section">Autres soins à {{ ville.nom }}</h2>
+    <h2 class="titre-section">Autres soins {{ ville.nom | a_lieu }}</h2>
     <div class="grille-villes">
       {% for a in actes_connexes %}
       <a class="lien-acte" href="/tarifs/{{ a.id }}/{{ ville.slug }}/">{{ a.libelle }}</a>
@@ -255,7 +255,7 @@
     </p>
     <ul class="liste-texte signalements">
       {% for s in signalements %}
-      <li><strong>{{ s.prix }}&nbsp;€</strong> à {{ s.commune }}{% if s.distance_km %} ({{ s.distance_km }}&nbsp;km){% endif %},
+      <li><strong>{{ s.prix }}&nbsp;€</strong> {{ s.commune | a_lieu }}{% if s.distance_km %} ({{ s.distance_km }}&nbsp;km){% endif %},
         payé en {{ s.annee }}, signalé le {{ s.date_fr }}</li>
       {% endfor %}
     </ul>
@@ -334,7 +334,7 @@
     </div>
 
     <div class="bloc">
-      <div class="bloc-entete">🗂️ Autres actes à {{ ville.nom }}</div>
+      <div class="bloc-entete">🗂️ Autres actes {{ ville.nom | a_lieu }}</div>
       <div class="bloc-corps">
         <div class="grille-actes">
           {% for a in actes_connexes %}

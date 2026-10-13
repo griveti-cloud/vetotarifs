@@ -358,6 +358,28 @@ console.log(JSON.stringify({
              res['adresse'])
 
 
+def test_prepositions(sortie: Path):
+    """« Consultation à Le Havre », « 3 km de Orly » : l'article se contracte
+    et « de » s'élide devant une voyelle."""
+    sys.path.insert(0, str(REP / 'scripts'))
+    from francais import a_lieu, de_lieu
+    attendus = [(a_lieu('Le Havre'), 'au Havre'), (a_lieu('Les Lilas'), 'aux Lilas'),
+                (a_lieu('La Rochelle'), 'à La Rochelle'), (a_lieu('Paris'), 'à Paris'),
+                (de_lieu('Le Mans'), 'du Mans'), (de_lieu('Les Abymes'), 'des Abymes'),
+                (de_lieu('Orly'), "d'Orly"), (de_lieu('Évry-Courcouronnes'), "d'Évry-Courcouronnes"),
+                (de_lieu('Lens'), 'de Lens'), (de_lieu('Hazebrouck'), 'de Hazebrouck')]
+    faux = [(obtenu, voulu) for obtenu, voulu in attendus if obtenu != voulu]
+    verifier(not faux, "Prépositions devant les noms de commune", str(faux))
+    with tempfile.TemporaryDirectory() as autre:
+        h = generer(Path(autre), 'consultation', 'le-havre')
+    import html as _h
+    texte = _texte_visible(h)
+    # Tout le document : titre, description, données structurées compris
+    fautes = re.findall(r"\b(?:à|de|autour de|près de) Les? [A-ZÉ]", _h.unescape(h))
+    verifier('au Havre' in texte and not fautes,
+             "Page du Havre : « au Havre », jamais « à Le Havre »", str(fautes[:3]))
+
+
 def test_contributions(sortie: Path):
     """
     Les prix signalés par les propriétaires arrivaient par courriel et n'étaient
@@ -518,6 +540,8 @@ def main():
         test_indexation(sortie)
         print("\nDonnées structurées")
         test_donnees_structurees(html)
+        print("\nPrépositions devant les communes")
+        test_prepositions(sortie)
 
         # Les contrôles suivants portent sur les pages d'index : il faut les
         # produire. Quelques secondes, sans les 14 760 pages locales.
