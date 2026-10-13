@@ -35,10 +35,18 @@
     <a href="/methode/">notre méthode</a>.</p>
 
     <h2 class="titre-section">Comment le site est financé</h2>
+    {% if affiliation %}
+    <p>Par un seul lien commercial, vers l'assureur {{ affiliation.partenaire }}, signalé comme tel
+    sur chaque page : VétoTarifs est rémunéré pour chaque {{ 'contrat souscrit' if affiliation.remuneration == 'contrat' else 'demande de devis' }}
+    faite depuis ce lien. Les cliniques, elles, ne paient rien et ne peuvent acheter aucune mise
+    en avant : elles sont classées par prix ou par distance, rien d'autre. Le détail figure dans
+    les <a href="/mentions-legales/">mentions légales</a>.</p>
+    {% else %}
     <p>Il ne l'est pas. VétoTarifs ne perçoit aucune rémunération des cliniques,
     n'exploite aucun lien d'affiliation et ne vend aucune mise en avant : les cliniques
     sont classées par prix ou par distance, rien d'autre. Si cela devait changer, ce serait annoncé sur cette page
     et dans les mentions légales.</p>
+    {% endif %}
 
     <h2 class="titre-section">Ce que VétoTarifs ne fait pas</h2>
     <ul class="liste-texte">

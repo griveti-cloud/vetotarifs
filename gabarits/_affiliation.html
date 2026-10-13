@@ -1,0 +1,10 @@
+{# Lien commercial, affiché seulement si data/affiliation.json est renseigné (scripts/affiliation.py).
+   Mise en relation pure : aucune description de garanties, aucune comparaison de contrats. #}
+{% if affiliation %}
+    <div class="bloc bloc-affiliation">
+      <h3>🐾 Assurance santé animale</h3>
+      <p>Pour connaître le prix d'une assurance pour votre animal, {{ affiliation.partenaire }} propose un devis en ligne.</p>
+      <a class="btn-affiliation" href="{{ affiliation.url }}" rel="sponsored noopener" target="_blank">{{ affiliation.bouton }}&nbsp;→</a>
+      <p class="note">Lien commercial : VétoTarifs est rémunéré par {{ affiliation.partenaire }} pour chaque {{ 'contrat souscrit' if affiliation.remuneration == 'contrat' else 'demande de devis' }} depuis ce lien. Sans effet sur les prix ni le classement des cliniques.</p>
+    </div>
+{% endif %}

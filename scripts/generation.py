@@ -31,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from regles_tarifs import date_fr, medianes_par_acte, periode_fr, tarifs_affichables
 import contributions
 from francais import a_lieu, de_lieu
+import affiliation
 
 # ── Configuration ──────────────────────────────────────────────────────────────
 
@@ -619,6 +620,7 @@ def main():
     )
     env.filters['a_lieu'] = a_lieu
     env.filters['de_lieu'] = de_lieu
+    env.globals['affiliation'] = affiliation.charger()
 
     # Copier les fichiers statiques (CSS, images...) dans dist/
     if REP_STATIC.exists():

@@ -27,6 +27,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
 from regles_tarifs import periode_fr, premier_par_acte, tarifs_affichables
+import affiliation
 from statistiques import (SEUIL_REGION, contexte_barometre, essentiel_acte,
                           insecables, mediane, prix_par_acte, stats_regions)
 import contributions
@@ -491,6 +492,7 @@ def main():
                       trim_blocks=True, lstrip_blocks=True)
     # 3945 → « 3 945 », avec une espace insécable : le nombre ne se coupe pas
     env.filters['nombre'] = lambda n: f"{n:,}".replace(',', '\u00a0')
+    env.globals['affiliation'] = affiliation.charger()
 
     nb_cliniques = len(osm)
     nb_villes    = len(villes)

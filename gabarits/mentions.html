@@ -55,9 +55,18 @@
     <a href="mailto:contact@vetotarifs.fr">contact@vetotarifs.fr</a>.</p>
 
     <h2 class="titre-section">Liens d'affiliation</h2>
-    <p>Le site n'exploite actuellement aucun lien d'affiliation actif. Si de tels liens
-    étaient mis en place, ils seraient signalés par la mention « Partenaire affilié » et
-    ces mentions légales seraient mises à jour en conséquence.</p>
+    {% if affiliation %}
+    <p>Le site contient un lien commercial vers {{ affiliation.partenaire }}, signalé sur chaque
+    page par la mention « Lien commercial ». VétoTarifs est rémunéré par
+    {{ affiliation.partenaire }} pour chaque {{ 'contrat souscrit' if affiliation.remuneration == 'contrat' else 'demande de devis' }}
+    faite depuis ce lien. Ce lien se borne à une mise en relation : VétoTarifs ne présente,
+    ne compare ni ne recommande aucun contrat d'assurance. Ce partenariat est sans effet sur
+    les prix publiés, sur la sélection des cliniques et sur leur classement.</p>
+    {% else %}
+    <p>Le site n'exploite actuellement aucun lien d'affiliation. Si un lien commercial était
+    mis en place, il serait signalé par la mention « Lien commercial » sur chaque page et
+    décrit ici.</p>
+    {% endif %}
 
     <h2 class="titre-section">Propriété intellectuelle</h2>
     <p>La structure du site et les contenus rédactionnels sont protégés.

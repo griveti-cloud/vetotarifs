@@ -380,6 +380,55 @@ def test_prepositions(sortie: Path):
              "Page du Havre : « au Havre », jamais « à Le Havre »", str(fautes[:3]))
 
 
+def test_affiliation(sortie: Path, html: str):
+    """
+    Un bouton « Comparer les mutuelles » menait à « # » sur toutes les pages,
+    marqué « Partenaire affilié » alors qu'aucun partenariat n'existait. Le bloc
+    n'apparaît plus qu'avec un vrai lien, signalé comme commercial, sans
+    description de garanties (mise en relation pure, sans immatriculation ORIAS).
+    """
+    import os
+    sys.path.insert(0, str(REP / 'scripts'))
+    import affiliation as af
+    accueil = (sortie / 'index.html').read_text(encoding='utf-8')
+    for nom, h in (('page locale', html), ('accueil', accueil)):
+        verifier('href="#"' not in h, f"{nom} : aucun lien mort")
+    actif = af.charger()
+    textes = {g: (sortie / g / 'index.html').read_text(encoding='utf-8')
+              for g in ('mentions-legales', 'qui-sommes-nous')}
+    if not actif:
+        verifier('bloc-affiliation' not in html + accueil and 'Partenaire affilié' not in html,
+                 "Sans partenaire : aucun bloc commercial affiché")
+        verifier(all("aucun lien d'affiliation" in t for t in textes.values()),
+                 "Sans partenaire : mentions et « Qui sommes-nous » le disent")
+    with tempfile.TemporaryDirectory() as tmp:
+        conf = Path(tmp) / 'affiliation.json'
+        conf.write_text(json.dumps({'partenaire': 'Assureur Essai', 'url': 'http://exemple.fr/'}),
+                        encoding='utf-8')
+        verifier(af.charger(conf) == {}, "Lien non chiffré (http) refusé")
+        conf.write_text(json.dumps({'partenaire': 'Assureur Essai', 'remuneration': 'contrat',
+                                    'url': 'https://exemple.fr/suivi?id=1&c=2'}), encoding='utf-8')
+        env = dict(os.environ, VETO_SORTIE=str(Path(tmp) / 'site'), VETO_AFFILIATION=str(conf))
+        subprocess.run([sys.executable, str(REP / 'scripts' / 'generation.py'),
+                        '--acte', 'consultation', '--ville', 'viroflay'],
+                       check=True, capture_output=True, env=env)
+        subprocess.run([sys.executable, str(REP / 'scripts' / 'pages_annexes.py')],
+                       check=True, capture_output=True, env=env)
+        site = Path(tmp) / 'site'
+        h = (site / 'tarifs' / 'consultation' / 'viroflay' / 'index.html').read_text(encoding='utf-8')
+        bloc = re.search(r'<div class="bloc bloc-affiliation">(.*?)</div>', h, re.S)
+        verifier(bloc and 'rel="sponsored noopener"' in bloc.group(1)
+                 and 'Lien commercial' in bloc.group(1) and 'contrat souscrit' in bloc.group(1),
+                 "Avec partenaire : lien qualifié « sponsored » et signalé comme commercial")
+        interdits = [m for m in ('rembours', 'garanti', 'meilleur', 'moins cher', 'compar', '%')
+                     if bloc and m in bloc.group(1).lower()]
+        verifier(not interdits, "Bloc commercial sans description ni comparaison de contrats",
+                 str(interdits))
+        verifier(all('Assureur Essai' in (site / g / 'index.html').read_text(encoding='utf-8')
+                     for g in ('mentions-legales', 'qui-sommes-nous')),
+                 "Avec partenaire : mentions et « Qui sommes-nous » le nomment")
+
+
 def test_contributions(sortie: Path):
     """
     Les prix signalés par les propriétaires arrivaient par courriel et n'étaient
@@ -558,6 +607,8 @@ def main():
             (sortie / 'tarifs' / 'index.html').read_text(encoding='utf-8'))
         print("\nPrix signalés par des propriétaires")
         test_contributions(sortie)
+        print("\nLien commercial")
+        test_affiliation(sortie, html)
         print("\nRecherche de commune")
         test_recherche_communes(sortie)
         print("\nBaromètre des prix")
