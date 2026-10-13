@@ -259,6 +259,9 @@ def test_dates_reelles(sortie: Path, html: str):
     mois_donnees = {f"{MOIS_FR[int(t['date_releve'][5:7])]} {t['date_releve'][:4]}"
                     for t in valides}
     modifs = {t.get('date_modif', t['date_releve']) for t in valides}
+    # Un prix signalé par un propriétaire date aussi la page qui l'affiche
+    import contributions
+    modifs |= {c['date'] for c in contributions.charger()}
 
     pages = {'locale': html}
     for p in ('index.html', 'tarifs/index.html', 'tarifs/consultation/index.html',
@@ -355,6 +358,48 @@ console.log(JSON.stringify({
              res['adresse'])
 
 
+def test_contributions(sortie: Path):
+    """
+    Les prix signalés par les propriétaires arrivaient par courriel et n'étaient
+    jamais publiés, alors que le site affirmait le contraire. Ils sont publiés
+    à part, filtrés, sans adresse ni nom de clinique.
+    """
+    sys.path.insert(0, str(REP / 'scripts'))
+    from datetime import date
+    import contributions as ct
+    from importer_contributions import normaliser_soumission
+    actes = {'vaccination-chien': {'id': 'vaccination-chien'},
+             'garde-veterinaire': {'id': 'garde-veterinaire', 'sans_tarif': True}}
+    med, lieu, auj = {'vaccination-chien': 62}, ('Beauvais', 49.4, 2.1), date(2026, 10, 13)
+    base = {'date': '2026-10-01', 'acte': 'vaccination-chien', 'prix': 60,
+            'ville': 'Beauvais', 'annee': 2026}
+    m = lambda **k: ct.motif_rejet({**base, **k}, actes, med, k.pop('_lieu', lieu), auj)
+    verifier(m() is None, "Signalement vraisemblable publié")
+    verifier(m(prix=5) and m(prix=900), "Prix invraisemblable écarté (bornes de la médiane)")
+    verifier(m(annee=2021) is not None, "Paiement trop ancien écarté")
+    verifier(m(acte='garde-veterinaire') is not None, "Acte sans tarif écarté")
+    verifier(ct.motif_rejet(base, actes, med, None, auj) is not None, "Commune inconnue écartée")
+    verifier(m(ecarte=True) is not None, "Écartement manuel respecté")
+    verifier(normaliser_soumission({'_date': '2026-10-02T10:00', 'type': 'contact',
+                                    'email': 'a@b.fr', 'message': 'Bonjour'}) is None,
+             "Message de contact ignoré à l'import")
+    c = normaliser_soumission({'_date': '2026-10-02T10:00', 'acte': 'vaccination-chien',
+                               'prix': '60 €', 'ville': 'Beauvais', 'annee': '2026',
+                               'email': 'a@b.fr', 'clinique': 'X'})
+    verifier(c and 'email' not in c and c['prix'] == 60, "Adresse électronique jamais conservée")
+    stockees = ct.charger()
+    verifier(not any('email' in s for s in stockees), "Aucune adresse dans data/contributions.json")
+
+    # Rendu : bloc séparé, après la liste des cliniques, sans nom de clinique
+    if any(s['acte'] == 'vaccination-chien' and s['ville'] == 'Beauvais' for s in stockees):
+        # Dossier à part : la génération écrit son propre fichier de dates
+        with tempfile.TemporaryDirectory() as autre:
+            h = generer(Path(autre), 'vaccination-chien', 'beauvais')
+        i, j = h.find('Prix signalés par des propriétaires'), h.find('id="liste"')
+        verifier(i > j > 0, "Prix signalés affichés à part, après les prix des cliniques")
+        verifier('ne sont pas inclus' in h[i:i + 600], "Mention : non vérifiés, non inclus")
+
+
 def test_donnees_sources():
     """Les fichiers de données doivent rester cohérents entre eux."""
     cl = json.loads((REP / 'data' / 'cliniques_france.json').read_text(encoding='utf-8'))
@@ -449,6 +494,8 @@ def main():
         print("\nDonnées structurées des pages d'index")
         test_donnees_structurees(
             (sortie / 'tarifs' / 'index.html').read_text(encoding='utf-8'))
+        print("\nPrix signalés par des propriétaires")
+        test_contributions(sortie)
         print("\nRecherche de commune")
         test_recherche_communes(sortie)
         print("\nBaromètre des prix")

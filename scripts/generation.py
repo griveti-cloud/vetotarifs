@@ -28,7 +28,8 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from regles_tarifs import date_fr, periode_fr, tarifs_affichables
+from regles_tarifs import date_fr, medianes_par_acte, periode_fr, tarifs_affichables
+import contributions
 
 # ── Configuration ──────────────────────────────────────────────────────────────
 
@@ -59,6 +60,7 @@ CSS_INLINE = ''
 CSS_VERSION = ''
 JS_VERSION = ''
 FACTEURS: dict = {}
+SIGNALEMENTS: list[dict] = []   # prix signalés par des propriétaires, publiables
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s [%(levelname)s] %(message)s',
                     datefmt='%H:%M:%S')
@@ -522,6 +524,12 @@ def preparer_contexte(
     }
     # La FAQ nourrit à la fois le JSON-LD et la section visible : construite
     # une seule fois, après le contexte dont elle tire ses chiffres.
+    # Prix signalés par des propriétaires : affichés à part, jamais mêlés aux
+    # prix des cliniques ni aux statistiques ci-dessus.
+    ctx['signalements'] = contributions.autour(
+        SIGNALEMENTS, acte['id'], ville['lat'], ville['lon'], ctx['rayon_km'])
+    if ctx['signalements']:
+        ctx['date_maj'] = max(filter(None, [ctx['date_maj']] + [s['date'] for s in ctx['signalements']]))
     ctx['faq'] = faq_locale(acte, ville, ctx)
     ctx['donnees_structurees'] = donnees_structurees_locales(acte, ville, ctx)
     return ctx
@@ -594,6 +602,11 @@ def main():
     logger.info(f"CSS chargé : {len(CSS_INLINE)} caractères")
 
     villes, actes, cliniques, osm = charger_donnees()
+    global SIGNALEMENTS
+    SIGNALEMENTS = contributions.publiables(
+        contributions.charger(), actes, medianes_par_acte(cliniques),
+        contributions.Localisateur(villes), date.today())
+    logger.info(f"{len(SIGNALEMENTS)} prix signalés par des propriétaires publiables")
     n_tarifs = sum(1 for c in cliniques if c.get('statut') == 'ok' and c.get('lat'))
     logger.info(f"Données : {len(villes)} villes, {len(actes)} actes, "
                 f"{n_tarifs} cliniques avec tarifs, {len(osm)} cliniques OSM")

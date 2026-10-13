@@ -247,6 +247,20 @@
     </div>
     {% endif %}
 
+    {% if signalements %}
+    <h2 class="titre-section">Prix signalés par des propriétaires</h2>
+    <p class="intro-section">
+      Prix payés, déclarés anonymement par des visiteurs du site. Ils ne peuvent pas être
+      vérifiés : ils ne sont pas inclus dans les prix et fourchettes ci-dessus.
+    </p>
+    <ul class="liste-texte signalements">
+      {% for s in signalements %}
+      <li><strong>{{ s.prix }}&nbsp;€</strong> à {{ s.commune }}{% if s.distance_km %} ({{ s.distance_km }}&nbsp;km){% endif %},
+        payé en {{ s.annee }}, signalé le {{ s.date_fr }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
     <div class="avertissement">
       <strong>Source des données :</strong> cartographie OpenStreetMap, tarifs extraits des sites
       publics des cliniques. Les prix sont indicatifs et varient selon l'animal et les examens
@@ -261,17 +275,17 @@
   <aside class="laterale">
 
     <div class="bloc bloc-alerte">
-      <h3>🔔 M'alerter si les tarifs évoluent</h3>
-      <p>Recevez un courriel si des cliniques près de {{ ville.nom }} renseignent leurs tarifs.</p>
+      <h3>🔔 Être prévenu des alertes</h3>
+      <p>Les alertes de prix ne sont pas encore en place. Laissez votre adresse : vous recevrez un seul courriel, le jour de leur ouverture.</p>
       <form action="https://formspree.io/f/{{ formspree_alerte }}" method="POST">
         <input type="hidden" name="acte"  value="{{ acte.id }}">
         <input type="hidden" name="ville" value="{{ ville.nom }}">
         <div class="ligne-form">
           <input type="email" name="email" placeholder="vous@exemple.fr" required>
-          <button type="submit">M'alerter</button>
+          <button type="submit">Me prévenir</button>
         </div>
       </form>
-      <p class="note">Désabonnement en un clic. Aucun démarchage.</p>
+      <p class="note">Aucun autre envoi, aucune revente d'adresse.</p>
     </div>
 
     {% if nb_avec_tarif %}
@@ -291,7 +305,7 @@
     <div class="bloc">
       <div class="bloc-entete">💬 Vous connaissez un tarif ?</div>
       <div class="bloc-corps">
-        <p class="intro">Partagez le prix que vous avez payé. Anonyme, ça aide les autres propriétaires.</p>
+        <p class="intro">Partagez le prix que vous avez payé. Anonyme : il sera affiché à part, comme prix signalé par un propriétaire.</p>
         <form action="https://formspree.io/f/{{ formspree_contribution }}" method="POST" class="form-contrib">
           <input type="hidden" name="acte" value="{{ acte.id }}">
           <div class="grille2">

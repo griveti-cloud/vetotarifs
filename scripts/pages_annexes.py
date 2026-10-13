@@ -28,7 +28,8 @@ import sys
 sys.path.insert(0, str(Path(__file__).parent))
 from regles_tarifs import periode_fr, premier_par_acte, tarifs_affichables
 from statistiques import (SEUIL_REGION, contexte_barometre, essentiel_acte,
-                          prix_par_acte, stats_regions)
+                          insecables, mediane, prix_par_acte, stats_regions)
+import contributions
 
 REP_PROJET  = Path(__file__).parent.parent
 REP_DONNEES = REP_PROJET / 'data'
@@ -538,6 +539,9 @@ def main():
     print('  ✓ /tarifs/')
 
     pa = prix_par_acte(tarifs)
+    signalements = contributions.publiables(
+        contributions.charger(), actes, {a: s['med'] for a, s in stats.items() if s['n']},
+        contributions.Localisateur(villes), AUJ)
     gab_va = env.get_template('index_villes_acte.html')
     for a in actes:
         # Les liens d'exploration ne pointent que vers les pages du sitemap :
@@ -551,7 +555,8 @@ def main():
                              detail=det,
                              periode_acte=periode_fr(da['releves']),
                              essentiel=essentiel_acte(a, stats[a['id']], prix_a,
-                                                      periode_fr(da['releves'])),
+                                                      periode_fr(da['releves']))
+                                       + resume_signalements(signalements, a['id']),
                              regions=stats_regions(prix_a), seuil_region=SEUIL_REGION,
                              titre=titre_national(a, stats[a['id']], annee_donnees),
                              description=description_nationale(a, stats[a['id']]),
@@ -643,6 +648,23 @@ def main():
     ecrire('robots.txt',
            f"User-agent: *\nAllow: /\n\nSitemap: {DOMAINE}/sitemap.xml\n", minif=False)
     print('  ✓ robots.txt')
+
+
+def resume_signalements(signalements: list[dict], acte_id: str) -> list[str]:
+    """Ligne « prix signalés par des propriétaires » du bloc L'essentiel."""
+    prix = [s['prix'] for s in signalements if s['acte'] == acte_id]
+    if not prix:
+        return []
+    n = len(prix)
+    if n >= 5:
+        return [insecables(f"Prix signalés par des propriétaires : {n} déclarations, "
+                           f"médiane {mediane(prix)} €. Non vérifiés, ils ne sont pas "
+                           f"inclus dans les chiffres ci-dessus.")]
+    if n == 1:
+        return ["1 prix signalé par un propriétaire, affiché sur la page de la commune "
+                "concernée. Non vérifié, il n'est pas inclus dans les chiffres ci-dessus."]
+    return [f"{n} prix signalés par des propriétaires, affichés sur les pages des communes "
+            f"concernées. Non vérifiés, ils ne sont pas inclus dans les chiffres ci-dessus."]
 
 
 # Au-delà, la ville dotée d'une page la plus proche est trop loin pour être

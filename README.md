@@ -101,6 +101,26 @@ des tarifs », *Run workflow*. En local :
 python3 scripts/actualiser_tarifs.py --lot 20 --simulation
 ```
 
+### Prix signalés par les propriétaires : import manuel
+
+Les formulaires « Vous connaissez un tarif ? » arrivent par Formspree dans la
+boîte contact@vetotarifs.fr. Ils sont affichés à part (« prix signalés par des
+propriétaires »), jamais mêlés aux prix des cliniques, après filtrage
+(`scripts/contributions.py` : acte connu, commune reconnue, année récente,
+prix entre 0,4 et 3 fois la médiane). Ni adresse ni nom de clinique affichés.
+
+```bash
+# Depuis le courriel de notification
+python3 scripts/importer_contributions.py --ajouter date=2026-10-01 \
+    acte=vaccination-chien prix=60 ville=Beauvais annee=2026
+# Ou depuis un export Formspree (offres payantes : onglet Submissions, Export)
+python3 scripts/importer_contributions.py --fichier export.json
+```
+
+Pour écarter un signalement : `"ecarte": true, "motif": "…"` sur sa ligne de
+`data/contributions.json`. L'import automatique demanderait l'API Formspree
+(offres Professional et Business).
+
 ### Cartographie et découverte de nouvelles pages : manuelle
 
 ```bash
