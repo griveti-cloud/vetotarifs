@@ -58,10 +58,14 @@
     {% if affiliation %}
     <p>Le site contient un lien commercial vers {{ affiliation.partenaire }}, signalé sur chaque
     page par la mention « Lien commercial ». VétoTarifs est rémunéré par
-    {{ affiliation.partenaire }} pour chaque {{ 'contrat souscrit' if affiliation.remuneration == 'contrat' else 'demande de devis' }}
-    faite depuis ce lien. Ce lien se borne à une mise en relation : VétoTarifs ne présente,
+    {{ affiliation.partenaire }} pour chaque {{ 'contrat souscrit' if affiliation.remuneration == 'contrat' else 'demande de devis faite' }}
+    depuis ce lien. Ce lien se borne à une mise en relation : VétoTarifs ne présente,
     ne compare ni ne recommande aucun contrat d'assurance. Ce partenariat est sans effet sur
     les prix publiés, sur la sélection des cliniques et sur leur classement.</p>
+    <p>{% if affiliation.plateforme %}Le lien passe par la plateforme d'affiliation
+    {{ affiliation.plateforme }}, qui enregistre le clic pour attribuer la commission,
+    puis mène au site de {{ affiliation.partenaire }}. {% endif %}VétoTarifs ne dépose aucun
+    cookie : seuls les sites visités après le clic peuvent le faire, selon leurs propres règles.</p>
     {% else %}
     <p>Le site n'exploite actuellement aucun lien d'affiliation. Si un lien commercial était
     mis en place, il serait signalé par la mention « Lien commercial » sur chaque page et
@@ -72,7 +76,7 @@
     <p>La structure du site et les contenus rédactionnels sont protégés.
     Les données OpenStreetMap restent sous licence ODbL.</p>
 
-    <p class="note">Dernière mise à jour : 13 octobre 2026.</p>
+    <p class="note">Dernière mise à jour : 14 octobre 2026.</p>
   </div>
 </div>
 {% endblock %}

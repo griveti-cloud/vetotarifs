@@ -401,6 +401,14 @@ def test_affiliation(sortie: Path, html: str):
                  "Sans partenaire : aucun bloc commercial affiché")
         verifier(all("aucun lien d'affiliation" in t for t in textes.values()),
                  "Sans partenaire : mentions et « Qui sommes-nous » le disent")
+    else:
+        import html as _h
+        lien = f'href="{_h.escape(actif["url"])}"'
+        verifier(lien in html and lien in accueil,
+                 f"Lien {actif['partenaire']} présent sur les pages locales et l'accueil")
+        verifier(all(actif['partenaire'] in t and "aucun lien d'affiliation" not in t
+                     for t in textes.values()),
+                 "Mentions et « Qui sommes-nous » décrivent le partenariat en cours")
     with tempfile.TemporaryDirectory() as tmp:
         conf = Path(tmp) / 'affiliation.json'
         conf.write_text(json.dumps({'partenaire': 'Assureur Essai', 'url': 'http://exemple.fr/'}),

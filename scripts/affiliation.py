@@ -11,7 +11,9 @@ Pour l'activer, renseigner dans data/affiliation.json :
     url        : lien de suivi fourni par le programme (https://…) ;
     remuneration : « devis » si le partenaire paie chaque demande de devis,
                    « contrat » s'il paie chaque contrat souscrit ;
-    bouton     : texte du bouton (facultatif, « Demander un devis » par défaut).
+    bouton     : texte du bouton (facultatif, « Demander un devis » par défaut) ;
+    plateforme : réseau d'affiliation qui enregistre le clic (facultatif, cité
+                 dans les mentions légales).
 
 Cadre retenu (art. L511-1 et R511-3 du Code des assurances, page « Intermédiaires
 d'assurance » de l'ACPR) : un site qui se borne à mettre en relation n'a pas à
@@ -43,4 +45,5 @@ def charger(chemin: Path = FICHIER) -> dict:
         'url': url,
         'remuneration': 'contrat' if c.get('remuneration') == 'contrat' else 'devis',
         'bouton': str(c.get('bouton') or 'Demander un devis').strip(),
+        'plateforme': str(c.get('plateforme') or '').strip(),
     }
