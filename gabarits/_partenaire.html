@@ -1,0 +1,51 @@
+{#
+  Emplacements du lien commercial (scripts/affiliation.py), importés « with context ».
+  Règle de rédaction : mise en relation seulement. Ni garanties, ni remboursements,
+  ni comparaison ou recommandation de contrats (cadre de l'indicateur d'affaires,
+  ACPR) ; chaque emplacement porte la mention « Lien commercial ».
+#}
+
+{% macro _animal(especes) %}votre {{ espece_affiliation(especes) or 'animal' }}{% endmacro %}
+
+{# Sous les prix, dans le bandeau de tête : le prix vu, puis la question. #}
+{% macro bandeau(especes, libelle='', prix=None, lieu='') %}
+{% if affiliation %}
+<div class="partenaire-bandeau">
+  <p class="partenaire-accroche">
+    {% if prix %}<strong>{{ libelle }} : prix médian <span data-stat="med">{{ prix }}</span>&nbsp;€ {{ lieu }}.</strong>
+    Et une assurance pour {{ _animal(especes) }}, combien coûterait-elle&nbsp;?
+    {% else %}<strong>Combien coûterait une assurance pour {{ _animal(especes) }}&nbsp;?</strong>{% endif %}
+  </p>
+  <div class="partenaire-action">
+    <a class="partenaire-bouton" href="{{ lien_affiliation(especes, 'bandeau') }}" rel="sponsored noopener" target="_blank">Voir le prix chez {{ affiliation.partenaire }}&nbsp;→</a>
+    <span class="partenaire-mention">Lien commercial</span>
+  </div>
+</div>
+{% endif %}
+{% endmacro %}
+
+{# Dans le contenu, après une liste de résultats. #}
+{% macro carte(especes, titre='', emplacement='carte') %}
+{% if affiliation %}
+<aside class="partenaire-carte" aria-label="Lien commercial">
+  <div class="partenaire-mention">Lien commercial · Assurance santé animale</div>
+  <div class="partenaire-titre">{{ titre or ("Avant votre rendez-vous, le prix d'une assurance pour " ~ _animal(especes)) }}</div>
+  <p>{{ affiliation.partenaire }} calcule son tarif en ligne selon la race, l'âge et le lieu de résidence de l'animal.</p>
+  <a class="partenaire-bouton" href="{{ lien_affiliation(especes, emplacement) }}" rel="sponsored noopener" target="_blank">Obtenir mon devis&nbsp;→</a>
+</aside>
+{% endif %}
+{% endmacro %}
+
+{# Barre fixe en bas d'écran, téléphones seulement, refermable (static/js/partenaire.js). #}
+{% macro barre(especes) %}
+{% if affiliation %}
+<div class="partenaire-barre" id="partenaire-barre" hidden>
+  <a class="partenaire-barre-lien" href="{{ lien_affiliation(especes, 'barre') }}" rel="sponsored noopener" target="_blank">
+    <span class="partenaire-barre-texte">🐾 Assurance pour {{ _animal(especes) }} : voir le prix&nbsp;→</span>
+    <span class="partenaire-barre-mention">Lien commercial · {{ affiliation.partenaire }}</span>
+  </a>
+  <button type="button" class="partenaire-barre-fermer" aria-label="Fermer ce lien commercial">✕</button>
+</div>
+<script src="/static/js/partenaire.js?v={{ js_version }}" defer></script>
+{% endif %}
+{% endmacro %}

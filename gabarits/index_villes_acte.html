@@ -5,6 +5,7 @@
 <script type="application/ld+json">{{ donnees_structurees | tojson }}</script>{% endblock %}
 {% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span><a href="/tarifs/">Actes</a><span>›</span>{{ acte.libelle }}</div></div>{% endblock %}
 {% block contenu %}
+{% import '_partenaire.html' as partenaire with context %}
 
 <section class="heros"><div class="heros-centre">
   <h1>Prix {{ acte.libelle_national }}<br><em>en France en {{ annee_donnees }}</em></h1>
@@ -21,6 +22,7 @@
     <div class="chiffre"><div class="valeur">{{ st.max }}<small>€</small></div><div class="libelle">Le plus haut</div></div>
   </div>
   {% endif %}
+  {% if acte.id != 'garde-veterinaire' %}{{ partenaire.bandeau(acte.especes, acte.libelle, st.med if st.n else None, 'en France') }}{% endif %}
 </div></section>
 
 <div class="conteneur">
@@ -62,6 +64,8 @@
       {% endfor %}
     </div>
     {% endif %}
+
+    {{ partenaire.carte(acte.especes) }}
 
     {% if detail.tranches|length > 1 %}
     <h2 class="titre-section">Répartition des prix pratiqués</h2>
@@ -159,6 +163,7 @@
   </div>
 
   <aside class="laterale">
+{% include '_affiliation.html' %}
     <div class="bloc bloc-alerte">
       <h3>🔔 Être prévenu des alertes</h3>
       <p>Les alertes de prix ne sont pas encore en place. Laissez votre adresse : vous recevrez un seul courriel, le jour de leur ouverture.</p>
@@ -200,4 +205,5 @@
     </div>
   </aside>
 </div>
+{{ partenaire.barre(acte.especes) }}
 {% endblock %}

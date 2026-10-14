@@ -416,7 +416,8 @@ def test_affiliation(sortie: Path, html: str):
         verifier(af.charger(conf) == {}, "Lien non chiffré (http) refusé")
         conf.write_text(json.dumps({'partenaire': 'Assureur Essai', 'remuneration': 'contrat',
                                     'url': 'https://exemple.fr/suivi?id=1&c=2',
-                                    'url_chat': 'https://exemple.fr/suivi?u=chats'}), encoding='utf-8')
+                                    'url_chat': 'https://exemple.fr/suivi?u=chats',
+                                    'parametre_reference': 'ref'}), encoding='utf-8')
         env = dict(os.environ, VETO_SORTIE=str(Path(tmp) / 'site'), VETO_AFFILIATION=str(conf))
         subprocess.run([sys.executable, str(REP / 'scripts' / 'generation.py'),
                         '--acte', 'consultation', '--ville', 'viroflay'],
@@ -425,14 +426,36 @@ def test_affiliation(sortie: Path, html: str):
                        check=True, capture_output=True, env=env)
         site = Path(tmp) / 'site'
         h = (site / 'tarifs' / 'consultation' / 'viroflay' / 'index.html').read_text(encoding='utf-8')
-        bloc = re.search(r'<div class="bloc bloc-affiliation">(.*?)</div>', h, re.S)
-        verifier(bloc and 'rel="sponsored noopener"' in bloc.group(1)
-                 and 'Lien commercial' in bloc.group(1) and 'contrat souscrit' in bloc.group(1),
-                 "Avec partenaire : lien qualifié « sponsored » et signalé comme commercial")
-        interdits = [m for m in ('rembours', 'garanti', 'meilleur', 'moins cher', 'compar', '%')
-                     if bloc and m in bloc.group(1).lower()]
-        verifier(not interdits, "Bloc commercial sans description ni comparaison de contrats",
+        places = _emplacements_commerciaux(h)
+        verifier(sorted(p['classe'] for p in places) == ['bloc-affiliation', 'partenaire-bandeau',
+                                                          'partenaire-barre', 'partenaire-carte'],
+                 "Page locale : bandeau sous les prix, carte après la liste, barre mobile, bloc latéral",
+                 str([p['classe'] for p in places]))
+        verifier(all('Lien commercial' in p['texte'] for p in places),
+                 "Chaque emplacement porte la mention « Lien commercial »")
+        liens = [l for p in places for l in p['liens']]
+        verifier(liens and all('sponsored' in rel for _, rel in liens),
+                 "Tous les liens commerciaux sont qualifiés « sponsored »")
+        verifier(any(href.endswith('ref=bandeau') for href, _ in liens)
+                 and any(href.endswith('ref=barre') for href, _ in liens),
+                 "Chaque emplacement est identifié dans la référence de clic")
+        verifier(any('contrat souscrit' in p['texte'] for p in places),
+                 "Mode de rémunération indiqué")
+        # Mise en relation seulement : ni garanties, ni remboursements, ni comparaison
+        textes_pub = [p['texte'] for p in places]
+        for g in ('index.html', 'merci/index.html', 'tarifs/index.html', 'tarifs/consultation/index.html'):
+            textes_pub += [p['texte'] for p in _emplacements_commerciaux((site / g).read_text(encoding='utf-8'))]
+        interdits = sorted({m for t in textes_pub
+                            for m in ('rembours', 'garanti', 'meilleur', 'moins cher', 'compar', '%',
+                                      'prise en charge', 'couvr', 'imprévu')
+                            if m in t.lower()})
+        verifier(not interdits, "Liens commerciaux sans description ni comparaison de contrats",
                  str(interdits))
+        sans_pub = [g for g in ('barometre-prix-veterinaires', 'methode', 'qui-sommes-nous',
+                                'mentions-legales', 'contact', 'referencer-votre-clinique')
+                    if _emplacements_commerciaux((site / g / 'index.html').read_text(encoding='utf-8'))]
+        verifier(not sans_pub, "Aucun lien commercial sur le baromètre ni les pages d'information",
+                 str(sans_pub))
         verifier(all('Assureur Essai' in (site / g / 'index.html').read_text(encoding='utf-8')
                      for g in ('mentions-legales', 'qui-sommes-nous')),
                  "Avec partenaire : mentions et « Qui sommes-nous » le nomment")
@@ -442,9 +465,47 @@ def test_affiliation(sortie: Path, html: str):
                         '--acte', 'castration-chat', '--ville', 'viroflay'],
                        check=True, capture_output=True, env=env)
         hc = (Path(tmp) / 'chat' / 'tarifs' / 'castration-chat' / 'viroflay' / 'index.html').read_text(encoding='utf-8')
-        verifier('href="https://exemple.fr/suivi?u=chats"' in hc and 'pour votre chat' in hc
-                 and 'href="https://exemple.fr/suivi?id=1&amp;c=2"' in h,
+        liens_chat = [href for p in _emplacements_commerciaux(hc) for href, _ in p['liens']]
+        verifier(liens_chat and all(href.startswith('https://exemple.fr/suivi?u=chats&') for href in liens_chat)
+                 and 'pour votre chat' in hc
+                 and all(href.startswith('https://exemple.fr/suivi?id=1&c=2') for href, _ in liens),
                  "Lien vers la page chat du partenaire sur un acte propre au chat, accueil sinon")
+
+
+def _emplacements_commerciaux(html: str) -> list[dict]:
+    """Emplacements du lien commercial : classe, texte visible, liens (adresse, rel)."""
+    from html.parser import HTMLParser
+    classes = ('partenaire-bandeau', 'partenaire-carte', 'partenaire-barre', 'bloc-affiliation')
+
+    class Lecteur(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.places, self.pile = [], 0
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if self.pile:
+                if tag not in ('br', 'img', 'input', 'meta', 'link'):
+                    self.pile += 1
+                if tag == 'a':
+                    self.places[-1]['liens'].append((a.get('href', ''), a.get('rel', '')))
+                return
+            classe = next((c for c in classes if c in (a.get('class') or '').split()), None)
+            if classe:
+                self.places.append({'classe': classe, 'texte': '', 'liens': []})
+                self.pile = 1
+
+        def handle_endtag(self, tag):
+            if self.pile:
+                self.pile -= 1
+
+        def handle_data(self, data):
+            if self.pile:
+                self.places[-1]['texte'] += data
+
+    lecteur = Lecteur()
+    lecteur.feed(html)
+    return lecteur.places
 
 
 def test_contributions(sortie: Path):

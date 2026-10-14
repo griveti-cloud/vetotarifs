@@ -21,6 +21,7 @@
 {% endblock %}
 
 {% block contenu %}
+{% import '_partenaire.html' as partenaire with context %}
 
 <!-- ── HÉROS ── -->
 <section class="heros">
@@ -67,6 +68,7 @@
       <div class="chiffre"><div class="valeur"><span id="stat-max">{{ prix_max }}</span><small>€</small></div><div class="libelle">Prix le plus haut</div></div>
     </div>
     {% endif %}
+    {% if not page_annuaire %}{{ partenaire.bandeau(acte.especes, acte.libelle, prix_median, ville.nom | a_lieu) }}{% endif %}
 
   </div>
 </section>
@@ -206,6 +208,8 @@
       <p><a href="/referencer-votre-clinique/">Vous êtes vétérinaire ? Référencez votre clinique gratuitement.</a></p>
     </div>
     {% endif %}
+
+    {{ partenaire.carte(acte.especes) }}
 
     {% if facteurs %}
     <h2 class="titre-section">Pourquoi le prix varie d'une clinique à l'autre</h2>
@@ -377,6 +381,7 @@
   </div>
 </div>
 
+{{ partenaire.barre(acte.especes) }}
 <script src="/static/js/liste.js?v={{ js_version }}" defer></script>
 
 {% endblock %}

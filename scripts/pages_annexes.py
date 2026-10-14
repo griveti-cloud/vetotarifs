@@ -493,7 +493,7 @@ def main():
     # 3945 → « 3 945 », avec une espace insécable : le nombre ne se coupe pas
     env.filters['nombre'] = lambda n: f"{n:,}".replace(',', '\u00a0')
     env.globals['affiliation'] = affiliation.charger()
-    env.globals['lien_affiliation'] = lambda especes: affiliation.lien(env.globals['affiliation'], especes)
+    env.globals['lien_affiliation'] = lambda especes, emplacement='': affiliation.lien(env.globals['affiliation'], especes, emplacement)
     env.globals['espece_affiliation'] = affiliation.espece
 
     nb_cliniques = len(osm)

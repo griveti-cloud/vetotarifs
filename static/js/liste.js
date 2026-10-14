@@ -66,6 +66,8 @@
     var mn = Math.min.apply(null, prix), mx = Math.max.apply(null, prix);
     var maj = {'stat-min': mn, 'stat-med': mediane(prix), 'stat-max': mx};
     for (var id in maj) { var e = document.getElementById(id); if (e) e.textContent = maj[id]; }
+    // Le bandeau du lien commercial cite la même médiane
+    document.querySelectorAll('[data-stat="med"]').forEach(function (e) { e.textContent = maj['stat-med']; });
 
     // L'encart « moins chère » suit le rayon choisi
     var moins = trier(visibles.filter(function (c) { return val(c, 'data-prix') !== null; }))[0];

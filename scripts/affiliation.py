@@ -48,6 +48,7 @@ def charger(chemin: Path = FICHIER) -> dict:
         'remuneration': 'contrat' if c.get('remuneration') == 'contrat' else 'devis',
         'bouton': str(c.get('bouton') or 'Demander un devis').strip(),
         'plateforme': str(c.get('plateforme') or '').strip(),
+        'parametre_reference': str(c.get('parametre_reference') or '').strip(),
         'liens': {e: str(c[f'url_{e}']).strip() for e in ('chien', 'chat')
                   if str(c.get(f'url_{e}') or '').startswith('https://')},
     }
@@ -59,6 +60,14 @@ def espece(especes) -> str:
     return especes[0] if len(especes) == 1 and especes[0] in ('chien', 'chat') else ''
 
 
-def lien(conf: dict, especes) -> str:
-    """Page du partenaire adaptée à l'espèce de l'acte, sinon son accueil."""
-    return conf.get('liens', {}).get(espece(especes)) or conf.get('url', '')
+def lien(conf: dict, especes, emplacement: str = '') -> str:
+    """
+    Page du partenaire adaptée à l'espèce de l'acte, sinon son accueil. Si le
+    réseau accepte une référence de clic (parametre_reference), l'emplacement y
+    est inscrit : les rapports du réseau disent alors quel emplacement convertit.
+    """
+    url = conf.get('liens', {}).get(espece(especes)) or conf.get('url', '')
+    param = conf.get('parametre_reference')
+    if url and param and emplacement:
+        url += ('&' if '?' in url else '?') + f'{param}={emplacement}'
+    return url
