@@ -90,9 +90,15 @@ def test_css_applique(html: str):
 
 
 def test_formulaires(html: str):
-    """Un identifiant Formspree vide envoie les contributions dans le vide."""
+    """
+    Un identifiant Formspree vide envoie les contributions dans le vide. Une
+    inscription aux « alertes de prix », fonction jamais construite, occupait le
+    haut de la colonne latérale de chaque page : elle a été retirée.
+    """
+    verifier(re.findall(r'<form[^>]*action="([^"]+)"', html), "Au moins un formulaire présent")
+    verifier('Être prévenu des alertes' not in html and 'xwlenlkz' not in html,
+             "Aucune inscription à des alertes qui n'existent pas")
     ids = re.findall(r'formspree\.io/f/([a-z]*)', html)
-    verifier(ids, "Au moins un formulaire présent")
     verifier(all(len(i) >= 6 for i in ids),
              "Tous les identifiants Formspree sont renseignés", str(ids))
 

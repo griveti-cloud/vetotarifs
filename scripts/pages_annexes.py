@@ -40,7 +40,6 @@ REP_SORTIE  = Path(os.environ.get('VETO_SORTIE', REP_PROJET / 'dist'))
 DOMAINE = 'https://vetotarifs.fr'
 
 # Identifiants des formulaires Formspree — mêmes valeurs que dans generation.py
-FORMSPREE_ALERTE       = 'xwlenlkz'
 FORMSPREE_CONTRIBUTION = 'xnpabpqe'
 
 FICHIER_DATES = '_dates_pages.json'  # écrit par generation.py
@@ -526,7 +525,6 @@ def main():
                   nb_cliniques=nb_cliniques, nb_villes=nb_villes,
                   nb_pages=nb_pages, actes=actes, stats=stats,
                   villes_top=villes_top,
-                  formspree_alerte=FORMSPREE_ALERTE,
                   formspree_contribution=FORMSPREE_CONTRIBUTION)
 
     # ── Pages HTML ────────────────────────────────────────────────────────

@@ -55,7 +55,6 @@ MAX_AVEC_TARIF    = 30   # cliniques tarifées écrites dans la page    # cliniq
 DOMAINE = 'https://vetotarifs.fr'   # même valeur que dans pages_annexes.py
 FICHIER_DATES = '_dates_pages.json'  # même valeur que dans pages_annexes.py
 
-FORMSPREE_ALERTE      = 'xwlenlkz'
 FORMSPREE_CONTRIBUTION = 'xnpabpqe'
 
 CSS_INLINE = ''
@@ -519,7 +518,6 @@ def preparer_contexte(
         'css_inline':            CSS_INLINE,
         'css_version':           CSS_VERSION,
         'js_version':            JS_VERSION,
-        'formspree_alerte':      FORMSPREE_ALERTE,
         'formspree_contribution': FORMSPREE_CONTRIBUTION,
         'url_canonique':         f"/tarifs/{acte['id']}/{ville['slug']}/",
         'domaine':               DOMAINE,

@@ -121,15 +121,6 @@
 
   <aside class="laterale">
 {% include '_affiliation.html' %}
-    <div class="bloc bloc-alerte">
-      <h3>🔔 Être prévenu des alertes</h3>
-      <p>Les alertes de prix ne sont pas encore en place. Laissez votre adresse : vous recevrez un seul courriel, le jour de leur ouverture.</p>
-      <form action="https://formspree.io/f/{{ formspree_alerte }}" method="POST">
-        <input type="hidden" name="source" value="index-actes">
-        <div class="ligne-form">
-          <input type="email" name="email" placeholder="vous@exemple.fr" required>
-          <button type="submit">Me prévenir</button>
-        </div>
       </form>
       <p class="note">Aucun autre envoi, aucune revente d'adresse.</p>
     </div>
