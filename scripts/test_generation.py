@@ -415,7 +415,8 @@ def test_affiliation(sortie: Path, html: str):
                         encoding='utf-8')
         verifier(af.charger(conf) == {}, "Lien non chiffré (http) refusé")
         conf.write_text(json.dumps({'partenaire': 'Assureur Essai', 'remuneration': 'contrat',
-                                    'url': 'https://exemple.fr/suivi?id=1&c=2'}), encoding='utf-8')
+                                    'url': 'https://exemple.fr/suivi?id=1&c=2',
+                                    'url_chat': 'https://exemple.fr/suivi?u=chats'}), encoding='utf-8')
         env = dict(os.environ, VETO_SORTIE=str(Path(tmp) / 'site'), VETO_AFFILIATION=str(conf))
         subprocess.run([sys.executable, str(REP / 'scripts' / 'generation.py'),
                         '--acte', 'consultation', '--ville', 'viroflay'],
@@ -435,6 +436,15 @@ def test_affiliation(sortie: Path, html: str):
         verifier(all('Assureur Essai' in (site / g / 'index.html').read_text(encoding='utf-8')
                      for g in ('mentions-legales', 'qui-sommes-nous')),
                  "Avec partenaire : mentions et « Qui sommes-nous » le nomment")
+        # Acte propre au chat : page chat du partenaire ; acte mixte : son accueil
+        env['VETO_SORTIE'] = str(Path(tmp) / 'chat')
+        subprocess.run([sys.executable, str(REP / 'scripts' / 'generation.py'),
+                        '--acte', 'castration-chat', '--ville', 'viroflay'],
+                       check=True, capture_output=True, env=env)
+        hc = (Path(tmp) / 'chat' / 'tarifs' / 'castration-chat' / 'viroflay' / 'index.html').read_text(encoding='utf-8')
+        verifier('href="https://exemple.fr/suivi?u=chats"' in hc and 'pour votre chat' in hc
+                 and 'href="https://exemple.fr/suivi?id=1&amp;c=2"' in h,
+                 "Lien vers la page chat du partenaire sur un acte propre au chat, accueil sinon")
 
 
 def test_contributions(sortie: Path):

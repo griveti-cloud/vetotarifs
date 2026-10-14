@@ -621,6 +621,8 @@ def main():
     env.filters['a_lieu'] = a_lieu
     env.filters['de_lieu'] = de_lieu
     env.globals['affiliation'] = affiliation.charger()
+    env.globals['lien_affiliation'] = lambda especes: affiliation.lien(env.globals['affiliation'], especes)
+    env.globals['espece_affiliation'] = affiliation.espece
 
     # Copier les fichiers statiques (CSS, images...) dans dist/
     if REP_STATIC.exists():

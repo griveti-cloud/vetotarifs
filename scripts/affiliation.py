@@ -9,6 +9,8 @@ ni de mention « partenaire » trompeuse, et les pages « Qui sommes-nous » et
 Pour l'activer, renseigner dans data/affiliation.json :
     partenaire : nom affiché (« SantéVet », « Assurland »…) ;
     url        : lien de suivi fourni par le programme (https://…) ;
+    url_chien, url_chat : liens vers les pages chien et chat du partenaire
+                 (facultatifs), utilisés sur les pages d'actes propres à une espèce ;
     remuneration : « devis » si le partenaire paie chaque demande de devis,
                    « contrat » s'il paie chaque contrat souscrit ;
     bouton     : texte du bouton (facultatif, « Demander un devis » par défaut) ;
@@ -46,4 +48,17 @@ def charger(chemin: Path = FICHIER) -> dict:
         'remuneration': 'contrat' if c.get('remuneration') == 'contrat' else 'devis',
         'bouton': str(c.get('bouton') or 'Demander un devis').strip(),
         'plateforme': str(c.get('plateforme') or '').strip(),
+        'liens': {e: str(c[f'url_{e}']).strip() for e in ('chien', 'chat')
+                  if str(c.get(f'url_{e}') or '').startswith('https://')},
     }
+
+
+def espece(especes) -> str:
+    """« chien » ou « chat » si l'acte ne concerne qu'une espèce, sinon ''."""
+    especes = list(especes or [])
+    return especes[0] if len(especes) == 1 and especes[0] in ('chien', 'chat') else ''
+
+
+def lien(conf: dict, especes) -> str:
+    """Page du partenaire adaptée à l'espèce de l'acte, sinon son accueil."""
+    return conf.get('liens', {}).get(espece(especes)) or conf.get('url', '')
