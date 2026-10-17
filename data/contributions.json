@@ -1,4 +1,5 @@
 [
 {"date": "2026-09-28", "acte": "castration-chat", "prix": 101, "ville": "Le Pré-Saint-Gervais", "annee": 2026},
-{"date": "2026-10-01", "acte": "vaccination-chien", "prix": 60, "ville": "Beauvais", "annee": 2026}
+{"date": "2026-10-01", "acte": "vaccination-chien", "prix": 60, "ville": "Beauvais", "annee": 2026},
+{"date": "2026-10-16", "acte": "consultation", "prix": 93, "ville": "", "annee": 2026, "page": "/tarifs/consultation/les-clayes-sous-bois/"}
 ]
