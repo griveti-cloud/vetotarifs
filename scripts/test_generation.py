@@ -386,6 +386,24 @@ def test_prepositions(sortie: Path):
              "Page du Havre : « au Havre », jamais « à Le Havre »", str(fautes[:3]))
 
 
+def test_titres_urgence():
+    """
+    Les pages de garde annonçaient « 30 cliniques » et les pages d'urgence un
+    prix seul : 1,7 % de clics, contre 3,4 % pour les autres pages locales.
+    Elles disent désormais ce qu'on y trouve : les numéros à appeler.
+    """
+    import html as _h
+    with tempfile.TemporaryDirectory() as autre:
+        g = generer(Path(autre), 'garde-veterinaire', 'grenoble')
+        u = generer(Path(autre), 'consultation-urgence', 'toulouse')
+    tg = _h.unescape(re.search(r'<title>(.*?)</title>', g).group(1))
+    dg = _h.unescape(re.search(r'name="description" content="([^"]*)"', g).group(1))
+    tu = _h.unescape(re.search(r'<title>(.*?)</title>', u).group(1))
+    verifier('numéros' in tg and len(tg) <= 60 and 'numéros' in dg,
+             f"Garde : titre et description promettent les numéros ({tg})")
+    verifier('à appeler' in tu and len(tu) <= 60, f"Urgence : titre avec prix et cliniques à appeler ({tu})")
+
+
 def test_types_actes(sortie: Path):
     """
     « Prix échographie » mêlait des examens de 36 € (gestation) à 289 €
@@ -431,6 +449,20 @@ def test_types_actes(sortie: Path):
              and not hors_champ({'nom': 'Clinique vétérinaire des Chevaliers'})
              and not re.search(r'[ÉE]quin', h),
              "Cabinets réservés aux chevaux exclus des prix chien et chat")
+    vaccins = [('vaccination-chat', 'Vaccin chat TCL', 'leucose'),
+               ('vaccination-chat', 'Consultation vaccinale annuelle chat Sans leucose', 'typhus-coryza'),
+               ('vaccination-chat', 'Vaccination chat TCLR', None),
+               ('vaccination-chien', 'Vaccin chien : Carré, Hépatite, Parvovirose, Leptospirose', 'sans-rage'),
+               ('vaccination-chien', 'Vaccin chien sans la rage', 'sans-rage'),
+               ('vaccination-chien', 'Vaccin chien CHPPiL4R', 'avec-rage'),
+               ('vaccination-chien', 'Examen annuel de santé chien + vaccin chpl ou chplr', None),
+               ('vaccination-chien', 'Vaccin Chien :PIROPLASMOSE', None)]
+    faux = [(l, v) for a_, l, v in vaccins if (type_tarif(a_, l) or {}).get('id') != v]
+    verifier(not faux, "Libellés de vaccins classés (leucose, rage), les ambigus écartés", str(faux))
+    for a_ in ('vaccination-chat', 'vaccination-chien'):
+        hv = (sortie / 'tarifs' / a_ / 'index.html').read_text(encoding='utf-8')
+        verifier('Prix selon le vaccin' in hv and hv.count('<th scope="row">') >= 2,
+                 f"Page {a_} : tableau par vaccin")
     with tempfile.TemporaryDirectory() as autre:
         hl = generer(Path(autre), 'echographie', 'angers')
     verifier('class="carte-type"' in hl and 'data-type="Échographie abdominale"' in hl,
@@ -751,6 +783,8 @@ def main():
         test_barometre(sortie)
         print("\nPrix par type d'examen")
         test_types_actes(sortie)
+        print("\nTitres des pages de garde et d'urgence")
+        test_titres_urgence()
         print("\nDates des données")
         test_dates_reelles(sortie, html)
         print("\nRègles de l'actualisation automatique")

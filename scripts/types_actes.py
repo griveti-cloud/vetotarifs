@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 
 from statistiques import mediane
@@ -31,7 +32,8 @@ _ESPECES = re.compile(r'chien|chat|canin|f[ée]lin', re.I)
 
 def type_tarif(acte_id: str, libelle: str) -> dict | None:
     """Type d'examen désigné par le libellé publié, ou None."""
-    l = (libelle or '').lower()
+    # Forme composée : un « é » saisi en deux caractères échappait aux motifs
+    l = unicodedata.normalize('NFC', libelle or '').lower()
     for t in TYPES.get(acte_id, {}).get('types', []):
         if re.search(t['motif'], l) and not (t.get('exclure') and re.search(t['exclure'], l)):
             return t
@@ -69,12 +71,13 @@ def prix_par_type(acte_id: str, tarifs: list) -> dict | None:
                           'n': len(p), 'min': min(p), 'max': max(p), 'med': mediane(p)})
     if len(types) < 2:
         return None
+    # Les plus fournis d'abord ; à égalité, l'ordre du fichier
+    types.sort(key=lambda x: (-x['n'], ordre.index(x['id'])))
     return {
         'titre': TYPES[acte_id]['titre'],
         'question_espece': TYPES[acte_id].get('question_espece'),
         'types': types,
-        # Les plus fournis d'abord pour la description ; ordre du fichier à égalité
-        'principaux': sorted(types, key=lambda x: (-x['n'], ordre.index(x['id'])))[:2],
+        'principaux': types[:2],
         'total': total,
         'non_classes': non_classes,
         'especes_citees': especes,

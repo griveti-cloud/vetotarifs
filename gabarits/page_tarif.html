@@ -2,7 +2,7 @@
 
 {% block titre %}{{ titre_page }}{% endblock %}
 
-{% block description %}{% if prix_min %}{{ nb_avec_tarif }} clinique{{ 's' if nb_avec_tarif > 1 }} comparée{{ 's' if nb_avec_tarif > 1 }} autour {{ ville.nom | de_lieu }}. {% if prix_min == prix_max %}Tarif relevé : {{ prix_min }} €. {% else %}Prix médian {{ prix_median }} €, le moins cher à {{ prix_min }} €. {% endif %}Adresses, téléphones et itinéraires.{% else %}{{ nb_total }} clinique{{ 's' if nb_total > 1 }} vétérinaire{{ 's' if nb_total > 1 }} près {{ ville.nom | de_lieu }} ({{ ville.code_postal }}) pour {{ acte.libelle_long | lower }}. Adresses, téléphones et itinéraires.{% endif %}{% endblock %}
+{% block description %}{% if prix_min %}{{ nb_avec_tarif }} clinique{{ 's' if nb_avec_tarif > 1 }} comparée{{ 's' if nb_avec_tarif > 1 }} autour {{ ville.nom | de_lieu }}. {% if prix_min == prix_max %}Tarif relevé : {{ prix_min }} €. {% else %}Prix médian {{ prix_median }} €, le moins cher à {{ prix_min }} €. {% endif %}{% if acte.id == 'consultation-urgence' %}Numéros à appeler, adresses et itinéraires.{% else %}Adresses, téléphones et itinéraires.{% endif %}{% elif page_annuaire and nb_tel %}Urgence la nuit ou le week-end près {{ ville.nom | de_lieu }} ({{ ville.code_postal }}) : les numéros de {{ nb_tel }} clinique{{ 's' if nb_tel > 1 }} vétérinaire{{ 's' if nb_tel > 1 }} du secteur, à appeler pour joindre celle de garde.{% else %}{{ nb_total }} clinique{{ 's' if nb_total > 1 }} vétérinaire{{ 's' if nb_total > 1 }} près {{ ville.nom | de_lieu }} ({{ ville.code_postal }}) pour {{ acte.libelle_long | lower }}. Adresses, téléphones et itinéraires.{% endif %}{% endblock %}
 
 {% block meta_extra %}
 {% if not indexable %}<meta name="robots" content="noindex,follow">{% endif %}

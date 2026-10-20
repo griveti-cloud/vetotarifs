@@ -178,6 +178,7 @@ def _index_tarifs(acte_id: str, cliniques_tarifs: list[dict]) -> list[dict]:
                     'date_modif':    t.get('date_modif', t['date_releve']),
                     # « Échographie cardiaque » et « de gestation » n'ont pas le même prix
                     'type_nom':      (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('nom'),
+                    'type_phrase':   (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('phrase'),
                 })
                 break
     _CACHE_TARIFS[acte_id] = index
@@ -270,6 +271,7 @@ def fusionner_cliniques_zone(
             fiche['date_modif']    = t['date_modif']
             fiche['releve_fr']     = date_fr(t['date_releve'])
             fiche['type_nom']      = t.get('type_nom')
+            fiche['type_phrase']   = t.get('type_phrase')
             avec_tarif.append(fiche)
         else:
             sans_tarif.append(fiche)
@@ -292,6 +294,7 @@ def fusionner_cliniques_zone(
             'date_modif':    t['date_modif'],
             'releve_fr':     date_fr(t['date_releve']),
             'type_nom':      t.get('type_nom'),
+            'type_phrase':   t.get('type_phrase'),
         })
 
     # Rayon effectivement retenu : le plus petit palier qui contient un tarif.
@@ -342,17 +345,28 @@ def villes_proches(ville: dict, villes: list[dict], n: int = 10) -> list[dict]:
 
 
 
-def titre_page(acte: dict, ville: str, prix_min: int, prix_max: int, nb: int) -> str:
+def titre_page(acte: dict, ville: str, prix_min: int, prix_max: int, nb: int,
+               nb_tel: int = 0) -> str:
     """
     Titre le plus informatif tenant dans la limite d'affichage de Google
     (environ 60 caractères). On dégrade par paliers plutôt que de laisser
     tronquer : un titre coupé perd son information la plus utile, le prix.
     """
     long, court = acte.get('libelle_seo', acte['libelle']), acte['libelle']
-    if prix_min:
+    if acte.get('sans_tarif') and nb_tel:
+        # Garde : la page ne connaît pas la clinique de permanence, elle donne
+        # les numéros à appeler. « 30 cliniques » ne disait pas ce qu'on y trouve
+        # (1,8 % de clics, contre 3,4 % pour les pages avec prix).
+        essais = [
+            f"{long} {ville} : {nb_tel} numéros à appeler",
+            f"{long} {ville} : {nb_tel} numéros",
+            f"{long} {ville}",
+        ]
+    elif prix_min:
         # Une seule clinique tarifée : « 40 à 40 € » est absurde
         montant = f"{prix_min} €" if prix_min == prix_max else f"{prix_min} à {prix_max} €"
-        essais = [
+        essais = [f"{long} {ville} : {montant}, cliniques à appeler"] if acte['id'] == 'consultation-urgence' else []
+        essais += [
             f"{long} {ville} : {montant}",
             f"{court} {ville} : {montant}",
             f"{court} {ville} : dès {prix_min} €",
@@ -404,7 +418,7 @@ def faq_locale(acte: dict, ville: dict, ctx: dict) -> list[tuple[str, str]]:
             faq.append((
                 f"Quelle est la clinique la moins chère près {de_lieu(nom)} ?",
                 f"Le tarif le plus bas relevé est de {c['prix_bas']} €"
-                f"{' (' + c['type_nom'][0].lower() + c['type_nom'][1:] + ')' if c.get('type_nom') else ''}, {ou}. "
+                f"{' (' + c['type_phrase'] + ')' if c.get('type_phrase') else ''}, {ou}. "
                 f"Un tarif bas ne présume ni de la qualité des soins ni des "
                 f"prestations comprises : vérifiez ce que le forfait inclut."))
     else:
@@ -488,6 +502,7 @@ def preparer_contexte(
 
     dans_rayon = [c for c in avec if c['distance_km'] <= rayon]
     prix = [c['prix_bas'] for c in dans_rayon]
+    nb_tel = len([c for c in avec + sans if c['distance_km'] <= rayon and c.get('telephone')])
     actes_connexes = [a for a in actes if a['id'] != acte['id']][:6]
 
     ctx = {
@@ -504,11 +519,13 @@ def preparer_contexte(
             acte.get('sans_tarif', False)
             and any(c.get('telephone') for c in sans + avec)),
         'page_annuaire':         acte.get('sans_tarif', False),
+        'nb_tel':                nb_tel,
         'facteurs':              FACTEURS.get(acte['id'], []),
         'titre_page':            titre_page(acte, ville['nom'],
                                              min(prix) if prix else 0,
                                              max(prix) if prix else 0,
-                                             len(dans_rayon) + len([c for c in sans if c['distance_km'] <= rayon])),
+                                             len(dans_rayon) + len([c for c in sans if c['distance_km'] <= rayon]),
+                                             nb_tel),
         'rayon_km':              rayon,
         'prix_min':              min(prix) if prix else 0,
         'prix_max':              max(prix) if prix else 0,

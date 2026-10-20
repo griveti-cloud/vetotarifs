@@ -168,6 +168,7 @@ def detail_acte(acte_id: str, tarifs: list) -> dict:
                     'prix':       t['prix_bas'],
                     'prix_haut':  t.get('prix_haut'),
                     'type':       (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('nom'),
+                    'type_phrase': (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('phrase'),
                 })
                 break
     lignes.sort(key=lambda x: x['prix'])
@@ -388,7 +389,7 @@ def faq_nationale(acte: dict, st: dict, detail: dict) -> list[tuple[str, str]]:
                 f"{haut['court']}."))
     if detail.get('moins_cheres'):
         c = detail['moins_cheres'][0]
-        quoi = f" ({c['type'][0].lower()}{c['type'][1:]})" if c.get('type') else ''
+        quoi = f" ({c['type_phrase']})" if c.get('type_phrase') else ''
         faq.append((
             f"Où trouver le tarif le plus bas ?",
             f"Le prix le plus bas relevé est de {c['prix']} €{quoi}, à "

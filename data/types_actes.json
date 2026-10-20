@@ -8,5 +8,19 @@
       {"id": "gestation", "nom": "Échographie de gestation", "court": "celle de gestation", "question": "Combien coûte une échographie de gestation ?", "motif": "gestation|gyn[ée]co", "exclure": "abdo", "phrase": "échographie de gestation"},
       {"id": "ciblee", "nom": "Échographie ciblée (un organe, examen court)", "court": "la ciblée", "question": "Combien coûte une échographie ciblée sur un organe ?", "motif": "organe|cibl|1 zone|une zone|rapide|flash|simple", "phrase": "échographie ciblée sur un organe"}
     ]
+  },
+  "vaccination-chat": {
+    "titre": "Prix selon le vaccin",
+    "types": [
+      {"id": "leucose", "nom": "Typhus, coryza et leucose (chat qui sort)", "court": "celui avec leucose", "question": "Combien coûte le vaccin du chat avec la leucose ?", "phrase": "vaccination du chat incluant la leucose", "motif": "(?<!sans )(?<!sans la )leuc|felv|\\btcl|tc\\+l|\\bctl|crpl|t/c/l|ext[ée]rieur", "exclure": "rage|tclr|ctlr|\\btc et|\\bct - |en fonction|\\+/-"},
+      {"id": "typhus-coryza", "nom": "Typhus et coryza (chat d'intérieur)", "court": "le vaccin typhus-coryza", "question": "Combien coûte le vaccin du chat contre le typhus et le coryza ?", "phrase": "vaccination du chat contre le typhus et le coryza", "motif": "\\btc\\b|\\bct\\b|th?yphus|coryza|corysa|\\brcp|\\bcrp|\\bcrt|tcchlam|int[ée]rieur|sans (la )?leucose|3 valences", "exclure": "(?<!sans )(?<!sans la )leuc|felv|\\btcl|\\bctl|rage|ext[ée]rieur|en fonction|\\+/-|\\btc et"}
+    ]
+  },
+  "vaccination-chien": {
+    "titre": "Prix selon le vaccin",
+    "types": [
+      {"id": "sans-rage", "nom": "Vaccin courant CHPPiL, sans la rage", "court": "le vaccin courant", "question": "Combien coûte le vaccin courant du chien (CHPPiL) ?", "phrase": "vaccination courante du chien (CHPPiL, sans la rage)", "motif": "ch?p+i?[ +\\-]?l|chp\\(pi\\)l|chlp|\\bchppi\\b|dap|carr[ée]|sans (la )?rage", "exclure": "(?<!sans )(?<!sans la )rage|chp+i?l4? ?r|chlppi ?r|chlpr|chppirl|l4r|\\blr\\b|\\(r\\)|piroplasm|leish|chat"},
+      {"id": "avec-rage", "nom": "Vaccin courant avec la rage", "court": "celui avec la rage", "question": "Combien coûte le vaccin du chien avec la rage ?", "phrase": "vaccination du chien incluant la rage", "motif": "rage|chp+i?l4? ?r|chlppi ?r|chlpr|chppirl|l4r", "exclure": "sans (la )?rage|\\+/-|ou chplr|rage seule|rage 5|piroplasm|leish|chat"}
+    ]
   }
 }
