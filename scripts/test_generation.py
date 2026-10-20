@@ -251,6 +251,51 @@ MOIS = ('janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août
         'septembre', 'octobre', 'novembre', 'décembre')
 
 
+def _balises_orphelines(html: str) -> list[str]:
+    """Fermetures sans ouverture correspondante (div, aside, form, section, main)."""
+    from html.parser import HTMLParser
+    suivies = {'div', 'aside', 'form', 'section', 'main', 'ul', 'table'}
+
+    class Lecteur(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.pile, self.erreurs = [], []
+
+        def handle_starttag(self, tag, attrs):
+            if tag in suivies:
+                self.pile.append(tag)
+
+        def handle_endtag(self, tag):
+            if tag not in suivies:
+                return
+            if self.pile and self.pile[-1] == tag:
+                self.pile.pop()
+            else:
+                self.erreurs.append(f"</{tag}> alors que <{self.pile[-1] if self.pile else '?'}> est ouvert "
+                                    f"(ligne {self.getpos()[0]})")
+
+    lecteur = Lecteur()
+    lecteur.feed(html)
+    return lecteur.erreurs + [f"<{t}> jamais fermé" for t in lecteur.pile]
+
+
+def test_balises_equilibrees(sortie: Path, html: str):
+    """
+    Le retrait de l'encart des alertes avait laissé une fermeture </div> de trop
+    dans quatre gabarits : la colonne latérale sortait de la grille et
+    s'affichait en pleine largeur sous le contenu, sur toutes les pages.
+    """
+    pages = {'page locale': html}
+    for g in ('index.html', 'tarifs/index.html', 'tarifs/echographie/index.html',
+              'barometre-prix-veterinaires/index.html', 'methode/index.html',
+              'qui-sommes-nous/index.html', 'contact/index.html',
+              'referencer-votre-clinique/index.html', 'mentions-legales/index.html', 'merci/index.html'):
+        pages[g] = (sortie / g).read_text(encoding='utf-8')
+    for nom, h in pages.items():
+        erreurs = _balises_orphelines(h)
+        verifier(not erreurs, f"{nom} : balises équilibrées", '; '.join(erreurs[:3]))
+
+
 def test_dates_reelles(sortie: Path, html: str):
     """
     Les pages affichaient la date de construction (« mise à jour : octobre
@@ -766,6 +811,8 @@ def main():
         subprocess.run([sys.executable, str(REP / 'scripts' / 'pages_annexes.py')],
                        check=True, capture_output=True,
                        env=dict(os.environ, VETO_SORTIE=str(sortie)))
+        print("\nStructure des pages")
+        test_balises_equilibrees(sortie, html)
         print("\nTitres des pages nationales")
         test_titres_seo(sortie)
         print("\nMaillage interne")
