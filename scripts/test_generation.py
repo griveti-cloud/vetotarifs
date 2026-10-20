@@ -485,6 +485,9 @@ def test_budget(sortie: Path):
     verifier('/frais-veterinaires/' in plan and '/guide-assurance-sante-animale/' in plan,
              "Budget et guide dans le plan du site")
     g = _texte_visible((sortie / 'guide-assurance-sante-animale' / 'index.html').read_text(encoding='utf-8'))
+    gh = (sortie / 'guide-assurance-sante-animale' / 'index.html').read_text(encoding='utf-8')
+    verifier('tableau-texte' in gh and '\\' not in gh.split('<main')[1],
+             "Guide : tableau de texte sans défilement horizontal ni caractère d'échappement")
     m = re.search(r'\((\d+) − 30\) × 0,7 = (\d+)', g)
     verifier(m and round((int(m.group(1)) - 30) * 0.7) == int(m.group(2)), "Guide : exemple de remboursement juste")
     with tempfile.TemporaryDirectory() as autre:

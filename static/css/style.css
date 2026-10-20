@@ -604,3 +604,37 @@ body.avec-barre { padding-bottom:62px; }
 @media (max-width:760px) {
   .barre-nav nav a { margin-left:12px; font-size:.8rem; }
 }
+
+/* Tableau de texte (guide) : colonnes qui passent à la ligne, alignées à gauche ;
+   sur téléphone, chaque ligne devient une fiche. Évite le défilement horizontal. */
+.tableau-texte thead th { text-align:left; }
+.tableau-texte td { text-align:left; white-space:normal; vertical-align:top; line-height:1.45; }
+.tableau-texte tbody th { vertical-align:top; width:22%; }
+.tableau-texte td:nth-of-type(1) { width:36%; }
+@media (max-width:560px) {
+  .tableau-texte thead { display:none; }
+  .tableau-texte tbody tr { display:block; padding:11px 12px; }
+  .tableau-texte tbody th, .tableau-texte td, .tableau-texte td:nth-of-type(1) { display:block; width:auto; padding:2px 0; }
+  .tableau-texte tbody th { font-weight:600; color:var(--vert-fonce); padding-bottom:4px; }
+  .tableau-texte td::before { content:attr(data-label) " : "; font-weight:600; color:var(--texte); }
+}
+
+/* Tableaux de prix dans une colonne étroite (tablette : grille à deux colonnes
+   entre 761 et 1000 px) : intitulés courts et marges réduites selon la largeur
+   réelle du tableau, pas celle de l'écran. Sans prise en charge, défilement. */
+.tableau-enveloppe { container-type:inline-size; }
+@container (max-width:560px) {
+  .tableau-prix { font-size:.78rem; }
+  .tableau-prix thead th { padding:8px 7px; font-size:.7rem; }
+  .tableau-prix tbody th { padding:9px 7px; }
+  .tableau-prix td { padding:9px 7px; }
+  .col-long { display:none; }
+  .col-court { display:inline; }
+}
+@container (max-width:340px) {
+  .tableau-prix thead th, .tableau-prix tbody th, .tableau-prix td { padding-left:5px; padding-right:5px; }
+}
+@media (max-width:560px) {
+  .tableau-prix.tableau-texte tbody th, .tableau-prix.tableau-texte td { padding:2px 0; }
+  .tableau-prix.tableau-texte tbody th { padding-bottom:4px; }
+}
