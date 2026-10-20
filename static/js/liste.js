@@ -77,6 +77,9 @@
       var set = function (id, txt) { var e = document.getElementById(id); if (e) e.textContent = txt; };
       set('enc-nom', moins.getAttribute('data-nom'));
       set('enc-montant', moins.getAttribute('data-prix'));
+      // Type d'examen quand le libellé le précise (échographie cardiaque, de gestation…)
+      var ea = document.getElementById('enc-acte');
+      if (ea) ea.textContent = (moins.getAttribute('data-type') || ea.getAttribute('data-defaut') || '').toLowerCase();
       var v = moins.getAttribute('data-ville'), d = moins.getAttribute('data-dist');
       set('enc-loc', '📍 ' + v + ' — ' + d + ' km');
       var lien = document.getElementById('enc-cta');

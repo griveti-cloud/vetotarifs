@@ -215,8 +215,22 @@ def tarif_valide(t: dict, aujourd: date) -> bool:
     return date.fromisoformat(d) >= aujourd - timedelta(days=JOURS_VALIDITE)
 
 
+# Le comparateur porte sur les chiens et les chats. Un cabinet réservé aux
+# chevaux publiait « échographie 36 € » (gestation de jument) : classé premier
+# prix de France pour l'échographie du chien et du chat.
+_HORS_CHAMP = re.compile(r'v[ée]t[ée]rinaire [ée]quin|cabinet [ée]quin|clinique [ée]quine|'
+                         r'v[ée]to?[ -]?[ée]quin|maveto-equine|veterinaire-equin', re.I)
+
+
+def hors_champ(clinique: dict) -> bool:
+    """Vrai pour un cabinet réservé aux chevaux : ni listé, ni compté dans les prix."""
+    return bool(_HORS_CHAMP.search(f"{clinique.get('nom', '')} {clinique.get('site', '')}"))
+
+
 def tarifs_affichables(clinique: dict, aujourd: date) -> list[dict]:
     """Prix d'une clinique encore assez récents pour être publiés."""
+    if hors_champ(clinique):
+        return []
     return [t for t in clinique.get('tarifs', []) if tarif_valide(t, aujourd)]
 
 

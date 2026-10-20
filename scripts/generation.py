@@ -28,10 +28,11 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from regles_tarifs import date_fr, medianes_par_acte, periode_fr, tarifs_affichables
+from regles_tarifs import date_fr, hors_champ, medianes_par_acte, periode_fr, tarifs_affichables
 import contributions
 from francais import a_lieu, de_lieu
 import affiliation
+from types_actes import type_tarif
 
 # ── Configuration ──────────────────────────────────────────────────────────────
 
@@ -114,7 +115,7 @@ def charger_donnees() -> tuple[list, list, list, list]:
 
     # Base unifiée : coordonnées, contacts, notes Google et tarifs
     with open(REP_DONNEES / 'cliniques_france.json', encoding='utf-8') as f:
-        osm = json.load(f)
+        osm = [c for c in json.load(f) if not hors_champ(c)]   # cabinets pour chevaux
 
     # Les cliniques porteuses de tarifs alimentent les statistiques de prix.
     # Un prix non revu depuis un an n'est plus publié : il a pu changer.
@@ -175,6 +176,8 @@ def _index_tarifs(acte_id: str, cliniques_tarifs: list[dict]) -> list[dict]:
                     'prix_haut':     t.get('prix_haut'),
                     'date_releve':   t['date_releve'],
                     'date_modif':    t.get('date_modif', t['date_releve']),
+                    # « Échographie cardiaque » et « de gestation » n'ont pas le même prix
+                    'type_nom':      (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('nom'),
                 })
                 break
     _CACHE_TARIFS[acte_id] = index
@@ -266,6 +269,7 @@ def fusionner_cliniques_zone(
             fiche['date_releve']   = t['date_releve']
             fiche['date_modif']    = t['date_modif']
             fiche['releve_fr']     = date_fr(t['date_releve'])
+            fiche['type_nom']      = t.get('type_nom')
             avec_tarif.append(fiche)
         else:
             sans_tarif.append(fiche)
@@ -287,6 +291,7 @@ def fusionner_cliniques_zone(
             'date_releve':   t['date_releve'],
             'date_modif':    t['date_modif'],
             'releve_fr':     date_fr(t['date_releve']),
+            'type_nom':      t.get('type_nom'),
         })
 
     # Rayon effectivement retenu : le plus petit palier qui contient un tarif.
@@ -398,7 +403,8 @@ def faq_locale(acte: dict, ville: dict, ctx: dict) -> list[tuple[str, str]]:
                   else f"{a_lieu(c.get('ville', ''))}, soit {c['distance_km']} km {de_lieu(nom)}")
             faq.append((
                 f"Quelle est la clinique la moins chère près {de_lieu(nom)} ?",
-                f"Le tarif le plus bas relevé est de {c['prix_bas']} €, {ou}. "
+                f"Le tarif le plus bas relevé est de {c['prix_bas']} €"
+                f"{' (' + c['type_nom'][0].lower() + c['type_nom'][1:] + ')' if c.get('type_nom') else ''}, {ou}. "
                 f"Un tarif bas ne présume ni de la qualité des soins ni des "
                 f"prestations comprises : vérifiez ce que le forfait inclut."))
     else:

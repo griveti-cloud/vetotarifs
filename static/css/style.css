@@ -579,3 +579,4 @@ body.avec-barre { padding-bottom:62px; }
   .partenaire-action { align-items:stretch; width:100%; }
   .partenaire-bouton { display:block; text-align:center; }
 }
+.carte-type { display:inline-block; margin-top:6px; font-size:.72rem; color:var(--vert-moyen); background:var(--creme); border:1px solid var(--bordure); border-radius:12px; padding:2px 9px; }

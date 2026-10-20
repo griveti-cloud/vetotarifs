@@ -53,7 +53,7 @@
         </div>
         <div class="encart-montant-bloc">
           <div class="encart-montant"><span id="enc-montant">{{ clinique_moins_chere.prix_bas }}</span><span>€</span></div>
-          <div class="encart-acte">{{ acte.libelle | lower }}</div>
+          <div class="encart-acte" id="enc-acte" data-defaut="{{ acte.libelle | lower }}">{{ (clinique_moins_chere.type_nom or acte.libelle) | lower }}</div>
         </div>
       </div>
       <a class="encart-cta" id="enc-cta" target="_blank" rel="noopener"
@@ -132,7 +132,7 @@
          data-tri="{{ 'distance' if page_annuaire else 'prix' }}">
 
       {% for c in cliniques_avec_tarif %}
-      <div class="carte" data-dist="{{ c.distance_km }}" data-prix="{{ c.prix_bas }}" data-nom="{{ c.nom }}" data-ville="{{ c.ville }}" data-lat="{{ c.lat }}" data-lon="{{ c.lon }}" data-tel="{{ c.telephone }}">
+      <div class="carte" data-dist="{{ c.distance_km }}" data-prix="{{ c.prix_bas }}" data-nom="{{ c.nom }}" data-ville="{{ c.ville }}" data-lat="{{ c.lat }}" data-lon="{{ c.lon }}" data-tel="{{ c.telephone }}" data-type="{{ c.type_nom or '' }}">
         <div class="carte-gauche">
           <div class="carte-nom"><span class="trophee"></span>{{ c.nom }}</div>
           {% if c.adresse or c.ville %}
@@ -149,6 +149,7 @@
             <span class="montant">{{ c.prix_bas }}€</span>
             {% if c.prix_haut %}<span class="fourchette">– {{ c.prix_haut }}€</span>{% endif %}
           </div>
+          {% if c.type_nom %}<div class="carte-type">{{ c.type_nom }}</div>{% endif %}
           {% if c.releve_fr %}<div class="carte-releve">Prix relevé le {{ c.releve_fr }}</div>{% endif %}
         </div>
         <div class="carte-actions">

@@ -386,6 +386,57 @@ def test_prepositions(sortie: Path):
              "Page du Havre : « au Havre », jamais « à Le Havre »", str(fautes[:3]))
 
 
+def test_types_actes(sortie: Path):
+    """
+    « Prix échographie » mêlait des examens de 36 € (gestation) à 289 €
+    (cardiaque) : la page nationale, en 10e position sur 2 296 affichages,
+    n'était cliquée qu'à 0,7 %. Le libellé publié par chaque clinique donne
+    désormais le prix par type d'examen.
+    """
+    sys.path.insert(0, str(REP / 'scripts'))
+    import html as _h
+    from types_actes import SEUIL_TYPE, type_tarif
+    attendus = [('Échographie abdominale', 'abdominale'),
+                ('Echographie abdominale (hors diagnostic de gestation)', 'abdominale'),
+                ('Échographie cardiaque', 'cardiaque'), ('Échographie gynécologique', 'gestation'),
+                ('Echographie 1 zone', 'ciblee'), ('Échographie cardiaque/abdominale', None),
+                ('Interprétation de vos échographies abdominales et cardiques', None),
+                ('EchographieThorax ou abdomen', None), ('Echographie', None)]
+    faux = [(l, (type_tarif('echographie', l) or {}).get('id'), v) for l, v in attendus
+            if (type_tarif('echographie', l) or {}).get('id') != v]
+    verifier(not faux, "Libellés d'échographie classés par type, les ambigus écartés", str(faux))
+    h = (sortie / 'tarifs' / 'echographie' / 'index.html').read_text(encoding='utf-8')
+    i = h.find("Prix selon le type d")      # l'apostrophe est échappée dans le HTML
+    lignes = re.findall(r'<th scope="row">([^<]*)</th>\s*<td><strong>(\d+)&nbsp;€</strong></td>\s*'
+                        r'<td>(\d+) à (\d+)&nbsp;€</td>\s*<td>(\d+)</td>', h[i:i + 4000])
+    verifier(i > 0 and len(lignes) >= 2
+             and all(int(mn) <= int(med) <= int(mx) and int(n) >= SEUIL_TYPE
+                     for _, med, mn, mx, n in lignes),
+             f"Page échographie : tableau par type ({len(lignes)} types, au moins {SEUIL_TYPE} tarifs chacun)")
+    desc = _h.unescape(re.search(r'name="description" content="([^"]*)"', h).group(1))
+    verifier(len(desc) <= 165 and "l'abdominale" in desc,
+             f"Description avec les médianes par type ({len(desc)} caractères)")
+    ld = _json_ld(h)
+    faq = next(g for g in ld['@graph'] if g['@type'] == 'FAQPage')['mainEntity']
+    visible = _texte_visible(h)
+    absentes = [q['name'] for q in faq if q['acceptedAnswer']['text'] not in visible]
+    verifier(not absentes, "Chaque réponse balisée figure telle quelle dans la page", str(absentes))
+    verifier(any('abdominale' in q['name'] for q in faq), "Question sur le prix d'une échographie abdominale")
+    decimales = [m for f in (sortie / 'tarifs').glob('*/index.html')
+                 for m in re.findall(r'\d\.\d fois', f.read_text(encoding='utf-8'))]
+    verifier(not decimales, "Nombres décimaux écrits à la française (« 8 fois », pas « 8.0 fois »)",
+             str(decimales[:3]))
+    from regles_tarifs import hors_champ
+    verifier(hors_champ({'nom': 'Cabinet Vétérinaire Équin du Dr Kuper'})
+             and not hors_champ({'nom': 'Clinique vétérinaire des Chevaliers'})
+             and not re.search(r'[ÉE]quin', h),
+             "Cabinets réservés aux chevaux exclus des prix chien et chat")
+    with tempfile.TemporaryDirectory() as autre:
+        hl = generer(Path(autre), 'echographie', 'angers')
+    verifier('class="carte-type"' in hl and 'data-type="Échographie abdominale"' in hl,
+             "Page locale : type d'examen affiché sur chaque fiche quand il est connu")
+
+
 def test_affiliation(sortie: Path, html: str):
     """
     Un bouton « Comparer les mutuelles » menait à « # » sur toutes les pages,
@@ -698,6 +749,8 @@ def main():
         test_recherche_communes(sortie)
         print("\nBaromètre des prix")
         test_barometre(sortie)
+        print("\nPrix par type d'examen")
+        test_types_actes(sortie)
         print("\nDates des données")
         test_dates_reelles(sortie, html)
         print("\nRègles de l'actualisation automatique")

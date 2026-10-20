@@ -35,6 +35,40 @@
     </ul>
     {% endif %}
 
+    {% if detail.types %}
+    {% set ty = detail.types %}
+    <h2 class="titre-section">{{ ty.titre }}</h2>
+    <p class="intro-section">
+      Classement d'après le libellé publié par chaque clinique, pour les types comptant
+      au moins {{ ty.seuil }} tarifs. {{ ty.non_classes }} tarif{{ 's' if ty.non_classes > 1 }} sur {{ ty.total }}
+      ne précise{{ 'nt' if ty.non_classes > 1 }} pas l'examen : il{{ 's' if ty.non_classes > 1 }} compte{{ 'nt' if ty.non_classes > 1 }}
+      dans les chiffres nationaux, pas dans ce tableau.
+    </p>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix">
+        <caption class="sr-seul">{{ ty.titre }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Examen</th>
+            <th scope="col">Médiane</th>
+            <th scope="col"><span class="col-long">Du moins cher au plus cher</span><span class="col-court">Écart</span></th>
+            <th scope="col"><span class="col-long">Cliniques</span><span class="col-court">Nb</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in ty.types %}
+          <tr>
+            <th scope="row">{{ t.nom }}</th>
+            <td><strong>{{ t.med }}&nbsp;€</strong></td>
+            <td>{{ t.min }} à {{ t.max }}&nbsp;€</td>
+            <td>{{ t.n }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
     {% if detail.moins_cheres %}
     <h2 class="titre-section">Les tarifs les plus bas relevés en France</h2>
     <p class="intro-section">
@@ -53,6 +87,7 @@
             <span class="montant">{{ c.prix }}€</span>
             {% if c.prix_haut %}<span class="fourchette">– {{ c.prix_haut }}€</span>{% endif %}
           </div>
+          {% if c.type %}<div class="carte-type">{{ c.type }}</div>{% endif %}
         </div>
         <div class="carte-actions">
           {% if c.telephone %}<a class="btn-appeler" href="tel:{{ c.telephone|replace(' ','') }}">📞 Appeler</a>{% endif %}

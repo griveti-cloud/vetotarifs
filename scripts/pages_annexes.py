@@ -26,10 +26,11 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from regles_tarifs import periode_fr, premier_par_acte, tarifs_affichables
+from regles_tarifs import hors_champ, periode_fr, premier_par_acte, tarifs_affichables
 import affiliation
+from types_actes import prix_par_type, type_tarif
 from statistiques import (SEUIL_REGION, contexte_barometre, essentiel_acte,
-                          insecables, mediane, prix_par_acte, stats_regions)
+                          insecables, mediane, nombre_fr, prix_par_acte, stats_regions)
 import contributions
 
 REP_PROJET  = Path(__file__).parent.parent
@@ -95,11 +96,14 @@ def charger():
         actes = json.load(f)
     # Base unifiée : contacts, notes Google et tarifs dans un seul fichier
     with open(REP_DONNEES / 'cliniques_france.json', encoding='utf-8') as f:
-        osm = json.load(f)
+        osm = [c for c in json.load(f) if not hors_champ(c)]   # cabinets pour chevaux
     # Un prix non revu depuis un an n'est plus publié (regles_tarifs.py)
     tarifs = []
     for c in osm:
-        valides = tarifs_affichables(c, AUJ)
+        # Seuls comptent les prix rattachés à un acte : une page de boutique
+        # (« remise immédiate jusqu'à 14 € ») faisait passer 28 cabinets pour
+        # des cliniques tarifées dans le baromètre et « Qui sommes-nous ».
+        valides = [t for t in tarifs_affichables(c, AUJ) if t.get('acte_id')]
         if valides:
             tarifs.append(dict(c, statut='ok', tarifs=valides))
     return villes, actes, tarifs, osm
@@ -163,6 +167,7 @@ def detail_acte(acte_id: str, tarifs: list) -> dict:
                     'lon':        c.get('lon'),
                     'prix':       t['prix_bas'],
                     'prix_haut':  t.get('prix_haut'),
+                    'type':       (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('nom'),
                 })
                 break
     lignes.sort(key=lambda x: x['prix'])
@@ -184,6 +189,7 @@ def detail_acte(acte_id: str, tarifs: list) -> dict:
                 })
 
     return {
+        'types':        prix_par_type(acte_id, tarifs),
         'moins_cheres': lignes[:10],
         'plus_cheres':  lignes[-3:][::-1] if len(lignes) > 12 else [],
         'tranches':     tranches,
@@ -225,7 +231,7 @@ def titre_national(acte: dict, st: dict, annee: int) -> str:
     return essais[-1]
 
 
-def description_nationale(acte: dict, st: dict) -> str:
+def description_nationale(acte: dict, st: dict, types: dict | None = None) -> str:
     """Description affichée sous le titre dans les résultats de recherche."""
     lib = acte.get('libelle_national', acte['libelle'].lower())
     if not st.get('n'):
@@ -234,6 +240,15 @@ def description_nationale(acte: dict, st: dict) -> str:
                 f"de chez vous.")
     # Pas d'article devant le libellé : son genre n'est pas dérivable du
     # libellé, et le mot-clé gagne à être en tête de description.
+    if types:
+        # Les médianes par type répondent aux recherches « échographie
+        # abdominale prix » mieux qu'une fourchette qui mêle tous les examens.
+        a, b = types['principaux']
+        d = (f"{lib[0].upper()}{lib[1:]} : de {st['min']} € à {st['max']} € sur "
+             f"{st['n']} cliniques. Médiane {a['med']} € pour {a['court']}, "
+             f"{b['med']} € pour {b['court']}. Moins chères et prix par commune.")
+        if len(d) <= 165:
+            return d
     return (f"{lib[0].upper()}{lib[1:]} : de {st['min']} € à {st['max']} €, "
             f"médiane {st['med']} € sur {st['n']} cliniques françaises. "
             f"Classement des moins chères et prix commune par commune.")
@@ -351,13 +366,32 @@ def faq_nationale(acte: dict, st: dict, detail: dict) -> list[tuple[str, str]]:
          f"{'s' if st['n'] > 1 else ''} publiant leurs prix. "
          f"L'écart entre le moins cher et le plus cher atteint "
          f"{st['max'] - st['min']} €, soit "
-         f"{round(st['max'] / st['min'], 1)} fois le tarif le plus bas."),
+         f"{nombre_fr(round(st['max'] / st['min'], 1))} fois le tarif le plus bas."),
     ]
+    types = detail.get('types')
+    if types:
+        for t in types['types']:
+            faq.append((
+                t['question'],
+                f"Sur {t['n']} cliniques qui publient ce tarif, une "
+                f"{t['phrase']} coûte de {t['min']} € à "
+                f"{t['max']} €, pour une médiane de {t['med']} €."))
+        if types.get('question_espece') and not types['especes_citees']:
+            bas = min(types['types'], key=lambda t: t['med'])
+            haut = max(types['types'], key=lambda t: t['med'])
+            faq.append((
+                types['question_espece'],
+                f"Aucun des {types['total']} tarifs relevés ne distingue le chien "
+                f"du chat : les cliniques affichent un prix par examen, pas par "
+                f"espèce. L'écart vient de l'examen lui-même : la médiane va de "
+                f"{bas['med']} € pour {bas['court']} à {haut['med']} € pour "
+                f"{haut['court']}."))
     if detail.get('moins_cheres'):
         c = detail['moins_cheres'][0]
+        quoi = f" ({c['type'][0].lower()}{c['type'][1:]})" if c.get('type') else ''
         faq.append((
             f"Où trouver le tarif le plus bas ?",
-            f"Le prix le plus bas relevé est de {c['prix']} €, à "
+            f"Le prix le plus bas relevé est de {c['prix']} €{quoi}, à "
             f"{c['ville']}. Un tarif bas ne présume ni de la qualité des soins "
             f"ni des prestations comprises : vérifiez ce que le forfait inclut "
             f"avant de comparer deux montants."))
@@ -390,7 +424,7 @@ def donnees_structurees_nationales(acte: dict, st: dict, detail: dict,
         {
             '@type': 'WebPage',
             'name': titre_national(acte, st, annee),
-            'description': description_nationale(acte, st),
+            'description': description_nationale(acte, st, detail.get('types')),
             'inLanguage': 'fr-FR',
             **({'dateModified': date_modif} if date_modif else {}),
         },
@@ -562,7 +596,7 @@ def main():
                                        + resume_signalements(signalements, a['id']),
                              regions=stats_regions(prix_a), seuil_region=SEUIL_REGION,
                              titre=titre_national(a, stats[a['id']], annee_donnees),
-                             description=description_nationale(a, stats[a['id']]),
+                             description=description_nationale(a, stats[a['id']], det.get('types')),
                              donnees_structurees=donnees_structurees_nationales(
                                  a, stats[a['id']], det, annee_donnees, da['modif']),
                              faq=faq_nationale(a, stats[a['id']], det),

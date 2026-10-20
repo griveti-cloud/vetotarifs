@@ -1,0 +1,12 @@
+{
+  "echographie": {
+    "titre": "Prix selon le type d'échographie",
+    "question_espece": "Une échographie coûte-t-elle plus cher pour un chien que pour un chat ?",
+    "types": [
+      {"id": "abdominale", "nom": "Échographie abdominale", "court": "l'abdominale", "question": "Combien coûte une échographie abdominale ?", "motif": "abdo", "exclure": "cardi|thora|interpr", "phrase": "échographie abdominale"},
+      {"id": "cardiaque", "nom": "Échographie cardiaque", "court": "la cardiaque", "question": "Combien coûte une échographie cardiaque ?", "motif": "cardi", "exclure": "abdo|interpr", "phrase": "échographie cardiaque"},
+      {"id": "gestation", "nom": "Échographie de gestation", "court": "celle de gestation", "question": "Combien coûte une échographie de gestation ?", "motif": "gestation|gyn[ée]co", "exclure": "abdo", "phrase": "échographie de gestation"},
+      {"id": "ciblee", "nom": "Échographie ciblée (un organe, examen court)", "court": "la ciblée", "question": "Combien coûte une échographie ciblée sur un organe ?", "motif": "organe|cibl|1 zone|une zone|rapide|flash|simple", "phrase": "échographie ciblée sur un organe"}
+    ]
+  }
+}
