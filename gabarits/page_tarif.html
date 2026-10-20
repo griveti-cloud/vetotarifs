@@ -210,7 +210,8 @@
     </div>
     {% endif %}
 
-    {{ partenaire.carte(acte.especes) }}
+    {% if acte.id not in ('consultation-urgence', 'garde-veterinaire') %}{% include '_imprevu.html' %}{% endif %}
+    {{ partenaire.carte(acte.especes, acte_id=acte.id) }}
 
     {% if facteurs %}
     <h2 class="titre-section">Pourquoi le prix varie d'une clinique à l'autre</h2>

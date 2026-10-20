@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block description %}{{ description }}{% endblock %}
+{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/frais-veterinaires/">
+<script type="application/ld+json">{{ donnees_structurees | tojson }}</script>{% endblock %}
+{% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span>Frais vétérinaires</div></div>{% endblock %}
+{% block contenu %}
+{% import '_partenaire.html' as partenaire with context %}
+{% set ch = budget.especes.chien %}{% set ct = budget.especes.chat %}
+<section class="heros"><div class="heros-centre">
+  <h1>Combien coûtent les frais vétérinaires<br><em>d'un chien ou d'un chat&nbsp;?</em></h1>
+  <p class="sous-titre">
+    Budget calculé avec les prix médians publiés par les cliniques françaises, relevés {{ periode_donnees }}.
+    Rien n'est estimé : chaque montant renvoie à la page de prix de l'acte.
+  </p>
+  <div class="chiffres">
+    <div class="chiffre"><div class="valeur">{{ ch.total_male }} à {{ ch.total_femelle }}<small>€</small></div><div class="libelle">Chiot, 1re année</div></div>
+    <div class="chiffre"><div class="valeur">{{ ct.total_male }} à {{ ct.total_femelle }}<small>€</small></div><div class="libelle">Chaton, 1re année</div></div>
+    <div class="chiffre"><div class="valeur">{{ budget.imprevu.total }}<small>€</small></div><div class="libelle">Un imprévu</div></div>
+  </div>
+</div></section>
+
+<div class="conteneur">
+  <div class="colonne-principale">
+
+    <h2 class="titre-section">En bref</h2>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix">
+        <caption class="sr-seul">Budget vétérinaire d'un chien et d'un chat</caption>
+        <thead>
+          <tr><th scope="col">Poste</th><th scope="col">Chien</th><th scope="col">Chat</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Première année, femelle stérilisée</th><td><strong>{{ ch.total_femelle }}&nbsp;€</strong></td><td><strong>{{ ct.total_femelle }}&nbsp;€</strong></td></tr>
+          <tr><th scope="row">Première année, mâle castré</th><td><strong>{{ ch.total_male }}&nbsp;€</strong></td><td><strong>{{ ct.total_male }}&nbsp;€</strong></td></tr>
+          <tr><th scope="row">Chaque année suivante</th><td>{{ ch.total_annuel }}&nbsp;€</td><td>{{ ct.total_annuel }}&nbsp;€</td></tr>
+          <tr><th scope="row">Un imprévu (urgence et examens)</th><td>{{ budget.imprevu.total }}&nbsp;€</td><td>{{ budget.imprevu.total }}&nbsp;€</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    {% for esp, d, nom, jeune in (('chien', ch, 'chien', 'chiot'), ('chat', ct, 'chat', 'chaton')) %}
+    <h2 class="titre-section">La première année d'un {{ jeune }}</h2>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix">
+        <caption class="sr-seul">Soins de la première année d'un {{ jeune }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Soin</th>
+            <th scope="col">Médiane</th>
+            <th scope="col"><span class="col-long">Moitié des cliniques entre</span><span class="col-court">Courant</span></th>
+            <th scope="col">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for l in d.premiere_annee %}
+          <tr>
+            <th scope="row"><a href="/tarifs/{{ l.acte }}/">{{ l.libelle }}</a></th>
+            <td>{{ l.med }}&nbsp;€</td>
+            <td>{{ l.q1 }} à {{ l.q3 }}&nbsp;€</td>
+            <td><strong>{{ l.total }}&nbsp;€</strong></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="calcul">Femelle : {{ d.calcul_femelle }} = <strong>{{ d.total_femelle }}&nbsp;€</strong>.
+      Mâle : {{ d.calcul_male }} = <strong>{{ d.total_male }}&nbsp;€</strong>.</p>
+
+    <h3 class="titre-sous-section">Les années suivantes</h3>
+    <ul class="liste-texte">
+      {% for l in d.annuel %}<li><a href="/tarifs/{{ l.acte }}/">{{ l.libelle }}</a> : {{ l.med }}&nbsp;€</li>{% endfor %}
+      <li>Total : <strong>{{ d.total_annuel }}&nbsp;€ par an</strong>{% if d.occasionnel %}, plus un <a href="/tarifs/{{ d.occasionnel.acte }}/">détartrage</a> de temps en temps ({{ d.occasionnel.med }}&nbsp;€ en médiane, selon l'état des dents){% endif %}.</li>
+    </ul>
+    {% endfor %}
+
+    <h2 class="titre-section">Le coût d'un imprévu</h2>
+    <p class="intro-section">
+      Une boiterie, un vomissement qui dure, un accident : la visite d'urgence s'accompagne
+      souvent d'examens. Voici le prix médian de chacun, pour un chien comme pour un chat.
+    </p>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix">
+        <caption class="sr-seul">Prix médians d'une consultation d'urgence et des examens courants</caption>
+        <thead>
+          <tr>
+            <th scope="col">Acte</th>
+            <th scope="col">Médiane</th>
+            <th scope="col"><span class="col-long">Moitié des cliniques entre</span><span class="col-court">Courant</span></th>
+            <th scope="col"><span class="col-long">Cliniques</span><span class="col-court">Nb</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for l in budget.imprevu.lignes %}
+          <tr>
+            <th scope="row"><a href="/tarifs/{{ l.acte }}/">{{ l.libelle }}</a></th>
+            <td><strong>{{ l.med }}&nbsp;€</strong></td>
+            <td>{{ l.q1 }} à {{ l.q3 }}&nbsp;€</td>
+            <td>{{ l.n }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="calcul">Les quatre ensemble : <strong>{{ budget.imprevu.total }}&nbsp;€</strong>. Une hospitalisation
+      ou une opération s'y ajoute le cas échéant : VétoTarifs n'en relève pas les prix.</p>
+
+    {{ partenaire.carte([], "Combien coûterait une assurance pour votre chien ou votre chat ?", 'frais') }}
+
+    <h2 class="titre-section">Ce que ce budget ne comprend pas</h2>
+    <ul class="liste-texte">
+      <li>L'alimentation, les antiparasitaires et les produits d'hygiène.</li>
+      <li>Les hospitalisations, les opérations et les traitements de longue durée.</li>
+      <li>Les écarts entre cliniques : la colonne « moitié des cliniques entre » montre l'intervalle courant ;
+        votre ville peut être plus ou moins chère, voir le <a href="/barometre-prix-veterinaires/">baromètre</a>.</li>
+    </ul>
+
+    <h2 class="titre-section">Questions fréquentes</h2>
+    <div class="faq">
+      {% for q, r in faq %}
+      <div class="faq-item">
+        <h3>{{ q }}</h3>
+        <p>{{ r }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="avertissement">
+      <strong>Méthode :</strong> médiane des prix publiés par les cliniques sur leur site, un prix par
+      clinique et par acte ; la moitié des cliniques est moins chère, l'autre plus chère. Hypothèse de
+      l'exemple : deux injections de vaccin la première année, le protocole exact dépend du vétérinaire.
+      L'échographie retenue est l'abdominale. Pour comprendre les contrats d'assurance, voir notre
+      <a href="/guide-assurance-sante-animale/">guide de l'assurance santé animale</a>.
+    </div>
+  </div>
+
+  <aside class="laterale">
+{% include '_affiliation.html' %}
+    <div class="bloc">
+      <div class="bloc-entete">🗂️ Prix par acte</div>
+      <div class="bloc-corps">
+        <div class="grille-actes">
+          {% for a in actes %}<a class="lien-acte" href="/tarifs/{{ a.id }}/">{{ a.libelle }}</a>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

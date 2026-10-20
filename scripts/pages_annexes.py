@@ -28,6 +28,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).parent))
 from regles_tarifs import hors_champ, periode_fr, premier_par_acte, tarifs_affichables
 import affiliation
+import budget as budget_vet
 from types_actes import prix_par_type, type_tarif
 from statistiques import (SEUIL_REGION, contexte_barometre, essentiel_acte,
                           insecables, mediane, nombre_fr, prix_par_acte, stats_regions)
@@ -45,6 +46,8 @@ FORMSPREE_CONTRIBUTION = 'xnpabpqe'
 
 FICHIER_DATES = '_dates_pages.json'  # écrit par generation.py
 SLUG_BAROMETRE = 'barometre-prix-veterinaires'
+SLUG_FRAIS = 'frais-veterinaires'
+SLUG_GUIDE = 'guide-assurance-sante-animale'
 
 # Ce qui fait varier le prix, par acte. Texte explicatif, aucune donnée chiffrée
 # inventée : les chiffres affichés proviennent tous des tarifs collectés.
@@ -509,6 +512,55 @@ def pages_indexables(villes, actes, tarifs, toutes=None, seuil=1, rayon=None) ->
 # Les pages en noindex (mentions légales) sont exclues du sitemap : soumettre
 # à l'exploration une URL qu'on demande de ne pas indexer gaspille le budget
 # d'exploration et alimente le rapport « exclue par la balise noindex ».
+def contexte_frais(b: dict, annee: int, periode: str, date_modif: str | None) -> dict:
+    """
+    Page /frais-veterinaires/ : budget d'un chien et d'un chat aux prix médians.
+    Elle vise les recherches générales (« frais vétérinaire », « prix vétérinaire »)
+    où le site était au-delà de la 50e position. Questions fréquentes : même source
+    pour le JSON-LD et la page.
+    """
+    ch, ct, imp = b['especes']['chien'], b['especes']['chat'], b['imprevu']
+    l = {x['acte']: x for x in ch['annuel'] + imp['lignes']}
+    titre = next(t for t in (
+        f"Frais vétérinaires {annee} : chien et chat, dès {min(ch['total_annuel'], ct['total_annuel'])} €/an",
+        f"Frais vétérinaires {annee} : budget chien et chat",
+        "Frais vétérinaires : budget chien et chat") if len(t) <= 60)
+    description = insecables(
+        f"Budget vétérinaire aux prix des cliniques : première année d'un chiot {ch['total_male']} à "
+        f"{ch['total_femelle']} €, d'un chaton {ct['total_male']} à {ct['total_femelle']} €, "
+        f"puis environ {ch['total_annuel']} € par an. Un imprévu : {imp['total']} €.")
+    faq = [(q, insecables(r)) for q, r in (
+        ("Combien coûtent les frais vétérinaires d'un chien par an ?",
+         f"Après la première année, une visite annuelle et un rappel de vaccin coûtent "
+         f"{ch['total_annuel']} € aux prix médians ({l['consultation']['med']} € + "
+         f"{ch['annuel'][1]['med']} €), plus un détartrage de temps en temps "
+         f"({ch['occasionnel']['med']} €)."),
+        ("Combien coûte la première année d'un chiot chez le vétérinaire ?",
+         f"De {ch['total_male']} € pour un mâle castré à {ch['total_femelle']} € pour une femelle "
+         f"stérilisée : consultation, deux injections de vaccin, puce électronique, puis castration "
+         f"ou stérilisation, aux prix médians publiés par les cliniques."),
+        ("Combien coûte la première année d'un chaton chez le vétérinaire ?",
+         f"De {ct['total_male']} € pour un mâle castré à {ct['total_femelle']} € pour une femelle "
+         f"stérilisée, avec les mêmes soins et aux prix médians."),
+        ("Combien coûte une urgence vétérinaire ?",
+         f"La consultation d'urgence coûte {l['consultation-urgence']['med']} € en médiane. Avec une "
+         f"radiographie, une échographie abdominale et un bilan sanguin, la facture atteint "
+         f"{imp['total']} €, hors hospitalisation."),
+    )]
+    graphe = [
+        {'@type': 'WebPage', 'name': titre, 'description': description, 'inLanguage': 'fr-FR',
+         **({'dateModified': date_modif} if date_modif else {})},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': f'{DOMAINE}/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Frais vétérinaires'}]},
+        {'@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': r}}
+            for q, r in faq]},
+    ]
+    return {'titre': titre, 'description': description, 'faq': faq, 'budget': b,
+            'donnees_structurees': {'@context': 'https://schema.org', '@graph': graphe}}
+
+
 PAGES_FIXES = [
     ('qui-sommes-nous',           'Qui sommes-nous',           'qui-sommes-nous.html', True),
     ('methode',                   'Notre méthode',             'methode.html',    True),
@@ -529,6 +581,7 @@ def main():
     env.globals['affiliation'] = affiliation.charger()
     env.globals['lien_affiliation'] = lambda especes, emplacement='': affiliation.lien(env.globals['affiliation'], especes, emplacement)
     env.globals['espece_affiliation'] = affiliation.espece
+    env.globals['jeune_affiliation'] = lambda acte_id: affiliation.jeune(env.globals['affiliation'], acte_id)
 
     nb_cliniques = len(osm)
     nb_villes    = len(villes)
@@ -620,6 +673,16 @@ def main():
            env.get_template('barometre.html').render(**ctx_b, **commun))
     print(f'  ✓ /{SLUG_BAROMETRE}/')
 
+    # Budget vétérinaire et guide de l'assurance : informations, sans classement de contrats
+    b = budget_vet.budget(tarifs)
+    ecrire(f'{SLUG_FRAIS}/index.html', env.get_template('frais-veterinaires.html').render(
+        **contexte_frais(b, annee_donnees, commun['periode_donnees'], modif_tout), **commun))
+    print(f'  ✓ /{SLUG_FRAIS}/')
+    echo = next(x['med'] for x in b['imprevu']['lignes'] if x['acte'] == 'echographie')
+    ecrire(f'{SLUG_GUIDE}/index.html', env.get_template('guide-assurance.html').render(
+        facture=echo, **commun))
+    print(f'  ✓ /{SLUG_GUIDE}/')
+
     ecrire('404.html', env.get_template('404.html').render(**commun))
     print('  ✓ /404.html')
 
@@ -647,7 +710,9 @@ def main():
     # Sitemap des pages fixes : les pages éditoriales n'ont pas de date de
     # données, elles n'en déclarent pas.
     fixes = [(f"{DOMAINE}/", modif_tout), (f"{DOMAINE}/tarifs/", modif_tout),
-             (f"{DOMAINE}/{SLUG_BAROMETRE}/", modif_tout)] + [
+             (f"{DOMAINE}/{SLUG_BAROMETRE}/", modif_tout),
+             (f"{DOMAINE}/{SLUG_FRAIS}/", modif_tout),
+             (f"{DOMAINE}/{SLUG_GUIDE}/", None)] + [
         (f"{DOMAINE}/{slug}/", None) for slug, _, _, au_sitemap in PAGES_FIXES if au_sitemap]
     ecrire('sitemaps/pages.xml', sitemap_xml(fixes, prio='0.9'), minif=False)
     noms_sitemaps.append(('sitemaps/pages.xml', max_date(fixes)))

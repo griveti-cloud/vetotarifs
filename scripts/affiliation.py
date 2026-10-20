@@ -11,6 +11,9 @@ Pour l'activer, renseigner dans data/affiliation.json :
     url        : lien de suivi fourni par le programme (https://…) ;
     url_chien, url_chat : liens vers les pages chien et chat du partenaire
                  (facultatifs), utilisés sur les pages d'actes propres à une espèce ;
+    url_jeune, actes_jeune : lien vers la page chiots et chatons du partenaire et
+                 actes où l'animal est souvent jeune (vaccins, puce, stérilisation) :
+                 la carte qui suit la liste des cliniques y renvoie ;
     remuneration : « devis » si le partenaire paie chaque demande de devis,
                    « contrat » s'il paie chaque contrat souscrit ;
     bouton     : texte du bouton (facultatif, « Demander un devis » par défaut) ;
@@ -49,8 +52,9 @@ def charger(chemin: Path = FICHIER) -> dict:
         'bouton': str(c.get('bouton') or 'Demander un devis').strip(),
         'plateforme': str(c.get('plateforme') or '').strip(),
         'parametre_reference': str(c.get('parametre_reference') or '').strip(),
-        'liens': {e: str(c[f'url_{e}']).strip() for e in ('chien', 'chat')
+        'liens': {e: str(c[f'url_{e}']).strip() for e in ('chien', 'chat', 'jeune')
                   if str(c.get(f'url_{e}') or '').startswith('https://')},
+        'actes_jeune': [str(x) for x in c.get('actes_jeune') or []],
     }
 
 
@@ -60,13 +64,20 @@ def espece(especes) -> str:
     return especes[0] if len(especes) == 1 and especes[0] in ('chien', 'chat') else ''
 
 
+def jeune(conf: dict, acte_id: str) -> bool:
+    """Vrai si la carte de cet acte doit renvoyer vers la page chiots et chatons."""
+    return bool(conf.get('liens', {}).get('jeune')) and acte_id in conf.get('actes_jeune', [])
+
+
 def lien(conf: dict, especes, emplacement: str = '') -> str:
     """
     Page du partenaire adaptée à l'espèce de l'acte, sinon son accueil. Si le
     réseau accepte une référence de clic (parametre_reference), l'emplacement y
     est inscrit : les rapports du réseau disent alors quel emplacement convertit.
     """
-    url = conf.get('liens', {}).get(espece(especes)) or conf.get('url', '')
+    liens = conf.get('liens', {})
+    url = (liens.get('jeune') if emplacement.endswith('jeune') else None) \
+        or liens.get(espece(especes)) or conf.get('url', '')
     param = conf.get('parametre_reference')
     if url and param and emplacement:
         url += ('&' if '?' in url else '?') + f'{param}={emplacement}'

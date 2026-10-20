@@ -289,7 +289,8 @@ def test_balises_equilibrees(sortie: Path, html: str):
     for g in ('index.html', 'tarifs/index.html', 'tarifs/echographie/index.html',
               'barometre-prix-veterinaires/index.html', 'methode/index.html',
               'qui-sommes-nous/index.html', 'contact/index.html',
-              'referencer-votre-clinique/index.html', 'mentions-legales/index.html', 'merci/index.html'):
+              'referencer-votre-clinique/index.html', 'mentions-legales/index.html', 'merci/index.html',
+              'frais-veterinaires/index.html', 'guide-assurance-sante-animale/index.html'):
         pages[g] = (sortie / g).read_text(encoding='utf-8')
     for nom, h in pages.items():
         erreurs = _balises_orphelines(h)
@@ -449,6 +450,52 @@ def test_titres_urgence():
     verifier('à appeler' in tu and len(tu) <= 60, f"Urgence : titre avec prix et cliniques à appeler ({tu})")
 
 
+def test_budget(sortie: Path):
+    """
+    Page « frais vétérinaires » : budget d'un chien et d'un chat aux prix médians,
+    pour les recherches générales où le site était au-delà de la 50e position.
+    Chaque total doit se recalculer, et chaque médiane égaler celle de la page
+    nationale de l'acte.
+    """
+    import html as _h
+    h = (sortie / 'frais-veterinaires' / 'index.html').read_text(encoding='utf-8')
+    texte = _texte_visible(h)
+    calculs = re.findall(r'(Femelle|Mâle) : ([\d ×+]+)=\s*(\d+)', texte)
+
+    def somme(expr: str) -> int:
+        total = 0
+        for terme in expr.split('+'):
+            if '×' in terme:
+                q, prix = terme.split('×')
+                total += int(q) * int(prix)
+            else:
+                total += int(terme)
+        return total
+    faux = [c for c in calculs if somme(c[1]) != int(c[2])]
+    verifier(len(calculs) == 4 and not faux, f"Budget : 4 totaux recalculés ({len(calculs)})", str(faux))
+    nat = (sortie / 'tarifs' / 'sterilisation-chienne' / 'index.html').read_text(encoding='utf-8')
+    med_nat = re.findall(r'<div class="valeur">(\d+)<small>€</small></div><div class="libelle">Médiane', nat)
+    verifier(med_nat and f"Stérilisation (femelle) {med_nat[0]}" in ' '.join(texte.split()),
+             "Budget : médiane identique à celle de la page nationale de l'acte", str(med_nat))
+    titre = _h.unescape(re.search(r'<title>(.*?)</title>', h).group(1))
+    verifier(len(titre) <= 60, f"Budget : titre de {len(titre)} caractères")
+    faq = next(g for g in _json_ld(h)['@graph'] if g['@type'] == 'FAQPage')['mainEntity']
+    verifier(all(q['acceptedAnswer']['text'] in texte for q in faq), "Budget : réponses balisées visibles")
+    plan = (sortie / 'sitemaps' / 'pages.xml').read_text(encoding='utf-8')
+    verifier('/frais-veterinaires/' in plan and '/guide-assurance-sante-animale/' in plan,
+             "Budget et guide dans le plan du site")
+    g = _texte_visible((sortie / 'guide-assurance-sante-animale' / 'index.html').read_text(encoding='utf-8'))
+    m = re.search(r'\((\d+) − 30\) × 0,7 = (\d+)', g)
+    verifier(m and round((int(m.group(1)) - 30) * 0.7) == int(m.group(2)), "Guide : exemple de remboursement juste")
+    with tempfile.TemporaryDirectory() as autre:
+        puce = generer(Path(autre), 'puce-electronique', 'chatou')
+        urg = generer(Path(autre), 'consultation-urgence', 'chatou')
+    verifier('chiot-chaton' in puce and "Vous venez d'adopter" in puce,
+             "Puce, vaccins, stérilisation : carte vers la page chiots et chatons")
+    verifier('class="imprevu"' in puce and 'class="imprevu"' not in urg,
+             "Coût d'un imprévu affiché sur les soins courants, pas sur les pages d'urgence")
+
+
 def test_types_actes(sortie: Path):
     """
     « Prix échographie » mêlait des examens de 36 € (gestation) à 289 €
@@ -586,7 +633,8 @@ def test_affiliation(sortie: Path, html: str):
         verifier(not interdits, "Liens commerciaux sans description ni comparaison de contrats",
                  str(interdits))
         sans_pub = [g for g in ('barometre-prix-veterinaires', 'methode', 'qui-sommes-nous',
-                                'mentions-legales', 'contact', 'referencer-votre-clinique')
+                                'mentions-legales', 'contact', 'referencer-votre-clinique',
+                                'guide-assurance-sante-animale')
                     if _emplacements_commerciaux((site / g / 'index.html').read_text(encoding='utf-8'))]
         verifier(not sans_pub, "Aucun lien commercial sur le baromètre ni les pages d'information",
                  str(sans_pub))
@@ -832,6 +880,8 @@ def main():
         test_types_actes(sortie)
         print("\nTitres des pages de garde et d'urgence")
         test_titres_urgence()
+        print("\nBudget vétérinaire et guide")
+        test_budget(sortie)
         print("\nDates des données")
         test_dates_reelles(sortie, html)
         print("\nRègles de l'actualisation automatique")

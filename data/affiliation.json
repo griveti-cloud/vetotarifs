@@ -5,5 +5,15 @@
   "bouton": "Demander un devis",
   "plateforme": "Addrevenue",
   "url_chien": "https://addrevenue.io/t?a=985478&c=3470038&u=https%3A%2F%2Ffr.lassie.co%2Fassurance-pour-chiens",
-  "url_chat": "https://addrevenue.io/t?a=985478&c=3470038&u=https%3A%2F%2Ffr.lassie.co%2Fassurance-pour-chats"
+  "url_chat": "https://addrevenue.io/t?a=985478&c=3470038&u=https%3A%2F%2Ffr.lassie.co%2Fassurance-pour-chats",
+  "url_jeune": "https://addrevenue.io/t?a=985478&c=3470038&u=https%3A%2F%2Ffr.lassie.co%2Fchiot-chaton",
+  "actes_jeune": [
+    "puce-electronique",
+    "vaccination-chien",
+    "vaccination-chat",
+    "castration-chien",
+    "castration-chat",
+    "sterilisation-chienne",
+    "sterilisation-chatte"
+  ]
 }

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block titre %}Assurance santé chien et chat : comprendre les contrats | VétoTarifs{% endblock %}
+{% block description %}Taux de remboursement, plafond, franchise, délais de carence, exclusions : les notions à vérifier avant de souscrire une assurance santé pour un chien ou un chat.{% endblock %}
+{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/guide-assurance-sante-animale/">{% endblock %}
+{% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span>Guide de l'assurance santé animale</div></div>{% endblock %}
+{% block contenu %}
+{# Information générale, sans classement ni recommandation de contrat et sans
+   lien commercial (art. L511-1, II, 4° du Code des assurances). #}
+<div class="conteneur conteneur-texte">
+  <div class="colonne-principale">
+    <h1 class="titre-page">Comprendre l'assurance santé animale</h1>
+    <p class="chapeau">Cinq notions décident de ce qu'un contrat vous rendra vraiment. Ce guide les explique ;
+    il ne classe ni ne recommande aucun contrat.</p>
+
+    <h2 class="titre-section">Comment ça marche</h2>
+    <p>Vous payez le vétérinaire, puis vous envoyez la facture à l'assureur, qui rembourse une partie
+    des frais selon le contrat. Le prix de l'assurance dépend en général de l'espèce, de la race, de l'âge
+    de l'animal et du lieu de résidence ; il est revu chaque année, souvent à la hausse avec l'âge.</p>
+    <p>Pour savoir à quoi s'attendre côté soins, voir le
+    <a href="/frais-veterinaires/">budget vétérinaire d'un chien ou d'un chat</a>, calculé avec les prix
+    publiés par les cliniques.</p>
+
+    <h2 class="titre-section">Les cinq notions à vérifier</h2>
+    <p class="intro-section">Ordres de grandeur relevés dans les conditions de deux offres du marché en octobre 2026 ;
+    d'autres contrats peuvent s'en écarter.</p>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix">
+        <caption class="sr-seul">Notions clés d'un contrat d'assurance santé animale</caption>
+        <thead>
+          <tr><th scope="col">Notion</th><th scope="col">Ce que c'est</th><th scope="col"><span class="col-long">Ordre de grandeur relevé</span><span class="col-court">Relevé</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Taux de remboursement</th><td>Part de la facture remboursée</td><td>50 à 100 %</td></tr>
+          <tr><th scope="row">Plafond annuel</th><td>Montant maximal remboursé par an ; au-delà, tout reste à votre charge</td><td>1 000 à 5 000 €</td></tr>
+          <tr><th scope="row">Franchise</th><td>Somme retirée de la facture avant remboursement</td><td>0 à 50 € par affection et par an</td></tr>
+          <tr><th scope="row">Délai de carence</th><td>Période après la souscription pendant laquelle rien n'est remboursé</td><td>Accident : 48 h à 14 jours ; maladie : 30 à 45 jours ; certaines affections des articulations : 90 jours à 12 mois</td></tr>
+          <tr><th scope="row">Exclusions</th><td>Ce que le contrat ne couvre jamais</td><td>Maladies apparues avant la souscription ; selon les contrats, maladies congénitales ou héréditaires, soins dentaires hors accident</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="titre-section">Une facture, trois contrats</h2>
+    {% set f = facture %}{% set r70 = (f * 0.7) | round | int %}{% set r70f = ((f - 30) * 0.7) | round | int %}
+    <p>Prenons une échographie abdominale au prix médian relevé en France, {{ f }}&nbsp;€, et trois réglages
+    imaginaires pour montrer l'effet de chaque notion :</p>
+    <ul class="liste-texte">
+      <li>Taux de 100&nbsp;%, sans franchise : {{ f }}&nbsp;€ remboursés.</li>
+      <li>Taux de 70&nbsp;%, sans franchise : {{ f }} × 0,7 = {{ r70 }}&nbsp;€ remboursés, {{ f - r70 }}&nbsp;€ à votre charge.</li>
+      <li>Taux de 70&nbsp;%, franchise de 30&nbsp;€ : ({{ f }} − 30) × 0,7 = {{ r70f }}&nbsp;€ remboursés, {{ f - r70f }}&nbsp;€ à votre charge.</li>
+    </ul>
+    <p>Un taux élevé avec une franchise peut donc rembourser moins qu'un taux plus bas sans franchise,
+    surtout pour les petites factures.</p>
+
+    <h2 class="titre-section">Vaccins, stérilisation, détartrage</h2>
+    <p>Ces soins prévus d'avance ne relèvent pas, en général, de la garantie maladie et accident. Certains
+    contrats prévoient un forfait annuel dit « prévention » (75 à 220 € par an dans les offres relevées),
+    inclus ou en option, qui peut servir aux vaccins, à la puce ou à la stérilisation. Vérifiez la liste des
+    actes qu'il couvre.</p>
+
+    <h2 class="titre-section">L'âge de l'animal</h2>
+    <p>Les contrats acceptent en général les animaux à partir de 8 semaines. Certains refusent les nouveaux
+    contrats au-delà d'un âge limite (12 ans dans une des offres relevées), d'autres n'en fixent pas.
+    Une maladie déjà déclarée au moment de la souscription n'est pas couverte : plus l'animal est assuré
+    jeune, moins il a d'antécédents exclus.</p>
+
+    <h2 class="titre-section">Avant de signer</h2>
+    <ul class="liste-texte">
+      <li>Demandez le document d'information sur le produit et les conditions générales, et lisez les exclusions.</li>
+      <li>Vérifiez si la race de votre animal fait l'objet d'exclusions particulières.</li>
+      <li>Faites le calcul sur une facture réelle : taux, franchise et plafond ensemble.</li>
+      <li>Regardez comment le prix évolue avec l'âge et à quelles conditions vous pouvez résilier.</li>
+    </ul>
+
+    <div class="avertissement">
+      Ce guide donne des informations générales. VétoTarifs n'est pas un intermédiaire d'assurance et ne
+      conseille aucun contrat en particulier.
+    </div>
+  </div>
+</div>
+{% endblock %}

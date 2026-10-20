@@ -100,7 +100,7 @@
     </div>
     {% endif %}
 
-    {{ partenaire.carte(acte.especes) }}
+    {{ partenaire.carte(acte.especes, acte_id=acte.id) }}
 
     {% if detail.tranches|length > 1 %}
     <h2 class="titre-section">Répartition des prix pratiqués</h2>

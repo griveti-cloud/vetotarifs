@@ -580,3 +580,15 @@ body.avec-barre { padding-bottom:62px; }
   .partenaire-bouton { display:block; text-align:center; }
 }
 .carte-type { display:inline-block; margin-top:6px; font-size:.72rem; color:var(--vert-moyen); background:var(--creme); border:1px solid var(--bordure); border-radius:12px; padding:2px 9px; }
+
+/* ── Budget et imprévu (frais-veterinaires.html, _imprevu.html) ── */
+.calcul { font-size:.82rem; color:var(--texte-doux); margin:8px 0 4px; }
+.titre-sous-section { font-family:'Fraunces',serif; font-size:1rem; font-weight:600; color:var(--vert-fonce); margin:18px 0 8px; }
+.imprevu { margin-top:18px; background:#fff; border:1px solid var(--bordure); border-left:3px solid var(--accent); border-radius:0 10px 10px 0; padding:12px 14px; font-size:.82rem; }
+.imprevu-titre { font-family:'Fraunces',serif; font-weight:600; color:var(--vert-fonce); margin-bottom:4px; font-size:.95rem; }
+.imprevu p { color:var(--texte); margin-bottom:6px; }
+.imprevu a { color:var(--vert-moyen); font-weight:500; text-decoration:none; }
+.imprevu a:hover { text-decoration:underline; }
+.lien-budget { margin-top:14px; font-size:.86rem; }
+.lien-budget a { color:var(--vert-moyen); font-weight:600; text-decoration:none; }
+.lien-budget a:hover { text-decoration:underline; }

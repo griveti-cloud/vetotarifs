@@ -32,6 +32,7 @@ from regles_tarifs import date_fr, hors_champ, medianes_par_acte, periode_fr, ta
 import contributions
 from francais import a_lieu, de_lieu
 import affiliation
+import budget
 from types_actes import type_tarif
 
 # ── Configuration ──────────────────────────────────────────────────────────────
@@ -644,6 +645,8 @@ def main():
     env.globals['affiliation'] = affiliation.charger()
     env.globals['lien_affiliation'] = lambda especes, emplacement='': affiliation.lien(env.globals['affiliation'], especes, emplacement)
     env.globals['espece_affiliation'] = affiliation.espece
+    env.globals['jeune_affiliation'] = lambda acte_id: affiliation.jeune(env.globals['affiliation'], acte_id)
+    env.globals['imprevu'] = budget.cout_imprevu(cliniques)
 
     # Copier les fichiers statiques (CSS, images...) dans dist/
     if REP_STATIC.exists():
