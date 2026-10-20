@@ -107,6 +107,9 @@
 
     {{ partenaire.carte([], "Combien coûterait une assurance pour votre chien ou votre chat ?", 'frais') }}
 
+    {% import '_guides.html' as guides with context %}
+    {{ guides.cartes('budget') }}
+
     <h2 class="titre-section">Ce que ce budget ne comprend pas</h2>
     <ul class="liste-texte">
       <li>L'alimentation, les antiparasitaires et les produits d'hygiène.</li>

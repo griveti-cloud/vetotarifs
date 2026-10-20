@@ -646,7 +646,9 @@ def main():
     env.globals['lien_affiliation'] = lambda especes, emplacement='': affiliation.lien(env.globals['affiliation'], especes, emplacement)
     env.globals['espece_affiliation'] = affiliation.espece
     env.globals['jeune_affiliation'] = lambda acte_id: affiliation.jeune(env.globals['affiliation'], acte_id)
-    env.globals['imprevu'] = budget.cout_imprevu(cliniques)
+    _budget = budget.budget(cliniques)
+    env.globals['imprevu'] = _budget['imprevu']
+    env.globals['budget_resume'] = budget.resume(_budget)
 
     # Copier les fichiers statiques (CSS, images...) dans dist/
     if REP_STATIC.exists():

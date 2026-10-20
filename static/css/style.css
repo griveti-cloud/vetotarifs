@@ -589,6 +589,18 @@ body.avec-barre { padding-bottom:62px; }
 .imprevu p { color:var(--texte); margin-bottom:6px; }
 .imprevu a { color:var(--vert-moyen); font-weight:500; text-decoration:none; }
 .imprevu a:hover { text-decoration:underline; }
-.lien-budget { margin-top:14px; font-size:.86rem; }
-.lien-budget a { color:var(--vert-moyen); font-weight:600; text-decoration:none; }
-.lien-budget a:hover { text-decoration:underline; }
+
+/* ── Pages d'appui : budget, guide, baromètre (gabarits/_guides.html) ── */
+.cartes-guides { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin:18px 0 8px; }
+.carte-guide { display:flex; flex-direction:column; gap:4px; background:#fff; border:1px solid var(--bordure); border-radius:12px; padding:13px 15px; text-decoration:none; color:var(--texte); transition:border-color .15s,box-shadow .15s; }
+.carte-guide:hover { border-color:var(--vert-clair); box-shadow:0 2px 10px rgba(0,0,0,.06); }
+.carte-guide-titre { font-family:'Fraunces',serif; font-weight:600; color:var(--vert-fonce); font-size:.98rem; }
+.carte-guide-texte { font-size:.78rem; color:var(--texte-doux); line-height:1.45; }
+.carte-guide-lien { font-size:.8rem; color:var(--vert-moyen); font-weight:600; margin-top:auto; padding-top:4px; }
+.liste-guides { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.liste-guides a { display:flex; flex-direction:column; text-decoration:none; color:var(--vert-fonce); font-size:.84rem; }
+.liste-guides a span { font-size:.74rem; color:var(--texte-doux); }
+.liste-guides a:hover strong { text-decoration:underline; }
+@media (max-width:760px) {
+  .barre-nav nav a { margin-left:12px; font-size:.8rem; }
+}

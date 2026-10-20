@@ -1,0 +1,40 @@
+{# Liens éditoriaux vers les pages d'appui (budget, guide de l'assurance, baromètre).
+   Information, pas de lien commercial. « exclure » : la page en cours. #}
+{% macro cartes(exclure='') %}
+<nav class="cartes-guides" aria-label="Pour aller plus loin">
+  {% if exclure != 'budget' and budget_resume %}
+  <a class="carte-guide" href="/frais-veterinaires/">
+    <span class="carte-guide-titre">💶 Budget d'un chien ou d'un chat</span>
+    <span class="carte-guide-texte">Première année d'un chiot&nbsp;: {{ budget_resume.chiot[0] }} à {{ budget_resume.chiot[1] }}&nbsp;€, d'un chaton&nbsp;: {{ budget_resume.chaton[0] }} à {{ budget_resume.chaton[1] }}&nbsp;€. Un imprévu&nbsp;: {{ budget_resume.imprevu }}&nbsp;€.</span>
+    <span class="carte-guide-lien">Voir le budget&nbsp;→</span>
+  </a>
+  {% endif %}
+  {% if exclure != 'guide' %}
+  <a class="carte-guide" href="/guide-assurance-sante-animale/">
+    <span class="carte-guide-titre">📘 Comprendre l'assurance animale</span>
+    <span class="carte-guide-texte">Taux, plafond, franchise, délai de carence, exclusions : ce qu'il faut vérifier avant de souscrire.</span>
+    <span class="carte-guide-lien">Lire le guide&nbsp;→</span>
+  </a>
+  {% endif %}
+  {% if exclure != 'barometre' %}
+  <a class="carte-guide" href="/barometre-prix-veterinaires/">
+    <span class="carte-guide-titre">📊 Baromètre des prix</span>
+    <span class="carte-guide-texte">Médiane de chaque acte, écarts entre régions, Île-de-France et reste du pays.</span>
+    <span class="carte-guide-lien">Voir le baromètre&nbsp;→</span>
+  </a>
+  {% endif %}
+</nav>
+{% endmacro %}
+
+{% macro bloc() %}
+    <div class="bloc">
+      <div class="bloc-entete">📚 Pour aller plus loin</div>
+      <div class="bloc-corps">
+        <ul class="liste-guides">
+          {% if budget_resume %}<li><a href="/frais-veterinaires/"><strong>Budget d'un chien ou d'un chat</strong><span>1re année, années suivantes, imprévu ({{ budget_resume.imprevu }}&nbsp;€)</span></a></li>{% endif %}
+          <li><a href="/guide-assurance-sante-animale/"><strong>Comprendre l'assurance animale</strong><span>Taux, plafond, franchise, carence</span></a></li>
+          <li><a href="/barometre-prix-veterinaires/"><strong>Baromètre des prix</strong><span>Médianes et écarts entre régions</span></a></li>
+        </ul>
+      </div>
+    </div>
+{% endmacro %}

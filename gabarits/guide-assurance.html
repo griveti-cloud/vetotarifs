@@ -71,6 +71,9 @@
       <li>Regardez comment le prix évolue avec l'âge et à quelles conditions vous pouvez résilier.</li>
     </ul>
 
+    {% import '_guides.html' as guides with context %}
+    {{ guides.cartes('guide') }}
+
     <div class="avertissement">
       Ce guide donne des informations générales. VétoTarifs n'est pas un intermédiaire d'assurance et ne
       conseille aucun contrat en particulier.

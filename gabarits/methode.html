@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block titre %}Notre méthode — Comment nous collectons les tarifs | VétoTarifs{% endblock %}
-{% block description %}Comment VétoTarifs cartographie {{ nb_cliniques }} cliniques vétérinaires et collecte leurs tarifs. Sources, limites et transparence.{% endblock %}
+{% block description %}Comment VétoTarifs cartographie {{ nb_cliniques|nombre }} cliniques vétérinaires et collecte leurs tarifs. Sources, limites et transparence.{% endblock %}
 {% block meta_extra %}<link rel="canonical" href="{{ domaine }}/methode/">{% endblock %}
 {% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span>Notre méthode</div></div>{% endblock %}
 {% block contenu %}
@@ -10,7 +10,7 @@
     <p class="chapeau">Nous préférons dire ce que nous ne savons pas plutôt que d'inventer des chiffres.</p>
 
     <h2 class="titre-section">1. La cartographie des cliniques</h2>
-    <p>Les {{ nb_cliniques }} cliniques référencées proviennent de deux sources croisées :
+    <p>Les {{ nb_cliniques|nombre }} cliniques référencées proviennent de deux sources croisées :
     <strong>OpenStreetMap</strong>, interrogé département par département, et
     <strong>Google Places</strong>, interrogé ville par ville. Les adresses sont complétées
     via la <strong>Base Adresse Nationale</strong>.</p>

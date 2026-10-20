@@ -5,6 +5,7 @@
 <script type="application/ld+json">{{ donnees_structurees | tojson }}</script>{% endblock %}
 {% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span><a href="/tarifs/">Actes</a><span>›</span>{{ acte.libelle }}</div></div>{% endblock %}
 {% block contenu %}
+{% import '_guides.html' as guides with context %}
 {% import '_partenaire.html' as partenaire with context %}
 
 <section class="heros"><div class="heros-centre">
@@ -100,6 +101,7 @@
     </div>
     {% endif %}
 
+    {% if acte.id not in ('consultation-urgence', 'garde-veterinaire') %}{% include '_imprevu.html' %}{% endif %}
     {{ partenaire.carte(acte.especes, acte_id=acte.id) }}
 
     {% if detail.tranches|length > 1 %}
@@ -178,7 +180,7 @@
     <p class="intro-section">
       Les tarifs ci-dessus concernent l'ensemble du territoire. Utilisez la recherche
       en haut de page pour voir les cliniques de votre commune, avec adresse, téléphone
-      et itinéraire — {{ nb_cliniques }} établissements sont référencés partout en France.
+      et itinéraire — {{ nb_cliniques|nombre }} établissements sont référencés partout en France.
     </p>
     <div class="grille-villes">
       {% for v in villes_top[:12] %}<a class="lien-acte" href="/tarifs/{{ acte.id }}/{{ v.slug }}/">{{ v.nom }}</a>{% endfor %}
@@ -199,6 +201,7 @@
 
   <aside class="laterale">
 {% include '_affiliation.html' %}
+{{ guides.bloc() }}
 
     <div class="bloc">
       <div class="bloc-entete">💬 Vous connaissez un tarif ?</div>

@@ -1,16 +1,17 @@
 {% extends "base.html" %}
 {% block titre %}VétoTarifs — Comparez les prix des vétérinaires en France{% endblock %}
-{% block description %}Comparez les tarifs vétérinaires partout en France. {{ nb_cliniques }} cliniques référencées avec adresse, téléphone et itinéraire. Consultation, castration, stérilisation, vaccination, détartrage.{% endblock %}
+{% block description %}Comparez les tarifs vétérinaires partout en France. {{ nb_cliniques|nombre }} cliniques référencées avec adresse, téléphone et itinéraire. Consultation, castration, stérilisation, vaccination, détartrage.{% endblock %}
 {% block meta_extra %}<link rel="canonical" href="{{ domaine }}/">{% endblock %}
 
 {% block contenu %}
 {% import '_partenaire.html' as partenaire with context %}
+{% import '_guides.html' as guides with context %}
 <section class="heros">
   <div class="heros-centre">
     <div class="etiquette-ville">🇫🇷 France entière</div>
     <h1>Combien coûte<br><em>votre vétérinaire ?</em></h1>
     <p class="sous-titre">
-      {{ nb_cliniques }} cliniques vétérinaires référencées partout en France,
+      {{ nb_cliniques|nombre }} cliniques vétérinaires référencées partout en France,
       avec adresse, téléphone et itinéraire.
     </p>
 
@@ -21,6 +22,8 @@
 
 <div class="conteneur">
   <div class="colonne-principale">
+
+    {{ guides.cartes() }}
 
     <h2 class="titre-section">Prix moyens constatés en France</h2>
     <div class="liste-cliniques">
@@ -41,8 +44,6 @@
       {% endif %}
       {% endfor %}
     </div>
-
-    <p class="lien-budget"><a href="/frais-veterinaires/">Combien coûte un chien ou un chat par an chez le vétérinaire&nbsp;? Le budget complet&nbsp;→</a></p>
 
     {{ partenaire.carte([], "Combien coûterait une assurance pour votre animal ?", 'accueil') }}
 

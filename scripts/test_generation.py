@@ -492,6 +492,11 @@ def test_budget(sortie: Path):
         urg = generer(Path(autre), 'consultation-urgence', 'chatou')
     verifier('chiot-chaton' in puce and "Vous venez d'adopter" in puce,
              "Puce, vaccins, stérilisation : carte vers la page chiots et chatons")
+    accueil = (sortie / 'index.html').read_text(encoding='utf-8')
+    menu = re.search(r'<nav aria-label="Navigation principale">(.*?)</nav>', accueil, re.S)
+    verifier(menu and '/frais-veterinaires/' in menu.group(1) and '/guide-assurance-sante-animale/' in menu.group(1)
+             and 'class="cartes-guides"' in accueil and 'class="liste-guides"' in puce,
+             "Budget et guide au menu, en cartes sur l'accueil et dans la colonne des pages locales")
     verifier('class="imprevu"' in puce and 'class="imprevu"' not in urg,
              "Coût d'un imprévu affiché sur les soins courants, pas sur les pages d'urgence")
 

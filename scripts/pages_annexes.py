@@ -582,6 +582,10 @@ def main():
     env.globals['lien_affiliation'] = lambda especes, emplacement='': affiliation.lien(env.globals['affiliation'], especes, emplacement)
     env.globals['espece_affiliation'] = affiliation.espece
     env.globals['jeune_affiliation'] = lambda acte_id: affiliation.jeune(env.globals['affiliation'], acte_id)
+    # Budget vétérinaire : cartes « Pour aller plus loin » et encart « coût d'un imprévu »
+    b = budget_vet.budget(tarifs)
+    env.globals['budget_resume'] = budget_vet.resume(b)
+    env.globals['imprevu'] = b['imprevu']
 
     nb_cliniques = len(osm)
     nb_villes    = len(villes)
@@ -674,7 +678,6 @@ def main():
     print(f'  ✓ /{SLUG_BAROMETRE}/')
 
     # Budget vétérinaire et guide de l'assurance : informations, sans classement de contrats
-    b = budget_vet.budget(tarifs)
     ecrire(f'{SLUG_FRAIS}/index.html', env.get_template('frais-veterinaires.html').render(
         **contexte_frais(b, annee_donnees, commun['periode_donnees'], modif_tout), **commun))
     print(f'  ✓ /{SLUG_FRAIS}/')

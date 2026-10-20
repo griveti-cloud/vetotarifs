@@ -99,3 +99,14 @@ def budget(tarifs: list) -> dict:
             'occasionnel': occ,
         }
     return out
+
+
+def resume(b: dict) -> dict | None:
+    """Chiffres des cartes de renvoi vers la page budget."""
+    ch, ct = b['especes'].get('chien'), b['especes'].get('chat')
+    if not (ch and ct and b.get('imprevu')):
+        return None
+    return {'chiot': (ch['total_male'], ch['total_femelle']),
+            'chaton': (ct['total_male'], ct['total_femelle']),
+            'annuel': min(ch['total_annuel'], ct['total_annuel']),
+            'imprevu': b['imprevu']['total']}

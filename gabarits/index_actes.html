@@ -5,6 +5,7 @@
 <script type="application/ld+json">{{ donnees_structurees | tojson }}</script>{% endblock %}
 {% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span>Tous les actes</div></div>{% endblock %}
 {% block contenu %}
+{% import '_guides.html' as guides with context %}
 <section class="heros"><div class="heros-centre">
   <h1>Tarifs vétérinaires<br><em>en France en {{ annee_donnees }}</em></h1>
   <p class="sous-titre">
@@ -121,6 +122,7 @@
 
   <aside class="laterale">
 {% include '_affiliation.html' %}
+{{ guides.bloc() }}
 
     <div class="bloc">
       <div class="bloc-entete">🗂️ Détail par acte</div>

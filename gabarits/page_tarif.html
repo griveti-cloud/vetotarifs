@@ -21,6 +21,7 @@
 {% endblock %}
 
 {% block contenu %}
+{% import '_guides.html' as guides with context %}
 {% import '_partenaire.html' as partenaire with context %}
 
 <!-- ── HÉROS ── -->
@@ -320,6 +321,7 @@
     </div>
 
 {% include '_affiliation.html' %}
+{{ guides.bloc() }}
 
     <div class="bloc">
       <div class="bloc-entete">🗂️ Autres actes {{ ville.nom | a_lieu }}</div>
