@@ -1,5 +1,5 @@
 {
- "_description": "Prix de l'euthanasie publiés par des cliniques vétérinaires sur leur propre site, relevés à la main le 21 octobre 2026 et revérifiés chaque mois par scripts/verifier_crematoriums.py. chat et chien : prix le plus bas publié (prix), borne haute s'il y a une fourchette (prix_haut), a_partir_de pour un prix plancher.",
+ "_description": "Prix de l'euthanasie publiés par des cliniques vétérinaires sur leur propre site, relevés le 21 octobre 2026 (pages de tarifs connues et exploration des 3 106 sites de cliniques), vérifiés à la lecture et revérifiés chaque mois par scripts/verifier_crematoriums.py. chat et chien : prix le plus bas publié (prix), borne haute s'il y a une fourchette (prix_haut), a_partir_de pour un prix plancher.",
  "cliniques": [
   {
    "cle": "ChIJr2fqpVdZ6EcR6LrgxURBisw",
@@ -381,6 +381,124 @@
    },
    "lieu": "clinique",
    "precision": "incinération non comprise"
+  },
+  {
+   "cle": "ChIJIxOCAhQ33UcR8IW9lvPLwag",
+   "nom": "Cabinet Saint Hubert",
+   "ville": "Vimy",
+   "code_postal": "62580",
+   "lat": 50.371533799999995,
+   "lon": 2.8125912,
+   "page_source": "http://www.sainthubert.vet/tarifs",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 74
+   },
+   "chien": {
+    "prix": 74
+   },
+   "lieu": "clinique",
+   "precision": "examen clinique compris"
+  },
+  {
+   "cle": "ChIJtzudFOejrhIRq1nAQwWZsFY",
+   "nom": "Maison des Urgences Vétérinaires Toulouse",
+   "ville": "L'Union",
+   "code_postal": "31240",
+   "lat": 43.637529099999995,
+   "lon": 1.4986635,
+   "page_source": "https://www.veterinaire-de-garde-toulouse.fr/tarifs-des-interventions.php",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 110
+   },
+   "chien": {
+    "prix": 120,
+    "a_partir_de": true
+   },
+   "lieu": "clinique",
+   "precision": "service de garde ; prix moyens annoncés, 150 € et plus pour un chien moyen"
+  },
+  {
+   "cle": "ChIJc95gVHlTAUgROto5qXhHZJY",
+   "nom": "Docteur vétérinaire Karine Dion",
+   "ville": "La Rochelle",
+   "code_postal": "17000",
+   "lat": 46.1592373,
+   "lon": -1.1715715,
+   "page_source": "https://www.zoevet.fr/veterinaire-tarifs-et-zone-d-intervention/",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 149,
+    "prix_haut": 205
+   },
+   "chien": {
+    "prix": 149,
+    "prix_haut": 205
+   },
+   "lieu": "domicile",
+   "precision": "sédation comprise ; prise en charge du corps : 40 €"
+  },
+  {
+   "cle": "ChIJeVCcWTOzqxIRlLGtD_HRJ6M",
+   "nom": "Clinique Vétérinaire de la Marne",
+   "ville": "Le Passage",
+   "code_postal": "47520",
+   "lat": 44.19448980000001,
+   "lon": 0.6021503,
+   "page_source": "https://www.cliniqueveterinairedelamarne.com/tarifs",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 60
+   },
+   "chien": {
+    "prix": 82
+   },
+   "lieu": "clinique",
+   "precision": null
+  },
+  {
+   "cle": "ChIJV3k1ehsbyRIR_bEHyu9eNTw",
+   "nom": "Vétérinaire à Toulon - Cabinet Les Pattounes du Dr Goubron",
+   "ville": "Toulon",
+   "code_postal": "83000",
+   "lat": 43.131471999999995,
+   "lon": 5.9326383,
+   "page_source": "https://www.lespattounesvet.fr/details-tarifs+actes+veterinaires+pour+chien+au+cabinet+les+pattounes+a+toulon-52",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 49.1
+   },
+   "chien": {
+    "prix": 49.1,
+    "prix_haut": 94.4
+   },
+   "lieu": "clinique",
+   "precision": "hors consultation ; chien selon le poids"
+  },
+  {
+   "cle": "ChIJKcROIUjJrxIRznBMnDbUbAs",
+   "nom": "Clinique vétérinaire du bord d'Aude / ZANIN-ROUVIER-DALICHOUX",
+   "ville": "Limoux",
+   "code_postal": "11300",
+   "lat": 43.0566295,
+   "lon": 2.2160656999999997,
+   "page_source": "https://www.cliniqueduborddaude.com/nos-tarifs",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 50.95
+   },
+   "chien": {
+    "prix": 76.05
+   },
+   "lieu": "clinique",
+   "precision": null
   }
  ]
 }

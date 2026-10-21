@@ -902,8 +902,8 @@ def test_verification_crematoriums():
     from datetime import date
     from verifier_crematoriums import comparer, montants_page
     from cremation import grilles_valides, releves
-    verifier(montants_page("84\n,00\n€ 320.00 € 70 €* 114€ 257\u00a0€ 110.6 € 87-160€ 100 à 120€")
-             >= {84, 320, 70, 114, 257, 110, 87, 160, 100, 120},
+    verifier(montants_page("84\n,00\n€ 320.00 € 70 €* 114€ 257\u00a0€ 110.6 € 87-160€ 100 à 120€ chat......50.95 €")
+             >= {84, 320, 70, 114, 257, 110, 87, 160, 100, 120, 50},
              "Montants lus dans les formats publiés (centimes, fourchettes, astérisque, insécable)")
     g = {'formules': {'collective': {'prix': 110}, 'individuelle': {'prix': 257}}}
     verifier(comparer(g, "Plurielle 110 € Référence 257 €")['etat'] == 'confirmée',
