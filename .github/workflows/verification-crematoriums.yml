@@ -1,6 +1,7 @@
 name: "Vérification des prix de crémation et d'euthanasie"
 
-# Relit chaque mois la page source de chaque grille de data/crematoriums.json.
+# Relit chaque mois la page source de chaque grille de data/crematoriums.json
+# et de chaque prix d'euthanasie de data/euthanasie.json.
 # Une grille dont tous les montants figurent encore sur la page est confirmée
 # (date de vérification rafraîchie) et poussée sur main, ce qui reconstruit le
 # site. Un montant absent ou une page refusée ne change rien aux données : un
