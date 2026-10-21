@@ -21,6 +21,8 @@ data/                          Données sources versionnées (~2 Mo)
   crematoriums.json            43 crématoriums pour animaux et les grilles de prix
                                qu'ils publient (relevé manuel daté, page source)
   departements.json            Départements (geo.api.gouv.fr) pour les pages crémation
+  euthanasie.json              Prix de l'euthanasie publiés par des cliniques (relevé
+                               manuel daté, page source), affichés sur ces pages
 
 gabarits/                      Templates Jinja2
 static/css/style.css           Feuille de style unique

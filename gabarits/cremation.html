@@ -53,6 +53,31 @@
     </div>
     {% endif %}
 
+    {% if euthanasie %}
+    <h2 class="titre-section">Euthanasie : les prix publiés par les cliniques</h2>
+    <p class="intro-section">Seules {{ euthanasie|length }} cliniques vétérinaires affichent ce prix sur leur site.
+    En clinique,{% if stats_chat %} chat : de {{ stats_chat.min }} à {{ stats_chat.max }}&nbsp;€, médiane {{ stats_chat.med }}&nbsp;€{% endif %}{% if stats_chat and stats_chien %} ;{% endif %}
+    {% if stats_chien %}chien : de {{ stats_chien.min }} à {{ stats_chien.max }}&nbsp;€, médiane {{ stats_chien.med }}&nbsp;€{% endif %}.
+    Une grille commune à plusieurs cliniques d'un même groupe ne compte qu'une fois ; les visites à domicile sont mises à part.</p>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix tableau-texte tableau-cremation tableau-euthanasie">
+        <caption class="sr-seul">Prix de l'euthanasie publiés par les cliniques vétérinaires</caption>
+        <thead><tr><th scope="col">Clinique</th><th scope="col">Chat</th><th scope="col">Chien</th></tr></thead>
+        <tbody>
+          {% for e in euthanasie %}
+          <tr>
+            <th scope="row"><a href="{{ e.page_source }}" rel="noopener" target="_blank">{{ e.nom }}</a><br><span class="note">{{ e.ville }} ({{ e.code_postal[:2] }}){% if e.lieu == 'domicile' %}, à domicile{% endif %}{% if e.precision %} ; {{ e.precision }}{% endif %}</span></th>
+            <td data-label="Chat">{{ e.prix_chat or 'non affiché' }}</td>
+            <td data-label="Chien">{{ e.prix_chien or 'non affiché' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Prix relevés {{ releves_euthanasie }} sur les sites des cliniques ; le nom renvoie à la page
+    d'origine. Le prix d'un chien dépend souvent de son poids ; la crémation est facturée à part.</p>
+    {% endif %}
+
     <h2 class="titre-section">Les formules</h2>
     <ul class="liste-texte">
       {% for f, lib, court, explication in formules %}

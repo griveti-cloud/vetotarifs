@@ -1,8 +1,9 @@
 """
-verifier_crematoriums.py — Revérification mensuelle des prix de crémation
+verifier_crematoriums.py — Revérification mensuelle des prix de fin de vie
 =========================================================================
-Relit la page source de chaque grille de data/crematoriums.json, sans
-intervention : lancé chaque mois par .github/workflows/verification-crematoriums.yml.
+Relit la page source de chaque grille de data/crematoriums.json et de chaque
+prix d'euthanasie de data/euthanasie.json, sans intervention : lancé chaque
+mois par .github/workflows/verification-crematoriums.yml.
 
 Pour chaque grille :
   - page lue, tous les montants présents → grille confirmée : date_releve
@@ -42,22 +43,34 @@ import requests
 from bs4 import BeautifulSoup
 
 FICHIER = Path(__file__).parent.parent / 'data' / 'crematoriums.json'
+FICHIER_EUTHANASIE = Path(__file__).parent.parent / 'data' / 'euthanasie.json'
 UA = 'Mozilla/5.0 (compatible; VetoTarifs/1.0; +https://vetotarifs.fr/methode/)'
 EN_TETE = {'User-Agent': UA, 'Accept-Language': 'fr-FR,fr;q=0.9'}
 
 # « 110 € », « 320.00 € », « 84 ,00 € » (montant et centimes dans deux balises),
 # « 70 €* ». Le montant entier suffit : les grilles sont en euros ronds.
-RE_MONTANT = re.compile(r'(?<![\d.,])(\d{1,4})\s*(?:[.,]\s*\d{2})?\s*(?:€|euros?\b|EUR\b)', re.I)
+RE_MONTANT = re.compile(r'(?<![\d.,])(\d{1,4})\s*(?:[.,]\s*\d{1,2})?\s*(?:€|euros?\b|EUR\b)', re.I)
+# Fourchettes dont seul le second montant porte le symbole : « 87-160 € »,
+# « 100 à 120 € », « entre 70 et 85 € ».
+RE_FOURCHETTE = re.compile(r'(?<![\d.,])(\d{1,4})(?:[.,]\d{1,2})?\s*€?\s*(?:-|à|et)\s*'
+                           r'(\d{1,4})(?:[.,]\d{1,2})?\s*(?:€|euros?\b)', re.I)
 
 
 def montants_attendus(grille: dict) -> set[int]:
-    """Montants chien et chat de la grille : ceux que le site affiche."""
-    return {v for f in grille['formules'].values()
-            for v in (f.get('prix'), f.get('prix_haut')) if v}
+    """
+    Montants que la page doit encore afficher : formules d'une grille de
+    crématorium, ou prix chat et chien d'une clinique (partie entière : « 79,67 € »
+    se lit 79).
+    """
+    blocs = list(grille['formules'].values()) if 'formules' in grille else \
+        [grille[e] for e in ('chat', 'chien') if grille.get(e)]
+    return {int(v) for f in blocs for v in (f.get('prix'), f.get('prix_haut')) if v}
 
 
 def montants_page(texte: str) -> set[int]:
-    return {int(m) for m in RE_MONTANT.findall(texte.replace(' ', ' '))}
+    texte = texte.replace('\u00a0', ' ')
+    return ({int(m) for m in RE_MONTANT.findall(texte)}
+            | {int(m) for paire in RE_FOURCHETTE.findall(texte) for m in paire})
 
 
 def autorise(url: str) -> bool:
@@ -75,10 +88,13 @@ def lire(url: str) -> tuple[str | None, str]:
     """Texte de la page (HTML ou PDF) ; None et le motif si elle est illisible."""
     if not autorise(url):
         return None, 'interdit par robots.txt'
-    try:
-        r = requests.get(url, headers=EN_TETE, timeout=30)
-    except requests.RequestException as e:
-        return None, f"erreur réseau : {e}"[:120]
+    for essai in (1, 2):              # une coupure passagère ne vaut pas une alerte
+        try:
+            r = requests.get(url, headers=EN_TETE, timeout=30)
+            break
+        except requests.RequestException as e:
+            if essai == 2:
+                return None, f"erreur réseau : {e}"[:120]
     if r.status_code != 200:
         return None, f"réponse {r.status_code} du serveur"
     if r.content[:4] == b'%PDF' or 'pdf' in r.headers.get('content-type', ''):
@@ -125,8 +141,20 @@ def main() -> int:
     for cle, r in resultats.items():
         if r['etat'] == 'confirmée':
             donnees['grilles'][cle]['date_releve'] = jour
+    euth = (json.loads(FICHIER_EUTHANASIE.read_text(encoding='utf-8'))
+            if FICHIER_EUTHANASIE.exists() else {'cliniques': []})
+    res_euth = {}
+    # Plusieurs cliniques d'un même groupe partagent une page : lue une seule fois
+    pages = {}
+    for e in euth['cliniques']:
+        if e['page_source'] not in pages:
+            pages[e['page_source']] = lire(e['page_source'])
+        texte, motif = pages[e['page_source']]
+        res_euth[e['cle']] = r = comparer(e, texte, motif)
+        if r['etat'] == 'confirmée':
+            e['date_releve'] = jour
 
-    lignes = [f"## Vérification des prix de crémation du {jour}", '',
+    lignes = [f"## Vérification des prix de fin de vie du {jour}", '',
               '| Grille | Crématoriums | État | Dernière vérification | Détail |', '|---|---|---|---|---|']
     a_revoir = []
     for cle, r in resultats.items():
@@ -142,6 +170,18 @@ def main() -> int:
                       f"{g['date_releve']} | {detail} |")
         if r['etat'] != 'confirmée':
             a_revoir.append(cle)
+    if euth['cliniques']:
+        lignes += ['', "### Prix d'euthanasie des cliniques", '',
+                   '| Clinique | État | Dernière vérification | Détail |', '|---|---|---|---|']
+        for e in euth['cliniques']:
+            r = res_euth[e['cle']]
+            detail = (f"{r['motif']} : vérifier à la main" if r['etat'] == 'illisible' else
+                      f"absents de la page : {', '.join(map(str, r['absents']))} €"
+                      if r['etat'] == 'à revoir' else '')
+            lignes.append(f"| [{e['nom']}]({e['page_source']}) ({e['ville']}) | {r['etat']} | "
+                          f"{e['date_releve']} | {detail} |")
+            if r['etat'] != 'confirmée':
+                a_revoir.append(e['cle'])
     lignes += ['', "Une grille qui n'est plus confirmée pendant un an disparaît du site. "
                "Après relecture, corriger les montants dans data/crematoriums.json et "
                "mettre date_releve et date_modif au jour de la relecture.", '']
@@ -158,11 +198,15 @@ def main() -> int:
         return 0
 
     FICHIER.write_text(json.dumps(donnees, ensure_ascii=False, indent=1), encoding='utf-8')
+    if euth['cliniques']:
+        FICHIER_EUTHANASIE.write_text(json.dumps(euth, ensure_ascii=False, indent=1), encoding='utf-8')
     if args.message:
         confirmees = sum(1 for r in resultats.values() if r['etat'] == 'confirmée')
+        conf_e = sum(1 for r in res_euth.values() if r['etat'] == 'confirmée')
         args.message.write_text(
-            f"Vérification des prix de crémation du {jour}\n\n"
-            f"{confirmees} grilles confirmées sur {len(resultats)} ; "
+            f"Vérification des prix de fin de vie du {jour}\n\n"
+            f"Crématoriums : {confirmees} grilles confirmées sur {len(resultats)}. "
+            f"Euthanasie : {conf_e} prix confirmés sur {len(res_euth)}. "
             f"{len(a_revoir)} à revoir à la main.\n", encoding='utf-8')
     return 0
 

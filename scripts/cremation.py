@@ -41,6 +41,10 @@ MAX_LISTE = 10
 SEUIL_INDEX = 1
 SEUIL_SITEMAP = 2
 SLUG_SECTION = 'cremation-animaux'
+# L'euthanasie se fait chez son propre vétérinaire ou près de chez soi : rayon
+# plus court que pour les crématoriums.
+RAYON_EUTHANASIE_KM = 50
+MAX_EUTHANASIE = 6
 
 # (clé, intitulé de colonne, intitulé court, explication)
 FORMULES = [
@@ -100,9 +104,89 @@ def releves(grilles: list[dict]) -> str:
     return f"entre le {date_fr(dates[0])} et le {date_fr(dates[-1])}"
 
 
+def euthanasies_valides(rep_donnees: Path, aujourd: date) -> list[dict]:
+    """
+    Prix d'euthanasie publiés par des cliniques (data/euthanasie.json), relevés à
+    la main et revérifiés chaque mois ; retirés au bout de JOURS_VALIDITE jours
+    sans confirmation, comme les autres prix du site.
+    """
+    f = rep_donnees / 'euthanasie.json'
+    if not f.exists():
+        return []
+    limite = (aujourd - timedelta(days=JOURS_VALIDITE)).isoformat()
+    return [{**e, 'date_modif': e.get('date_modif') or e['date_releve']}
+            for e in json.loads(f.read_text(encoding='utf-8'))['cliniques']
+            if e['date_releve'] >= limite]
+
+
+def euros(v: float) -> str:
+    """79.67 → « 79,67 » ; 110.0 → « 110 »."""
+    return f"{v:.2f}".replace('.', ',') if v != int(v) else str(int(v))
+
+
+def montant_euthanasie(p: dict | None) -> str:
+    if not p:
+        return ''
+    if p.get('prix_haut'):
+        return f"{euros(p['prix'])} à {euros(p['prix_haut'])}\u00a0€"
+    return f"{'dès ' if p.get('a_partir_de') else ''}{euros(p['prix'])}\u00a0€"
+
+
+def stats_euthanasie(entrees: list[dict], espece: str) -> dict | None:
+    """
+    Fourchette et médiane en clinique pour une espèce. Une grille partagée par
+    plusieurs cliniques d'un même groupe ne compte qu'une fois ; les visites à
+    domicile, plus chères par nature, sont mises à part.
+    """
+    tarifs = list({e['page_source']: e[espece] for e in entrees
+                   if e.get(espece) and e.get('lieu', 'clinique') == 'clinique'}.values())
+    bas = sorted(p['prix'] for p in tarifs)
+    if not bas:
+        return None
+    hauts = [p.get('prix_haut') or p['prix'] for p in tarifs]
+    n = len(bas)
+    med = bas[n // 2] if n % 2 else (bas[n // 2 - 1] + bas[n // 2]) / 2
+    return {'n': n, 'min': euros(min(bas)), 'max': euros(max(hauts)), 'med': euros(round(med))}
+
+
+def ligne_euthanasie(e: dict, distance: int | None = None) -> dict:
+    return {**e, 'distance': distance,
+            'prix_chat': montant_euthanasie(e.get('chat')),
+            'prix_chien': montant_euthanasie(e.get('chien'))}
+
+
+def euthanasie_proches(ref: dict, entrees: list[dict]) -> list[dict]:
+    lignes = []
+    for e in entrees:
+        d = distance_km(ref['lat'], ref['lon'], e['lat'], e['lon'])
+        if d <= RAYON_EUTHANASIE_KM:
+            lignes.append(ligne_euthanasie(e, round(d)))
+    lignes.sort(key=lambda l: l['distance'])
+    return lignes[:MAX_EUTHANASIE]
+
+
+def faq_euthanasie(entrees: list[dict]) -> list[tuple[str, str]]:
+    chat, chien = stats_euthanasie(entrees, 'chat'), stats_euthanasie(entrees, 'chien')
+    if not (chat or chien):
+        return []
+    morceaux = []
+    if chat:
+        morceaux.append(f"de {chat['min']} à {chat['max']} € pour un chat (médiane "
+                        f"{chat['med']} €, {chat['n']} tarifs)")
+    if chien:
+        morceaux.append(f"de {chien['min']} à {chien['max']} € pour un chien (médiane "
+                        f"{chien['med']} €, {chien['n']} tarifs)")
+    return [("Combien coûte l'euthanasie d'un chien ou d'un chat ?",
+             insecables(f"En clinique, les vétérinaires qui publient ce prix affichent "
+                        f"{' et '.join(morceaux)}. Le prix d'un chien dépend souvent de son "
+                        f"poids. Plusieurs cliniques précisent que la sédation est comprise "
+                        f"mais pas la crémation, facturée à part."))]
+
+
 def charger(rep_donnees: Path, aujourd: date | None = None) -> tuple[dict, list[dict]]:
     donnees = json.loads((rep_donnees / 'crematoriums.json').read_text(encoding='utf-8'))
     donnees = grilles_valides(donnees, aujourd or date.today())
+    donnees['euthanasie'] = euthanasies_valides(rep_donnees, aujourd or date.today())
     deps = json.loads((rep_donnees / 'departements.json').read_text(encoding='utf-8'))
     # Métropole seulement : aucun crématorium recensé outre-mer.
     deps = [d for d in deps if not d['code'].startswith('97')]
@@ -236,7 +320,8 @@ def contexte_departement(dep: dict, ref: dict, donnees: dict, domaine: str) -> d
     pres = de_lieu(ref['nom'])
     vues = [grilles[k] for k in dict.fromkeys(l['grille'] for l in tarifes)]
     quand = releves(vues) or releves(list(grilles.values()))
-    date_modif = max((g['date_modif'] for g in vues),
+    euth = euthanasie_proches(ref, donnees.get('euthanasie', []))
+    date_modif = max([g['date_modif'] for g in vues] + [e['date_modif'] for e in euth],
                      default=max(g['date_modif'] for g in grilles.values()))
 
     titre = _titre(f"Crémation animale {dep['nom']}", indiv)
@@ -267,6 +352,7 @@ def contexte_departement(dep: dict, ref: dict, donnees: dict, domaine: str) -> d
                        f"{'leurs sites' if len(tarifes) > 1 else 'son site'} {quand}.")))
     nb_tarifes = sum(1 for c in cremas if c.get('grille'))
     faq += faq_commune(nb_tarifes, len(cremas))
+    faq += faq_euthanasie(donnees.get('euthanasie', []))
 
     fil = [('Accueil', '/'), ("Crémation d'un animal", f'/{SLUG_SECTION}/'), (dep['nom'], None)]
     return {
@@ -278,6 +364,8 @@ def contexte_departement(dep: dict, ref: dict, donnees: dict, domaine: str) -> d
         'titre': titre, 'description': description, 'faq': faq,
         'formules': FORMULES, 'rayon': RAYON_KM, 'pres': pres,
         'releves': quand, 'date_modif': date_modif, 'date_fr': date_fr,
+        'euthanasie': euth, 'rayon_euthanasie': RAYON_EUTHANASIE_KM,
+        'releves_euthanasie': releves(euth),
         'url': f"/{SLUG_SECTION}/{dep['slug']}/",
         'donnees_structurees': _json_ld(titre, description, fil, faq, date_modif, domaine),
     }
@@ -290,7 +378,8 @@ def contexte_national(donnees: dict, deps_index: list[dict], domaine: str) -> di
     indiv = fourchette(tarifes, grilles, 'individuelle')
     coll = fourchette(tarifes, grilles, 'collective')
     quand = releves(list(grilles.values()))
-    date_modif = max(g['date_modif'] for g in grilles.values())
+    euth = donnees.get('euthanasie', [])
+    date_modif = max([g['date_modif'] for g in grilles.values()] + [e['date_modif'] for e in euth])
     annee = max(g['date_releve'] for g in grilles.values())[:4]
 
     operateurs = []
@@ -318,6 +407,7 @@ def contexte_national(donnees: dict, deps_index: list[dict], domaine: str) -> di
                        f"Les montants les plus hauts concernent les grands chiens, dans les "
                        f"grilles établies selon le poids."))]
     faq += faq_commune(len(tarifes), len(cremas))
+    faq += faq_euthanasie(euth)
     fil = [('Accueil', '/'), ("Crémation d'un animal", None)]
     return {
         'titre': titre, 'description': description, 'faq': faq,
@@ -327,6 +417,10 @@ def contexte_national(donnees: dict, deps_index: list[dict], domaine: str) -> di
         'sans_prix': sorted((c for c in cremas if not c.get('grille')), key=lambda c: c['departement']),
         'departements': deps_index,
         'releves': quand, 'date_modif': date_modif, 'date_fr': date_fr,
+        'euthanasie': sorted((ligne_euthanasie(e) for e in euth),
+                             key=lambda l: ((l.get('chat') or l.get('chien'))['prix'], l['nom'])),
+        'stats_chat': stats_euthanasie(euth, 'chat'), 'stats_chien': stats_euthanasie(euth, 'chien'),
+        'releves_euthanasie': releves(euth),
         'donnees_structurees': _json_ld(titre, description, fil, faq, date_modif, domaine),
     }
 
