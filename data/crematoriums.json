@@ -1,6 +1,5 @@
 {
- "_description": "Crématoriums pour animaux de compagnie en activité et prix publiés sur leur propre site. Relevé manuel du 21 octobre 2026 (recensement : base des installations classées, annuaires, sites des réseaux). Un crématorium sans grille n'affiche pas de prix en ligne.",
- "date_releve": "2026-10-21",
+ "_description": "Crématoriums pour animaux de compagnie en activité et prix publiés sur leur propre site. Recensement du 21 octobre 2026 : base des installations classées, annuaires, sites des réseaux. Grilles : date_releve = dernière vérification sur la page source (rafraîchie chaque mois par scripts/verifier_crematoriums.py) ; date_modif = dernière modification des montants. Un crématorium sans grille n'affiche pas de prix en ligne.",
  "grilles": {
   "esthima": {
    "operateur": "Esthima",
@@ -26,7 +25,8 @@
     "collective": 80,
     "individuelle": 167,
     "recueillement": 267
-   }
+   },
+   "date_modif": "2026-10-21"
   },
   "seleste": {
    "operateur": "Seleste",
@@ -47,7 +47,8 @@
      "prix": 317,
      "libelle": "Crémation individuelle accompagnée"
     }
-   }
+   },
+   "date_modif": "2026-10-21"
   },
   "anima-care": {
    "operateur": "Anima Care",
@@ -68,7 +69,8 @@
      "prix": 352,
      "libelle": "Crémation individuelle accompagnée"
     }
-   }
+   },
+   "date_modif": "2026-10-21"
   },
   "cremalys": {
    "operateur": "Crémalys",
@@ -94,7 +96,8 @@
     "collective": 74,
     "individuelle": 164,
     "recueillement": 254
-   }
+   },
+   "date_modif": "2026-10-21"
   },
   "sinpac": {
    "operateur": "Sinpac",
@@ -122,7 +125,8 @@
    "nac": {
     "collective": 50,
     "individuelle": 150
-   }
+   },
+   "date_modif": "2026-10-21"
   },
   "socrepac": {
    "operateur": "Socrepac",
@@ -140,7 +144,8 @@
    },
    "nac": {
     "individuelle": 90
-   }
+   },
+   "date_modif": "2026-10-21"
   },
   "picardie": {
    "operateur": "Crématorium Animalier de Picardie",
@@ -157,7 +162,8 @@
      "prix": 225,
      "libelle": "Crémation individuelle"
     }
-   }
+   },
+   "date_modif": "2026-10-21"
   },
   "animalya": {
    "operateur": "Animalya",
@@ -176,7 +182,8 @@
      "a_partir_de": true,
      "libelle": "Crémation individuelle"
     }
-   }
+   },
+   "date_modif": "2026-10-21"
   }
  },
  "crematoriums": [

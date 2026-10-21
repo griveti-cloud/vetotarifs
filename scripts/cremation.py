@@ -10,6 +10,9 @@ Principes, les mêmes que pour les tarifs vétérinaires :
   - aucun prix estimé : un crématorium sans grille publiée apparaît « sans prix
     publié en ligne », jamais avec une fourchette inventée ;
   - chaque prix renvoie à la page où il a été lu, avec sa date de relevé ;
+  - une grille non revérifiée depuis JOURS_VALIDITE jours n'est plus affichée,
+    comme un prix de clinique (regles_tarifs.py) : verifier_crematoriums.py la
+    relit chaque mois et rafraîchit sa date quand tous ses montants y figurent ;
   - une page départementale sans aucun crématorium tarifé dans le rayon est
     en noindex ; seules celles qui en comparent au moins SEUIL_SITEMAP sont
     soumises au sitemap.
@@ -22,9 +25,11 @@ import json
 import math
 import re
 import unicodedata
+from datetime import date, timedelta
 from pathlib import Path
 
 from francais import de_lieu
+from regles_tarifs import JOURS_VALIDITE
 from statistiques import insecables
 
 # Distance à vol d'oiseau. Un crématorium dessert couramment plusieurs
@@ -71,8 +76,33 @@ def distance_km(lat1, lon1, lat2, lon2) -> float:
     return r * 2 * math.asin(math.sqrt(a))
 
 
-def charger(rep_donnees: Path) -> tuple[dict, list[dict]]:
+def grilles_valides(donnees: dict, aujourd: date) -> dict:
+    """
+    Retire les grilles non revérifiées depuis plus de JOURS_VALIDITE jours : leurs
+    crématoriums apparaissent alors « prix non revérifiés », sans montant.
+    """
+    limite = (aujourd - timedelta(days=JOURS_VALIDITE)).isoformat()
+    perimees = {k for k, g in donnees['grilles'].items() if g['date_releve'] < limite}
+    grilles = {k: {**g, 'date_modif': g.get('date_modif') or g['date_releve']}
+               for k, g in donnees['grilles'].items() if k not in perimees}
+    cremas = [{**c, 'grille': None, 'statut': 'prix_non_verifies'}
+              if c.get('grille') in perimees else c for c in donnees['crematoriums']]
+    return {**donnees, 'grilles': grilles, 'crematoriums': cremas}
+
+
+def releves(grilles: list[dict]) -> str:
+    """« le 21 octobre 2026 » ou « entre le 2 septembre 2026 et le 21 octobre 2026 »."""
+    dates = sorted({g['date_releve'] for g in grilles})
+    if not dates:
+        return ''
+    if len(dates) == 1:
+        return f"le {date_fr(dates[0])}"
+    return f"entre le {date_fr(dates[0])} et le {date_fr(dates[-1])}"
+
+
+def charger(rep_donnees: Path, aujourd: date | None = None) -> tuple[dict, list[dict]]:
     donnees = json.loads((rep_donnees / 'crematoriums.json').read_text(encoding='utf-8'))
+    donnees = grilles_valides(donnees, aujourd or date.today())
     deps = json.loads((rep_donnees / 'departements.json').read_text(encoding='utf-8'))
     # Métropole seulement : aucun crématorium recensé outre-mer.
     deps = [d for d in deps if not d['code'].startswith('97')]
@@ -204,6 +234,10 @@ def contexte_departement(dep: dict, ref: dict, donnees: dict, domaine: str) -> d
     indiv = fourchette(tarifes, grilles, 'individuelle')
     coll = fourchette(tarifes, grilles, 'collective')
     pres = de_lieu(ref['nom'])
+    vues = [grilles[k] for k in dict.fromkeys(l['grille'] for l in tarifes)]
+    quand = releves(vues) or releves(list(grilles.values()))
+    date_modif = max((g['date_modif'] for g in vues),
+                     default=max(g['date_modif'] for g in grilles.values()))
 
     titre = _titre(f"Crémation animale {dep['nom']}", indiv)
     if tarifes:
@@ -213,7 +247,7 @@ def contexte_departement(dep: dict, ref: dict, donnees: dict, domaine: str) -> d
         description = insecables(
             f"Crématoriums pour animaux près {de_lieu(ref['nom'])} : "
             f"{', '.join(formules)}. Prix publiés par {len(tarifes)} crématorium"
-            f"{'s' if len(tarifes) > 1 else ''}, relevés le {date_fr(donnees['date_releve'])}.")
+            f"{'s' if len(tarifes) > 1 else ''}, relevés {quand}.")
     else:
         description = (f"Crématoriums pour animaux les plus proches {pres} : aucun ne publie "
                        f"ses prix à moins de {RAYON_KM} km. Formules et conseils pour choisir.")
@@ -230,8 +264,7 @@ def contexte_departement(dep: dict, ref: dict, donnees: dict, domaine: str) -> d
         faq.append((
             f"Combien coûte la crémation d'un chien ou d'un chat près {pres} ?",
             insecables(f"{sujet} {' et '.join(m for m in montants if m)}. Prix relevés sur "
-                       f"{'leurs sites' if len(tarifes) > 1 else 'son site'} le "
-                       f"{date_fr(donnees['date_releve'])}.")))
+                       f"{'leurs sites' if len(tarifes) > 1 else 'son site'} {quand}.")))
     nb_tarifes = sum(1 for c in cremas if c.get('grille'))
     faq += faq_commune(nb_tarifes, len(cremas))
 
@@ -244,10 +277,9 @@ def contexte_departement(dep: dict, ref: dict, donnees: dict, domaine: str) -> d
         'au_sitemap': len(tarifes) >= SEUIL_SITEMAP,
         'titre': titre, 'description': description, 'faq': faq,
         'formules': FORMULES, 'rayon': RAYON_KM, 'pres': pres,
-        'date_releve': date_fr(donnees['date_releve']), 'date_fr': date_fr,
+        'releves': quand, 'date_modif': date_modif, 'date_fr': date_fr,
         'url': f"/{SLUG_SECTION}/{dep['slug']}/",
-        'donnees_structurees': _json_ld(titre, description, fil, faq,
-                                        donnees['date_releve'], domaine),
+        'donnees_structurees': _json_ld(titre, description, fil, faq, date_modif, domaine),
     }
 
 
@@ -257,7 +289,9 @@ def contexte_national(donnees: dict, deps_index: list[dict], domaine: str) -> di
     tarifes = [c for c in cremas if c.get('grille')]
     indiv = fourchette(tarifes, grilles, 'individuelle')
     coll = fourchette(tarifes, grilles, 'collective')
-    annee = donnees['date_releve'][:4]
+    quand = releves(list(grilles.values()))
+    date_modif = max(g['date_modif'] for g in grilles.values())
+    annee = max(g['date_releve'] for g in grilles.values())[:4]
 
     operateurs = []
     for cle, g in grilles.items():
@@ -276,7 +310,7 @@ def contexte_national(donnees: dict, deps_index: list[dict], domaine: str) -> di
     description = insecables(
         f"Crémation d'un animal : collective de {texte_fourchette(coll)}, individuelle de "
         f"{texte_fourchette(indiv)}. Prix publiés par {len(tarifes)} crématoriums sur "
-        f"{len(cremas)}, relevés le {date_fr(donnees['date_releve'])}.")
+        f"{len(cremas)}, relevés {quand}.")
     faq = [(f"Combien coûte la crémation d'un chien ou d'un chat ?",
             insecables(f"D'après les prix publiés par les crématoriums, une crémation "
                        f"collective coûte de {texte_fourchette(coll)} et une crémation "
@@ -292,9 +326,8 @@ def contexte_national(donnees: dict, deps_index: list[dict], domaine: str) -> di
         'nb_tarifes': len(tarifes), 'nb_total': len(cremas),
         'sans_prix': sorted((c for c in cremas if not c.get('grille')), key=lambda c: c['departement']),
         'departements': deps_index,
-        'date_releve': date_fr(donnees['date_releve']), 'date_fr': date_fr,
-        'donnees_structurees': _json_ld(titre, description, fil, faq,
-                                        donnees['date_releve'], domaine),
+        'releves': quand, 'date_modif': date_modif, 'date_fr': date_fr,
+        'donnees_structurees': _json_ld(titre, description, fil, faq, date_modif, domaine),
     }
 
 
@@ -311,13 +344,12 @@ def generer(env, commun: dict, ecrire, villes: list[dict], rep_donnees: Path,
         ecrire(f"{SLUG_SECTION}/{dep['slug']}/index.html", gab.render(**ctx, **commun))
         if ctx['indexable']:
             indexables.append({**dep, 'indiv': ctx['indiv'], 'n': len(ctx['tarifes']),
-                               'au_sitemap': ctx['au_sitemap']})
+                               'au_sitemap': ctx['au_sitemap'], 'date_modif': ctx['date_modif']})
     ctx_n = contexte_national(donnees, indexables, domaine)
     ecrire(f"{SLUG_SECTION}/index.html",
            env.get_template('cremation.html').render(**ctx_n, **commun))
     print(f"  ✓ /{SLUG_SECTION}/ et {len(deps)} pages départementales "
           f"({len(indexables)} indexables, {sum(d['au_sitemap'] for d in indexables)} au sitemap)")
-    date = donnees['date_releve']
-    return ([(f"{domaine}/{SLUG_SECTION}/", date)]
-            + [(f"{domaine}/{SLUG_SECTION}/{d['slug']}/", date) for d in indexables
+    return ([(f"{domaine}/{SLUG_SECTION}/", ctx_n['date_modif'])]
+            + [(f"{domaine}/{SLUG_SECTION}/{d['slug']}/", d['date_modif']) for d in indexables
                if d['au_sitemap']])

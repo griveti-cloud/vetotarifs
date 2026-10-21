@@ -1,0 +1,89 @@
+name: Vérification des prix de crémation
+
+# Relit chaque mois la page source de chaque grille de data/crematoriums.json.
+# Une grille dont tous les montants figurent encore sur la page est confirmée
+# (date de vérification rafraîchie) et poussée sur main, ce qui reconstruit le
+# site. Un montant absent ou une page refusée ne change rien aux données : un
+# ticket liste les grilles à relire à la main, et le propriétaire du dépôt
+# reçoit un courriel. Une grille non confirmée pendant un an disparaît du site.
+on:
+  schedule:
+    - cron: '41 3 3 * *'   # le 3 de chaque mois, 3 h 41 UTC (lendemain des cliniques)
+  workflow_dispatch:
+    inputs:
+      simulation:
+        description: "Simulation : vérifier sans rien publier"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: donnees-du-site
+  cancel-in-progress: false
+
+jobs:
+  verifier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Installer Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Relire les grilles sur les sites des crématoriums
+        run: >
+          python3 scripts/verifier_crematoriums.py --rapport rapport.md --message message.txt
+          --anomalies anomalies.md ${{ inputs.simulation && '--simulation' || '' }}
+
+      - name: Contrôles de non-régression
+        run: python3 scripts/test_generation.py
+
+      - name: Publier les grilles confirmées
+        if: ${{ !inputs.simulation }}
+        run: |
+          if git diff --quiet -- data/crematoriums.json; then
+            echo "Aucune grille modifiée."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/crematoriums.json
+          git commit -F message.txt
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Ticket pour les grilles à relire
+        if: ${{ always() && hashFiles('anomalies.md') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PROPRIETAIRE: ${{ github.repository_owner }}
+        run: |
+          {
+            echo "@$PROPRIETAIRE des grilles de prix de crémation n'ont pas pu être confirmées automatiquement. Le site continue d'afficher les montants précédents."
+            echo
+            echo "Détail de l'exécution : $LIEN"
+            echo
+            cat anomalies.md
+          } > ticket.md
+          gh issue create --title "Prix de crémation à relire : $(date +%F)" --body-file ticket.md
+
+      - name: Signaler un échec
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PROPRIETAIRE: ${{ github.repository_owner }}
+        run: |
+          echo "@$PROPRIETAIRE la vérification mensuelle des prix de crémation a échoué sans rien publier. Détail : $LIEN" > echec.md
+          gh issue create --title "Vérification des prix de crémation : échec du $(date +%F)" --body-file echec.md
