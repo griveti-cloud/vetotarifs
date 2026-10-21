@@ -648,3 +648,4 @@ body.avec-barre { padding-bottom:62px; }
   .tableau-cremation td, .tableau-cremation td:nth-of-type(1) { text-align:left; white-space:normal; }
 }
 .sous-titre-section { font-family:'Fraunces',serif; font-size:.95rem; font-weight:600; color:var(--vert-fonce); margin:20px 0 6px; }
+.tableau-euthanasie tbody th { width:60%; }

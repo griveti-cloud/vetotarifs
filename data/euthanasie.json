@@ -1,0 +1,386 @@
+{
+ "_description": "Prix de l'euthanasie publiés par des cliniques vétérinaires sur leur propre site, relevés à la main le 21 octobre 2026 et revérifiés chaque mois par scripts/verifier_crematoriums.py. chat et chien : prix le plus bas publié (prix), borne haute s'il y a une fourchette (prix_haut), a_partir_de pour un prix plancher.",
+ "cliniques": [
+  {
+   "cle": "ChIJr2fqpVdZ6EcR6LrgxURBisw",
+   "nom": "Cabinet vétérinaire — 68 Avenue du Général Patton",
+   "ville": "Crouy",
+   "code_postal": "02880",
+   "lat": 49.3960474,
+   "lon": 3.3478023,
+   "page_source": "https://www.cabinet-veterinaire-archedenoe-crouy.fr/tarifs",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 109.5,
+    "a_partir_de": true
+   },
+   "chien": {
+    "prix": 109.5,
+    "a_partir_de": true
+   },
+   "lieu": "clinique",
+   "precision": null
+  },
+  {
+   "cle": "ChIJ3a-jxC5ijUcR30ckn9EM6s4",
+   "nom": "Cabinet vétérinaire — 1 Rue du Onze Novembre",
+   "ville": "Pirey",
+   "code_postal": "25480",
+   "lat": 47.2626911,
+   "lon": 5.9650214,
+   "page_source": "https://www.cliniqueveterinaire-pirey.fr/tarifs",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 70
+   },
+   "chien": {
+    "prix": 70,
+    "prix_haut": 85
+   },
+   "lieu": "clinique",
+   "precision": "consultation et anesthésie comprises, sans prise en charge du corps"
+  },
+  {
+   "cle": "ChIJJQ8A4z83EEgR3dfrcgspSb8",
+   "nom": "GSAB - Cabinet Vétérinaire du Douarin",
+   "ville": "Guénin",
+   "code_postal": "56150",
+   "lat": 47.9028157,
+   "lon": -3.0116571,
+   "page_source": "https://www.gsab.fr/tarifs",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 79.67
+   },
+   "chien": {
+    "prix": 87,
+    "prix_haut": 160
+   },
+   "lieu": "clinique",
+   "precision": null
+  },
+  {
+   "cle": "ChIJQ6ScIV8vEEgRjW7MkssJ6II",
+   "nom": "GSAB - Clinique Vétérinaire de la Maillette",
+   "ville": "Locminé",
+   "code_postal": "56500",
+   "lat": 47.8890934,
+   "lon": -2.8300796,
+   "page_source": "https://www.gsab.fr/tarifs",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 79.67
+   },
+   "chien": {
+    "prix": 87,
+    "prix_haut": 160
+   },
+   "lieu": "clinique",
+   "precision": null
+  },
+  {
+   "cle": "ChIJH-s8cmExEEgREUJjq3xPHyI",
+   "nom": "GSAB - Cabinet Vétérinaire de Pluméliau",
+   "ville": "Pluméliau",
+   "code_postal": "56930",
+   "lat": 47.9628155,
+   "lon": -2.9826337,
+   "page_source": "https://www.gsab.fr/tarifs",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 79.67
+   },
+   "chien": {
+    "prix": 87,
+    "prix_haut": 160
+   },
+   "lieu": "clinique",
+   "precision": null
+  },
+  {
+   "cle": "ChIJ1Y6c2-fSEUgRnxz8qYCe0oo",
+   "nom": "GSAB - Clinique Vétérinaire du Mouton Blanc",
+   "ville": "Noyal-Pontivy",
+   "code_postal": "56920",
+   "lat": 48.0662691,
+   "lon": -2.8750626,
+   "page_source": "https://www.gsab.fr/tarifs",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 79.67
+   },
+   "chien": {
+    "prix": 87,
+    "prix_haut": 160
+   },
+   "lieu": "clinique",
+   "precision": null
+  },
+  {
+   "cle": "ChIJMyrpWg2zEUgRzSxQW_8cT5w",
+   "nom": "GSAB - Cabinet Vétérinaire du Scorff",
+   "ville": "Guémené-sur-Scorff",
+   "code_postal": "56160",
+   "lat": 48.0658758,
+   "lon": -3.2084587,
+   "page_source": "https://www.gsab.fr/tarifs",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 79.67
+   },
+   "chien": {
+    "prix": 87,
+    "prix_haut": 160
+   },
+   "lieu": "clinique",
+   "precision": null
+  },
+  {
+   "cle": "ChIJfSAx0979i0cRwAZDk7S1tnA",
+   "nom": "Clinique Vétérinaire des Alpes",
+   "ville": "Sallanches",
+   "code_postal": "74700",
+   "lat": 45.9373463,
+   "lon": 6.6356431,
+   "page_source": "https://www.clinvetdesalpes.fr/tarifs",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 76.9,
+    "a_partir_de": true
+   },
+   "chien": {
+    "prix": 110.6,
+    "a_partir_de": true
+   },
+   "lieu": "clinique",
+   "precision": null
+  },
+  {
+   "cle": "ChIJyeXoztUYrhIRMrdsDiOTe14",
+   "nom": "Cabinet vétérinaire — 10 Rue Frédéric Mistral",
+   "ville": "Mazamet",
+   "code_postal": "81200",
+   "lat": 43.4958115,
+   "lon": 2.377201,
+   "page_source": "http://www.cliniqueveterinaireduparc.com/tarifs",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 65,
+    "a_partir_de": true
+   },
+   "chien": {
+    "prix": 65,
+    "a_partir_de": true
+   },
+   "lieu": "clinique",
+   "precision": "selon le poids, sans incinération"
+  },
+  {
+   "cle": "ChIJxZscCZif8kcRwVoP9g4RPIs",
+   "nom": "Clinique vétérinaire Saint Sauveur",
+   "ville": "Chevigny-Saint-Sauveur",
+   "code_postal": "21800",
+   "lat": 47.304456599999995,
+   "lon": 5.1202251,
+   "page_source": "https://www.cliniquesaintsauveur.com/honoraires",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 109.5
+   },
+   "chien": {
+    "prix": 109.5
+   },
+   "lieu": "clinique",
+   "precision": "anesthésie comprise"
+  },
+  {
+   "cle": "ChIJtdwCX0WEi0cRzov_bvlJ_gU",
+   "nom": "Clinique vétérinaire Nac et Compagnie",
+   "ville": "Sillingy",
+   "code_postal": "74330",
+   "lat": 45.9438655,
+   "lon": 6.0741513,
+   "page_source": "http://www.nacetcompagnie.fr/nos-tarifs",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 72.6,
+    "prix_haut": 86.6
+   },
+   "chien": {
+    "prix": 72.6,
+    "prix_haut": 86.6
+   },
+   "lieu": "clinique",
+   "precision": null
+  },
+  {
+   "cle": "ChIJhdPkqQYN5kcRj595NfNjl8w",
+   "nom": "Clinique Vétérinaire du Plant SELARL",
+   "ville": "Champigny-sur-Marne",
+   "code_postal": "94500",
+   "lat": 48.818218599999994,
+   "lon": 2.49313,
+   "page_source": "http://www.vetochampigny.com/tarifs",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 80
+   },
+   "chien": {
+    "prix": 100,
+    "prix_haut": 120
+   },
+   "lieu": "clinique",
+   "precision": null
+  },
+  {
+   "cle": "ChIJKTWwqjvZVA0RsN3DsBVeWBU",
+   "nom": "Cabinet Vétérinaire de Pessac Centre (anciennement Dr Grand Moursel)",
+   "ville": "Pessac",
+   "code_postal": "33600",
+   "lat": 44.8051969,
+   "lon": -0.6360007999999999,
+   "page_source": "https://vetopessac.fr/tarifs",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 120
+   },
+   "chien": {
+    "prix": 120
+   },
+   "lieu": "clinique",
+   "precision": "après sédation complète"
+  },
+  {
+   "cle": "ChIJgVvEffHMwkcRXmHWkUPrly4",
+   "nom": "Clinique Saint Hubert",
+   "ville": "Lens",
+   "code_postal": "62300",
+   "lat": 50.433439,
+   "lon": 2.8384720999999997,
+   "page_source": "http://www.sainthubert.vet/tarifs",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 74
+   },
+   "chien": {
+    "prix": 74
+   },
+   "lieu": "clinique",
+   "precision": "examen clinique compris"
+  },
+  {
+   "cle": "ChIJk8wbV-lC5kcRmcQZAf4SHVk",
+   "nom": "Cabinet vétérinaire — 6 Rue Ferdinand de Lesseps",
+   "ville": "Bouffémont",
+   "code_postal": "95570",
+   "lat": 49.043727,
+   "lon": 2.3199552,
+   "page_source": "http://www.cabinet-veterinaire-bouffemont.fr",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 70,
+    "a_partir_de": true
+   },
+   "chien": {
+    "prix": 70,
+    "a_partir_de": true
+   },
+   "lieu": "clinique",
+   "precision": null
+  },
+  {
+   "cle": "ChIJwaqrHqqBzCsRmqlqlihvfrc",
+   "nom": "Point Vet consultation à domicile",
+   "ville": "Cannes",
+   "code_postal": "06400",
+   "lat": 43.5567973,
+   "lon": 7.006757500000001,
+   "page_source": "http://www.pointvet.fr",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 130
+   },
+   "chien": {
+    "prix": 150,
+    "prix_haut": 220
+   },
+   "lieu": "domicile",
+   "precision": null
+  },
+  {
+   "cle": "ChIJpzicINCai0cRXCqixWkFhNg",
+   "nom": "Clinique Vétérinaire Le Semnoz",
+   "ville": "Annecy",
+   "code_postal": "74600",
+   "lat": 45.8626783,
+   "lon": 6.0680817,
+   "page_source": "http://www.veterinairelesemnoz.fr/bareme-dhonoraires",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 107.1
+   },
+   "chien": {
+    "prix": 132.7,
+    "prix_haut": 179.6
+   },
+   "lieu": "clinique",
+   "precision": "anesthésie comprise"
+  },
+  {
+   "cle": "ChIJ5-foGUJ0yhIR7ixeWKYzk00",
+   "nom": "Clinique vétérinaire des chênes",
+   "ville": "Mazan",
+   "code_postal": "84380",
+   "lat": 44.057689599999996,
+   "lon": 5.1224107,
+   "page_source": "http://www.cliniqueveterinairedeschenes.com/services-et-honoraires",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 57
+   },
+   "chien": {
+    "prix": 57,
+    "prix_haut": 126.8
+   },
+   "lieu": "clinique",
+   "precision": "chien : 126,80 € au-delà de 50 kg"
+  },
+  {
+   "cle": "ChIJoaTY56yJtRIRAO_sYReVpok",
+   "nom": "Cabinet Vétérinaire des Dentelles",
+   "ville": "Aubignan",
+   "code_postal": "84810",
+   "lat": 44.1059379,
+   "lon": 5.0209879,
+   "page_source": "http://www.cabinetveterinairedesdentelles.fr/services-et-honoraires",
+   "date_releve": "2026-10-21",
+   "date_modif": "2026-10-21",
+   "chat": {
+    "prix": 64
+   },
+   "chien": {
+    "prix": 76.8
+   },
+   "lieu": "clinique",
+   "precision": "incinération non comprise"
+  }
+ ]
+}

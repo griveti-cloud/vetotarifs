@@ -819,6 +819,7 @@ def test_cremation(sortie: Path):
     import html as _h
     donnees = json.loads((REP / 'data' / 'crematoriums.json').read_text(encoding='utf-8'))
     grilles, cremas = donnees['grilles'], donnees['crematoriums']
+    euth = json.loads((REP / 'data' / 'euthanasie.json').read_text(encoding='utf-8'))['cliniques']
 
     verifier(all(c.get('lat') and c.get('lon') and c.get('departement') for c in cremas),
              f"Chaque crématorium a des coordonnées et un département ({len(cremas)})")
@@ -835,6 +836,14 @@ def test_cremation(sortie: Path):
     verifier(montants and min(montants) >= 30 and max(montants) <= 600,
              f"Prix de crémation vraisemblables ({min(montants)} à {max(montants)} €)")
 
+    sans_prix = [e['cle'] for e in euth if not (e.get('chat') or e.get('chien'))
+                 or not e['page_source'].startswith('http')
+                 or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', e.get('date_releve', ''))]
+    verifier(not sans_prix, f"Prix d'euthanasie sourcés, datés et chiffrés ({len(euth)})", str(sans_prix))
+    hors = [e['cle'] for e in euth for esp in ('chat', 'chien') if e.get(esp)
+            for v in (e[esp]['prix'], e[esp].get('prix_haut')) if v and not 30 <= v <= 400]
+    verifier(not hors, "Prix d'euthanasie vraisemblables (30 à 400 €)", str(hors))
+
     nat = sortie / 'cremation-animaux' / 'index.html'
     verifier(nat.exists(), "Page nationale de la crémation générée")
     pages = sorted((sortie / 'cremation-animaux').glob('*/index.html'))
@@ -845,8 +854,11 @@ def test_cremation(sortie: Path):
     dates = {d for g in grilles.values() for d in (g['date_releve'], g.get('date_tarif')) if d}
     import sys as _s
     _s.path.insert(0, str(REP / 'scripts'))
-    from cremation import date_fr
+    from cremation import date_fr, montant_euthanasie
+    dates |= {e['date_releve'] for e in euth}
     dates_fr = {date_fr(d) for d in dates}
+    connus_euth = {_h.unescape(montant_euthanasie(e.get(esp))).replace('\u00a0', ' ')
+                   for e in euth for esp in ('chat', 'chien')} | {'non affiché'}
 
     mal_indexees, trop_longs, inconnus, hors_dates = [], [], [], []
     for p in pages + [nat]:
@@ -860,8 +872,11 @@ def test_cremation(sortie: Path):
         titre = _h.unescape(re.search(r'<title>(.*?)</title>', h, re.S).group(1))
         if len(titre) > 60 or (lignes >= 1 and '€' not in titre):
             trop_longs.append((url, titre))
-        for cellule in re.findall(r'data-label="[^"]+">([^<]*)</td>', h):
+        for cellule in re.findall(r'data-label="(?:Collective|Individuelle|Avec recueillement)">([^<]*)</td>', h):
             inconnus += [m for m in re.findall(r'\d+', cellule) if m not in connus]
+        for cellule in re.findall(r'data-label="(?:Chat|Chien)">([^<]*)</td>', h):
+            if _h.unescape(cellule).replace('\u00a0', ' ').strip() not in connus_euth:
+                inconnus.append(cellule)
         for m in re.findall(r'\b(\d{1,2}(?:er)? [a-zéû]+ 20\d\d)\b', _texte_visible(h)):
             if m not in dates_fr:
                 hors_dates.append((url, m))
@@ -887,8 +902,9 @@ def test_verification_crematoriums():
     from datetime import date
     from verifier_crematoriums import comparer, montants_page
     from cremation import grilles_valides, releves
-    verifier(montants_page("84\n,00\n€ 320.00 € 70 €* 114€ 257\u00a0€") >= {84, 320, 70, 114, 257},
-             "Montants lus dans les formats publiés (centimes séparés, astérisque, insécable)")
+    verifier(montants_page("84\n,00\n€ 320.00 € 70 €* 114€ 257\u00a0€ 110.6 € 87-160€ 100 à 120€")
+             >= {84, 320, 70, 114, 257, 110, 87, 160, 100, 120},
+             "Montants lus dans les formats publiés (centimes, fourchettes, astérisque, insécable)")
     g = {'formules': {'collective': {'prix': 110}, 'individuelle': {'prix': 257}}}
     verifier(comparer(g, "Plurielle 110 € Référence 257 €")['etat'] == 'confirmée',
              "Grille confirmée quand tous ses montants figurent sur la page")
