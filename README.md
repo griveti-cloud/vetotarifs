@@ -29,6 +29,8 @@ scripts/
   generation.py                Génère les 14 745 pages ville × acte
   pages_annexes.py             Accueil, index des actes, sitemap, mentions légales
   cremation.py                 Pages /cremation-animaux/ : nationale et départements
+  verifier_crematoriums.py     Revérification mensuelle des grilles de crémation
+                               (.github/workflows/verification-crematoriums.yml)
   telecharger_osm_france.py    Cartographie via l'API Overpass
   decouvrir_places.py          Découverte des cliniques via Google Places
   enrichir_places.py           Contacts et notes Google pour les cliniques OSM

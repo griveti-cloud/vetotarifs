@@ -5,3 +5,4 @@ Jinja2==3.1.6
 requests>=2.32,<3
 beautifulsoup4>=4.12,<5
 lxml>=5.3,<7
+pypdf>=4,<7          # grilles de prix des crématoriums publiées en PDF

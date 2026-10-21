@@ -318,7 +318,7 @@ def test_dates_reelles(sortie: Path, html: str):
     modifs |= {c['date'] for c in contributions.charger()}
     # Les pages crémation sont datées par le relevé des grilles des crématoriums
     crema = json.loads((REP / 'data' / 'crematoriums.json').read_text(encoding='utf-8'))
-    modifs |= {g['date_releve'] for g in crema['grilles'].values()} | {crema['date_releve']}
+    modifs |= {g.get('date_modif') or g['date_releve'] for g in crema['grilles'].values()}
 
     pages = {'locale': html}
     for p in ('index.html', 'tarifs/index.html', 'tarifs/consultation/index.html',
@@ -876,6 +876,38 @@ def test_cremation(sortie: Path):
         test_donnees_structurees((sortie / nom).read_text(encoding='utf-8'))
 
 
+def test_verification_crematoriums():
+    """
+    La revérification mensuelle ne publie jamais un montant nouveau : elle
+    confirme une grille dont tous les montants sont encore sur la page, signale
+    les autres, et une grille non revue depuis un an disparaît du site.
+    """
+    import sys as _s
+    _s.path.insert(0, str(REP / 'scripts'))
+    from datetime import date
+    from verifier_crematoriums import comparer, montants_page
+    from cremation import grilles_valides, releves
+    verifier(montants_page("84\n,00\n€ 320.00 € 70 €* 114€ 257\u00a0€") >= {84, 320, 70, 114, 257},
+             "Montants lus dans les formats publiés (centimes séparés, astérisque, insécable)")
+    g = {'formules': {'collective': {'prix': 110}, 'individuelle': {'prix': 257}}}
+    verifier(comparer(g, "Plurielle 110 € Référence 257 €")['etat'] == 'confirmée',
+             "Grille confirmée quand tous ses montants figurent sur la page")
+    r = comparer(g, "Plurielle 115 € Référence 257 €")
+    verifier(r['etat'] == 'à revoir' and r['absents'] == [110],
+             "Montant changé : grille signalée, nouveau montant non publié")
+    verifier(comparer(g, None, 'réponse 403')['etat'] == 'illisible', "Page refusée : rien ne change")
+    donnees = {'grilles': {'a': {'date_releve': '2026-10-21'}, 'b': {'date_releve': '2025-09-01'}},
+               'crematoriums': [{'id': 'x', 'grille': 'a', 'statut': 'prix_publies'},
+                                {'id': 'y', 'grille': 'b', 'statut': 'prix_publies'}]}
+    v = grilles_valides(donnees, date(2026, 10, 21))
+    verifier(set(v['grilles']) == {'a'} and v['crematoriums'][1]['statut'] == 'prix_non_verifies'
+             and v['crematoriums'][1]['grille'] is None,
+             "Grille non revue depuis un an retirée, crématorium affiché sans prix")
+    verifier(releves([{'date_releve': '2026-09-02'}, {'date_releve': '2026-10-21'}])
+             == "entre le 2 septembre 2026 et le 21 octobre 2026",
+             "Période de relevé rédigée correctement")
+
+
 def test_securite(html: str):
     """La politique de sécurité interdit tout code en ligne."""
     verifier('<script>' not in html, "Aucun script en ligne",
@@ -964,6 +996,7 @@ def main():
         test_budget(sortie)
         print("\nCrémation d'un animal")
         test_cremation(sortie)
+        test_verification_crematoriums()
         print("\nDates des données")
         test_dates_reelles(sortie, html)
         print("\nRègles de l'actualisation automatique")

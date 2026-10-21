@@ -35,7 +35,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note">Prix relevés le {{ date_releve }} sur le site de chaque crématorium ; le nom renvoie à la
+    <p class="note">Prix relevés {{ releves }} sur le site de chaque crématorium ; le nom renvoie à la
     grille d'origine.</p>
 
     <h3 class="sous-titre-section">Précisions publiées avec les grilles</h3>
@@ -66,7 +66,7 @@
     <h2 class="titre-section">Crématoriums sans prix publiés en ligne</h2>
     <ul class="liste-texte">
       {% for c in sans_prix %}
-      <li>{{ c.nom }}, {{ c.commune }} ({{ c.departement }}) : {% if c.statut == 'sans_site' %}pas de site internet trouvé{% elif c.statut == 'site_indisponible' %}site indisponible lors du relevé{% else %}prix sur devis{% endif %}.</li>
+      <li>{{ c.nom }}, {{ c.commune }} ({{ c.departement }}) : {% if c.statut == 'sans_site' %}pas de site internet trouvé{% elif c.statut == 'site_indisponible' %}site indisponible lors du relevé{% elif c.statut == 'prix_non_verifies' %}prix non revérifiés depuis plus d'un an{% else %}prix sur devis{% endif %}.</li>
       {% endfor %}
     </ul>
 
@@ -82,7 +82,7 @@
 
     <div class="avertissement">
       <strong>Données indicatives.</strong> Prix publiés par les crématoriums sur leur propre site, relevés
-      le {{ date_releve }}. Ils peuvent avoir changé depuis : demandez confirmation au crématorium.
+      {{ releves }}. Ils peuvent avoir changé depuis : demandez confirmation au crématorium.
       VétoTarifs n'a aucun lien commercial avec les crématoriums cités.
     </div>
   </div>
