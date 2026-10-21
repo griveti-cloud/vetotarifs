@@ -290,7 +290,9 @@ def test_balises_equilibrees(sortie: Path, html: str):
               'barometre-prix-veterinaires/index.html', 'methode/index.html',
               'qui-sommes-nous/index.html', 'contact/index.html',
               'referencer-votre-clinique/index.html', 'mentions-legales/index.html', 'merci/index.html',
-              'frais-veterinaires/index.html', 'guide-assurance-sante-animale/index.html'):
+              'frais-veterinaires/index.html', 'guide-assurance-sante-animale/index.html',
+              'cremation-animaux/index.html', 'cremation-animaux/78-yvelines/index.html',
+              'cremation-animaux/2a-corse-du-sud/index.html'):
         pages[g] = (sortie / g).read_text(encoding='utf-8')
     for nom, h in pages.items():
         erreurs = _balises_orphelines(h)
@@ -314,6 +316,9 @@ def test_dates_reelles(sortie: Path, html: str):
     # Un prix signalé par un propriétaire date aussi la page qui l'affiche
     import contributions
     modifs |= {c['date'] for c in contributions.charger()}
+    # Les pages crémation sont datées par le relevé des grilles des crématoriums
+    crema = json.loads((REP / 'data' / 'crematoriums.json').read_text(encoding='utf-8'))
+    modifs |= {g['date_releve'] for g in crema['grilles'].values()} | {crema['date_releve']}
 
     pages = {'locale': html}
     for p in ('index.html', 'tarifs/index.html', 'tarifs/consultation/index.html',
@@ -804,6 +809,73 @@ def test_donnees_sources():
 
 
 
+def test_cremation(sortie: Path):
+    """
+    Pages crémation : chaque montant affiché vient d'une grille publiée par un
+    crématorium, datée et sourcée ; une page départementale sans crématorium
+    tarifé à proximité est en noindex, et le sitemap ne retient que les pages
+    qui en comparent au moins deux.
+    """
+    import html as _h
+    donnees = json.loads((REP / 'data' / 'crematoriums.json').read_text(encoding='utf-8'))
+    grilles, cremas = donnees['grilles'], donnees['crematoriums']
+
+    verifier(all(c.get('lat') and c.get('lon') and c.get('departement') for c in cremas),
+             f"Chaque crématorium a des coordonnées et un département ({len(cremas)})")
+    orphelins = [c['id'] for c in cremas if c.get('grille') and c['grille'] not in grilles]
+    verifier(not orphelins, "Chaque crématorium tarifé renvoie à une grille existante", str(orphelins))
+    incoherents = [c['id'] for c in cremas if bool(c.get('grille')) != (c['statut'] == 'prix_publies')]
+    verifier(not incoherents, "« Prix publiés » si et seulement si une grille existe", str(incoherents))
+    sans_source = [k for k, g in grilles.items()
+                   if not g.get('page_source', '').startswith('http')
+                   or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', g.get('date_releve', ''))]
+    verifier(not sans_source, "Chaque grille a une page source et une date de relevé", str(sans_source))
+    montants = [v for g in grilles.values() for p in g['formules'].values()
+                for v in (p.get('prix'), p.get('prix_haut')) if v]
+    verifier(montants and min(montants) >= 30 and max(montants) <= 600,
+             f"Prix de crémation vraisemblables ({min(montants)} à {max(montants)} €)")
+
+    nat = sortie / 'cremation-animaux' / 'index.html'
+    verifier(nat.exists(), "Page nationale de la crémation générée")
+    pages = sorted((sortie / 'cremation-animaux').glob('*/index.html'))
+    verifier(len(pages) == 96, f"Une page par département de métropole ({len(pages)})")
+    sitemap = (sortie / 'sitemaps' / 'cremation.xml').read_text(encoding='utf-8')
+    soumises = set(re.findall(r'<loc>https://vetotarifs\.fr(/cremation-animaux/[^<]*)</loc>', sitemap))
+    connus = {str(v) for v in montants}
+    dates = {d for g in grilles.values() for d in (g['date_releve'], g.get('date_tarif')) if d}
+    import sys as _s
+    _s.path.insert(0, str(REP / 'scripts'))
+    from cremation import date_fr
+    dates_fr = {date_fr(d) for d in dates}
+
+    mal_indexees, trop_longs, inconnus, hors_dates = [], [], [], []
+    for p in pages + [nat]:
+        h = p.read_text(encoding='utf-8')
+        url = '/' + p.parent.relative_to(sortie).as_posix() + '/'
+        lignes = h.count('data-label="Individuelle"')
+        if p != nat:
+            # Indexable dès un prix proche ; au sitemap à partir de deux
+            if (lignes >= 1) == ('noindex' in h) or (lignes >= 2) != (url in soumises):
+                mal_indexees.append(url)
+        titre = _h.unescape(re.search(r'<title>(.*?)</title>', h, re.S).group(1))
+        if len(titre) > 60 or (lignes >= 1 and '€' not in titre):
+            trop_longs.append((url, titre))
+        for cellule in re.findall(r'data-label="[^"]+">([^<]*)</td>', h):
+            inconnus += [m for m in re.findall(r'\d+', cellule) if m not in connus]
+        for m in re.findall(r'\b(\d{1,2}(?:er)? [a-zéû]+ 20\d\d)\b', _texte_visible(h)):
+            if m not in dates_fr:
+                hors_dates.append((url, m))
+    verifier(not mal_indexees, "Pages crémation : noindex et sitemap selon le nombre de prix proches",
+             str(mal_indexees[:3]))
+    verifier(not trop_longs, "Titres crémation sous 60 caractères, avec un prix", str(trop_longs[:3]))
+    verifier(not inconnus, "Chaque montant affiché provient d'une grille", str(sorted(set(inconnus))[:5]))
+    verifier(not hors_dates, "Dates affichées = dates des relevés ou des grilles", str(hors_dates[:3]))
+    verifier('/cremation-animaux/' in soumises and len(soumises) > 50,
+             f"Sitemap crémation peuplé ({len(soumises)} adresses)")
+    for nom in ('cremation-animaux/index.html', 'cremation-animaux/78-yvelines/index.html'):
+        test_donnees_structurees((sortie / nom).read_text(encoding='utf-8'))
+
+
 def test_securite(html: str):
     """La politique de sécurité interdit tout code en ligne."""
     verifier('<script>' not in html, "Aucun script en ligne",
@@ -833,7 +905,7 @@ def test_scalabilite():
     """Cloudflare Pages plafonne à 20 000 fichiers par déploiement."""
     villes = json.loads((REP / 'data' / 'villes.json').read_text(encoding='utf-8'))
     actes = json.loads((REP / 'data' / 'actes.json').read_text(encoding='utf-8'))
-    n = len([v for v in villes if v.get('lat')]) * len(actes) + 60
+    n = len([v for v in villes if v.get('lat')]) * len(actes) + 60 + 97   # + pages crémation
     verifier(n < 18500, f"Marge suffisante sous le plafond Cloudflare ({n} fichiers)",
              "au-delà de 18 500, prévoir un découpage ou un plan payant")
 
@@ -890,6 +962,8 @@ def main():
         test_titres_urgence()
         print("\nBudget vétérinaire et guide")
         test_budget(sortie)
+        print("\nCrémation d'un animal")
+        test_cremation(sortie)
         print("\nDates des données")
         test_dates_reelles(sortie, html)
         print("\nRègles de l'actualisation automatique")

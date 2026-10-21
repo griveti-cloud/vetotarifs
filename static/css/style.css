@@ -638,3 +638,13 @@ body.avec-barre { padding-bottom:62px; }
   .tableau-prix.tableau-texte tbody th, .tableau-prix.tableau-texte td { padding:2px 0; }
   .tableau-prix.tableau-texte tbody th { padding-bottom:4px; }
 }
+
+/* Tableaux de la crémation : un nom suivi de trois prix. La colonne du nom
+   prend la place ; les prix, de largeur égale, restent alignés à droite. */
+.tableau-cremation tbody th { width:40%; }
+.tableau-cremation td, .tableau-cremation td:nth-of-type(1) { width:20%; text-align:right; white-space:nowrap; }
+.tableau-cremation thead th + th { text-align:right; }
+@media (max-width:560px) {
+  .tableau-cremation td, .tableau-cremation td:nth-of-type(1) { text-align:left; white-space:normal; }
+}
+.sous-titre-section { font-family:'Fraunces',serif; font-size:.95rem; font-weight:600; color:var(--vert-fonce); margin:20px 0 6px; }

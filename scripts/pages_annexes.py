@@ -33,6 +33,7 @@ from types_actes import prix_par_type, type_tarif
 from statistiques import (SEUIL_REGION, contexte_barometre, essentiel_acte,
                           insecables, mediane, nombre_fr, prix_par_acte, stats_regions)
 import contributions
+import cremation
 
 REP_PROJET  = Path(__file__).parent.parent
 REP_DONNEES = REP_PROJET / 'data'
@@ -689,6 +690,9 @@ def main():
     ecrire('404.html', env.get_template('404.html').render(**commun))
     print('  ✓ /404.html')
 
+    # Crémation : page nationale et pages départementales (data/crematoriums.json)
+    urls_cremation = cremation.generer(env, commun, ecrire, villes, REP_DONNEES, DOMAINE)
+
     # ── Sitemaps ──────────────────────────────────────────────────────────
     # Chaque adresse porte la date de la dernière variation de ses prix, celle
     # de son JSON-LD. Google n'utilise lastmod que s'il est exact de façon
@@ -720,6 +724,10 @@ def main():
     ecrire('sitemaps/pages.xml', sitemap_xml(fixes, prio='0.9'), minif=False)
     noms_sitemaps.append(('sitemaps/pages.xml', max_date(fixes)))
 
+    # Crémation : datées par le relevé des grilles, seules les pages indexables
+    ecrire('sitemaps/cremation.xml', sitemap_xml(urls_cremation), minif=False)
+    noms_sitemaps.append(('sitemaps/cremation.xml', max_date(urls_cremation)))
+
     # Index des sitemaps
     idx = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -728,7 +736,7 @@ def main():
                    + (f'<lastmod>{d}</lastmod>' if d else '') + '</sitemap>')
     idx.append('</sitemapindex>')
     ecrire('sitemap.xml', '\n'.join(idx), minif=False)
-    n_urls = len(indexables) + len(actes) + len(fixes)
+    n_urls = len(indexables) + len(actes) + len(fixes) + len(urls_cremation)
     print(f'  ✓ sitemap.xml ({len(noms_sitemaps)} sitemaps, {n_urls} URL — '
           f'{n_exclues} pages moins riches écartées)')
 

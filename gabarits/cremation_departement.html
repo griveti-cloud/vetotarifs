@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block description %}{{ description }}{% endblock %}
+{% block meta_extra %}<link rel="canonical" href="{{ domaine }}{{ url }}">
+{% if not indexable %}<meta name="robots" content="noindex,follow">{% endif %}
+<script type="application/ld+json">{{ donnees_structurees | tojson }}</script>{% endblock %}
+{% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span><a href="/cremation-animaux/">Crémation d'un animal</a><span>›</span>{{ dep.nom }}</div></div>{% endblock %}
+{% block contenu %}
+{# Prix publiés par les crématoriums eux-mêmes, relevés à la main et datés.
+   Aucun prix estimé : un crématorium sans grille apparaît sans montant. #}
+<div class="conteneur conteneur-texte">
+  <div class="colonne-principale">
+    <h1 class="titre-page">Crémation d'un chien ou d'un chat : {{ dep.nom }} ({{ dep.code }})</h1>
+    <p class="chapeau">
+      {% if tarifes %}
+      {{ tarifes|length }} crématorium{{ 's' if tarifes|length > 1 }} publiant {{ 'leurs' if tarifes|length > 1 else 'ses' }} prix
+      à moins de {{ rayon }}&nbsp;km {{ pres }}{% if indiv %} : crémation individuelle de {{ texte_fourchette(indiv) }}{% endif %}{% if coll %}, collective de {{ texte_fourchette(coll) }}{% endif %}.
+      {% else %}
+      Aucun crématorium ne publie ses prix à moins de {{ rayon }}&nbsp;km {{ pres }}. Les plus proches sont listés
+      ci-dessous ; demandez un devis avant de choisir.
+      {% endif %}
+    </p>
+
+    {% if tarifes %}
+    <h2 class="titre-section">Prix des crématoriums les plus proches</h2>
+    <p class="intro-section">Distances à vol d'oiseau depuis {{ ref.nom }}. Prix pour un chien ou un chat,
+    tels que chaque crématorium les publie sur son site.</p>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix tableau-texte tableau-cremation">
+        <caption class="sr-seul">Prix de crémation publiés par les crématoriums proches {{ pres }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Crématorium</th>
+            {% for f, lib, court, _ in formules %}<th scope="col"><span class="col-long">{{ lib }}</span><span class="col-court">{{ court }}</span></th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for l in tarifes %}
+          <tr>
+            <th scope="row"><a href="{{ l.source }}" rel="noopener" target="_blank">{{ l.nom }}</a><br><span class="note">{{ l.commune }} ({{ l.departement }}), {{ l.distance }}&nbsp;km</span></th>
+            {% for f, lib, court, _ in formules %}<td data-label="{{ lib }}">{{ l.prix[f] or 'non affiché' }}</td>{% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Prix relevés le {{ date_releve }} sur les sites des crématoriums ; cliquez sur un nom pour
+    vérifier la grille d'origine. Transport, urne décorative ou animal lourd peuvent coûter en plus.</p>
+    {% endif %}
+
+    {% if sans_prix %}
+    <h2 class="titre-section">Crématoriums sans prix publiés en ligne</h2>
+    <ul class="liste-texte">
+      {% for l in sans_prix %}
+      <li>{% if l.site and l.statut == 'prix_non_publies' %}<a href="{{ l.site }}" rel="noopener" target="_blank">{{ l.nom }}</a>{% else %}{{ l.nom }}{% endif %},
+      {{ l.commune }} ({{ l.departement }}), {{ l.distance }}&nbsp;km : {% if l.statut == 'sans_site' %}pas de site internet trouvé{% elif l.statut == 'site_indisponible' %}site indisponible lors du relevé{% else %}prix sur devis{% endif %}.</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if not lignes %}
+    <p>Aucun crématorium recensé à moins de {{ rayon }}&nbsp;km. La <a href="/cremation-animaux/">liste nationale</a>
+    donne les prix de tous les crématoriums qui les publient.</p>
+    {% endif %}
+
+    <h2 class="titre-section">Les formules</h2>
+    <ul class="liste-texte">
+      {% for f, lib, court, explication in formules %}
+      <li><strong>{{ lib }}</strong> : {{ explication }}.</li>
+      {% endfor %}
+    </ul>
+    <p>Le choix du crématorium revient à la famille : la clinique vétérinaire propose en général son
+    partenaire, mais vous pouvez en contacter un autre directement.</p>
+
+    <h2 class="titre-section">Questions fréquentes</h2>
+    <div class="faq">
+      {% for q, r in faq %}
+      <div class="faq-item">
+        <h3>{{ q }}</h3>
+        <p>{{ r }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <p>Tous les crématoriums et leurs grilles : <a href="/cremation-animaux/">prix de la crémation d'un animal en France</a>.</p>
+
+    <div class="avertissement">
+      <strong>Données indicatives.</strong> Prix publiés par les crématoriums sur leur propre site, relevés
+      le {{ date_releve }}. Ils peuvent avoir changé depuis : demandez confirmation au crématorium.
+      VétoTarifs n'a aucun lien commercial avec les crématoriums cités.
+    </div>
+  </div>
+</div>
+{% endblock %}

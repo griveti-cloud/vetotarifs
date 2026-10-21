@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block description %}{{ description }}{% endblock %}
+{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/cremation-animaux/">
+<script type="application/ld+json">{{ donnees_structurees | tojson }}</script>{% endblock %}
+{% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span>Crémation d'un animal</div></div>{% endblock %}
+{% block contenu %}
+{# Grilles publiées par les crématoriums eux-mêmes, relevées à la main et datées.
+   Aucun prix estimé ni moyenné. #}
+<div class="conteneur conteneur-texte">
+  <div class="colonne-principale">
+    <h1 class="titre-page">Crémation d'un chien ou d'un chat : les prix des crématoriums</h1>
+    <p class="chapeau">Crémation collective de {{ texte_fourchette(coll) }}, individuelle de {{ texte_fourchette(indiv) }} :
+    les prix publiés par {{ nb_tarifes }} des {{ nb_total }} crématoriums pour animaux recensés en activité.</p>
+
+    <h2 class="titre-section">Les grilles publiées</h2>
+    <p class="intro-section">Prix pour un chien ou un chat. Les réseaux publient une grille unique pour
+    tous leurs crématoriums ; elle ne précise pas toujours si elle s'applique à l'identique partout.</p>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix tableau-texte tableau-cremation">
+        <caption class="sr-seul">Prix de crémation publiés par les crématoriums pour animaux</caption>
+        <thead>
+          <tr>
+            <th scope="col">Crématorium ou réseau</th>
+            {% for f, lib, court, _ in formules %}<th scope="col"><span class="col-long">{{ lib }}</span><span class="col-court">{{ court }}</span></th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for o in operateurs %}
+          <tr>
+            <th scope="row"><a href="{{ o.source }}" rel="noopener" target="_blank">{{ o.nom }}</a><br><span class="note">{% if o.n > 1 %}{{ o.n }} crématoriums{% else %}{{ o.communes[0] }}{% endif %}{% if o.date_tarif %}, tarifs {{ date_fr(o.date_tarif) }}{% endif %}</span></th>
+            {% for f, lib, court, _ in formules %}<td data-label="{{ lib }}">{{ o.prix[f] or 'non affiché' }}</td>{% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Prix relevés le {{ date_releve }} sur le site de chaque crématorium ; le nom renvoie à la
+    grille d'origine.</p>
+
+    <h3 class="sous-titre-section">Précisions publiées avec les grilles</h3>
+    <ul class="liste-texte">
+      {% for o in operateurs %}{% if o.precisions or o.mention %}
+      <li><strong>{{ o.nom }}</strong> : {% for p in o.precisions %}{{ p }}. {% endfor %}{{ o.mention or '' }}</li>
+      {% endif %}{% endfor %}
+    </ul>
+
+    {% if departements %}
+    <h2 class="titre-section">Prix par département</h2>
+    <p class="intro-section">Les crématoriums à moins de 150&nbsp;km, avec leurs prix et la distance.</p>
+    <div class="grille-villes">
+      {% for d in departements %}<a class="lien-acte" href="/cremation-animaux/{{ d.slug }}/">{{ d.nom }} ({{ d.code }})</a>{% endfor %}
+    </div>
+    {% endif %}
+
+    <h2 class="titre-section">Les formules</h2>
+    <ul class="liste-texte">
+      {% for f, lib, court, explication in formules %}
+      <li><strong>{{ lib }}</strong> : {{ explication }}.</li>
+      {% endfor %}
+    </ul>
+    <p>La clinique vétérinaire qui prend en charge l'animal travaille en général avec un crématorium
+    partenaire, souvent sans que la famille le sache. Rien n'empêche de choisir un autre crématorium et
+    de le contacter directement.</p>
+
+    <h2 class="titre-section">Crématoriums sans prix publiés en ligne</h2>
+    <ul class="liste-texte">
+      {% for c in sans_prix %}
+      <li>{{ c.nom }}, {{ c.commune }} ({{ c.departement }}) : {% if c.statut == 'sans_site' %}pas de site internet trouvé{% elif c.statut == 'site_indisponible' %}site indisponible lors du relevé{% else %}prix sur devis{% endif %}.</li>
+      {% endfor %}
+    </ul>
+
+    <h2 class="titre-section">Questions fréquentes</h2>
+    <div class="faq">
+      {% for q, r in faq %}
+      <div class="faq-item">
+        <h3>{{ q }}</h3>
+        <p>{{ r }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="avertissement">
+      <strong>Données indicatives.</strong> Prix publiés par les crématoriums sur leur propre site, relevés
+      le {{ date_releve }}. Ils peuvent avoir changé depuis : demandez confirmation au crématorium.
+      VétoTarifs n'a aucun lien commercial avec les crématoriums cités.
+    </div>
+  </div>
+</div>
+{% endblock %}

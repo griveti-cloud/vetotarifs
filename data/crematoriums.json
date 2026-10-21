@@ -1,0 +1,829 @@
+{
+ "_description": "Crématoriums pour animaux de compagnie en activité et prix publiés sur leur propre site. Relevé manuel du 21 octobre 2026 (recensement : base des installations classées, annuaires, sites des réseaux). Un crématorium sans grille n'affiche pas de prix en ligne.",
+ "date_releve": "2026-10-21",
+ "grilles": {
+  "esthima": {
+   "operateur": "Esthima",
+   "page_source": "https://www.esthima.fr/tarifs",
+   "date_releve": "2026-10-21",
+   "date_tarif": null,
+   "mention": "Grille publiée pour l'ensemble du réseau ; le site ne précise pas si elle s'applique à l'identique dans chaque crématorium.",
+   "formules": {
+    "collective": {
+     "prix": 110,
+     "libelle": "Crémation plurielle"
+    },
+    "individuelle": {
+     "prix": 257,
+     "libelle": "Crémation référence"
+    },
+    "recueillement": {
+     "prix": 357,
+     "libelle": "Crémation privée"
+    }
+   },
+   "nac": {
+    "collective": 80,
+    "individuelle": 167,
+    "recueillement": 267
+   }
+  },
+  "seleste": {
+   "operateur": "Seleste",
+   "page_source": "https://seleste.fr/hubfs/TARIFS%202026%20-%20PUBLIC-2.pdf",
+   "date_releve": "2026-10-21",
+   "date_tarif": "2026-07-01",
+   "mention": "Tarifs publics applicables au 1er juillet 2026. Prise en charge à domicile : 120 €.",
+   "formules": {
+    "collective": {
+     "prix": 114,
+     "libelle": "Crémation partagée"
+    },
+    "individuelle": {
+     "prix": 317,
+     "libelle": "Crémation individuelle confiée"
+    },
+    "recueillement": {
+     "prix": 317,
+     "libelle": "Crémation individuelle accompagnée"
+    }
+   }
+  },
+  "anima-care": {
+   "operateur": "Anima Care",
+   "page_source": "https://anima-care.fr/les-tarifs-des-services-anima-care/les-tarifs-de-cremation-pour-les-chiens-et-chats/",
+   "date_releve": "2026-10-21",
+   "date_tarif": null,
+   "mention": "Plurielle accompagnée (recueillement avant une crémation collective) : 180 €.",
+   "formules": {
+    "collective": {
+     "prix": 108,
+     "libelle": "Crémation plurielle confiée"
+    },
+    "individuelle": {
+     "prix": 242,
+     "libelle": "Crémation individuelle confiée"
+    },
+    "recueillement": {
+     "prix": 352,
+     "libelle": "Crémation individuelle accompagnée"
+    }
+   }
+  },
+  "cremalys": {
+   "operateur": "Crémalys",
+   "page_source": "https://www.cremalys.fr/tarifs/",
+   "date_releve": "2026-10-21",
+   "date_tarif": null,
+   "mention": null,
+   "formules": {
+    "collective": {
+     "prix": 100,
+     "libelle": "Crémation partagée"
+    },
+    "individuelle": {
+     "prix": 230,
+     "libelle": "Crémation individuelle"
+    },
+    "recueillement": {
+     "prix": 330,
+     "libelle": "Crémation privée"
+    }
+   },
+   "nac": {
+    "collective": 74,
+    "individuelle": 164,
+    "recueillement": 254
+   }
+  },
+  "sinpac": {
+   "operateur": "Sinpac",
+   "page_source": "https://www.sinpac.com/nos-prestations/nos-tarifs/",
+   "date_releve": "2026-10-21",
+   "date_tarif": null,
+   "mention": null,
+   "formules": {
+    "collective": {
+     "prix": 70,
+     "prix_haut": 100,
+     "libelle": "Crémation collective",
+     "precision": "70 € jusqu'à 20 kg, 100 € au-delà"
+    },
+    "individuelle": {
+     "prix": 250,
+     "libelle": "Crémation individuelle"
+    },
+    "recueillement": {
+     "prix": 250,
+     "a_partir_de": true,
+     "libelle": "Crémation individuelle privée"
+    }
+   },
+   "nac": {
+    "collective": 50,
+    "individuelle": 150
+   }
+  },
+  "socrepac": {
+   "operateur": "Socrepac",
+   "page_source": "https://www.socrepac.fr/tarifs/",
+   "date_releve": "2026-10-21",
+   "date_tarif": "2026",
+   "mention": "Pas de crémation collective. Dimanches et jours fériés : supplément de 30 €.",
+   "formules": {
+    "individuelle": {
+     "prix": 190,
+     "prix_haut": 360,
+     "libelle": "Crémation individuelle",
+     "precision": "190 € de 1 à 5 kg, 360 € au-delà de 60 kg"
+    }
+   },
+   "nac": {
+    "individuelle": 90
+   }
+  },
+  "picardie": {
+   "operateur": "Crématorium Animalier de Picardie",
+   "page_source": "https://www.crematoriumanimalierdepicardie.fr/",
+   "date_releve": "2026-10-21",
+   "date_tarif": null,
+   "mention": "Crémation individuelle avec « pierre éternelle » restituée : 320 €.",
+   "formules": {
+    "collective": {
+     "prix": 98,
+     "libelle": "Crémation collective"
+    },
+    "individuelle": {
+     "prix": 225,
+     "libelle": "Crémation individuelle"
+    }
+   }
+  },
+  "animalya": {
+   "operateur": "Animalya",
+   "page_source": "https://www.animalya-loire.fr/cremation/",
+   "date_releve": "2026-10-21",
+   "date_tarif": null,
+   "mention": null,
+   "formules": {
+    "collective": {
+     "prix": 84,
+     "a_partir_de": true,
+     "libelle": "Crémation collective"
+    },
+    "individuelle": {
+     "prix": 180,
+     "a_partir_de": true,
+     "libelle": "Crémation individuelle"
+    }
+   }
+  }
+ },
+ "crematoriums": [
+  {
+   "id": "esthima-etampes",
+   "nom": "Esthima Étampes",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "Étampes",
+   "code_postal": "91150",
+   "departement": "91",
+   "lat": 48.45292,
+   "lon": 2.15177,
+   "precision": "adresse",
+   "site": "https://www.esthima.fr/crematoriums/etampes",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "esthima-totes",
+   "nom": "Esthima Tôtes",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "Tôtes",
+   "code_postal": "76890",
+   "departement": "76",
+   "lat": 49.68114,
+   "lon": 1.03373,
+   "precision": "adresse",
+   "site": "https://www.esthima.fr/crematoriums/totes",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "esthima-l-hermenault",
+   "nom": "Esthima L'Hermenault",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "L'Hermenault",
+   "code_postal": "85570",
+   "departement": "85",
+   "lat": 46.51121,
+   "lon": -0.90565,
+   "precision": "adresse",
+   "site": "https://www.esthima.fr/crematoriums/l-hermenault",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "esthima-beauvois-en-cambresis",
+   "nom": "Esthima Beauvois-en-Cambrésis",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "Beauvois-en-Cambrésis",
+   "code_postal": "59157",
+   "departement": "59",
+   "lat": 50.14011,
+   "lon": 3.38798,
+   "precision": "adresse",
+   "site": "https://www.esthima.fr/crematoriums/beauvois-en-cambresis",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "esthima-gardanne",
+   "nom": "Esthima Gardanne",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "Gardanne",
+   "code_postal": "13120",
+   "departement": "13",
+   "lat": 43.46147,
+   "lon": 5.46674,
+   "precision": "adresse",
+   "site": "https://www.esthima.fr/crematoriums/gardanne",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "esthima-josselin",
+   "nom": "Esthima Josselin",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "Josselin",
+   "code_postal": "56120",
+   "departement": "56",
+   "lat": 47.95645,
+   "lon": -2.56499,
+   "precision": "adresse",
+   "site": "https://www.esthima.fr/crematoriums/josselin",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "esthima-le-pescher",
+   "nom": "Esthima Le Pescher",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "Le Pescher",
+   "code_postal": "19190",
+   "departement": "19",
+   "lat": 45.08429,
+   "lon": 1.76146,
+   "precision": "adresse",
+   "site": "https://www.esthima.fr/crematoriums/le-pescher",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "esthima-castelsarrasin",
+   "nom": "Esthima Castelsarrasin",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "Castelsarrasin",
+   "code_postal": "82100",
+   "departement": "82",
+   "lat": 44.06755,
+   "lon": 1.10404,
+   "precision": "adresse",
+   "site": "https://www.esthima.fr/crematoriums/castelsarrasin",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "esthima-vimoutiers",
+   "nom": "Esthima Vimoutiers",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "Vimoutiers",
+   "code_postal": "61120",
+   "departement": "61",
+   "lat": 48.93825,
+   "lon": 0.19535,
+   "precision": "adresse",
+   "site": "https://www.esthima.fr/crematoriums/vimoutiers",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "esthima-faulquemont",
+   "nom": "Esthima Faulquemont",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "Faulquemont",
+   "code_postal": "57380",
+   "departement": "57",
+   "lat": 49.04969,
+   "lon": 6.64186,
+   "precision": "adresse",
+   "site": "https://www.esthima.fr/crematoriums/faulquemont",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "esthima-cuers",
+   "nom": "Esthima Cuers",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "Cuers",
+   "code_postal": "83390",
+   "departement": "83",
+   "lat": 43.23052,
+   "lon": 6.08246,
+   "precision": "adresse",
+   "site": "https://www.esthima.fr/crematoriums/cuers",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "esthima-chevigny-saint-sauveur",
+   "nom": "Esthima Chevigny-Saint-Sauveur",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "Chevigny-Saint-Sauveur",
+   "code_postal": "21800",
+   "departement": "21",
+   "lat": 47.28617,
+   "lon": 5.13736,
+   "precision": "adresse",
+   "site": "https://www.esthima.fr/crematoriums/chevigny-st-sauveur",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "esthima-chateau-gaillard",
+   "nom": "Esthima Château-Gaillard",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "Château-Gaillard",
+   "code_postal": "01500",
+   "departement": "01",
+   "lat": 45.97872,
+   "lon": 5.31514,
+   "precision": "adresse",
+   "site": "https://www.esthima.fr/crematoriums/chateau-gaillard",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "esthima-nimes",
+   "nom": "Esthima Nîmes",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "Nîmes",
+   "code_postal": "30000",
+   "departement": "30",
+   "lat": 43.83738,
+   "lon": 4.42454,
+   "precision": "adresse",
+   "site": "https://www.esthima.fr/crematoriums/nimes",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "esthima-guerande",
+   "nom": "Esthima Guérande",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "Guérande",
+   "code_postal": "44350",
+   "departement": "44",
+   "lat": 47.32549,
+   "lon": -2.40956,
+   "precision": "adresse",
+   "site": "https://www.esthima.fr/crematoriums/guerande",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "esthima-fay-aux-loges",
+   "nom": "Esthima Fay-aux-Loges",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "Fay-aux-Loges",
+   "code_postal": "45450",
+   "departement": "45",
+   "lat": 47.92795,
+   "lon": 2.15013,
+   "precision": "adresse",
+   "site": "https://www.esthima.fr/crematoriums/fay-aux-loges",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "esthima-seclin",
+   "nom": "Esthima Seclin",
+   "operateur": "Esthima",
+   "grille": "esthima",
+   "commune": "Seclin",
+   "code_postal": "59113",
+   "departement": "59",
+   "lat": 50.5453,
+   "lon": 3.0268,
+   "precision": "commune",
+   "site": "https://www.esthima.fr/crematoriums/seclin",
+   "preuve": "annuaire Zoola ; esthima.fr annonce 17 crématoriums",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "seleste-guyancourt",
+   "nom": "Seleste Guyancourt",
+   "operateur": "Seleste",
+   "grille": "seleste",
+   "commune": "Guyancourt",
+   "code_postal": "78280",
+   "departement": "78",
+   "lat": 48.77261,
+   "lon": 2.07471,
+   "precision": "adresse",
+   "site": "https://seleste.fr/nos-sites",
+   "preuve": "installations classées (Géorisques) ; liste des sites Seleste",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "seleste-saint-laurent-de-mure",
+   "nom": "Seleste Saint-Laurent-de-Mure",
+   "operateur": "Seleste",
+   "grille": "seleste",
+   "commune": "Saint-Laurent-de-Mure",
+   "code_postal": "69720",
+   "departement": "69",
+   "lat": 45.69068,
+   "lon": 5.06697,
+   "precision": "adresse",
+   "site": "https://seleste.fr/nos-sites",
+   "preuve": "installations classées (Géorisques) ; liste des sites Seleste",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "seleste-cadaujac",
+   "nom": "Seleste Cadaujac",
+   "operateur": "Seleste",
+   "grille": "seleste",
+   "commune": "Cadaujac",
+   "code_postal": "33140",
+   "departement": "33",
+   "lat": 44.74799,
+   "lon": -0.52629,
+   "precision": "adresse",
+   "site": "https://seleste.fr/nos-sites",
+   "preuve": "installations classées (Géorisques) ; liste des sites Seleste",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "seleste-heric",
+   "nom": "Seleste Héric",
+   "operateur": "Seleste",
+   "grille": "seleste",
+   "commune": "Héric",
+   "code_postal": "44810",
+   "departement": "44",
+   "lat": 47.38362,
+   "lon": -1.64612,
+   "precision": "adresse",
+   "site": "https://seleste.fr/nos-sites",
+   "preuve": "installations classées (Géorisques) ; liste des sites Seleste",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "anima-care-lecousse",
+   "nom": "Anima Care Lécousse",
+   "operateur": "Anima Care",
+   "grille": "anima-care",
+   "commune": "Lécousse",
+   "code_postal": "35133",
+   "departement": "35",
+   "lat": 48.36599,
+   "lon": -1.23211,
+   "precision": "adresse",
+   "site": "https://anima-care.fr/",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "anima-care-janneyrias",
+   "nom": "Anima Care Janneyrias",
+   "operateur": "Anima Care",
+   "grille": "anima-care",
+   "commune": "Janneyrias",
+   "code_postal": "38280",
+   "departement": "38",
+   "lat": 45.7512,
+   "lon": 5.1145,
+   "precision": "commune",
+   "site": "https://anima-care.fr/",
+   "preuve": "site du réseau et annuaires",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "anima-care-le-meux",
+   "nom": "Anima Care Le Meux",
+   "operateur": "Anima Care",
+   "grille": "anima-care",
+   "commune": "Le Meux",
+   "code_postal": "60880",
+   "departement": "60",
+   "lat": 49.3661,
+   "lon": 2.7452,
+   "precision": "commune",
+   "site": "https://anima-care.fr/",
+   "preuve": "site du réseau et annuaires",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "anima-care-morville-les-vic",
+   "nom": "Anima Care Morville-lès-Vic",
+   "operateur": "Anima Care",
+   "grille": "anima-care",
+   "commune": "Morville-lès-Vic",
+   "code_postal": "57170",
+   "departement": "57",
+   "lat": 48.8144,
+   "lon": 6.5466,
+   "precision": "commune",
+   "site": "https://anima-care.fr/",
+   "preuve": "site du réseau et annuaires",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "anima-care-damazan",
+   "nom": "Anima Care Damazan",
+   "operateur": "Anima Care",
+   "grille": "anima-care",
+   "commune": "Damazan",
+   "code_postal": "47160",
+   "departement": "47",
+   "lat": 44.2827,
+   "lon": 0.2765,
+   "precision": "commune",
+   "site": "https://anima-care.fr/",
+   "preuve": "site du réseau et annuaires",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "cremanimo-brissac",
+   "nom": "Cremanimo Brissac-Loire-Aubance",
+   "operateur": "Cremanimo",
+   "grille": null,
+   "commune": "Brissac Loire Aubance",
+   "code_postal": "49250",
+   "departement": "49",
+   "lat": 47.31507,
+   "lon": -0.41825,
+   "precision": "adresse",
+   "site": "https://www.cremanimo.fr/",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_non_publies"
+  },
+  {
+   "id": "cremanimo-tours",
+   "nom": "Cremanimo Tours (Luynes)",
+   "operateur": "Cremanimo",
+   "grille": null,
+   "commune": "Luynes",
+   "code_postal": "37230",
+   "departement": "37",
+   "lat": 47.40336,
+   "lon": 0.54378,
+   "precision": "adresse",
+   "site": "https://www.cremanimo.fr/crematorium/cremation-animaliere-tours/",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_non_publies"
+  },
+  {
+   "id": "cremanimo-poitiers",
+   "nom": "Cremanimo Poitiers",
+   "operateur": "Cremanimo",
+   "grille": null,
+   "commune": "Poitiers",
+   "code_postal": "86000",
+   "departement": "86",
+   "lat": 46.5846,
+   "lon": 0.3715,
+   "precision": "commune",
+   "site": "https://www.cremanimo.fr/crematorium/cremation-animaliere-poitiers/",
+   "preuve": "site du réseau",
+   "statut": "prix_non_publies"
+  },
+  {
+   "id": "cremalys",
+   "nom": "Crémalys",
+   "operateur": "Crémalys",
+   "grille": "cremalys",
+   "commune": "Milizac-Guipronvel",
+   "code_postal": "29290",
+   "departement": "29",
+   "lat": 48.44889,
+   "lon": -4.53474,
+   "precision": "adresse",
+   "site": "https://www.cremalys.fr/",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "sinpac",
+   "nom": "Sinpac",
+   "operateur": "Sinpac",
+   "grille": "sinpac",
+   "commune": "Geudertheim",
+   "code_postal": "67170",
+   "departement": "67",
+   "lat": 48.70818,
+   "lon": 7.76024,
+   "precision": "adresse",
+   "site": "https://www.sinpac.com/",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "socrepac",
+   "nom": "Socrepac",
+   "operateur": "Socrepac",
+   "grille": "socrepac",
+   "commune": "Crissey",
+   "code_postal": "71530",
+   "departement": "71",
+   "lat": 46.8179,
+   "lon": 4.8831,
+   "precision": "commune",
+   "site": "https://www.socrepac.fr/",
+   "preuve": "annuaires ; site propre",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "crematorium-animalier-de-picardie",
+   "nom": "Crématorium Animalier de Picardie",
+   "operateur": "Crématorium Animalier de Picardie",
+   "grille": "picardie",
+   "commune": "Poix-de-Picardie",
+   "code_postal": "80290",
+   "departement": "80",
+   "lat": 49.76422,
+   "lon": 1.97348,
+   "precision": "adresse",
+   "site": "https://www.crematoriumanimalierdepicardie.fr/",
+   "preuve": "installations classées (Géorisques)",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "animalya",
+   "nom": "Animalya",
+   "operateur": "Animalya",
+   "grille": "animalya",
+   "commune": "Saint-Romain-la-Motte",
+   "code_postal": "42640",
+   "departement": "42",
+   "lat": 46.08233,
+   "lon": 4.02353,
+   "precision": "adresse",
+   "site": "https://www.animalya-loire.fr/",
+   "preuve": "base des installations classées ; site propre",
+   "statut": "prix_publies"
+  },
+  {
+   "id": "cremacat",
+   "nom": "Cremacat",
+   "operateur": "Cremacat",
+   "grille": null,
+   "commune": "Le Boulou",
+   "code_postal": "66160",
+   "departement": "66",
+   "lat": 42.5267,
+   "lon": 2.8328,
+   "precision": "commune",
+   "site": "https://cremacat.fr/",
+   "preuve": "presse locale ; site propre",
+   "statut": "prix_non_publies"
+  },
+  {
+   "id": "europe-animal",
+   "nom": "Europe Animal",
+   "operateur": "Europe Animal",
+   "grille": null,
+   "commune": "Sorgues",
+   "code_postal": "84700",
+   "departement": "84",
+   "lat": 44.016,
+   "lon": 4.8555,
+   "precision": "commune",
+   "site": "http://www.europe-animal.com/",
+   "preuve": "annuaires ; site propre",
+   "statut": "prix_non_publies"
+  },
+  {
+   "id": "animal-respect",
+   "nom": "Animal Respect",
+   "operateur": "Animal Respect",
+   "grille": null,
+   "commune": "Vallauris",
+   "code_postal": "06220",
+   "departement": "06",
+   "lat": 43.5787,
+   "lon": 7.0604,
+   "precision": "commune",
+   "site": "http://www.animalrespect.com/",
+   "preuve": "annuaires ; site propre",
+   "statut": "prix_non_publies"
+  },
+  {
+   "id": "brendle",
+   "nom": "Brendlé",
+   "operateur": "Brendlé",
+   "grille": null,
+   "commune": "Aspach-Michelbach",
+   "code_postal": "68700",
+   "departement": "68",
+   "lat": 47.7744,
+   "lon": 7.1226,
+   "precision": "commune",
+   "site": "http://www.brendle.fr/",
+   "preuve": "annuaires ; site propre",
+   "statut": "prix_non_publies"
+  },
+  {
+   "id": "sad-incineration",
+   "nom": "SAD Incinération",
+   "operateur": "SAD Incinération",
+   "grille": null,
+   "commune": "Saint-Georges-d'Orques",
+   "code_postal": "34680",
+   "departement": "34",
+   "lat": 43.6167,
+   "lon": 3.775,
+   "precision": "commune",
+   "site": "https://incineration-animaux.fr/",
+   "preuve": "annuaires ; site propre",
+   "statut": "prix_non_publies"
+  },
+  {
+   "id": "bye-bye-cremation",
+   "nom": "Bye Bye Crémation",
+   "operateur": "Bye Bye Crémation",
+   "grille": null,
+   "commune": "La Teste-de-Buch",
+   "code_postal": "33115",
+   "departement": "33",
+   "lat": 44.586,
+   "lon": -1.1809,
+   "precision": "commune",
+   "site": "http://www.bye-bye-incineration.sitew.fr/",
+   "preuve": "annuaires",
+   "statut": "site_indisponible"
+  },
+  {
+   "id": "nuage-incineration",
+   "nom": "Nuage Incinération",
+   "operateur": "Nuage Incinération",
+   "grille": null,
+   "commune": "La Charité-sur-Loire",
+   "code_postal": "58400",
+   "departement": "58",
+   "lat": 47.16545,
+   "lon": 3.03349,
+   "precision": "adresse",
+   "site": null,
+   "preuve": "installations classées (Géorisques)",
+   "statut": "sans_site"
+  },
+  {
+   "id": "apac-vitrolles",
+   "nom": "APAC (Assistance phocéenne animale crémation)",
+   "operateur": "APAC",
+   "grille": null,
+   "commune": "Vitrolles",
+   "code_postal": "13127",
+   "departement": "13",
+   "lat": 43.44788,
+   "lon": 5.23144,
+   "precision": "adresse",
+   "site": null,
+   "preuve": "installations classées (Géorisques)",
+   "statut": "sans_site"
+  },
+  {
+   "id": "crematorium-haute-auvergne",
+   "nom": "Crématorium animalier Haute Auvergne",
+   "operateur": "Crématorium animalier Haute Auvergne",
+   "grille": null,
+   "commune": "Saint-Flour",
+   "code_postal": "15100",
+   "departement": "15",
+   "lat": 45.02502,
+   "lon": 3.06073,
+   "precision": "adresse",
+   "site": null,
+   "preuve": "installations classées (Géorisques)",
+   "statut": "sans_site"
+  }
+ ]
+}
