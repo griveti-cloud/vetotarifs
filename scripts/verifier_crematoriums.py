@@ -49,10 +49,10 @@ EN_TETE = {'User-Agent': UA, 'Accept-Language': 'fr-FR,fr;q=0.9'}
 
 # « 110 € », « 320.00 € », « 84 ,00 € » (montant et centimes dans deux balises),
 # « 70 €* ». Le montant entier suffit : les grilles sont en euros ronds.
-RE_MONTANT = re.compile(r'(?<![\d.,])(\d{1,4})\s*(?:[.,]\s*\d{1,2})?\s*(?:€|euros?\b|EUR\b)', re.I)
+RE_MONTANT = re.compile(r'(?<!\d)(?<!\d[.,])(\d{1,4})\s*(?:[.,]\s*\d{1,2})?\s*(?:€|euros?\b|EUR\b)', re.I)
 # Fourchettes dont seul le second montant porte le symbole : « 87-160 € »,
 # « 100 à 120 € », « entre 70 et 85 € ».
-RE_FOURCHETTE = re.compile(r'(?<![\d.,])(\d{1,4})(?:[.,]\d{1,2})?\s*€?\s*(?:-|à|et)\s*'
+RE_FOURCHETTE = re.compile(r'(?<!\d)(?<!\d[.,])(\d{1,4})(?:[.,]\d{1,2})?\s*€?\s*(?:-|à|et)\s*'
                            r'(\d{1,4})(?:[.,]\d{1,2})?\s*(?:€|euros?\b)', re.I)
 
 
