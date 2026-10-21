@@ -18,6 +18,9 @@ data/                          Données sources versionnées (~2 Mo)
   actes.json                   15 actes vétérinaires
   cliniques_france.json        4021 cliniques : contacts, notes Google, tarifs
   cliniques_osm_france.json    Cartographie OpenStreetMap brute (source)
+  crematoriums.json            43 crématoriums pour animaux et les grilles de prix
+                               qu'ils publient (relevé manuel daté, page source)
+  departements.json            Départements (geo.api.gouv.fr) pour les pages crémation
 
 gabarits/                      Templates Jinja2
 static/css/style.css           Feuille de style unique
@@ -25,6 +28,7 @@ static/css/style.css           Feuille de style unique
 scripts/
   generation.py                Génère les 14 745 pages ville × acte
   pages_annexes.py             Accueil, index des actes, sitemap, mentions légales
+  cremation.py                 Pages /cremation-animaux/ : nationale et départements
   telecharger_osm_france.py    Cartographie via l'API Overpass
   decouvrir_places.py          Découverte des cliniques via Google Places
   enrichir_places.py           Contacts et notes Google pour les cliniques OSM
