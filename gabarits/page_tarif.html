@@ -110,8 +110,12 @@
     {% if nb_total %}
 
     <h2 class="titre-section">
-      {{ acte.libelle_long }} : <span id="nb-titre">{{ nb_total }} clinique{{ 's' if nb_total > 1 }}</span> près {{ ville.nom | de_lieu }}
+      {{ acte.libelle_long }} : <span id="nb-titre">{{ nb_total }} clinique{{ 's' if nb_total > 1 }}</span>
+      {#- Espace dans le second élément : la minification retire celles qui séparent deux balises #}
+      <span id="titre-lieu" data-local=" près {{ ville.nom | de_lieu }}"> près {{ ville.nom | de_lieu }}</span>
     </h2>
+    {# Dit ce que montre la liste : elle suit le curseur et le tri #}
+    <p class="liste-portee" id="liste-portee">Dans un rayon de {{ rayon_km }} km, classées par {{ 'distance' if page_annuaire else 'prix' }}.</p>
 
     <div class="commandes">
       <div class="cmd-ligne">
@@ -140,6 +144,9 @@
          data-rayon="{{ rayon_km }}"
          data-comptes="{{ comptes_json }}"
          data-france="{{ france_json }}"
+         data-france-url="{{ france_url }}"
+         data-lat="{{ ville.lat }}" data-lon="{{ ville.lon }}"
+         data-de-lieu="{{ ville.nom | de_lieu }}"
          data-tri="{{ 'distance' if page_annuaire else 'prix' }}">
 
       {% for c in cliniques_avec_tarif %}

@@ -73,6 +73,10 @@ FACTEURS: dict = {}
 SIGNALEMENTS: list[dict] = []   # prix signalés par des propriétaires, publiables
 NATIONAL: dict[str, dict] = {}  # fourchette nationale par acte (mêmes chiffres que /tarifs/<acte>/)
 MOINS_CHERES_FRANCE: dict[str, list[dict]] = {}  # cliniques au prix national le plus bas, par acte
+# Liste nationale de chaque acte pour le cran « Toute la France » : un fichier
+# par acte (/donnees/france-<acte>.json), chargé seulement quand le visiteur
+# choisit ce cran. acte → (contenu JSON, empreinte pour le cache)
+LISTES_FRANCE: dict[str, tuple[str, str]] = {}
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s [%(levelname)s] %(message)s',
                     datefmt='%H:%M:%S')
@@ -118,6 +122,35 @@ def moins_cheres_france(acte_id: str, cliniques: list[dict], prix_min: int) -> l
             res.append({'nom': c['nom'], 'ville': c.get('ville', ''), 'lat': c['lat'], 'lon': c['lon'],
                         'tel': normaliser_tel(c.get('telephone', '')), 'prix': t['prix_bas'],
                         'type': (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('nom') or ''})
+    return res
+
+
+def listes_france(actes: list[dict], cliniques: list[dict]) -> dict[str, tuple[str, str]]:
+    """
+    Toutes les cliniques tarifées de France, acte par acte (premier tarif de
+    l'acte, comme stats_acte : mêmes cliniques que la page nationale). Clés
+    courtes : le fichier de la consultation compte environ 300 cliniques.
+    """
+    res = {}
+    for a in actes:
+        lignes = []
+        for c in cliniques:
+            if c.get('statut') != 'ok' or not c.get('lat'):
+                continue
+            t = next((t for t in c.get('tarifs', []) if t.get('acte_id') == a['id']), None)
+            if not t:
+                continue
+            ligne = {'n': c['nom'], 'a': c.get('adresse', ''), 'v': c.get('ville', ''),
+                     'cp': c.get('code_postal', ''), 't': normaliser_tel(c.get('telephone', '')),
+                     's': c.get('site', ''), 'la': round(c['lat'], 6), 'lo': round(c['lon'], 6),
+                     'p': t['prix_bas'], 'ph': t.get('prix_haut'),
+                     'ty': (type_tarif(a['id'], t.get('libelle_brut', '')) or {}).get('nom'),
+                     'r': date_fr(t['date_releve'])}
+            lignes.append({k: v for k, v in ligne.items() if v or k == 'p'})
+        if lignes:
+            lignes.sort(key=lambda x: (x['p'], x['n']))
+            texte = json.dumps(lignes, ensure_ascii=False, separators=(',', ':'))
+            res[a['id']] = (texte, hashlib.md5(texte.encode('utf-8')).hexdigest()[:8])
     return res
 
 
@@ -585,6 +618,8 @@ def preparer_contexte(
                                             separators=(',', ':')),
         'national':              national,
         'france_json':           france_json,
+        'france_url':            (f"/donnees/france-{acte['id']}.json?v={LISTES_FRANCE[acte['id']][1]}"
+                                  if france_json and acte['id'] in LISTES_FRANCE else ''),
         'paliers':               list(PALIERS_RAYON),
         'indexable':             bool(dans_rayon) or (
             acte.get('sans_tarif', False)
@@ -730,6 +765,13 @@ def main():
             shutil.rmtree(dest)
         shutil.copytree(REP_STATIC, dest)
         logger.info("Fichiers statiques copiés.")
+
+    LISTES_FRANCE.update(listes_france(actes, cliniques))
+    rep_donnees = REP_SORTIE / 'donnees'
+    rep_donnees.mkdir(parents=True, exist_ok=True)
+    for acte_id, (texte, _) in LISTES_FRANCE.items():
+        (rep_donnees / f'france-{acte_id}.json').write_text(texte, encoding='utf-8')
+    logger.info(f"{len(LISTES_FRANCE)} listes nationales écrites dans /donnees/")
 
     n = generer(env, villes, actes, cliniques, osm, args.acte, args.ville)
     logger.info(f"=== {n} pages générées → {REP_SORTIE} ===")

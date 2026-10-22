@@ -37,6 +37,12 @@
 
   var liste = racine;
   var cartes = Array.prototype.slice.call(liste.querySelectorAll('.carte'));
+  // Au cran « Toute la France », la liste devient celle de toutes les cliniques
+  // tarifées de France, chargée à la demande (/donnees/france-<acte>.json)
+  var cartesLocales = cartes, cartesFrance = null, demandeFrance = false;
+  var URL_FRANCE = racine.dataset.franceUrl || '';
+  var LAT = parseFloat(racine.dataset.lat), LON = parseFloat(racine.dataset.lon);
+  var DE_LIEU = racine.dataset.deLieu || '';
 
   function val(c, attr) { var v = c.getAttribute(attr); return v === '' || v === null ? null : parseFloat(v); }
   function pl(n) { return n > 1 ? 's' : ''; }
@@ -46,12 +52,85 @@
     document.querySelectorAll(selecteur).forEach(function (e) { e.textContent = texte; });
   }
 
+  // Distance à vol d'oiseau, comme à la génération (formule de Haversine)
+  function distance(lat, lon) {
+    var r = Math.PI / 180, dLat = (lat - LAT) * r, dLon = (lon - LON) * r;
+    var a = Math.pow(Math.sin(dLat / 2), 2) +
+            Math.cos(LAT * r) * Math.cos(lat * r) * Math.pow(Math.sin(dLon / 2), 2);
+    return Math.round(6371 * 2 * Math.asin(Math.sqrt(a)) * 10) / 10;
+  }
+
+  function el(tag, cls, texte) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (texte !== undefined) e.textContent = texte;
+    return e;
+  }
+  function lien(cls, href, texte, externe) {
+    var a = el('a', cls, texte);
+    a.href = href;
+    if (externe) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  }
+
+  // Même structure que les fiches tarifées de la page (gabarit page_tarif.html)
+  function carteFrance(c) {
+    var d = distance(c.la, c.lo), tel = c.t || '';
+    var carte = el('div', 'carte');
+    var attrs = {'data-dist': d, 'data-prix': c.p, 'data-nom': c.n, 'data-ville': c.v || '',
+                 'data-lat': c.la, 'data-lon': c.lo, 'data-tel': tel, 'data-type': c.ty || ''};
+    for (var k in attrs) carte.setAttribute(k, attrs[k]);
+    var g = el('div', 'carte-gauche'), nom = el('div', 'carte-nom');
+    nom.appendChild(el('span', 'trophee'));
+    nom.appendChild(document.createTextNode(c.n));
+    g.appendChild(nom);
+    var adresse = [c.a, [c.v, c.cp].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+    if (adresse) g.appendChild(el('div', 'carte-adresse', adresse));
+    if (tel) g.appendChild(lien('carte-tel', 'tel:' + tel.replace(/ /g, ''), '📞 ' + tel));
+    g.appendChild(el('div', 'carte-dist', '📍 ' + km(d) + ' km ' + DE_LIEU));
+    var badge = el('div', 'badge-prix');
+    badge.appendChild(el('span', 'libelle-prix', 'Tarif documenté :'));
+    badge.appendChild(document.createTextNode(' '));
+    badge.appendChild(el('span', 'montant', c.p + '€'));
+    if (c.ph) {
+      badge.appendChild(document.createTextNode(' '));
+      badge.appendChild(el('span', 'fourchette', '– ' + c.ph + '€'));
+    }
+    g.appendChild(badge);
+    if (c.ty) g.appendChild(el('div', 'carte-type', c.ty));
+    if (c.r) g.appendChild(el('div', 'carte-releve', 'Prix relevé le ' + c.r));
+    var actions = el('div', 'carte-actions');
+    if (tel) actions.appendChild(lien('btn-appeler', 'tel:' + tel.replace(/ /g, ''), '📞 Appeler'));
+    if (/^https?:\/\//.test(c.s || '')) actions.appendChild(lien('btn-site', c.s, '🌐 Site web', true));
+    actions.appendChild(lien('btn-itineraire',
+      'https://www.google.com/maps/dir/?api=1&destination=' + c.la + ',' + c.lo, 'Itinéraire', true));
+    carte.appendChild(g);
+    carte.appendChild(actions);
+    carte.style.display = 'none';
+    return carte;
+  }
+
+  function chargerFrance() {
+    if (demandeFrance || !URL_FRANCE || !window.fetch) return;
+    demandeFrance = true;
+    fetch(URL_FRANCE)
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (donnees) {
+        cartesFrance = donnees.map(carteFrance);
+        cartesFrance.forEach(function (c) { liste.appendChild(c); });
+        if (france) afficher();
+      })
+      // Échec (hors ligne) : la liste reste celle de la page, la note le dit
+      .catch(function () { demandeFrance = false; });
+  }
+
   function dansLeRayon() {
     if (france) return cartes.slice();
     return cartes.filter(function (c) { return val(c, 'data-dist') <= rayon; });
   }
 
   function comptes(dans) {
+    if (france && cartesFrance) return {avec: cartesFrance.length, sans: 0};
     var c = COMPTES[String(france ? PALIERS[PALIERS.length - 1] : rayon)];
     if (c) return {avec: c[0], sans: c[1]};
     var avec = dans.filter(function (x) { return !x.classList.contains('sans-tarif'); }).length;
@@ -77,7 +156,8 @@
       if (pa === null && pb === null) return val(a, 'data-dist') - val(b, 'data-dist');
       if (pa === null) return 1;
       if (pb === null) return -1;
-      return pa - pb;
+      // À prix égal, la plus proche d'abord : la première fiche est celle de l'encart
+      return pa - pb || val(a, 'data-dist') - val(b, 'data-dist');
     });
     return copie;
   }
@@ -172,9 +252,14 @@
       ecrire('#note-total', n.sans);
     }
     var noteFrance = document.getElementById('note-france');
-    if (noteFrance) noteFrance.hidden = !france;
+    if (noteFrance) noteFrance.hidden = !(france && !cartesFrance);
 
     if (!modifie) return;
+    ecrire('#liste-portee', (france ? (cartesFrance ? 'Dans toute la France' : 'Dans un rayon de ' + rayon + ' km')
+                                    : 'Dans un rayon de ' + rayon + ' km')
+                            + ', classées par ' + (tri === 'distance' ? 'distance' : 'prix') + '.');
+    var lieu = document.getElementById('titre-lieu');
+    if (lieu) lieu.textContent = france && cartesFrance ? ' tarifées en France' : lieu.getAttribute('data-local');
     var phrase = document.getElementById('phrase-rayon');
     if (phrase) {
       var txt;
@@ -213,13 +298,16 @@
   }
 
   function afficher() {
+    cartes = france && cartesFrance ? cartesFrance : cartesLocales;
     var dans = dansLeRayon();
     majCompteurs(dans);
     majFiltres();
     var sel = trier(retenues());
     var fin = (page + 1) * PAR_PAGE;
 
-    cartes.forEach(function (c) { c.style.display = 'none'; c.classList.remove('carte-top'); });
+    cartesLocales.concat(cartesFrance || []).forEach(function (c) {
+      c.style.display = 'none'; c.classList.remove('carte-top');
+    });
     sel.slice(0, fin).forEach(function (c) { liste.appendChild(c); c.style.display = ''; });
 
     // Distinguer la moins chère uniquement quand le tri est le prix
@@ -258,7 +346,9 @@
     var versFrance = i === PALIERS.length && FRANCE !== null;
     var r = versFrance ? PALIERS[PALIERS.length - 1] : PALIERS[i];
     if (!r || (r === rayon && versFrance === france)) return;
-    rayon = r; france = versFrance; page = 0; modifie = true; afficher();
+    rayon = r; france = versFrance; page = 0; modifie = true;
+    if (france) chargerFrance();
+    afficher();
   });
   document.querySelectorAll('#puces-tri .puce').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -266,7 +356,7 @@
         x.classList.toggle('on', x === b);
         x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
       });
-      tri = b.getAttribute('data-tri'); page = 0; afficher();
+      tri = b.getAttribute('data-tri'); page = 0; modifie = true; afficher();
     });
   });
 

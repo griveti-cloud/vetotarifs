@@ -95,6 +95,8 @@ def test_synthese_rayon(sortie: Path):
     # Dossier à part : la génération y laisse son fichier de travail des dates
     with tempfile.TemporaryDirectory() as autre:
         html = generer(Path(autre), 'consultation', 'chatou')
+        fichier_france = Path(autre) / 'donnees' / 'france-consultation.json'
+        texte_france = fichier_france.read_text(encoding='utf-8') if fichier_france.exists() else ''
     villes, actes, cliniques, osm = g.charger_donnees()
     chatou = next(v for v in villes if v['slug'] == 'chatou')
     g.MAX_AVEC_TARIF, plafond = 10 ** 6, g.MAX_AVEC_TARIF
@@ -148,6 +150,21 @@ def test_synthese_rayon(sortie: Path):
              f"Cran « Toute la France » : chiffres nationaux et clinique à {fr['prix']} € ({fr['ville']})")
     verifier(f'max="{len(g.PALIERS_RAYON)}"' in html and '<span>France</span>' in html,
              "Dernier cran du curseur : France, après 80 km")
+
+    # Liste du cran « Toute la France » : la liste du bas ne changeait pas à ce
+    # cran (elle s'arrêtait à 80 km) alors que l'encart montrait une clinique
+    # plus lointaine et moins chère
+    import hashlib
+    url = re.search(r'data-france-url="([^"]*)"', html)
+    liste_fr = json.loads(texte_france) if texte_france else []
+    verifier(bool(url and url.group(1).startswith('/donnees/france-consultation.json?v=')
+                  and url.group(1).endswith(hashlib.md5(texte_france.encode('utf-8')).hexdigest()[:8])),
+             "Adresse de la liste nationale versionnée par son contenu")
+    verifier(len(liste_fr) == st['n'] and liste_fr and liste_fr[0]['p'] == st['min']
+             and max(c['p'] for c in liste_fr) == st['max'],
+             f"Liste nationale : {len(liste_fr)} cliniques, mêmes prix que la page nationale")
+    verifier(all(c.get('n') and c.get('la') and c.get('lo') for c in liste_fr),
+             "Chaque clinique de la liste nationale a un nom et des coordonnées")
     nationale = (sortie / 'tarifs' / 'consultation' / 'index.html').read_text(encoding='utf-8')
     verifier(f"{st['min']} à {st['max']}" in _h.unescape(nationale),
              "La page nationale affiche la même fourchette")
@@ -1029,7 +1046,8 @@ def test_scalabilite():
     """Cloudflare Pages plafonne à 20 000 fichiers par déploiement."""
     villes = json.loads((REP / 'data' / 'villes.json').read_text(encoding='utf-8'))
     actes = json.loads((REP / 'data' / 'actes.json').read_text(encoding='utf-8'))
-    n = len([v for v in villes if v.get('lat')]) * len(actes) + 60 + 97   # + pages crémation
+    # + pages crémation, + listes nationales du curseur (une par acte)
+    n = len([v for v in villes if v.get('lat')]) * len(actes) + 60 + 97 + len(actes)
     verifier(n < 18500, f"Marge suffisante sous le plafond Cloudflare ({n} fichiers)",
              "au-delà de 18 500, prévoir un découpage ou un plan payant")
 
