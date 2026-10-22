@@ -142,6 +142,12 @@ def test_synthese_rayon(sortie: Path):
     st = stats_acte('consultation', pa.charger()[2])
     ligne = f"En France : {st['min']} à {st['max']} €, prix médian {st['med']} € ({st['n']} cliniques)"
     verifier(ligne in _h.unescape(html), f"Ligne nationale identique à la page nationale ({ligne})")
+    fr = json.loads(_h.unescape(re.search(r'data-france="([^"]+)"', html).group(1)))
+    verifier((fr['min'], fr['med'], fr['max'], fr['n']) == (st['min'], st['med'], st['max'], st['n'])
+             and fr['prix'] == st['min'] and fr['nom'],
+             f"Cran « Toute la France » : chiffres nationaux et clinique à {fr['prix']} € ({fr['ville']})")
+    verifier(f'max="{len(g.PALIERS_RAYON)}"' in html and '<span>France</span>' in html,
+             "Dernier cran du curseur : France, après 80 km")
     nationale = (sortie / 'tarifs' / 'consultation' / 'index.html').read_text(encoding='utf-8')
     verifier(f"{st['min']} à {st['max']}" in _h.unescape(nationale),
              "La page nationale affiche la même fourchette")

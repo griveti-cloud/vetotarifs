@@ -30,6 +30,10 @@
   // [avec tarif, sans tarif].
   var COMPTES = {};
   try { COMPTES = JSON.parse(racine.dataset.comptes || '{}'); } catch (e) { COMPTES = {}; }
+  // Cran « Toute la France » : chiffres nationaux et clinique la moins chère de
+  // France. La liste, elle, s'arrête au plus grand rayon écrit dans la page.
+  var FRANCE = null, france = false;
+  try { FRANCE = racine.dataset.france ? JSON.parse(racine.dataset.france) : null; } catch (e) { FRANCE = null; }
 
   var liste = racine;
   var cartes = Array.prototype.slice.call(liste.querySelectorAll('.carte'));
@@ -43,11 +47,12 @@
   }
 
   function dansLeRayon() {
+    if (france) return cartes.slice();
     return cartes.filter(function (c) { return val(c, 'data-dist') <= rayon; });
   }
 
   function comptes(dans) {
-    var c = COMPTES[String(rayon)];
+    var c = COMPTES[String(france ? PALIERS[PALIERS.length - 1] : rayon)];
     if (c) return {avec: c[0], sans: c[1]};
     var avec = dans.filter(function (x) { return !x.classList.contains('sans-tarif'); }).length;
     return {avec: avec, sans: dans.length - avec};
@@ -84,16 +89,50 @@
     return n % 2 ? s[(n - 1) / 2] : Math.floor((s[n / 2 - 1] + s[n / 2]) / 2);
   }
 
+  function majEncart(nom, prix, type, ville_, dist, tel, lat, lon) {
+    ecrire('#enc-nom', nom);
+    ecrire('#enc-montant', prix);
+    // Type d'examen quand le libellé le précise (échographie cardiaque, de gestation…)
+    var ea = document.getElementById('enc-acte');
+    if (ea) ea.textContent = (type || ea.getAttribute('data-defaut') || '').toLowerCase();
+    ecrire('#enc-loc', '📍 ' + (ville_ ? ville_ + ', ' : '') + km(dist) + ' km');
+    var lienTel = document.getElementById('enc-tel');
+    if (lienTel) {
+      lienTel.hidden = !tel;
+      lienTel.href = 'tel:' + (tel || '').replace(/ /g, '');
+      lienTel.textContent = '📞 ' + (tel || '');
+    }
+    var lien = document.getElementById('enc-cta');
+    if (lien) lien.href = 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lon;
+  }
+
   function majStats(dans) {
     var tarifees = dans.filter(function (c) { return val(c, 'data-prix') !== null; });
     var prix = tarifees.map(function (c) { return val(c, 'data-prix'); });
     var bloc = document.getElementById('chiffres');
     var enc = document.getElementById('encart');
-    if (bloc) bloc.hidden = !prix.length;
-    if (enc) enc.hidden = !prix.length;
-    // Récapitulatif latéral et bandeau : rien plutôt que des chiffres d'un autre rayon
-    document.querySelectorAll('[data-si-prix]').forEach(function (e) { e.hidden = !prix.length; });
-    document.querySelectorAll('[data-sans-prix]').forEach(function (e) { e.hidden = !!prix.length; });
+    var aPrix = france || prix.length > 0;
+    if (bloc) bloc.hidden = !aPrix;
+    if (enc) enc.hidden = !aPrix;
+    // Éléments propres au rayon local (récapitulatif latéral, bandeau, ligne
+    // nationale) : masqués plutôt que faux quand il n'y a pas de prix local ou
+    // que la synthèse montre la France entière
+    var local = !france && prix.length > 0;
+    document.querySelectorAll('[data-si-prix]').forEach(function (e) { e.hidden = !local; });
+    document.querySelectorAll('[data-sans-prix]').forEach(function (e) { e.hidden = local; });
+    // La ligne « En France » ferait doublon avec la synthèse nationale
+    document.querySelectorAll('[data-hors-france]').forEach(function (e) { e.hidden = france; });
+    var etiquette = document.getElementById('enc-label');
+    if (etiquette) etiquette.textContent = france ? '🏆 Clinique la moins chère documentée en France'
+                                                  : etiquette.getAttribute('data-local');
+    if (france) {
+      ecrire('[data-stat="min"]', FRANCE.min);
+      ecrire('[data-stat="med"]', FRANCE.med);
+      ecrire('[data-stat="max"]', FRANCE.max);
+      if (enc) majEncart(FRANCE.nom, FRANCE.prix, FRANCE.type, FRANCE.ville, FRANCE.dist,
+                         FRANCE.tel, FRANCE.lat, FRANCE.lon);
+      return;
+    }
     if (!prix.length) return;
     // Chiffres de la synthèse, de la colonne latérale et du bandeau commercial
     ecrire('[data-stat="min"]', Math.min.apply(null, prix));
@@ -106,22 +145,9 @@
       return val(a, 'data-prix') - val(b, 'data-prix') || val(a, 'data-dist') - val(b, 'data-dist');
     })[0];
     if (!enc || !moins) return;
-    ecrire('#enc-nom', moins.getAttribute('data-nom'));
-    ecrire('#enc-montant', moins.getAttribute('data-prix'));
-    // Type d'examen quand le libellé le précise (échographie cardiaque, de gestation…)
-    var ea = document.getElementById('enc-acte');
-    if (ea) ea.textContent = (moins.getAttribute('data-type') || ea.getAttribute('data-defaut') || '').toLowerCase();
-    var v = moins.getAttribute('data-ville');
-    ecrire('#enc-loc', '📍 ' + (v ? v + ', ' : '') + km(moins.getAttribute('data-dist')) + ' km');
-    var tel = moins.getAttribute('data-tel') || '', lienTel = document.getElementById('enc-tel');
-    if (lienTel) {
-      lienTel.hidden = !tel;
-      lienTel.href = 'tel:' + tel.replace(/ /g, '');
-      lienTel.textContent = '📞 ' + tel;
-    }
-    var lien = document.getElementById('enc-cta');
-    if (lien) lien.href = 'https://www.google.com/maps/dir/?api=1&destination='
-                        + moins.getAttribute('data-lat') + ',' + moins.getAttribute('data-lon');
+    majEncart(moins.getAttribute('data-nom'), moins.getAttribute('data-prix'), moins.getAttribute('data-type'),
+              moins.getAttribute('data-ville'), moins.getAttribute('data-dist'), moins.getAttribute('data-tel'),
+              moins.getAttribute('data-lat'), moins.getAttribute('data-lon'));
   }
 
   function majCompteurs(dans) {
@@ -145,14 +171,20 @@
       ecrire('#note-listees', listees);
       ecrire('#note-total', n.sans);
     }
+    var noteFrance = document.getElementById('note-france');
+    if (noteFrance) noteFrance.hidden = !france;
 
     if (!modifie) return;
     var phrase = document.getElementById('phrase-rayon');
     if (phrase) {
-      var txt = total + ' clinique' + pl(total) + ' vétérinaire' + pl(total) + ' dans un rayon de ' + rayon + ' km';
-      if (phrase.getAttribute('data-annuaire')) txt += ', avec leur numéro de téléphone.';
-      else txt += (n.avec ? ', dont ' + n.avec + ' avec un tarif documenté'
-                          : total ? ', aucune avec un tarif documenté' : '') + '.';
+      var txt;
+      if (france) txt = FRANCE.n + ' cliniques vétérinaires avec un tarif documenté en France.';
+      else {
+        txt = total + ' clinique' + pl(total) + ' vétérinaire' + pl(total) + ' dans un rayon de ' + rayon + ' km';
+        if (phrase.getAttribute('data-annuaire')) txt += ', avec leur numéro de téléphone.';
+        else txt += (n.avec ? ', dont ' + n.avec + ' avec un tarif documenté'
+                            : total ? ', aucune avec un tarif documenté' : '') + '.';
+      }
       phrase.textContent = txt;
     }
     ecrire('#nb-titre', total + ' clinique' + pl(total));
@@ -173,10 +205,11 @@
   var PALIERS = curseur ? curseur.getAttribute('data-paliers').split(',').map(Number) : [];
   function majCurseur() {
     if (!curseur) return;
-    var i = PALIERS.indexOf(rayon);
+    var i = france ? PALIERS.length : PALIERS.indexOf(rayon);
     if (i >= 0 && parseInt(curseur.value, 10) !== i) curseur.value = i;
-    curseur.setAttribute('aria-valuetext', rayon + ' km');
-    ecrire('#curseur-valeur', rayon + ' km');
+    var libelle = france ? 'Toute la France' : rayon + ' km';
+    curseur.setAttribute('aria-valuetext', libelle);
+    ecrire('#curseur-valeur', libelle);
   }
 
   function afficher() {
@@ -221,9 +254,11 @@
   }
 
   if (curseur) curseur.addEventListener('input', function () {
-    var r = PALIERS[parseInt(curseur.value, 10)];
-    if (!r || r === rayon) return;
-    rayon = r; page = 0; modifie = true; afficher();
+    var i = parseInt(curseur.value, 10);
+    var versFrance = i === PALIERS.length && FRANCE !== null;
+    var r = versFrance ? PALIERS[PALIERS.length - 1] : PALIERS[i];
+    if (!r || (r === rayon && versFrance === france)) return;
+    rayon = r; france = versFrance; page = 0; modifie = true; afficher();
   });
   document.querySelectorAll('#puces-tri .puce').forEach(function (b) {
     b.addEventListener('click', function () {

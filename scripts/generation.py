@@ -72,6 +72,7 @@ JS_VERSION = ''
 FACTEURS: dict = {}
 SIGNALEMENTS: list[dict] = []   # prix signalés par des propriétaires, publiables
 NATIONAL: dict[str, dict] = {}  # fourchette nationale par acte (mêmes chiffres que /tarifs/<acte>/)
+MOINS_CHERES_FRANCE: dict[str, list[dict]] = {}  # cliniques au prix national le plus bas, par acte
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s [%(levelname)s] %(message)s',
                     datefmt='%H:%M:%S')
@@ -100,6 +101,24 @@ def normaliser_tel(tel: str) -> str:
     if len(t) == 10:
         return f"{t[0:2]} {t[2:4]} {t[4:6]} {t[6:8]} {t[8:10]}"
     return tel
+
+
+def moins_cheres_france(acte_id: str, cliniques: list[dict], prix_min: int) -> list[dict]:
+    """
+    Cliniques affichant le prix national le plus bas d'un acte (premier tarif de
+    l'acte, comme stats_acte). Plusieurs à égalité : chaque page retient la
+    plus proche.
+    """
+    res = []
+    for c in cliniques:
+        if c.get('statut') != 'ok' or not c.get('lat'):
+            continue
+        t = next((t for t in c.get('tarifs', []) if t.get('acte_id') == acte_id), None)
+        if t and t['prix_bas'] == prix_min:
+            res.append({'nom': c['nom'], 'ville': c.get('ville', ''), 'lat': c['lat'], 'lon': c['lon'],
+                        'tel': normaliser_tel(c.get('telephone', '')), 'prix': t['prix_bas'],
+                        'type': (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('nom') or ''})
+    return res
 
 
 def km_fr(d: float) -> str:
@@ -534,6 +553,20 @@ def preparer_contexte(
     nb_total = len(dans_rayon) + nb_sans
     actes_connexes = [a for a in actes if a['id'] != acte['id']][:6]
     national = NATIONAL.get(acte['id'], {})
+    if national.get('n', 0) < SEUIL_NATIONAL or acte.get('sans_tarif'):
+        national = None
+    # Cran « Toute la France » du curseur : chiffres nationaux et clinique la
+    # moins chère de France (la plus proche s'il y a égalité), distance comprise
+    france_json = ''
+    candidates = MOINS_CHERES_FRANCE.get(acte['id']) if national else None
+    if candidates:
+        m = min(candidates, key=lambda c: distance_km(ville['lat'], ville['lon'], c['lat'], c['lon']))
+        france_json = json.dumps({
+            'min': national['min'], 'med': national['med'], 'max': national['max'], 'n': national['n'],
+            'nom': m['nom'], 'ville': m['ville'], 'tel': m['tel'], 'prix': m['prix'], 'type': m['type'],
+            'lat': m['lat'], 'lon': m['lon'],
+            'dist': round(distance_km(ville['lat'], ville['lon'], m['lat'], m['lon']), 1),
+        }, ensure_ascii=False, separators=(',', ':'))
 
     ctx = {
         'acte':                  acte,
@@ -550,7 +583,8 @@ def preparer_contexte(
         'comptes_json':          json.dumps({str(p): [len([c for c in avec if c['distance_km'] <= p]),
                                                       v['sans']] for p, v in comptes.items()},
                                             separators=(',', ':')),
-        'national':              national if national.get('n', 0) >= SEUIL_NATIONAL else None,
+        'national':              national,
+        'france_json':           france_json,
         'paliers':               list(PALIERS_RAYON),
         'indexable':             bool(dans_rayon) or (
             acte.get('sans_tarif', False)
@@ -663,6 +697,8 @@ def main():
     villes, actes, cliniques, osm = charger_donnees()
     global SIGNALEMENTS, NATIONAL
     NATIONAL = {a['id']: stats_acte(a['id'], cliniques) for a in actes}
+    MOINS_CHERES_FRANCE.update({a['id']: moins_cheres_france(a['id'], cliniques, NATIONAL[a['id']]['min'])
+                                for a in actes if NATIONAL[a['id']]['n']})
     SIGNALEMENTS = contributions.publiables(
         contributions.charger(), actes, medianes_par_acte(cliniques),
         contributions.Localisateur(villes), date.today())

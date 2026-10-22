@@ -44,44 +44,48 @@
     {# Visible dès le chargement : l'afficher par script décalerait l'encart (CLS) #}
     <div class="curseur-rayon" id="bloc-curseur">
       <label for="curseur-rayon">Rayon de recherche <output id="curseur-valeur" for="curseur-rayon">{{ rayon_km }} km</output></label>
-      <input type="range" id="curseur-rayon" min="0" max="{{ paliers | length - 1 }}" step="1"
+      {# Dernier cran « Toute la France » : chiffres nationaux dans la synthèse #}
+      <input type="range" id="curseur-rayon" min="0" max="{{ paliers | length - (0 if france_json else 1) }}" step="1"
              value="{{ paliers.index(rayon_km) }}" aria-valuetext="{{ rayon_km }} km"
              data-paliers="{{ paliers | join(',') }}">
-      <div class="crans" aria-hidden="true">{% for p in paliers %}<span>{{ p }} km</span>{% endfor %}</div>
+      <div class="crans" aria-hidden="true">{% for p in paliers %}<span>{{ p }} km</span>{% endfor %}{% if france_json %}<span>France</span>{% endif %}</div>
     </div>
     {% endif %}
 
-    {% if clinique_moins_chere %}
-    <div class="encart-prix" id="encart">
-      <div class="encart-label">🏆 Clinique la moins chère documentée près {{ ville.nom | de_lieu }}</div>
+    {# Sans prix local, l'encart et les chiffres sont écrits masqués et vides :
+       le cran « Toute la France » du curseur les remplit #}
+    {% if clinique_moins_chere or france_json %}
+    {% set m = clinique_moins_chere %}
+    <div class="encart-prix" id="encart"{% if not m %} hidden{% endif %}>
+      <div class="encart-label" id="enc-label" data-local="🏆 Clinique la moins chère documentée près {{ ville.nom | de_lieu }}">🏆 Clinique la moins chère documentée près {{ ville.nom | de_lieu }}</div>
       <div class="encart-corps">
         <div class="encart-infos">
-          <div class="encart-nom" id="enc-nom">{{ clinique_moins_chere.nom }}</div>
+          <div class="encart-nom" id="enc-nom">{{ m.nom if m }}</div>
           <div class="encart-loc" id="enc-loc">
-            📍 {% if clinique_moins_chere.ville %}{{ clinique_moins_chere.ville }}, {% endif %}{{ clinique_moins_chere.distance_km | km }} km
+            {% if m %}📍 {% if m.ville %}{{ m.ville }}, {% endif %}{{ m.distance_km | km }} km{% endif %}
           </div>
-          <a class="encart-tel" id="enc-tel" href="tel:{{ clinique_moins_chere.telephone | replace(' ', '') }}"
-             {%- if not clinique_moins_chere.telephone %} hidden{% endif %}>📞 {{ clinique_moins_chere.telephone }}</a>
+          <a class="encart-tel" id="enc-tel" href="tel:{{ m.telephone | replace(' ', '') if m }}"
+             {%- if not (m and m.telephone) %} hidden{% endif %}>📞 {{ m.telephone if m }}</a>
         </div>
         <div class="encart-montant-bloc">
-          <div class="encart-montant"><span id="enc-montant">{{ clinique_moins_chere.prix_bas }}</span><span>€</span></div>
-          <div class="encart-acte" id="enc-acte" data-defaut="{{ acte.libelle | lower }}">{{ (clinique_moins_chere.type_nom or acte.libelle) | lower }}</div>
+          <div class="encart-montant"><span id="enc-montant">{{ m.prix_bas if m }}</span><span>€</span></div>
+          <div class="encart-acte" id="enc-acte" data-defaut="{{ acte.libelle | lower }}">{{ ((m.type_nom if m) or acte.libelle) | lower }}</div>
         </div>
       </div>
       <a class="encart-cta" id="enc-cta" target="_blank" rel="noopener"
-         href="https://www.google.com/maps/dir/?api=1&destination={{ clinique_moins_chere.lat }},{{ clinique_moins_chere.lon }}">
+         href="{% if m %}https://www.google.com/maps/dir/?api=1&destination={{ m.lat }},{{ m.lon }}{% else %}#{% endif %}">
         Voir l'itinéraire →
       </a>
     </div>
 
-    <div class="chiffres" id="chiffres">
-      <div class="chiffre"><div class="valeur"><span data-stat="min">{{ prix_min }}</span><small>€</small></div><div class="libelle">Prix le plus bas</div></div>
-      <div class="chiffre"><div class="valeur"><span data-stat="med">{{ prix_median }}</span><small>€</small></div><div class="libelle">Prix médian</div></div>
-      <div class="chiffre"><div class="valeur"><span data-stat="max">{{ prix_max }}</span><small>€</small></div><div class="libelle">Prix le plus haut</div></div>
+    <div class="chiffres" id="chiffres"{% if not m %} hidden{% endif %}>
+      <div class="chiffre"><div class="valeur"><span data-stat="min">{{ prix_min if m }}</span><small>€</small></div><div class="libelle">Prix le plus bas</div></div>
+      <div class="chiffre"><div class="valeur"><span data-stat="med">{{ prix_median if m }}</span><small>€</small></div><div class="libelle">Prix médian</div></div>
+      <div class="chiffre"><div class="valeur"><span data-stat="max">{{ prix_max if m }}</span><small>€</small></div><div class="libelle">Prix le plus haut</div></div>
     </div>
     {% endif %}
     {% if national and not page_annuaire %}
-    <p class="ligne-nationale">En France : {{ national.min }} à {{ national.max }}&nbsp;€, prix médian {{ national.med }}&nbsp;€ ({{ national.n }} cliniques).
+    <p class="ligne-nationale" data-hors-france>En France : {{ national.min }} à {{ national.max }}&nbsp;€, prix médian {{ national.med }}&nbsp;€ ({{ national.n }} cliniques).
       <a href="/tarifs/{{ acte.id }}/">Les prix partout en France</a></p>
     {% endif %}
     {% if not page_annuaire %}{{ partenaire.bandeau(acte.especes, acte.libelle, prix_median, ville.nom | a_lieu) }}{% endif %}
@@ -135,6 +139,7 @@
          data-par-page="{{ cartes_par_page }}"
          data-rayon="{{ rayon_km }}"
          data-comptes="{{ comptes_json }}"
+         data-france="{{ france_json }}"
          data-tri="{{ 'distance' if page_annuaire else 'prix' }}">
 
       {% for c in cliniques_avec_tarif %}
@@ -206,6 +211,12 @@
       Seules les <span id="note-listees">{{ nb_sans_listees }}</span> cliniques sans tarif les plus proches sont listées,
       sur <span id="note-total">{{ nb_sans_tarif }}</span> dans ce rayon.
     </p>
+    {% if france_json %}
+    <p class="note-liste" id="note-france" hidden>
+      La liste s'arrête à {{ paliers[-1] }} km {{ ville.nom | de_lieu }}.
+      <a href="/tarifs/{{ acte.id }}/#moins-cheres">Les tarifs les plus bas relevés en France</a>
+    </p>
+    {% endif %}
 
     <div class="pagination">
       <span id="compteur" class="pagination-compteur" role="status" aria-live="polite"></span>
