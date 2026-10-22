@@ -305,16 +305,16 @@
           <div class="piege" aria-hidden="true"><label>Laissez ce champ vide<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
           <div class="grille2">
             <div>
-              <label>Prix (€)</label>
-              <input type="number" name="prix" placeholder="115" min="5" max="5000" required>
+              <label for="s-prix">Prix (€)</label>
+              <input id="s-prix" type="number" name="prix" placeholder="115" min="5" max="5000" required>
             </div>
             <div>
-              <label>Ville</label>
-              <input type="text" name="ville" value="{{ ville.nom }}" required>
+              <label for="s-ville">Ville</label>
+              <input id="s-ville" type="text" name="ville" value="{{ ville.nom }}" required>
             </div>
           </div>
-          <label>Année</label>
-          <select name="annee"><option>{{ annee }}</option><option>{{ annee - 1 }}</option><option>{{ annee - 2 }}</option></select>
+          <label for="s-annee">Année</label>
+          <select id="s-annee" name="annee"><option>{{ annee }}</option><option>{{ annee - 1 }}</option><option>{{ annee - 2 }}</option></select>
           <button type="submit" class="btn-submit">Partager mon prix →</button>
         </form>
       </div>
@@ -360,12 +360,12 @@
       <input type="hidden" name="acte" value="{{ acte.id }}">
       <div class="piege" aria-hidden="true"><label>Laissez ce champ vide<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="clinique" id="modal-clinique" value="">
-      <label>Prix payé (€)</label>
-      <input type="number" name="prix" placeholder="110" min="5" max="5000" required>
-      <label>Année</label>
-      <select name="annee"><option>{{ annee }}</option><option>{{ annee - 1 }}</option><option>{{ annee - 2 }}</option></select>
-      <label>Courriel (facultatif)</label>
-      <input type="email" name="email" placeholder="vous@exemple.fr">
+      <label for="m-prix">Prix payé (€)</label>
+      <input id="m-prix" type="number" name="prix" placeholder="110" min="5" max="5000" required>
+      <label for="m-annee">Année</label>
+      <select id="m-annee" name="annee"><option>{{ annee }}</option><option>{{ annee - 1 }}</option><option>{{ annee - 2 }}</option></select>
+      <label for="m-email">Courriel (facultatif)</label>
+      <input id="m-email" type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email">
       <button type="submit" class="btn-submit">Envoyer →</button>
     </form>
     <p class="note">Anonyme : le nom de la clinique et votre courriel ne sont jamais affichés.</p>

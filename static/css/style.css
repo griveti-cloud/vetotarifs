@@ -125,7 +125,8 @@ h1 em { font-style:italic; font-weight:300; color:var(--vert-clair); }
 .barre-filtres { background:#fff; border:1px solid var(--bordure); border-radius:10px; padding:11px 13px; margin-bottom:12px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
 .filtre-label { font-size:.74rem; color:var(--texte-doux); font-weight:500; }
 .filtre-btn { background:var(--creme); border:1px solid var(--bordure); border-radius:20px; padding:5px 13px; font-size:.76rem; cursor:pointer; font-family:inherit; color:var(--texte); transition:all .15s; }
-.filtre-btn.on { background:var(--vert-clair); border-color:var(--vert-clair); color:#fff; }
+/* Texte blanc : fond vert moyen (contraste 6,4:1). Sur le vert clair, 2,5:1 seulement. */
+.filtre-btn.on { background:var(--vert-moyen); border-color:var(--vert-moyen); color:#fff; }
 
 .legende { display:flex; gap:16px; flex-wrap:wrap; font-size:.73rem; color:var(--texte-doux); margin-bottom:12px; }
 .pastille { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:middle; }
@@ -147,32 +148,32 @@ h1 em { font-style:italic; font-weight:300; color:var(--vert-clair); }
 .carte-tel { font-size:.75rem; color:var(--vert-moyen); font-weight:500; text-decoration:none; }
 .carte-tel:hover { text-decoration:underline; }
 .carte-note { font-size:.7rem; color:#bbb; margin-top:3px; }
-.carte-dist { font-size:.69rem; color:#aaa; margin-top:3px; }
-.lien-itineraire { color:var(--vert-clair); text-decoration:none; }
+.carte-dist { font-size:.69rem; color:#6b6b6b; margin-top:3px; }
+.lien-itineraire { color:var(--vert-moyen); text-decoration:none; }
 .lien-itineraire:hover { text-decoration:underline; }
 
 .badge-prix { display:inline-flex; align-items:center; gap:5px; background:#e8f5ee; border:1px solid #b7dfc8; color:var(--vert-fonce); border-radius:6px; padding:3px 9px; font-size:.74rem; font-weight:500; margin-top:6px; }
 .badge-prix.badge-top { background:#FCEAE2; border-color:#EBB49E; color:#8C351D; }
 .badge-prix .montant { font-family:'Fraunces',serif; font-size:.96rem; font-weight:700; color:var(--vert-moyen); }
-.badge-top .montant { color:var(--or); }
+.badge-top .montant { color:#A63F21; }
 .badge-prix .fourchette { font-size:.72rem; color:var(--texte-doux); }
 /* Date du dernier relevé : la fraîcheur du prix, prix par prix */
 .carte-releve { font-size:.66rem; color:var(--texte-doux); margin-top:4px; }
 .badge-vide { display:inline-flex; align-items:center; gap:4px; background:#f0f0f0; border:1px solid #ddd; color:var(--texte-doux); border-radius:6px; padding:3px 9px; font-size:.72rem; margin-top:6px; }
 
 .carte-actions { display:flex; flex-direction:column; gap:5px; align-items:flex-end; }
-.btn-appeler { background:var(--vert-clair); color:#fff; border:none; border-radius:7px; padding:7px 13px; font-size:.75rem; font-weight:500; text-decoration:none; white-space:nowrap; text-align:center; transition:background .15s; }
-.btn-appeler:hover { background:var(--vert-moyen); }
+.btn-appeler { background:var(--vert-moyen); color:#fff; border:none; border-radius:7px; padding:7px 13px; font-size:.75rem; font-weight:500; text-decoration:none; white-space:nowrap; text-align:center; transition:background .15s; }
+.btn-appeler:hover { background:var(--vert-fonce); }
 .btn-itineraire { background:transparent; color:var(--vert-moyen); border:1px solid var(--vert-clair); border-radius:7px; padding:6px 11px; font-size:.73rem; text-decoration:none; white-space:nowrap; text-align:center; }
-.btn-itineraire:hover { background:var(--vert-clair); color:#fff; }
-.btn-contrib { background:transparent; color:var(--accent); border:1px solid var(--accent); border-radius:7px; padding:5px 10px; font-size:.71rem; cursor:pointer; font-family:inherit; white-space:nowrap; transition:all .15s; }
-.btn-contrib:hover { background:var(--accent); color:#fff; }
+.btn-itineraire:hover { background:var(--vert-moyen); border-color:var(--vert-moyen); color:#fff; }
+.btn-contrib { background:transparent; color:var(--or-bouton); border:1px solid var(--or-bouton); border-radius:7px; padding:5px 10px; font-size:.71rem; cursor:pointer; font-family:inherit; white-space:nowrap; transition:all .15s; }
+.btn-contrib:hover { background:var(--or-bouton); color:#fff; }
 
 /* ── Pagination ── */
 .pagination { display:flex; flex-direction:column; align-items:center; gap:12px; padding:20px 0 8px; }
 .pagination-compteur { font-size:.8rem; color:var(--texte-doux); }
 .btn-plus { background:#fff; border:1.5px solid var(--vert-clair); color:var(--vert-moyen); border-radius:8px; padding:11px 24px; font-size:.87rem; font-weight:500; font-family:inherit; cursor:pointer; transition:all .15s; width:100%; max-width:360px; }
-.btn-plus:hover { background:var(--vert-clair); color:#fff; }
+.btn-plus:hover { background:var(--vert-moyen); border-color:var(--vert-moyen); color:#fff; }
 
 .bloc-vide { background:#fff; border:1px dashed var(--bordure); border-radius:12px; padding:28px 20px; text-align:center; color:var(--texte-doux); font-size:.9rem; }
 .bloc-vide a { color:var(--vert-moyen); }
@@ -197,15 +198,15 @@ h1 em { font-style:italic; font-weight:300; color:var(--vert-clair); }
 .stat:last-of-type { border-bottom:none; }
 .stat-val { font-family:'Fraunces',serif; font-weight:600; color:var(--vert-fonce); font-size:.93rem; }
 .stat-top { background:rgba(245,158,11,.07); margin:0 -14px; padding:8px 14px; }
-.stat-top .stat-val { color:var(--or); }
+.stat-top .stat-val { color:var(--or-bouton); }
 
 .form-contrib { display:flex; flex-direction:column; gap:8px; }
 .form-contrib label { font-size:.71rem; font-weight:500; }
 .form-contrib input, .form-contrib select { width:100%; padding:8px 10px; border:1px solid var(--bordure); border-radius:7px; font-size:.84rem; font-family:inherit; background:var(--creme); }
 .form-contrib input:focus, .form-contrib select:focus { outline:none; border-color:var(--vert-clair); background:#fff; }
 .grille2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.btn-submit { background:var(--vert-clair); color:#fff; border:none; border-radius:7px; padding:10px; font-size:.83rem; font-weight:500; font-family:inherit; cursor:pointer; width:100%; }
-.btn-submit:hover { background:var(--vert-moyen); }
+.btn-submit { background:var(--vert-moyen); color:#fff; border:none; border-radius:7px; padding:10px; font-size:.83rem; font-weight:500; font-family:inherit; cursor:pointer; width:100%; }
+.btn-submit:hover { background:var(--vert-fonce); }
 
 .bloc-affiliation { background:linear-gradient(135deg,#e8f5ee,#f0faf4); border:1px solid #b7dfc8; border-radius:12px; padding:14px; }
 .bloc-affiliation h3 { font-family:'Fraunces',serif; font-size:.89rem; color:var(--vert-fonce); margin-bottom:5px; }
@@ -214,7 +215,7 @@ h1 em { font-style:italic; font-weight:300; color:var(--vert-clair); }
 
 .grille-actes { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
 .lien-acte { background:var(--creme); border:1px solid var(--bordure); border-radius:7px; padding:8px 6px; text-decoration:none; color:var(--vert-fonce); font-size:.73rem; font-weight:500; text-align:center; display:block; }
-.lien-acte:hover { background:var(--vert-clair); color:#fff; border-color:var(--vert-clair); }
+.lien-acte:hover { background:var(--vert-moyen); color:#fff; border-color:var(--vert-moyen); }
 .liste-liens { list-style:none; }
 .liste-liens li { margin-bottom:7px; }
 .liste-liens a { color:var(--vert-moyen); text-decoration:none; font-size:.82rem; }
@@ -228,20 +229,21 @@ h1 em { font-style:italic; font-weight:300; color:var(--vert-clair); }
 .modal-boite label { font-size:.73rem; font-weight:500; display:block; margin-bottom:3px; margin-top:8px; }
 .modal-boite input, .modal-boite select { width:100%; padding:8px 10px; border:1px solid var(--bordure); border-radius:7px; font-size:.86rem; font-family:inherit; }
 .modal-boite .btn-submit { margin-top:14px; }
-.modal-fermer { position:absolute; top:11px; right:13px; background:none; border:none; font-size:1.2rem; cursor:pointer; color:#aaa; }
+.modal-fermer { position:absolute; top:11px; right:13px; background:none; border:none; font-size:1.2rem; cursor:pointer; color:#6b6b6b; }
 
 /* ── Pied de page ── */
 footer { background:var(--vert-fonce); padding:32px 20px 24px; margin-top:44px; }
 .pied-grille { max-width:1000px; margin:0 auto 24px; display:grid; grid-template-columns:2fr 1fr 1fr; gap:32px; }
 .pied-logo { font-family:'Fraunces',serif; font-weight:800; font-size:1.1rem; color:var(--vert-clair); margin-bottom:8px; }
 .pied-logo span { color:#fff; }
-.pied-description { font-size:.8rem; color:#7a9e87; line-height:1.6; }
-.pied-titre { font-size:.7rem; color:#6a8a74; text-transform:uppercase; letter-spacing:.08em; margin-bottom:11px; }
+/* Contrastes sur le vert foncé : description 5,9:1, titres et mentions 5,1:1 (minimum 4,5:1) */
+.pied-description { font-size:.8rem; color:#9dbaa5; line-height:1.6; }
+.pied-titre { font-size:.7rem; color:#8aae96; text-transform:uppercase; letter-spacing:.08em; margin-bottom:11px; }
 .pied-liens { list-style:none; }
 .pied-liens li { margin-bottom:8px; }
 .pied-liens a { color:#a8c4b0; text-decoration:none; font-size:.82rem; }
 .pied-liens a:hover { color:#fff; }
-.pied-bas { max-width:1000px; margin:0 auto; padding-top:18px; border-top:1px solid rgba(255,255,255,.1); font-size:.72rem; color:#6a8a74; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.pied-bas { max-width:1000px; margin:0 auto; padding-top:18px; border-top:1px solid rgba(255,255,255,.1); font-size:.72rem; color:#8aae96; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
 
 /* ── Responsive ── */
 @media (max-width:760px) {
@@ -354,7 +356,8 @@ footer { background:var(--vert-fonce); padding:32px 20px 24px; margin-top:44px; 
 
 /* Liens d'exploration conservés pour les moteurs de recherche */
 .liens-seo { margin-top:22px; padding-top:14px; border-top:1px solid var(--creme-fonce); line-height:2; }
-.liens-seo a { font-size:.72rem; color:#b5ad9f; text-decoration:none; margin-right:9px; }
+/* 24 px de haut par lien : cible tactile minimale (WCAG 2.2, critère 2.5.8) */
+.liens-seo a { display:inline-block; line-height:24px; font-size:.72rem; color:#6f685d; text-decoration:none; margin-right:9px; }
 .liens-seo a:hover { color:var(--vert-moyen); text-decoration:underline; }
 
 /* ── Pages nationales par acte ── */

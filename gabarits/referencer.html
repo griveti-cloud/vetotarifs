@@ -33,14 +33,14 @@
       <p>Corriger une information, publier vos tarifs, ou être retiré du site.</p>
       <form action="https://formspree.io/f/{{ formspree_contribution }}" method="POST" class="form-contrib">
         <input type="hidden" name="type" value="veterinaire">
-        <label>Nom de la clinique</label>
-        <input type="text" name="clinique" required>
-        <label>Ville</label>
-        <input type="text" name="ville" required>
-        <label>Votre courriel</label>
-        <input type="email" name="email" required>
-        <label>Votre demande</label>
-        <input type="text" name="message" placeholder="Corriger / publier mes tarifs / retrait">
+        <label for="r-clinique">Nom de la clinique</label>
+        <input id="r-clinique" type="text" name="clinique" required>
+        <label for="r-ville">Ville</label>
+        <input id="r-ville" type="text" name="ville" required>
+        <label for="r-email">Votre courriel</label>
+        <input id="r-email" type="email" name="email" autocomplete="email" required>
+        <label for="r-message">Votre demande</label>
+        <input id="r-message" type="text" name="message" placeholder="Corriger / publier mes tarifs / retrait">
         <button type="submit" class="btn-submit">Envoyer →</button>
       </form>
     </div>

@@ -211,11 +211,11 @@
           <input type="hidden" name="acte" value="{{ acte.id }}">
           <div class="piege" aria-hidden="true"><label>Laissez ce champ vide<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
           <div class="grille2">
-            <div><label>Prix (€)</label><input type="number" name="prix" min="5" max="5000" required></div>
-            <div><label>Ville</label><input type="text" name="ville" required></div>
+            <div><label for="v-prix">Prix (€)</label><input id="v-prix" type="number" name="prix" min="5" max="5000" required></div>
+            <div><label for="v-ville">Ville</label><input id="v-ville" type="text" name="ville" required></div>
           </div>
-          <label>Année</label>
-          <select name="annee"><option>{{ annee }}</option><option>{{ annee - 1 }}</option><option>{{ annee - 2 }}</option></select>
+          <label for="v-annee">Année</label>
+          <select id="v-annee" name="annee"><option>{{ annee }}</option><option>{{ annee - 1 }}</option><option>{{ annee - 2 }}</option></select>
           <button type="submit" class="btn-submit">Partager →</button>
         </form>
       </div>
