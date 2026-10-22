@@ -77,6 +77,76 @@ def test_coherence_rayon(html: str):
     verifier(rayon in (10, 20, 30, 50, 80), f"Rayon annoncé valide ({rayon} km)")
 
 
+def test_synthese_rayon(sortie: Path):
+    """
+    Chaque page ne gardait que les 30 cliniques tarifées les moins chères à
+    80 km : à Chatou, la consultation affichait « 29 à 46 € » pour 14 cliniques
+    au lieu de 29 à 140 € pour 53, sans la clinique tarifée la plus proche (Le
+    Vésinet, 1,4 km). En changeant de rayon, l'encart gardait la ville, la
+    distance et le téléphone de l'ancienne clinique. Les distances s'écrivaient
+    « 18.2 km ».
+    """
+    sys.path.insert(0, str(REP / 'scripts'))
+    import generation as g
+    import pages_annexes as pa
+    from regles_tarifs import stats_acte
+    import html as _h
+
+    # Dossier à part : la génération y laisse son fichier de travail des dates
+    with tempfile.TemporaryDirectory() as autre:
+        html = generer(Path(autre), 'consultation', 'chatou')
+    villes, actes, cliniques, osm = g.charger_donnees()
+    chatou = next(v for v in villes if v['slug'] == 'chatou')
+    g.MAX_AVEC_TARIF, plafond = 10 ** 6, g.MAX_AVEC_TARIF
+    complet = g.fusionner_cliniques_zone('consultation', chatou, cliniques, osm)[0]
+    g.MAX_AVEC_TARIF = plafond
+
+    cartes = [(float(d), int(p)) for d, p in
+              re.findall(r'class="carte" data-dist="([\d.]+)" data-prix="(\d+)"', html)]
+    verifier(len(cartes) == len(complet),
+             f"Toutes les cliniques tarifées à 80 km sont dans la page ({len(cartes)})",
+             f"{len(complet)} attendues")
+    plus_proche = min(complet, key=lambda c: c['distance_km'])
+    verifier(any(abs(d - plus_proche['distance_km']) < 0.05 for d, _ in cartes),
+             f"La clinique tarifée la plus proche est listée ({plus_proche['ville']}, "
+             f"{plus_proche['distance_km']} km)")
+
+    rayon = int(re.search(r'data-rayon="(\d+)"', html).group(1))
+    prix = sorted(p for d, p in cartes if d <= rayon)
+    affiches = [int(x) for x in re.findall(r'data-stat="(?:min|med|max)">(\d+)<', html)[:3]]
+    attendus = [prix[0], g.mediane(prix), prix[-1]]
+    verifier(affiches == attendus,
+             f"Plus bas, médian, plus haut calculés sur toutes les cliniques du rayon {attendus}",
+             f"affichés {affiches}")
+    titre = _h.unescape(re.search(r'<title>(.*?)</title>', html).group(1))
+    verifier(f"{prix[0]} à {prix[-1]} €" in titre, f"Fourchette du titre exacte ({titre})")
+
+    comptes = json.loads(_h.unescape(re.search(r'data-comptes="([^"]+)"', html).group(1)))
+    faux = [p for p, (avec, _) in comptes.items() if avec != sum(1 for d, _ in cartes if d <= int(p))]
+    verifier(not faux, "Nombre de cliniques tarifées par rayon cohérent avec la liste", str(faux))
+    sans_listees = len(re.findall(rf'class="carte sans-tarif" data-dist="([\d.]+)"', html))
+    if comptes[str(rayon)][1] > sans_listees:
+        verifier('id="note-sans"' in html and 'id="note-sans" hidden' not in html,
+                 "La page dit qu'elle ne liste pas toutes les cliniques sans tarif")
+
+    verifier('id="enc-loc"' in html and 'id="enc-tel"' in html,
+             "Ville, distance et téléphone de l'encart mis à jour avec le rayon")
+    visible = _texte_visible(html)
+    points = re.findall(r'\d\.\d km', visible)
+    verifier(not points, "Distances écrites avec une virgule", str(points[:3]))
+    curseur = re.search(r'id="curseur-rayon"[^>]*value="(\d)"', html)
+    verifier(curseur and g.PALIERS_RAYON[int(curseur.group(1))] == rayon,
+             "Curseur de rayon positionné sur le rayon affiché")
+
+    # Ligne « En France » : mêmes chiffres que la page nationale de l'acte
+    st = stats_acte('consultation', pa.charger()[2])
+    ligne = f"En France : {st['min']} à {st['max']} €, prix médian {st['med']} € ({st['n']} cliniques)"
+    verifier(ligne in _h.unescape(html), f"Ligne nationale identique à la page nationale ({ligne})")
+    nationale = (sortie / 'tarifs' / 'consultation' / 'index.html').read_text(encoding='utf-8')
+    verifier(f"{st['min']} à {st['max']}" in _h.unescape(nationale),
+             "La page nationale affiche la même fourchette")
+
+
 def test_css_applique(html: str):
     """Une collision de classes avait cassé l'affichage des puces."""
     css = (REP / 'static' / 'css' / 'style.css').read_text(encoding='utf-8')
@@ -1000,6 +1070,8 @@ def main():
         test_contributions(sortie)
         print("\nLien commercial")
         test_affiliation(sortie, html)
+        print("\nSynthèse, rayon et prix nationaux")
+        test_synthese_rayon(sortie)
         print("\nRecherche de commune")
         test_recherche_communes(sortie)
         print("\nBaromètre des prix")

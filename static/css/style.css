@@ -117,6 +117,19 @@ h1 em { font-style:italic; font-weight:300; color:var(--vert-clair); }
 .chiffre .valeur { font-family:'Fraunces',serif; font-size:1.3rem; font-weight:600; color:#fff; line-height:1; }
 .chiffre .valeur small { font-size:.85rem; opacity:.7; }
 .chiffre .libelle { font-size:.64rem; color:#8aab96; text-transform:uppercase; letter-spacing:.05em; margin-top:3px; }
+[hidden] { display:none !important; }
+
+/* Curseur de rayon, dans la synthèse : cinq crans, ceux des nombres calculés */
+.curseur-rayon { max-width:440px; margin-top:14px; }
+.curseur-rayon label { display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+  font-size:.8rem; color:#c9dccf; }
+.curseur-rayon output { font-family:'Fraunces',serif; font-weight:600; font-size:1rem; color:#fff; }
+.curseur-rayon input[type=range] { width:100%; height:28px; margin:4px 0 0; accent-color:var(--vert-clair); cursor:pointer; }
+.crans { display:flex; justify-content:space-between; font-size:.68rem; color:#a8c4b0; margin:0 -4px; }
+.crans span { width:40px; text-align:center; }
+.ligne-nationale { margin-top:12px; font-size:.78rem; color:#c9dccf; }
+.ligne-nationale a { color:#fff; text-underline-offset:2px; white-space:nowrap; }
+.note-liste { margin:10px 0 0; font-size:.75rem; color:var(--texte-doux); font-style:italic; }
 
 /* ── Mise en page ── */
 .conteneur { max-width:1000px; margin:0 auto; padding:24px 20px; display:grid; grid-template-columns:1fr 290px; gap:24px; align-items:start; }

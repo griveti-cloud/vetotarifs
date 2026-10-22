@@ -12,8 +12,11 @@
 {% if affiliation %}
 <div class="partenaire-bandeau">
   <p class="partenaire-accroche">
-    {% if prix %}<strong>{{ libelle }} : prix médian <span data-stat="med">{{ prix }}</span>&nbsp;€ {{ lieu }}.</strong>
-    Et une assurance pour {{ _animal(especes) }}, combien coûterait-elle&nbsp;?
+    {# Avec un prix, deux formulations : liste.js montre la seconde quand le
+       rayon choisi ne contient plus aucun prix (médiane périmée sinon) #}
+    {% if prix %}<span data-si-prix><strong>{{ libelle }} : prix médian <span data-stat="med">{{ prix }}</span>&nbsp;€ {{ lieu }}.</strong>
+    Et une assurance pour {{ _animal(especes) }}, combien coûterait-elle&nbsp;?</span>
+    <strong data-sans-prix hidden>Combien coûterait une assurance pour {{ _animal(especes) }}&nbsp;?</strong>
     {% else %}<strong>Combien coûterait une assurance pour {{ _animal(especes) }}&nbsp;?</strong>{% endif %}
   </p>
   <div class="partenaire-action">

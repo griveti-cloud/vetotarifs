@@ -28,7 +28,8 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from regles_tarifs import date_fr, hors_champ, medianes_par_acte, periode_fr, tarifs_affichables
+from regles_tarifs import (date_fr, hors_champ, medianes_par_acte, periode_fr, stats_acte,
+                           tarifs_affichables)
 import contributions
 from francais import a_lieu, de_lieu
 import affiliation
@@ -51,8 +52,14 @@ RAYON_CLINIQUES_KM = RAYON_DEFAUT
 RAYON_TARIFS_KM = PALIERS_RAYON[-1]
 SEUIL_MATCH_KM    = 0.35  # distance max pour associer un tarif à un nœud OSM
 CARTES_PAR_PAGE   = 20
-MAX_SANS_TARIF    = 30   # cliniques sans tarif écrites dans la page
-MAX_AVEC_TARIF    = 30   # cliniques tarifées écrites dans la page    # cliniques sans tarif rendues dans le HTML    # pagination côté client
+MAX_SANS_TARIF    = 30   # cliniques sans tarif écrites dans la page : les plus proches
+# Cliniques tarifées écrites dans la page : toutes celles du plus grand palier
+# (72 au plus en octobre 2026, consultation à Paris). Ce plafond valait 30 et
+# retenait les moins chères : sur 1 453 pages d'Île-de-France surtout, la page
+# cachait les prix élevés et parfois la clinique tarifée la plus proche.
+MAX_AVEC_TARIF    = 150
+# Fourchette nationale affichée sous la synthèse à partir de ce nombre de prix
+SEUIL_NATIONAL    = 10
 
 DOMAINE = 'https://vetotarifs.fr'   # même valeur que dans pages_annexes.py
 FICHIER_DATES = '_dates_pages.json'  # même valeur que dans pages_annexes.py
@@ -64,6 +71,7 @@ CSS_VERSION = ''
 JS_VERSION = ''
 FACTEURS: dict = {}
 SIGNALEMENTS: list[dict] = []   # prix signalés par des propriétaires, publiables
+NATIONAL: dict[str, dict] = {}  # fourchette nationale par acte (mêmes chiffres que /tarifs/<acte>/)
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s [%(levelname)s] %(message)s',
                     datefmt='%H:%M:%S')
@@ -92,6 +100,11 @@ def normaliser_tel(tel: str) -> str:
     if len(t) == 10:
         return f"{t[0:2]} {t[2:4]} {t[4:6]} {t[6:8]} {t[8:10]}"
     return tel
+
+
+def km_fr(d: float) -> str:
+    """Distance à la française : « 18,2 » et non « 18.2 »."""
+    return f"{d:.1f}".replace('.', ',')
 
 
 def mediane(valeurs: list[int]) -> int:
@@ -212,17 +225,20 @@ def fusionner_cliniques_zone(
     ville: dict,
     cliniques_tarifs: list[dict],
     cliniques_osm: list[dict],
-) -> tuple[list[dict], list[dict], int]:
+) -> tuple[list[dict], list[dict], int, dict]:
     """
     Pour chaque clinique ayant un tarif, on attribue ses données au nœud OSM
     le plus proche (≤ SEUIL_MATCH_KM). Les autres nœuds OSM de la zone
     deviennent "sans tarif".
 
-    Retourne (avec_tarif triées par prix, sans_tarif triées par distance).
+    Retourne (avec_tarif triées par prix, sans_tarif triées par distance,
+    rayon présélectionné, nombres exacts par palier). Les nombres sont comptés
+    avant la limite d'affichage : la page annonce le nombre réel de cliniques
+    du rayon, même quand elle n'écrit que les plus proches.
     """
     lat_v, lon_v = ville.get('lat'), ville.get('lon')
     if not lat_v or not lon_v:
-        return [], [], RAYON_CLINIQUES_KM
+        return [], [], RAYON_CLINIQUES_KM, {p: {'avec': 0, 'sans': 0} for p in PALIERS_RAYON}
 
     osm_zone = zone_osm(ville, cliniques_osm)
 
@@ -312,11 +328,19 @@ def fusionner_cliniques_zone(
     else:
         rayon = PALIERS_RAYON[-1]
 
-    avec_tarif.sort(key=lambda x: x['prix_bas'])
+    comptes = {
+        p: {'avec': sum(1 for f in avec_tarif if f['distance_km'] <= p),
+            'sans': sum(1 for f in sans_tarif if f['distance_km'] <= p)}
+        for p in PALIERS_RAYON
+    }
+
+    # Poids des pages : toutes les cliniques tarifées (les plus proches d'abord
+    # si un jour elles dépassaient le plafond), et seulement les cliniques sans
+    # tarif les plus proches ; la page dit combien elle n'en liste pas.
+    avec_tarif.sort(key=lambda x: x['distance_km'])
+    avec_tarif = sorted(avec_tarif[:MAX_AVEC_TARIF], key=lambda x: x['prix_bas'])
     sans_tarif.sort(key=lambda x: x['distance_km'])
-    # Limiter le poids des pages : on garde tous les tarifs + les 50 cliniques
-    # sans tarif les plus proches (au-delà, l'utilisateur élargirait sa recherche)
-    return avec_tarif[:MAX_AVEC_TARIF], sans_tarif[:MAX_SANS_TARIF], rayon
+    return avec_tarif, sans_tarif[:MAX_SANS_TARIF], rayon, comptes
 
 
 # ── Contexte de page ───────────────────────────────────────────────────────────
@@ -415,7 +439,7 @@ def faq_locale(acte: dict, ville: dict, ctx: dict) -> list[tuple[str, str]]:
         c = ctx.get('clinique_moins_chere')
         if c:
             ou = (f"{a_lieu(nom)} même" if c.get('distance_km', 0) < 1
-                  else f"{a_lieu(c.get('ville', ''))}, soit {c['distance_km']} km {de_lieu(nom)}")
+                  else f"{a_lieu(c.get('ville', ''))}, soit {km_fr(c['distance_km'])} km {de_lieu(nom)}")
             faq.append((
                 f"Quelle est la clinique la moins chère près {de_lieu(nom)} ?",
                 f"Le tarif le plus bas relevé est de {c['prix_bas']} €"
@@ -499,12 +523,17 @@ def preparer_contexte(
     actes: list[dict], villes: list[dict],
 ) -> dict:
     aujourd_hui = date.today()   # année proposée dans le formulaire de contribution
-    avec, sans, rayon = fusionner_cliniques_zone(acte['id'], ville, cliniques, osm)
+    avec, sans, rayon, comptes = fusionner_cliniques_zone(acte['id'], ville, cliniques, osm)
 
     dans_rayon = [c for c in avec if c['distance_km'] <= rayon]
     prix = [c['prix_bas'] for c in dans_rayon]
+    # Numéros réellement donnés par la page (titre « 30 numéros à appeler ») :
+    # les cliniques listées, pas les centaines d'un rayon de 80 km en ville
     nb_tel = len([c for c in avec + sans if c['distance_km'] <= rayon and c.get('telephone')])
+    nb_sans = comptes[rayon]['sans']
+    nb_total = len(dans_rayon) + nb_sans
     actes_connexes = [a for a in actes if a['id'] != acte['id']][:6]
+    national = NATIONAL.get(acte['id'], {})
 
     ctx = {
         'acte':                  acte,
@@ -513,8 +542,15 @@ def preparer_contexte(
         'cliniques_sans_tarif':  sans,
         'clinique_moins_chere':  dans_rayon[0] if dans_rayon else None,
         'nb_avec_tarif':         len(dans_rayon),
-        'nb_sans_tarif':         len([c for c in sans if c['distance_km'] <= rayon]),
-        'nb_total':              len(dans_rayon) + len([c for c in sans if c['distance_km'] <= rayon]),
+        'nb_sans_tarif':         nb_sans,
+        'nb_sans_listees':       len([c for c in sans if c['distance_km'] <= rayon]),
+        'nb_total':              nb_total,
+        'nb_zone':               comptes[PALIERS_RAYON[-1]]['avec'] + comptes[PALIERS_RAYON[-1]]['sans'],
+        # Pour le curseur : [avec tarif, sans tarif] par palier, nombres exacts
+        'comptes_json':          json.dumps({str(p): [len([c for c in avec if c['distance_km'] <= p]),
+                                                      v['sans']] for p, v in comptes.items()},
+                                            separators=(',', ':')),
+        'national':              national if national.get('n', 0) >= SEUIL_NATIONAL else None,
         'paliers':               list(PALIERS_RAYON),
         'indexable':             bool(dans_rayon) or (
             acte.get('sans_tarif', False)
@@ -525,8 +561,7 @@ def preparer_contexte(
         'titre_page':            titre_page(acte, ville['nom'],
                                              min(prix) if prix else 0,
                                              max(prix) if prix else 0,
-                                             len(dans_rayon) + len([c for c in sans if c['distance_km'] <= rayon]),
-                                             nb_tel),
+                                             nb_total, nb_tel),
         'rayon_km':              rayon,
         'prix_min':              min(prix) if prix else 0,
         'prix_max':              max(prix) if prix else 0,
@@ -626,7 +661,8 @@ def main():
     logger.info(f"CSS chargé : {len(CSS_INLINE)} caractères")
 
     villes, actes, cliniques, osm = charger_donnees()
-    global SIGNALEMENTS
+    global SIGNALEMENTS, NATIONAL
+    NATIONAL = {a['id']: stats_acte(a['id'], cliniques) for a in actes}
     SIGNALEMENTS = contributions.publiables(
         contributions.charger(), actes, medianes_par_acte(cliniques),
         contributions.Localisateur(villes), date.today())
@@ -642,6 +678,7 @@ def main():
     )
     env.filters['a_lieu'] = a_lieu
     env.filters['de_lieu'] = de_lieu
+    env.filters['km'] = km_fr
     env.globals['affiliation'] = affiliation.charger()
     env.globals['lien_affiliation'] = lambda especes, emplacement='': affiliation.lien(env.globals['affiliation'], especes, emplacement)
     env.globals['espece_affiliation'] = affiliation.espece

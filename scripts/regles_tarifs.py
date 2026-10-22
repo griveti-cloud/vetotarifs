@@ -136,6 +136,28 @@ def medianes_par_acte(cliniques: list[dict]) -> dict[str, int]:
     return {a: sorted(v)[len(v) // 2] for a, v in prix.items() if v}
 
 
+def stats_acte(acte_id: str, tarifs: list) -> dict:
+    """
+    Fourchette nationale pour un acte. Partagée par la page nationale de l'acte
+    et la ligne « En France » des pages ville : les deux affichent les mêmes
+    chiffres.
+    """
+    prix = []
+    for c in tarifs:
+        if c.get('statut') != 'ok':
+            continue
+        for t in c.get('tarifs', []):
+            if t.get('acte_id') == acte_id:
+                prix.append(t['prix_bas'])
+                break
+    if not prix:
+        return {'n': 0, 'min': 0, 'max': 0, 'med': 0}
+    tri = sorted(prix)
+    n = len(tri)
+    med = tri[n // 2] if n % 2 else (tri[n // 2 - 1] + tri[n // 2]) // 2
+    return {'n': n, 'min': min(tri), 'max': max(tri), 'med': med}
+
+
 # ── Fusion d'un nouveau relevé ────────────────────────────────────────────────
 
 def _cle_prix(t: dict) -> tuple:

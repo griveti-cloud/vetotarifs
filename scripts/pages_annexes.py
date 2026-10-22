@@ -26,7 +26,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from regles_tarifs import hors_champ, periode_fr, premier_par_acte, tarifs_affichables
+from regles_tarifs import hors_champ, periode_fr, premier_par_acte, stats_acte, tarifs_affichables
 import affiliation
 import budget as budget_vet
 from types_actes import prix_par_type, type_tarif
@@ -133,23 +133,6 @@ def dates_donnees(tarifs: list, actes: list) -> dict:
                 cible['modif'] = max(filter(None, (cible['modif'], m)))
     return {'tout': tout, 'actes': par_acte}
 
-
-def stats_acte(acte_id: str, tarifs: list) -> dict:
-    """Fourchette nationale pour un acte."""
-    prix = []
-    for c in tarifs:
-        if c.get('statut') != 'ok':
-            continue
-        for t in c.get('tarifs', []):
-            if t.get('acte_id') == acte_id:
-                prix.append(t['prix_bas'])
-                break
-    if not prix:
-        return {'n': 0, 'min': 0, 'max': 0, 'med': 0}
-    tri = sorted(prix)
-    n = len(tri)
-    med = tri[n // 2] if n % 2 else (tri[n // 2 - 1] + tri[n // 2]) // 2
-    return {'n': n, 'min': min(tri), 'max': max(tri), 'med': med}
 
 
 
