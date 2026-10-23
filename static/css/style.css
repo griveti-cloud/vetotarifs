@@ -131,6 +131,11 @@ h1 em { font-style:italic; font-weight:300; color:var(--vert-clair); }
 .ligne-nationale a { color:#fff; text-underline-offset:2px; white-space:nowrap; }
 .note-liste { margin:10px 0 0; font-size:.75rem; color:var(--texte-doux); font-style:italic; }
 .liste-portee { margin:-6px 0 10px; font-size:.8rem; color:var(--texte-doux); }
+/* Détartrage : ce que le prix dit de l'anesthésie (regles_tarifs.anesthesie) */
+.carte-anesthesie { font-size:.7rem; color:var(--texte-doux); margin-top:4px; }
+.encadre-anesthesie { background:#fff; border:1px solid var(--bordure); border-left:3px solid var(--or-bouton);
+  border-radius:0 10px 10px 0; padding:12px 14px; margin:0 0 18px; font-size:.84rem; line-height:1.55; }
+.encadre-anesthesie strong { display:block; color:var(--vert-fonce); margin-bottom:3px; }
 
 /* ── Mise en page ── */
 .conteneur { max-width:1000px; margin:0 auto; padding:24px 20px; display:grid; grid-template-columns:1fr 290px; gap:24px; align-items:start; }

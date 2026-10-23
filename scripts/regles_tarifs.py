@@ -249,11 +249,69 @@ def hors_champ(clinique: dict) -> bool:
     return bool(_HORS_CHAMP.search(f"{clinique.get('nom', '')} {clinique.get('site', '')}"))
 
 
+# Actes faits sous anesthésie générale, dont le prix publié ne dit pas toujours
+# s'il la comprend. « Détartrage chat (hors anesthésie et gestion de la
+# douleur) 63 € » était le détartrage le moins cher de France, devant des prix
+# « AG incluse » : un prix sans l'anesthésie n'entre dans aucune comparaison.
+# Il reste affiché sur la fiche de sa clinique, avec la mention.
+ACTES_SOUS_ANESTHESIE = ('detartrage-chien', 'detartrage-chat')
+_ANESTH = r"(?:anesth[ée]si\w*|narcose|\bag\b)"
+_ANESTHESIE_EXCLUE = re.compile(
+    rf"(?:hors|sans|non\s+compris\w*|en\s+sus\s+de)\W+(?:l'|de\s+l'|d')?\s*{_ANESTH}"
+    rf"|{_ANESTH}\s+(?:non\s+compris\w*|en\s+sus|en\s+plus|en\s+suppl[ée]ment|factur[ée]\w*\s+en\s+plus)", re.I)
+_ANESTHESIE_COMPRISE = re.compile(
+    rf"{_ANESTH}\s+(?:g[ée]n[ée]rale\s+)?(?:inclus\w*|compris\w*)|(?:sous|avec)\s+{_ANESTH}", re.I)
+
+
+def anesthesie(acte_id: str, libelle: str) -> Optional[str]:
+    """
+    Ce que le libellé publié dit de l'anesthésie : 'exclue', 'comprise' ou
+    'non_precisee' ; None pour un acte hors ACTES_SOUS_ANESTHESIE. « Sous
+    anesthésie » vaut « comprise » : le prix est celui de l'acte fait ainsi.
+    """
+    if acte_id not in ACTES_SOUS_ANESTHESIE:
+        return None
+    if _ANESTHESIE_EXCLUE.search(libelle or ''):
+        return 'exclue'
+    if _ANESTHESIE_COMPRISE.search(libelle or ''):
+        return 'comprise'
+    return 'non_precisee'
+
+
+def comparable(t: dict) -> bool:
+    """Faux pour un prix publié sans l'anesthésie que l'acte exige."""
+    return anesthesie(t.get('acte_id', ''), t.get('libelle_brut', '')) != 'exclue'
+
+
 def tarifs_affichables(clinique: dict, aujourd: date) -> list[dict]:
-    """Prix d'une clinique encore assez récents pour être publiés."""
+    """
+    Prix d'une clinique encore assez récents pour être publiés et comparables :
+    ce sont eux qui font les fourchettes, médianes, classements et titres.
+    """
     if hors_champ(clinique):
         return []
-    return [t for t in clinique.get('tarifs', []) if tarif_valide(t, aujourd)]
+    return [t for t in clinique.get('tarifs', []) if tarif_valide(t, aujourd) and comparable(t)]
+
+
+def tarifs_non_compares(clinique: dict, aujourd: date) -> list[dict]:
+    """Prix récents mais non comparables (hors anesthésie) : fiche de la clinique seulement."""
+    if hors_champ(clinique):
+        return []
+    return [t for t in clinique.get('tarifs', []) if tarif_valide(t, aujourd) and not comparable(t)]
+
+
+def bilan_anesthesie(acte_id: str, cliniques: list[dict], aujourd: date) -> dict:
+    """Combien de prix publiés disent l'anesthésie comprise, exclue ou rien (premier prix de l'acte)."""
+    n = {'comprise': 0, 'exclue': 0, 'non_precisee': 0}
+    for c in cliniques:
+        if hors_champ(c):
+            continue
+        t = next((t for t in c.get('tarifs', []) if t.get('acte_id') == acte_id
+                  and tarif_valide(t, aujourd)), None)
+        if t:
+            n[anesthesie(acte_id, t.get('libelle_brut', ''))] += 1
+    n['total'] = sum(n.values())
+    return n
 
 
 def date_fr(iso: str) -> str:

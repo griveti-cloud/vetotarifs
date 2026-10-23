@@ -23,6 +23,7 @@
 {% block contenu %}
 {% import '_guides.html' as guides with context %}
 {% import '_partenaire.html' as partenaire with context %}
+{% import '_anesthesie.html' as anesthesie %}
 
 <!-- ── HÉROS ── -->
 <section class="heros">
@@ -107,6 +108,8 @@
     </div>
     {% endif %}
 
+    {{ anesthesie.encadre(bilan_anesthesie) }}
+
     {% if nb_total %}
 
     <h2 class="titre-section">
@@ -168,6 +171,7 @@
             {% if c.prix_haut %}<span class="fourchette">– {{ c.prix_haut }}€</span>{% endif %}
           </div>
           {% if c.type_nom %}<div class="carte-type">{{ c.type_nom }}</div>{% endif %}
+          {{ anesthesie.mention(c.anesthesie) }}
           {% if c.releve_fr %}<div class="carte-releve">Prix relevé le {{ c.releve_fr }}</div>{% endif %}
         </div>
         <div class="carte-actions">
@@ -196,7 +200,11 @@
           <div class="carte-dist">
             📍 {{ c.distance_km | km }} km {{ ville.nom | de_lieu }}
           </div>
+          {% if c.non_compare %}
+          <div class="badge-vide">{{ c.non_compare.prix }}&nbsp;€ hors anesthésie : prix non comparé</div>
+          {% else %}
           <div class="badge-vide">⚪ Prix non renseigné</div>
+          {% endif %}
         </div>
         <div class="carte-actions">
           {% if c.telephone %}

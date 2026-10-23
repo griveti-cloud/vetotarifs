@@ -28,8 +28,9 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from regles_tarifs import (date_fr, hors_champ, medianes_par_acte, periode_fr, stats_acte,
-                           tarifs_affichables)
+from regles_tarifs import (ACTES_SOUS_ANESTHESIE, anesthesie, bilan_anesthesie, date_fr,
+                           hors_champ, medianes_par_acte, periode_fr, stats_acte,
+                           tarifs_affichables, tarifs_non_compares)
 import contributions
 from francais import a_lieu, de_lieu
 import affiliation
@@ -77,6 +78,10 @@ MOINS_CHERES_FRANCE: dict[str, list[dict]] = {}  # cliniques au prix national le
 # par acte (/donnees/france-<acte>.json), chargé seulement quand le visiteur
 # choisit ce cran. acte → (contenu JSON, empreinte pour le cache)
 LISTES_FRANCE: dict[str, tuple[str, str]] = {}
+# Prix publiés sans l'anesthésie que l'acte exige : affichés sur la fiche de la
+# clinique, hors de toute comparaison. acte → (lat, lon) → {prix, libelle}
+NON_COMPARES: dict[str, dict[tuple, dict]] = {}
+BILANS_ANESTHESIE: dict[str, dict] = {}   # acte → nombre de prix « comprise », « exclue », « non précisée »
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s [%(levelname)s] %(message)s',
                     datefmt='%H:%M:%S')
@@ -145,6 +150,7 @@ def listes_france(actes: list[dict], cliniques: list[dict]) -> dict[str, tuple[s
                      's': c.get('site', ''), 'la': round(c['lat'], 6), 'lo': round(c['lon'], 6),
                      'p': t['prix_bas'], 'ph': t.get('prix_haut'),
                      'ty': (type_tarif(a['id'], t.get('libelle_brut', '')) or {}).get('nom'),
+                     'an': anesthesie(a['id'], t.get('libelle_brut', '')),
                      'r': date_fr(t['date_releve'])}
             lignes.append({k: v for k, v in ligne.items() if v or k == 'p'})
         if lignes:
@@ -187,10 +193,16 @@ def charger_donnees() -> tuple[list, list, list, list]:
     # Un prix non revu depuis un an n'est plus publié : il a pu changer.
     aujourd = date.today()
     cliniques = []
+    NON_COMPARES.clear()
     for c in osm:
         valides = tarifs_affichables(c, aujourd)
         if valides:
             cliniques.append(dict(c, statut='ok', tarifs=valides))
+        for t in tarifs_non_compares(c, aujourd):
+            if c.get('lat'):
+                NON_COMPARES.setdefault(t['acte_id'], {}).setdefault(
+                    (c['lat'], c['lon']), {'prix': t['prix_bas'], 'libelle': t.get('libelle_brut', '')})
+    BILANS_ANESTHESIE.update({a: bilan_anesthesie(a, osm, aujourd) for a in ACTES_SOUS_ANESTHESIE})
 
     return villes, actes, cliniques, osm
 
@@ -245,6 +257,8 @@ def _index_tarifs(acte_id: str, cliniques_tarifs: list[dict]) -> list[dict]:
                     # « Échographie cardiaque » et « de gestation » n'ont pas le même prix
                     'type_nom':      (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('nom'),
                     'type_phrase':   (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('phrase'),
+                    # Détartrage : anesthésie comprise ou non précisée (None ailleurs)
+                    'anesthesie':    anesthesie(acte_id, t.get('libelle_brut', '')),
                 })
                 break
     _CACHE_TARIFS[acte_id] = index
@@ -341,8 +355,12 @@ def fusionner_cliniques_zone(
             fiche['releve_fr']     = date_fr(t['date_releve'])
             fiche['type_nom']      = t.get('type_nom')
             fiche['type_phrase']   = t.get('type_phrase')
+            fiche['anesthesie']    = t.get('anesthesie')
             avec_tarif.append(fiche)
         else:
+            # Prix « hors anesthésie » : montré sur la fiche, mais la clinique
+            # compte parmi les « sans prix » et n'entre dans aucun chiffre
+            fiche['non_compare'] = NON_COMPARES.get(acte_id, {}).get((o['lat'], o['lon']))
             sans_tarif.append(fiche)
 
     # Cliniques avec tarif hors zone d'affichage mais dans le rayon élargi
@@ -364,6 +382,7 @@ def fusionner_cliniques_zone(
             'releve_fr':     date_fr(t['date_releve']),
             'type_nom':      t.get('type_nom'),
             'type_phrase':   t.get('type_phrase'),
+            'anesthesie':    t.get('anesthesie'),
         })
 
     # Rayon effectivement retenu : le plus petit palier qui contient un tarif.
@@ -618,6 +637,7 @@ def preparer_contexte(
                                             separators=(',', ':')),
         'national':              national,
         'france_json':           france_json,
+        'bilan_anesthesie':      BILANS_ANESTHESIE.get(acte['id']),
         'france_url':            (f"/donnees/france-{acte['id']}.json?v={LISTES_FRANCE[acte['id']][1]}"
                                   if france_json and acte['id'] in LISTES_FRANCE else ''),
         'paliers':               list(PALIERS_RAYON),

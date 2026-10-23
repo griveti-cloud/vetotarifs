@@ -602,6 +602,49 @@ def test_budget(sortie: Path):
              "Coût d'un imprévu affiché sur les soins courants, pas sur les pages d'urgence")
 
 
+def test_anesthesie(sortie: Path):
+    """
+    « Détartrage chat (hors anesthésie et gestion de la douleur) 63 € » était le
+    détartrage le moins cher de France (titres « 63 à 184 € »), comparé à des
+    prix « AG incluse ». Un prix sans l'anesthésie que l'acte exige reste sur la
+    fiche de sa clinique, mais n'entre dans aucun chiffre.
+    """
+    sys.path.insert(0, str(REP / 'scripts'))
+    from regles_tarifs import anesthesie, stats_acte
+    import pages_annexes as pa
+    import html as _h
+    cas = {"Détartrage Chat (hors anesthésie et gestion de la douleur)": 'exclue',
+           "Détartrage chien, anesthésie non comprise": 'exclue',
+           "Détartrage chat (AG incluse)": 'comprise',
+           "DETARTRAGE DENTAIRE CHAT anesthésie comprise": 'comprise',
+           "Détartrage + Polissage chien (sous anesthésie)": 'comprise',
+           "Détartrage chien (hors alvultions dentaires)": 'non_precisee',
+           "Détartrage/ polissage sans extractions dentaires chats": 'non_precisee'}
+    faux = {l: anesthesie('detartrage-chat', l) for l, a in cas.items() if anesthesie('detartrage-chat', l) != a}
+    verifier(not faux, "Libellés de détartrage classés (comprise, exclue, non précisée)", str(faux))
+    verifier(anesthesie('consultation', 'Consultation hors anesthésie') is None,
+             "Classement réservé aux actes faits sous anesthésie")
+
+    tarifs = pa.charger()[2]
+    for acte in ('detartrage-chien', 'detartrage-chat'):
+        prix = [t['prix_bas'] for c in tarifs for t in c['tarifs'][:50] if t.get('acte_id') == acte
+                and anesthesie(acte, t.get('libelle_brut', '')) == 'exclue']
+        verifier(not prix, f"Aucun prix « hors anesthésie » dans les chiffres de {acte}", str(prix))
+        st = stats_acte(acte, tarifs)
+        titre = _h.unescape(re.search(r'<title>(.*?)</title>', (sortie / 'tarifs' / acte / 'index.html')
+                                      .read_text(encoding='utf-8')).group(1))
+        verifier(f"{st['min']} à" in titre and st['min'] != 63, f"Titre national sans le prix hors anesthésie ({titre})")
+
+    with tempfile.TemporaryDirectory() as autre:
+        html = _h.unescape(generer(Path(autre), 'detartrage-chat', 'montfermeil'))
+    verifier('63 € hors anesthésie : prix non comparé' in html,
+             "Prix hors anesthésie affiché sur la fiche de sa clinique, hors comparaison")
+    verifier('L\'anesthésie est-elle comprise dans le prix' in html and 'Anesthésie comprise, selon la clinique' in html,
+             "Encadré et mention d'anesthésie sur les pages détartrage")
+    mini = re.search(r'data-stat="min">(\d+)<', html)
+    verifier(mini and mini.group(1) != '63', f"Prix le plus bas local sans le prix hors anesthésie ({mini and mini.group(1)})")
+
+
 def test_types_actes(sortie: Path):
     """
     « Prix échographie » mêlait des examens de 36 € (gestation) à 289 €
@@ -1096,6 +1139,8 @@ def main():
         test_affiliation(sortie, html)
         print("\nSynthèse, rayon et prix nationaux")
         test_synthese_rayon(sortie)
+        print("\nDétartrage et anesthésie")
+        test_anesthesie(sortie)
         print("\nRecherche de commune")
         test_recherche_communes(sortie)
         print("\nBaromètre des prix")

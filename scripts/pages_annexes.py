@@ -26,7 +26,8 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from regles_tarifs import hors_champ, periode_fr, premier_par_acte, stats_acte, tarifs_affichables
+from regles_tarifs import (ACTES_SOUS_ANESTHESIE, anesthesie, bilan_anesthesie, hors_champ,
+                           periode_fr, premier_par_acte, stats_acte, tarifs_affichables)
 import affiliation
 import budget as budget_vet
 from types_actes import prix_par_type, type_tarif
@@ -156,6 +157,7 @@ def detail_acte(acte_id: str, tarifs: list) -> dict:
                     'prix_haut':  t.get('prix_haut'),
                     'type':       (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('nom'),
                     'type_phrase': (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('phrase'),
+                    'anesthesie': anesthesie(acte_id, t.get('libelle_brut', '')),
                 })
                 break
     lignes.sort(key=lambda x: x['prix'])
@@ -642,6 +644,8 @@ def main():
                              donnees_structurees=donnees_structurees_nationales(
                                  a, stats[a['id']], det, annee_donnees, da['modif']),
                              faq=faq_nationale(a, stats[a['id']], det),
+                             bilan_anesthesie=(bilan_anesthesie(a['id'], osm, AUJ)
+                                               if a['id'] in ACTES_SOUS_ANESTHESIE else None),
                              facteurs=FACTEURS.get(a['id'], []), **commun))
     print(f"  ✓ /tarifs/<acte>/ ({len(actes)} pages)")
 

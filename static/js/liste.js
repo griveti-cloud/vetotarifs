@@ -98,6 +98,10 @@
     }
     g.appendChild(badge);
     if (c.ty) g.appendChild(el('div', 'carte-type', c.ty));
+    // Détartrage : même mention que le gabarit _anesthesie.html
+    if (c.an === 'comprise') g.appendChild(el('div', 'carte-anesthesie', 'Anesthésie comprise, selon la clinique'));
+    else if (c.an === 'non_precisee')
+      g.appendChild(el('div', 'carte-anesthesie', 'Anesthésie : la clinique ne précise pas si elle est comprise'));
     if (c.r) g.appendChild(el('div', 'carte-releve', 'Prix relevé le ' + c.r));
     var actions = el('div', 'carte-actions');
     if (tel) actions.appendChild(lien('btn-appeler', 'tel:' + tel.replace(/ /g, ''), '📞 Appeler'));

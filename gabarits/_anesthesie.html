@@ -1,0 +1,23 @@
+{#
+  Actes faits sous anesthésie générale (regles_tarifs.ACTES_SOUS_ANESTHESIE) :
+  ce que chaque prix publié dit de l'anesthésie, et l'encadré qui l'explique.
+  Un prix « hors anesthésie » n'entre dans aucune comparaison.
+#}
+
+{% macro mention(statut) %}
+{% if statut == 'comprise' %}<div class="carte-anesthesie">Anesthésie comprise, selon la clinique</div>
+{% elif statut == 'non_precisee' %}<div class="carte-anesthesie">Anesthésie : la clinique ne précise pas si elle est comprise</div>
+{% endif %}
+{% endmacro %}
+
+{% macro encadre(b) %}
+{% if b and b.total %}
+<div class="encadre-anesthesie">
+  <strong>L'anesthésie est-elle comprise dans le prix&nbsp;?</strong>
+  Le détartrage se fait sous anesthésie générale. Sur les {{ b.total }} prix publiés en France,
+  {{ b.comprise }} la di{{ 'sent' if b.comprise > 1 else 't' }} comprise{% if b.exclue %}, {{ b.exclue }} l'exclu{{ 'ent' if b.exclue > 1 else 't' }}
+  (prix affiché{{ 's' if b.exclue > 1 }} sur la fiche de la clinique, mais écarté{{ 's' if b.exclue > 1 }} des comparaisons){% endif %}
+  et {{ b.non_precisee }} ne précise{{ 'nt' if b.non_precisee > 1 }} rien. Demandez-le avant le rendez-vous.
+</div>
+{% endif %}
+{% endmacro %}
