@@ -1,0 +1,538 @@
+"""
+collecter_courriels.py — Adresses électroniques génériques des cliniques
+========================================================================
+Relève, sur le site de chaque clinique, l'adresse électronique que la clinique
+affiche elle-même, pour proposer un lien « Écrire » sur sa carte.
+
+Règles (option B retenue le 3 novembre 2026) :
+  - seules les adresses visibles sont lues (lien d'écriture ou texte de la
+    page) ; une adresse masquée ou protégée par le site n'est ni décodée ni
+    devinée, car la clinique a choisi de ne pas l'exposer aux robots ;
+  - robots.txt est respecté ;
+  - seules les adresses génériques sont gardées (contact@, accueil@,
+    clinique…@) ; une adresse qui nomme une personne n'est pas conservée,
+    seul son nombre est compté, sous une forme masquée ;
+  - la clinique doit être une société (personne morale) d'après l'annuaire
+    des entreprises : l'adresse d'un vétérinaire qui exerce en nom propre est
+    une donnée personnelle.
+
+Usage :
+    python3 scripts/collecter_courriels.py --essai 100 --graine 2026 --sortie essai-courriels
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import random
+import re
+import sys
+import threading
+import time
+import unicodedata
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlparse
+
+import requests
+from bs4 import BeautifulSoup, Comment
+
+sys.path.insert(0, str(Path(__file__).parent))
+import collecte_tarifs                               # noqa: E402
+from actualiser_tarifs import autorise, cle          # noqa: E402
+
+REP = Path(__file__).parent.parent / 'data'
+CLINIQUES = REP / 'cliniques_france.json'
+
+FILS = 8            # sites lus en parallèle, chacun par un seul fil
+MAX_PAGES = 4       # page d'accueil comprise
+DELAI_PAGE = 1.0    # secondes entre deux pages d'un même site
+API_ENTREPRISES = 'https://recherche-entreprises.api.gouv.fr/search'
+INTERVALLE_API = 0.2  # 5 appels par seconde au plus (limite annoncée : 7)
+
+log = logging.getLogger('courriels')
+
+# Sites qui ne sont pas ceux de la clinique : on ne les lit pas.
+HOTES_EXCLUS = ('facebook.com', 'instagram.com', 'google.com', 'g.page', 'goo.gl',
+                'pagesjaunes.fr', 'linkedin.com', 'youtube.com', 'tiktok.com', 'doctolib.fr')
+
+MESSAGERIES = {
+    'orange.fr', 'wanadoo.fr', 'free.fr', 'gmail.com', 'hotmail.fr', 'hotmail.com',
+    'outlook.fr', 'outlook.com', 'live.fr', 'live.com', 'yahoo.fr', 'yahoo.com',
+    'laposte.net', 'sfr.fr', 'neuf.fr', 'icloud.com', 'me.com', 'aol.com', 'bbox.fr',
+    'numericable.fr', 'club-internet.fr', 'aliceadsl.fr', 'nordnet.fr', 'cegetel.net',
+}
+
+# Mots qui désignent la clinique ou un service, jamais une personne.
+GENERIQUES = {
+    'contact', 'contacts', 'accueil', 'info', 'infos', 'information', 'informations',
+    'secretariat', 'standard', 'bonjour', 'hello', 'mail', 'email', 'courrier',
+    'courriel', 'rdv', 'rendezvous', 'reception', 'direction', 'administration',
+    'equipe', 'asv', 'planning', 'urgence', 'urgences', 'clientele', 'cabinet',
+    'clinique', 'cliniques', 'veterinaire', 'veterinaires', 'vet', 'vets', 'veto',
+    'vetos', 'hopital', 'centre', 'chv', 'soins', 'animaux', 'animal', 'dispensaire',
+    'refuge', 'spa', 'office', 'general', 'groupe', 'site',
+}
+MOTS_LIAISON = {'de', 'des', 'du', 'la', 'le', 'les', 'et', 'l', 'd', 'en', 'sur', 'sous',
+                'aux', 'au', 'st', 'ste', 'saint', 'sainte', 'a'}
+SIGLES = {'cv', 'hv'}   # clinique vétérinaire, hôpital vétérinaire
+GENERIQUES |= SIGLES
+# Adresses génériques sans intérêt pour un propriétaire d'animal, ou exemples
+# de formulaire (« votre.email@… »).
+LOCAUX_EXCLUS = {
+    'noreply', 'nepasrepondre', 'webmaster', 'postmaster', 'abuse', 'dpo', 'rgpd',
+    'privacy', 'cnil', 'recrutement', 'recrutements', 'rh', 'jobs', 'job', 'emploi',
+    'candidature', 'candidatures', 'compta', 'comptabilite', 'facturation', 'factures',
+    'presse', 'partenariat', 'partenariats', 'marketing', 'communication', 'support',
+    'wordpress', 'test', 'example', 'exemple', 'votre', 'vous', 'nom', 'prenom',
+    'adresse', 'xxx', 'monadresse', 'john', 'doe', 'user', 'utilisateur',
+}
+MARQUES_PERSONNE = {'dr', 'docteur', 'doct', 'drv', 'pr', 'professeur'}
+DOMAINES_FACTICES = {'example.com', 'exemple.fr', 'exemple.com', 'domain.com', 'domaine.fr',
+                     'email.com', 'sentry.io', 'wixpress.com', 'mysite.com', 'votresite.fr',
+                     'votresite.com', 'test.com', 'monsite.fr', 'site.com'}
+EXTENSIONS_FICHIER = {'png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'css', 'js', 'avif'}
+
+RE_COURRIEL = re.compile(
+    r'(?<![\w.%+-])([a-z0-9][a-z0-9._%+-]{0,63})@([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,24})(?![\w-])',
+    re.I)
+# Signes d'une adresse que le site protège : on les compte, on ne les décode pas.
+RE_PROTEGEE = re.compile(r'email-protection|data-cfemail|\[\s*(?:at|arobase)\s*\]'
+                         r'|\(\s*(?:at|arobase)\s*\)|\{\s*at\s*\}', re.I)
+RE_LIEN_UTILE = re.compile(r'contact|coordonn|nous-?trouver|nous-?joindre|infos?-?pratiques'
+                           r'|informations-?pratiques|acces|mentions|a-?propos|qui-?sommes'
+                           r'|equipe|horaires', re.I)
+VOIES = {'rue', 'avenue', 'av', 'boulevard', 'bd', 'route', 'chemin', 'place', 'allee',
+         'impasse', 'quai', 'cours', 'voie', 'lieu', 'dit', 'rond', 'point', 'zac', 'za',
+         'zi', 'centre', 'commercial', 'bis', 'ter'}
+
+
+# ── Outils de texte ───────────────────────────────────────────────────────────
+
+def sans_accents(texte: str) -> str:
+    t = unicodedata.normalize('NFKD', texte or '')
+    return ''.join(ch for ch in t if not unicodedata.combining(ch)).lower()
+
+
+def mots(texte: str, longueur_min: int = 3) -> set[str]:
+    return {m for m in re.split(r'[^a-z0-9]+', sans_accents(texte)) if len(m) >= longueur_min}
+
+
+def hote(url: str) -> str:
+    u = url if '://' in url else 'http://' + url
+    return urlparse(u).netloc.lower().split(':')[0].removeprefix('www.')
+
+
+def domaine_principal(h: str) -> str:
+    return '.'.join(h.lower().removeprefix('www.').split('.')[-2:])
+
+
+def nom_de_personne(nom: str) -> bool:
+    """Le nom de la clinique est celui d'un vétérinaire (« Dr Martin », « Coudert Laurence »)."""
+    m = mots(nom, 2)
+    if m & MARQUES_PERSONNE:
+        return True
+    # Aucun mot de métier ni de lieu : le nom est très probablement celui d'une personne.
+    return not (m & (GENERIQUES | {'veterinaire', 'veterinaires', 'clinic', 'vetcare'}))
+
+
+def mots_de_la_clinique(c: dict, site: str) -> set[str]:
+    """Mots qui désignent la clinique : son nom (s'il n'est pas celui d'une
+    personne), sa ville et le nom de domaine de son site."""
+    m = mots(c.get('ville', '')) | mots(domaine_principal(hote(site)).split('.')[0])
+    if not nom_de_personne(c.get('nom', '')):
+        m |= mots(c.get('nom', '').split('—')[0])
+    return m - VOIES
+
+
+def segmenter(chaine: str, vocab: set[str]) -> list[str] | None:
+    """Découpe « cliniquedeslilas » en mots connus ; None si impossible."""
+    n = len(chaine)
+    meilleur: list[list[str] | None] = [None] * (n + 1)
+    meilleur[0] = []
+    for i in range(n):
+        if meilleur[i] is None:
+            continue
+        for j in range(i + 1, n + 1):
+            m = chaine[i:j]
+            if (m in vocab and (len(m) >= 3 or m in MOTS_LIAISON or m in SIGLES)) or m.isdigit():
+                if meilleur[j] is None or len(meilleur[i]) + 1 < len(meilleur[j]):
+                    meilleur[j] = meilleur[i] + [m]
+    return meilleur[n]
+
+
+def classer(local: str, mots_clinique: set[str], marque: str = '') -> str:
+    """generique | nom_clinique | nominative | indeterminee | exclue
+
+    `marque` : nom de domaine du site de la clinique (« vetocolomby » pour
+    vetocolomby.fr) ; une adresse qui le reprend tel quel est celle de la clinique."""
+    l = sans_accents(local)
+    morceaux = [m for m in re.split(r'[._+\-]+', l) if m]
+    if not morceaux:
+        return 'exclue'
+    if marque and re.sub(r'[^a-z0-9]', '', l) == re.sub(r'[^a-z0-9]', '', sans_accents(marque)) \
+            and len(l) >= 5:
+        return 'generique'
+    if l.replace('.', '').replace('-', '') in LOCAUX_EXCLUS or any(m in LOCAUX_EXCLUS for m in morceaux):
+        return 'exclue'
+    if any(m in MARQUES_PERSONNE for m in morceaux) or re.match(r'(?:dr|docteur)[a-z]', l):
+        return 'nominative'
+    vocab = GENERIQUES | MOTS_LIAISON | mots_clinique
+    decoupes = [segmenter(m, vocab) for m in morceaux]
+    if all(d is not None for d in decoupes):
+        tous = [w for d in decoupes for w in d]
+        return 'generique' if any(w in GENERIQUES for w in tous) else 'nom_clinique'
+    if len(morceaux) >= 2:
+        return 'nominative'      # forme prénom.nom
+    return 'indeterminee'        # un seul mot inconnu : prénom, marque, sigle…
+
+
+def masquer(adresse: str) -> str:
+    local, _, dom = adresse.partition('@')
+    masque = re.sub(r'[a-z0-9]+', lambda m: m.group()[0] + '*' * (len(m.group()) - 1), local)
+    return f"{masque}@{dom}"
+
+
+def nature_domaine(dom: str, site: str, mots_clinique: set[str]) -> str:
+    """site | messagerie | nom | tiers"""
+    d = dom.lower()
+    if domaine_principal(d) == domaine_principal(hote(site)):
+        return 'site'
+    if d in MESSAGERIES:
+        return 'messagerie'
+    if any(m in sans_accents(d) for m in mots_clinique if len(m) >= 5):
+        return 'nom'
+    return 'tiers'          # agence web, hébergeur, réseau…
+
+
+# ── Lecture des pages ─────────────────────────────────────────────────────────
+
+def extraire(html: str | bytes) -> tuple[set[str], set[str], int]:
+    """Adresses des liens d'écriture, adresses du texte visible, signes de protection."""
+    brut = html.decode('utf-8', 'replace') if isinstance(html, bytes) else html
+    proteges = len(RE_PROTEGEE.findall(brut))
+    soup = BeautifulSoup(html, 'lxml')
+    liens = set()
+    for a in soup.find_all('a', href=True):
+        h = a['href'].strip()
+        if h.lower().startswith('mailto:'):
+            for partie in unquote(h[7:]).split('?')[0].split(','):
+                m = RE_COURRIEL.search(partie.strip())
+                if m:
+                    liens.add(m.group(0).lower())
+    for t in soup(['script', 'style', 'noscript', 'template', 'svg', 'head']):
+        t.decompose()
+    for c in soup.find_all(string=lambda s: isinstance(s, Comment)):
+        c.extract()
+    texte = {m.group(0).lower() for m in RE_COURRIEL.finditer(soup.get_text(' '))}
+    return liens, texte, proteges
+
+
+def valide(adresse: str) -> bool:
+    _, _, dom = adresse.partition('@')
+    return (dom.rsplit('.', 1)[-1] not in EXTENSIONS_FICHIER
+            and domaine_principal(dom) not in DOMAINES_FACTICES)
+
+
+def prefixe_clinique(site: str) -> str:
+    """Chemin de la page de la clinique quand son site est une page d'un site
+    plus large (réseau, hébergeur de sites) ; vide pour un site à elle."""
+    chemin = urlparse(site if '://' in site else 'http://' + site).path
+    segments = [s for s in chemin.split('/') if s]
+    if segments and '.' in segments[-1]:          # index.html, accueil.php…
+        segments = segments[:-1]
+    return '/' + '/'.join(segments) if segments else ''
+
+
+def liens_a_suivre(html: str | bytes, url: str, site: str) -> list[str]:
+    """Pages contact, accès, mentions… du même site. Sur une page de réseau
+    (adresse profonde), seulement les pages placées sous celle de la clinique :
+    la page contact générale du réseau donnerait l'adresse du réseau."""
+    base = urlparse(url)
+    prefixe = prefixe_clinique(site)
+    soup = BeautifulSoup(html, 'lxml')
+    trouves: list[tuple[int, str]] = []
+    vus = set()
+    for a in soup.find_all('a', href=True):
+        cible = urljoin(url, a['href'].strip()).split('#')[0]
+        p = urlparse(cible)
+        if p.scheme not in ('http', 'https') or domaine_principal(p.netloc) != domaine_principal(base.netloc):
+            continue
+        if prefixe and not p.path.startswith(prefixe):
+            continue
+        if cible in vus or cible.rstrip('/') == url.rstrip('/'):
+            continue
+        texte = sans_accents(p.path + ' ' + a.get_text(' '))
+        if RE_LIEN_UTILE.search(texte):
+            vus.add(cible)
+            rang = 0 if 'contact' in texte else 1 if ('mention' in texte or 'coordonn' in texte) else 2
+            trouves.append((rang, cible))
+    return [u for _, u in sorted(trouves)][:MAX_PAGES - 1]
+
+
+def lire(session: requests.Session, url: str) -> tuple[bytes | None, str, str]:
+    """(contenu, url finale, motif d'échec)"""
+    if not autorise(url):
+        return None, url, 'robots.txt'
+    try:
+        r = session.get(url, timeout=12, headers=collecte_tarifs.EN_TETE_HTTP, allow_redirects=True)
+    except requests.RequestException as e:
+        return None, url, f"réseau : {type(e).__name__}"
+    if r.status_code != 200:
+        return None, r.url, f"http {r.status_code}"
+    if 'html' not in r.headers.get('content-type', 'text/html'):
+        return None, r.url, 'pas une page'
+    return r.content[:3_000_000], r.url, ''
+
+
+# ── Forme juridique (annuaire des entreprises) ────────────────────────────────
+
+_verrou_api = threading.Lock()
+_dernier_appel = [0.0]
+_cache_cp: dict[str, list] = {}
+_exemple_api: list = []
+
+
+def appel_api(params: dict) -> dict | None:
+    for tentative in range(3):
+        with _verrou_api:
+            attente = INTERVALLE_API - (time.monotonic() - _dernier_appel[0])
+            if attente > 0:
+                time.sleep(attente)
+            _dernier_appel[0] = time.monotonic()
+        try:
+            r = requests.get(API_ENTREPRISES, params=params, timeout=15)
+        except requests.RequestException:
+            time.sleep(2)
+            continue
+        if r.status_code == 429:
+            time.sleep(2 + 2 * tentative)
+            continue
+        if r.status_code != 200:
+            log.warning("annuaire des entreprises : http %s pour %s", r.status_code, params)
+            return None
+        d = r.json()
+        if not _exemple_api:
+            _exemple_api.append({'params': params, 'reponse': d})
+        return d
+    return None
+
+
+def entreprises_veterinaires(cp: str) -> list:
+    if cp in _cache_cp:
+        return _cache_cp[cp]
+    resultats = []
+    for page in range(1, 5):
+        d = appel_api({'code_postal': cp, 'activite_principale': '75.00Z',
+                       'per_page': 25, 'page': page})
+        if d is None:
+            break
+        resultats += d.get('results') or []
+        if page >= (d.get('total_pages') or 1):
+            break
+    _cache_cp[cp] = resultats
+    return resultats
+
+
+def numero(adresse: str) -> str:
+    m = re.match(r'\s*(\d+)', adresse or '')
+    return m.group(1) if m else ''
+
+
+def forme_juridique(c: dict) -> dict:
+    """societe | nom_propre | inconnue, avec l'entreprise retenue."""
+    cp = c.get('code_postal') or ''
+    if not cp:
+        return {'statut': 'inconnue', 'motif': 'pas de code postal'}
+    nos_voies = mots(c.get('adresse', '')) - VOIES
+    num = numero(c.get('adresse', ''))
+    nos_noms = mots(c.get('nom', '').split('—')[0]) - GENERIQUES - MOTS_LIAISON
+    candidats = []
+    for r in entreprises_veterinaires(cp):
+        etabs = r.get('matching_etablissements') or [r.get('siege') or {}]
+        for e in etabs:
+            if (e.get('code_postal') or '') != cp or e.get('etat_administratif', 'A') != 'A':
+                continue
+            leur_adresse = sans_accents(e.get('adresse') or '')
+            leurs_mots = mots(leur_adresse) - VOIES
+            voie = len(nos_voies & leurs_mots) / len(nos_voies) if nos_voies else 0
+            num_ok = bool(num) and re.search(rf'(?<!\d){num}(?!\d)', leur_adresse) is not None
+            enseignes = ' '.join([r.get('nom_complet') or '', r.get('nom_raison_sociale') or '']
+                                 + list(e.get('liste_enseignes') or []))
+            nom_ok = bool(nos_noms & mots(enseignes))
+            score = (2 if (num_ok and voie >= 0.5) else 1 if voie >= 0.5 else 0) + (2 if nom_ok else 0)
+            if score >= 2:
+                candidats.append((score, str(r.get('nature_juridique') or ''), r.get('nom_complet') or '',
+                                  r.get('siren') or ''))
+    if not candidats:
+        return {'statut': 'inconnue', 'motif': 'aucune entreprise vétérinaire à cette adresse'}
+    haut = max(s for s, *_ in candidats)
+    meilleurs = [x for x in candidats if x[0] == haut]
+    codes = {code for _, code, _, _ in meilleurs}
+    statut = 'nom_propre' if codes and all(code == '1000' for code in codes) else 'societe'
+    return {'statut': statut, 'score': haut,
+            'entreprises': [{'nom': n, 'siren': s, 'nature_juridique': code}
+                            for _, code, n, s in meilleurs[:4]]}
+
+
+# ── Une clinique ──────────────────────────────────────────────────────────────
+
+def traiter(c: dict) -> dict:
+    site = c.get('site') or ''
+    res = {'cle': cle(c), 'nom': c.get('nom'), 'ville': c.get('ville'),
+           'code_postal': c.get('code_postal'), 'site': site}
+    if any(h == hote(site) or hote(site).endswith('.' + h) for h in HOTES_EXCLUS):
+        res['etat'] = 'site non exploitable'
+        res['forme'] = forme_juridique(c)
+        return res
+    session = requests.Session()
+    contenu, url, motif = lire(session, site)
+    if contenu is None:
+        res.update(etat='site illisible', motif=motif)
+        res['forme'] = forme_juridique(c)
+        return res
+    pages = [(url, contenu)]
+    for suivante in liens_a_suivre(contenu, url, site):
+        time.sleep(DELAI_PAGE)
+        page, url_finale, _ = lire(session, suivante)
+        if page is not None:
+            pages.append((url_finale, page))
+    mots_clinique = mots_de_la_clinique(c, url)
+    reseau = bool(prefixe_clinique(site))       # page d'un site plus large
+    marque = '' if reseau else domaine_principal(hote(url)).split('.')[0]
+    adresses: dict[str, dict] = {}
+    proteges = 0
+    for u, page in pages:
+        liens, texte, p = extraire(page)
+        proteges += p
+        for a in liens | texte:
+            if not valide(a):
+                continue
+            info = adresses.setdefault(a, {'pages': [], 'lien': False})
+            if u not in info['pages']:
+                info['pages'].append(u)
+            info['lien'] |= a in liens
+    vues = []
+    for a, info in adresses.items():
+        local, _, dom = a.partition('@')
+        classe = classer(local, mots_clinique, marque)
+        domaine = nature_domaine(dom, url, mots_clinique)
+        visible = a if classe in ('generique', 'nom_clinique') else masquer(a)
+        vues.append({'adresse': visible, 'classe': classe, 'domaine': domaine,
+                     'pages': info['pages'][:2], 'lien': info['lien']})
+    res.update(etat='lu', reseau=reseau, pages_lues=[u for u, _ in pages], proteges=proteges,
+               adresses=vues)
+    res['choix'] = choisir(vues, mots_clinique, reseau)
+    res['forme'] = forme_juridique(c)
+    return res
+
+
+def choisir(vues: list[dict], mots_clinique: set[str], reseau: bool = False) -> dict:
+    """Une adresse générique au domaine cohérent. Si la page en affiche
+    beaucoup, seulement celle qui porte le nom de la clinique. Sur la page
+    d'un réseau, une adresse générale du réseau (contact@reseau.fr) n'est pas
+    celle de la clinique."""
+    def score(v):
+        local = sans_accents(v['adresse'].split('@')[0])
+        return (4 * any(m in local for m in mots_clinique if len(m) >= 4)
+                + 2 * (v['domaine'] == 'site') + 1 * local.startswith(('contact', 'accueil')))
+    bonnes = [v for v in vues if v['classe'] == 'generique' and v['domaine'] != 'tiers'
+              and not (reseau and v['domaine'] == 'site' and score(v) < 4)]
+    if not bonnes:
+        motif = 'aucune adresse générique'
+        if reseau and any(v['classe'] == 'generique' and v['domaine'] == 'site' for v in vues):
+            motif = 'seulement l\'adresse du réseau'
+        return {'adresse': None, 'motif': motif}
+    bonnes.sort(key=lambda v: (-score(v), v['adresse']))
+    if len(bonnes) >= 4 and score(bonnes[0]) < 4:
+        return {'adresse': None, 'motif': f"ambiguë : {len(bonnes)} adresses génériques sur la page"}
+    return {'adresse': bonnes[0]['adresse'], 'score': score(bonnes[0])}
+
+
+# ── Rapport ───────────────────────────────────────────────────────────────────
+
+def rapport(resultats: list[dict]) -> str:
+    n = len(resultats)
+    etats = Counter(r['etat'] for r in resultats)
+    lus = [r for r in resultats if r['etat'] == 'lu']
+    avec_adresse = [r for r in lus if r.get('adresses')]
+    classes = Counter(v['classe'] for r in lus for v in r.get('adresses', []))
+    domaines = Counter(v['domaine'] for r in lus for v in r.get('adresses', [])
+                       if v['classe'] == 'generique')
+    proteges = sum(1 for r in lus if r.get('proteges'))
+    proteges_seules = sum(1 for r in lus if r.get('proteges') and not r.get('adresses'))
+    formes = Counter(r['forme']['statut'] for r in resultats)
+    choisies = [r for r in lus if r['choix'].get('adresse')]
+    retenues = [r for r in choisies if r['forme']['statut'] == 'societe']
+    si_inconnue = [r for r in choisies if r['forme']['statut'] in ('societe', 'inconnue')]
+    pc = lambda k: f"{k} ({100 * k / n:.0f} %)" if n else str(k)   # noqa: E731
+    l = [f"# Essai des adresses de contact ({n} cliniques tirées au hasard)", '',
+         '## Entonnoir', '', '| Étape | Cliniques |', '|---|---|',
+         f"| Échantillon (cliniques avec un site) | {n} |",
+         f"| Site non exploitable (réseau social, annuaire) | {pc(etats['site non exploitable'])} |",
+         f"| Site illisible (erreur, robots.txt) | {pc(etats['site illisible'])} |",
+         f"| Site lu | {pc(len(lus))} |",
+         f"| Au moins une adresse visible | {pc(len(avec_adresse))} |",
+         f"| Adresse protégée par le site (non décodée) | {pc(proteges)}, dont {proteges_seules} sans autre adresse |",
+         f"| Adresse générique choisie | {pc(len(choisies))} |",
+         f"| **Retenue : générique et clinique en société** | **{pc(len(retenues))}** |",
+         f"| Retenue si l'on acceptait une forme juridique inconnue | {pc(len(si_inconnue))} |",
+         '', '## Adresses vues, par classe', '', '| Classe | Adresses |', '|---|---|']
+    l += [f"| {k} | {v} |" for k, v in classes.most_common()]
+    l += ['', '## Domaine des adresses génériques', '', '| Domaine | Adresses |', '|---|---|']
+    l += [f"| {k} | {v} |" for k, v in domaines.most_common()]
+    l += ['', '## Forme juridique (annuaire des entreprises)', '', '| Statut | Cliniques |', '|---|---|']
+    l += [f"| {k} | {v} |" for k, v in formes.most_common()]
+    l += ['', '## Motifs d\'échec de lecture', '', '| Motif | Cliniques |', '|---|---|']
+    l += [f"| {k} | {v} |" for k, v in Counter(r.get('motif', '') for r in resultats
+                                               if r['etat'] == 'site illisible').most_common()]
+    l += ['', '## Adresses choisies (à relire une par une)', '',
+          '| Clinique | Ville | Adresse | Forme | Entreprise |', '|---|---|---|---|---|']
+    for r in choisies:
+        ent = (r['forme'].get('entreprises') or [{}])[0]
+        l.append(f"| {r['nom']} | {r['ville']} | {r['choix']['adresse']} | {r['forme']['statut']} "
+                 f"| {ent.get('nom', '')} ({ent.get('nature_juridique', '')}) |")
+    l += ['', '## Autres adresses (masquées si elles peuvent nommer une personne)', '',
+          '| Clinique | Adresse | Classe | Domaine |', '|---|---|---|---|']
+    for r in lus:
+        for v in r.get('adresses', []):
+            if r['choix'].get('adresse') != v['adresse']:
+                l.append(f"| {r['nom']} | {v['adresse']} | {v['classe']} | {v['domaine']} |")
+    return '\n'.join(l) + '\n'
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[1])
+    ap.add_argument('--essai', type=int, required=True, help="taille de l'échantillon tiré au hasard")
+    ap.add_argument('--graine', type=int, default=2026)
+    ap.add_argument('--sortie', type=Path, required=True)
+    args = ap.parse_args()
+    logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s', datefmt='%H:%M:%S')
+
+    cliniques = [c for c in json.loads(CLINIQUES.read_text(encoding='utf-8')) if c.get('site')]
+    echantillon = random.Random(args.graine).sample(cliniques, min(args.essai, len(cliniques)))
+    log.info("%d cliniques tirées parmi %d ayant un site", len(echantillon), len(cliniques))
+
+    def sur(c):
+        try:
+            return traiter(c)
+        except Exception as e:          # un site atypique ne doit pas arrêter l'essai
+            return {'cle': cle(c), 'nom': c.get('nom'), 'ville': c.get('ville'), 'site': c.get('site'),
+                    'etat': 'site illisible', 'motif': f"erreur : {type(e).__name__}",
+                    'forme': {'statut': 'inconnue', 'motif': 'non cherchée'}}
+
+    with ThreadPoolExecutor(FILS) as pool:
+        resultats = list(pool.map(sur, echantillon))
+
+    args.sortie.mkdir(parents=True, exist_ok=True)
+    (args.sortie / 'resultats.json').write_text(
+        json.dumps(resultats, ensure_ascii=False, indent=1), encoding='utf-8')
+    (args.sortie / 'rapport.md').write_text(rapport(resultats), encoding='utf-8')
+    (args.sortie / 'annuaire-exemple.json').write_text(
+        json.dumps(_exemple_api[:1], ensure_ascii=False, indent=1)[:20000], encoding='utf-8')
+    log.info("rapport écrit dans %s", args.sortie)
+
+
+if __name__ == '__main__':
+    main()

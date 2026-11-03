@@ -1,0 +1,58 @@
+name: Essai des adresses de contact
+
+# Essai ponctuel, sur la branche essai-courriels seulement : relève les
+# adresses électroniques génériques affichées par un échantillon de cliniques
+# sur leur propre site, sans rien publier. Les résultats sont déposés sur la
+# même branche (dépôt privé) pour être relus avant toute décision.
+on:
+  push:
+    branches: [essai-courriels]
+    paths:
+      - scripts/collecter_courriels.py
+      - scripts/test_courriels.py
+      - .github/workflows/essai-courriels.yml
+  workflow_dispatch:
+    inputs:
+      nombre:
+        description: "Nombre de cliniques tirées au hasard"
+        default: '100'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: essai-courriels
+  cancel-in-progress: true
+
+jobs:
+  essai:
+    if: github.ref == 'refs/heads/essai-courriels'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Installer Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Contrôler le tri des adresses
+        run: python3 scripts/test_courriels.py
+
+      - name: Relever les adresses sur l'échantillon
+        run: >
+          python3 scripts/collecter_courriels.py --essai ${{ inputs.nombre || '100' }}
+          --graine 2026 --sortie essai-courriels
+
+      - name: Déposer les résultats sur la branche d'essai
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add essai-courriels/
+          git commit -m "[CF-Pages-Skip] Résultats de l'essai des adresses de contact"
+          git push origin HEAD:essai-courriels
