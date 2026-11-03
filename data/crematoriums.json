@@ -4,7 +4,7 @@
   "esthima": {
    "operateur": "Esthima",
    "page_source": "https://www.esthima.fr/tarifs",
-   "date_releve": "2026-10-21",
+   "date_releve": "2026-11-03",
    "date_tarif": null,
    "mention": "Grille publiée pour l'ensemble du réseau ; le site ne précise pas si elle s'applique à l'identique dans chaque crématorium.",
    "formules": {
@@ -31,7 +31,7 @@
   "seleste": {
    "operateur": "Seleste",
    "page_source": "https://seleste.fr/hubfs/TARIFS%202026%20-%20PUBLIC-2.pdf",
-   "date_releve": "2026-10-21",
+   "date_releve": "2026-11-03",
    "date_tarif": "2026-07-01",
    "mention": "Tarifs publics applicables au 1er juillet 2026. Prise en charge à domicile : 120 €.",
    "formules": {
@@ -53,7 +53,7 @@
   "anima-care": {
    "operateur": "Anima Care",
    "page_source": "https://anima-care.fr/les-tarifs-des-services-anima-care/les-tarifs-de-cremation-pour-les-chiens-et-chats/",
-   "date_releve": "2026-10-21",
+   "date_releve": "2026-11-03",
    "date_tarif": null,
    "mention": "Plurielle accompagnée (recueillement avant une crémation collective) : 180 €.",
    "formules": {
@@ -75,7 +75,7 @@
   "cremalys": {
    "operateur": "Crémalys",
    "page_source": "https://www.cremalys.fr/tarifs/",
-   "date_releve": "2026-10-21",
+   "date_releve": "2026-11-03",
    "date_tarif": null,
    "mention": null,
    "formules": {
@@ -102,7 +102,7 @@
   "sinpac": {
    "operateur": "Sinpac",
    "page_source": "https://www.sinpac.com/nos-prestations/nos-tarifs/",
-   "date_releve": "2026-10-21",
+   "date_releve": "2026-11-03",
    "date_tarif": null,
    "mention": null,
    "formules": {
@@ -131,7 +131,7 @@
   "socrepac": {
    "operateur": "Socrepac",
    "page_source": "https://www.socrepac.fr/tarifs/",
-   "date_releve": "2026-10-21",
+   "date_releve": "2026-11-03",
    "date_tarif": "2026",
    "mention": "Pas de crémation collective. Dimanches et jours fériés : supplément de 30 €.",
    "formules": {
@@ -150,7 +150,7 @@
   "picardie": {
    "operateur": "Crématorium Animalier de Picardie",
    "page_source": "https://www.crematoriumanimalierdepicardie.fr/",
-   "date_releve": "2026-10-21",
+   "date_releve": "2026-11-03",
    "date_tarif": null,
    "mention": "Crémation individuelle avec « pierre éternelle » restituée : 320 €.",
    "formules": {
@@ -168,7 +168,7 @@
   "animalya": {
    "operateur": "Animalya",
    "page_source": "https://www.animalya-loire.fr/cremation/",
-   "date_releve": "2026-10-21",
+   "date_releve": "2026-11-03",
    "date_tarif": null,
    "mention": null,
    "formules": {
