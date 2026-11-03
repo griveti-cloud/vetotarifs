@@ -254,10 +254,18 @@ def hors_champ(clinique: dict) -> bool:
 # douleur) 63 € » était le détartrage le moins cher de France, devant des prix
 # « AG incluse » : un prix sans l'anesthésie n'entre dans aucune comparaison.
 # Il reste affiché sur la fiche de sa clinique, avec la mention.
-ACTES_SOUS_ANESTHESIE = ('detartrage-chien', 'detartrage-chat')
+# Même défaut en chirurgie : « Castration chien (sans anesthésie) 104 € » et
+# « Stérilisation chienne <10 kg (prix ne comprenant pas l'anesthésie) 175 € »
+# étaient les minimums nationaux de leur acte.
+ACTES_SOUS_ANESTHESIE = ('detartrage-chien', 'detartrage-chat', 'castration-chien',
+                         'castration-chat', 'sterilisation-chienne', 'sterilisation-chatte')
+# Mention sur chaque fiche et encadré : le détartrage seulement. En chirurgie,
+# le prix publié comprend d'ordinaire l'anesthésie ; seule l'exclusion explicite
+# compte.
+ACTES_MENTION_ANESTHESIE = ('detartrage-chien', 'detartrage-chat')
 _ANESTH = r"(?:anesth[ée]si\w*|narcose|\bag\b)"
 _ANESTHESIE_EXCLUE = re.compile(
-    rf"(?:hors|sans|non\s+compris\w*|en\s+sus\s+de)\W+(?:l'|de\s+l'|d')?\s*{_ANESTH}"
+    rf"(?:hors|sans|non\s+compris\w*|en\s+sus\s+de|ne\s+compren\w*\s+pas)\W+(?:l'|de\s+l'|d')?\s*{_ANESTH}"
     rf"|{_ANESTH}\s+(?:non\s+compris\w*|en\s+sus|en\s+plus|en\s+suppl[ée]ment|factur[ée]\w*\s+en\s+plus)", re.I)
 _ANESTHESIE_COMPRISE = re.compile(
     rf"{_ANESTH}\s+(?:g[ée]n[ée]rale\s+)?(?:inclus\w*|compris\w*)|(?:sous|avec)\s+{_ANESTH}", re.I)
@@ -276,6 +284,11 @@ def anesthesie(acte_id: str, libelle: str) -> Optional[str]:
     if _ANESTHESIE_COMPRISE.search(libelle or ''):
         return 'comprise'
     return 'non_precisee'
+
+
+def mention_anesthesie(acte_id: str, libelle: str) -> Optional[str]:
+    """Statut affiché sur la fiche : seulement pour ACTES_MENTION_ANESTHESIE."""
+    return anesthesie(acte_id, libelle) if acte_id in ACTES_MENTION_ANESTHESIE else None
 
 
 def comparable(t: dict) -> bool:

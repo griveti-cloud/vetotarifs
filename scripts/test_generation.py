@@ -624,16 +624,28 @@ def test_anesthesie(sortie: Path):
     verifier(not faux, "Libellés de détartrage classés (comprise, exclue, non précisée)", str(faux))
     verifier(anesthesie('consultation', 'Consultation hors anesthésie') is None,
              "Classement réservé aux actes faits sous anesthésie")
+    # Chirurgie : « Castration chien (sans anesthésie) 104 € » et « Stérilisation
+    # chienne <10 kg (prix ne comprenant pas l'anesthésie) 175 € » étaient les
+    # minimums nationaux
+    from regles_tarifs import mention_anesthesie
+    verifier(anesthesie('sterilisation-chienne', "Stérilisation chienne <10 kg (prix ne comprenant pas l'anesthésie)") == 'exclue'
+             and anesthesie('castration-chien', 'Castration chien (sans anesthésie)') == 'exclue',
+             "Chirurgie : prix sans anesthésie reconnus")
+    verifier(mention_anesthesie('castration-chien', 'Castration chien') is None
+             and mention_anesthesie('detartrage-chat', 'Détartrage chat') == 'non_precisee',
+             "Mention d'anesthésie sur les fiches : détartrage seulement")
 
     tarifs = pa.charger()[2]
-    for acte in ('detartrage-chien', 'detartrage-chat'):
+    for acte in ('detartrage-chien', 'detartrage-chat', 'castration-chien', 'sterilisation-chienne',
+                 'sterilisation-chatte'):
         prix = [t['prix_bas'] for c in tarifs for t in c['tarifs'][:50] if t.get('acte_id') == acte
                 and anesthesie(acte, t.get('libelle_brut', '')) == 'exclue']
         verifier(not prix, f"Aucun prix « hors anesthésie » dans les chiffres de {acte}", str(prix))
         st = stats_acte(acte, tarifs)
         titre = _h.unescape(re.search(r'<title>(.*?)</title>', (sortie / 'tarifs' / acte / 'index.html')
                                       .read_text(encoding='utf-8')).group(1))
-        verifier(f"{st['min']} à" in titre and st['min'] != 63, f"Titre national sans le prix hors anesthésie ({titre})")
+        verifier(f"{st['min']} à" in titre and st['min'] not in (63, 104, 175),
+                 f"Titre national sans le prix hors anesthésie ({titre})")
 
     with tempfile.TemporaryDirectory() as autre:
         html = _h.unescape(generer(Path(autre), 'detartrage-chat', 'montfermeil'))
@@ -643,6 +655,64 @@ def test_anesthesie(sortie: Path):
              "Encadré et mention d'anesthésie sur les pages détartrage")
     mini = re.search(r'data-stat="min">(\d+)<', html)
     verifier(mini and mini.group(1) != '63', f"Prix le plus bas local sans le prix hors anesthésie ({mini and mini.group(1)})")
+
+
+def test_pages_garde(sortie: Path):
+    """
+    985 pages de garde (29 % du plan du site) se ressemblaient d'une ville à
+    l'autre pour 12 clics en 3 mois. Seules les villes de
+    data/garde_indexees.json restent indexables et au plan du site.
+    """
+    sys.path.insert(0, str(REP / 'scripts'))
+    import pages_garde
+    plan = (sortie / 'sitemaps' / 'garde-veterinaire.xml').read_text(encoding='utf-8')
+    villes_plan = set(re.findall(r'/garde-veterinaire/([^/<]+)/', plan))
+    verifier(villes_plan and villes_plan <= pages_garde.VILLES,
+             f"Plan du site : pages de garde des villes retenues seulement ({len(villes_plan)} sur {len(pages_garde.VILLES)})",
+             str(sorted(villes_plan - pages_garde.VILLES)[:5]))
+    with tempfile.TemporaryDirectory() as autre:
+        retenue = generer(Path(autre), 'garde-veterinaire', 'grenoble')
+        ecartee = generer(Path(autre), 'garde-veterinaire', 'viroflay')
+    verifier('grenoble' in pages_garde.VILLES and 'noindex' not in retenue[:3000],
+             "Page de garde retenue indexable (Grenoble)")
+    verifier('viroflay' not in pages_garde.VILLES and 'noindex' in ecartee[:3000],
+             "Page de garde non retenue en noindex, toujours en ligne (Viroflay)")
+
+
+def test_prix_selon_poids(sortie: Path):
+    """
+    « Castration chien : 104 à 428 € » ne retenait que le prix bas, surtout celui
+    des petits chiens (« < 10 kg », « petit chien »). Les fourchettes publiées
+    donnent le prix des grands chiens.
+    """
+    sys.path.insert(0, str(REP / 'scripts'))
+    import pages_annexes as pa
+    from types_actes import prix_selon_poids
+    import html as _h
+    tarifs = pa.charger()[2]
+    for acte in ('castration-chien', 'sterilisation-chienne'):
+        po = prix_selon_poids(acte, tarifs)
+        page = _h.unescape((sortie / 'tarifs' / acte / 'index.html').read_text(encoding='utf-8'))
+        verifier(po and po['med_haut'] > po['med_bas'], f"{acte} : haut de fourchette au-dessus du bas",
+                 str(po))
+        if not po:
+            continue
+        verifier('Prix selon le poids du chien' in page and f"{po['med_haut']} €" in page,
+                 f"{acte} : tableau selon le poids ({po['n']} fourchettes, médiane haute {po['med_haut']} €)")
+        ld = json.loads(_json_ld_brut(page) or '{}')
+        balisees = [q['name'] for b in ld.get('@graph', []) if b.get('@type') == 'FAQPage' for q in b['mainEntity']]
+        verifier(po['question'] in page and po['question'] in balisees,
+                 f"{acte} : question sur les grands chiens, visible et balisée")
+    verifier(prix_selon_poids('castration-chat', tarifs) is None, "Pas de tableau selon le poids pour le chat")
+    from francais import un_une
+    verifier(un_une('castration chien') == 'une' and un_une('détartrage chat') == 'un'
+             and un_une('stérilisation chatte') == 'une' and un_une('vaccin chien') == 'un',
+             "Article des actes : « d'une castration », « d'un détartrage »")
+
+
+def _json_ld_brut(html: str) -> str:
+    m = re.search(r'application/ld\+json[^>]*>(.*?)</script>', html, re.S)
+    return m.group(1) if m else ''
 
 
 def test_types_actes(sortie: Path):
@@ -1141,6 +1211,10 @@ def main():
         test_synthese_rayon(sortie)
         print("\nDétartrage et anesthésie")
         test_anesthesie(sortie)
+        print("\nPages de garde retenues")
+        test_pages_garde(sortie)
+        print("\nPrix selon le poids du chien")
+        test_prix_selon_poids(sortie)
         print("\nRecherche de commune")
         test_recherche_communes(sortie)
         print("\nBaromètre des prix")

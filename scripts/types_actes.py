@@ -83,3 +83,51 @@ def prix_par_type(acte_id: str, tarifs: list) -> dict | None:
         'especes_citees': especes,
         'seuil': SEUIL_TYPE,
     }
+
+
+# Castration et stérilisation du chien : le prix dépend du poids, mais la
+# plupart des cliniques ne publient que le premier palier (« < 10 kg »,
+# « petit chien ») ou une fourchette « selon le poids ». Le prix bas, seul
+# retenu pour les chiffres nationaux, est donc surtout celui des petits chiens.
+# Les fourchettes publiées donnent l'autre bout : le haut correspond en général
+# aux chiens les plus lourds.
+POIDS = {
+    'castration-chien': {
+        'question': "Combien coûte la castration d'un grand chien ?",
+        'question_poids': "Le prix de la castration dépend-il du poids du chien ?",
+        'acte': "la castration",
+    },
+    'sterilisation-chienne': {
+        'question': "Combien coûte la stérilisation d'une grande chienne ?",
+        'question_poids': "Le prix de la stérilisation dépend-il du poids de la chienne ?",
+        'acte': "la stérilisation",
+    },
+}
+SEUIL_POIDS = 10
+_POIDS = re.compile(r'poids|gabarit|\bkg\b|\d\s*kg|petit|grand|taille', re.I)
+
+
+def prix_selon_poids(acte_id: str, tarifs: list) -> dict | None:
+    """
+    Médianes du bas et du haut des fourchettes publiées (un tarif par clinique,
+    le premier de l'acte), et nombre de libellés qui citent le poids. None hors
+    POIDS ou sous SEUIL_POIDS fourchettes.
+    """
+    if acte_id not in POIDS:
+        return None
+    from regles_tarifs import premier_par_acte
+    bas, haut, total, cites = [], [], 0, 0
+    for c in tarifs:
+        t = premier_par_acte(c.get('tarifs', [])).get(acte_id)
+        if not t:
+            continue
+        total += 1
+        cites += bool(_POIDS.search(t.get('libelle_brut', '')))
+        if t.get('prix_haut') and t['prix_haut'] > t['prix_bas']:
+            bas.append(t['prix_bas'])
+            haut.append(t['prix_haut'])
+    if len(haut) < SEUIL_POIDS:
+        return None
+    return {**POIDS[acte_id], 'n': len(haut), 'total': total, 'poids_cite': cites,
+            'med_bas': mediane(bas), 'med_haut': mediane(haut),
+            'min_haut': min(haut), 'max_haut': max(haut), 'min_bas': min(bas), 'max_bas': max(bas)}

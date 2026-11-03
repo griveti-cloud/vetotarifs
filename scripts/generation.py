@@ -28,11 +28,12 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from regles_tarifs import (ACTES_SOUS_ANESTHESIE, anesthesie, bilan_anesthesie, date_fr,
+from regles_tarifs import (ACTES_MENTION_ANESTHESIE, bilan_anesthesie, date_fr, mention_anesthesie,
                            hors_champ, medianes_par_acte, periode_fr, stats_acte,
                            tarifs_affichables, tarifs_non_compares)
 import contributions
-from francais import a_lieu, de_lieu
+import pages_garde
+from francais import a_lieu, de_lieu, un_une
 import affiliation
 import budget
 from types_actes import type_tarif
@@ -150,7 +151,7 @@ def listes_france(actes: list[dict], cliniques: list[dict]) -> dict[str, tuple[s
                      's': c.get('site', ''), 'la': round(c['lat'], 6), 'lo': round(c['lon'], 6),
                      'p': t['prix_bas'], 'ph': t.get('prix_haut'),
                      'ty': (type_tarif(a['id'], t.get('libelle_brut', '')) or {}).get('nom'),
-                     'an': anesthesie(a['id'], t.get('libelle_brut', '')),
+                     'an': mention_anesthesie(a['id'], t.get('libelle_brut', '')),
                      'r': date_fr(t['date_releve'])}
             lignes.append({k: v for k, v in ligne.items() if v or k == 'p'})
         if lignes:
@@ -202,7 +203,7 @@ def charger_donnees() -> tuple[list, list, list, list]:
             if c.get('lat'):
                 NON_COMPARES.setdefault(t['acte_id'], {}).setdefault(
                     (c['lat'], c['lon']), {'prix': t['prix_bas'], 'libelle': t.get('libelle_brut', '')})
-    BILANS_ANESTHESIE.update({a: bilan_anesthesie(a, osm, aujourd) for a in ACTES_SOUS_ANESTHESIE})
+    BILANS_ANESTHESIE.update({a: bilan_anesthesie(a, osm, aujourd) for a in ACTES_MENTION_ANESTHESIE})
 
     return villes, actes, cliniques, osm
 
@@ -258,7 +259,7 @@ def _index_tarifs(acte_id: str, cliniques_tarifs: list[dict]) -> list[dict]:
                     'type_nom':      (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('nom'),
                     'type_phrase':   (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('phrase'),
                     # Détartrage : anesthésie comprise ou non précisée (None ailleurs)
-                    'anesthesie':    anesthesie(acte_id, t.get('libelle_brut', '')),
+                    'anesthesie':    mention_anesthesie(acte_id, t.get('libelle_brut', '')),
                 })
                 break
     _CACHE_TARIFS[acte_id] = index
@@ -490,7 +491,7 @@ def faq_locale(acte: dict, ville: dict, ctx: dict) -> list[tuple[str, str]]:
     """
     nom, cp = ville['nom'], ville.get('code_postal', '')
     lib = acte.get('libelle_national', acte['libelle'].lower())
-    art = "une" if lib[0] in 'aeéiouh' else "un"
+    art = un_une(lib)
     n, rayon = ctx['nb_avec_tarif'], ctx['rayon_km']
     faq: list[tuple[str, str]] = []
 
@@ -641,9 +642,11 @@ def preparer_contexte(
         'france_url':            (f"/donnees/france-{acte['id']}.json?v={LISTES_FRANCE[acte['id']][1]}"
                                   if france_json and acte['id'] in LISTES_FRANCE else ''),
         'paliers':               list(PALIERS_RAYON),
-        'indexable':             bool(dans_rayon) or (
+        # Pages de garde : seulement les villes de data/garde_indexees.json (pages_garde.py)
+        'indexable':             (bool(dans_rayon) or (
             acte.get('sans_tarif', False)
-            and any(c.get('telephone') for c in sans + avec)),
+            and any(c.get('telephone') for c in sans + avec)))
+                                 and pages_garde.indexable(acte, ville['slug']),
         'page_annuaire':         acte.get('sans_tarif', False),
         'nb_tel':                nb_tel,
         'facteurs':              FACTEURS.get(acte['id'], []),

@@ -26,15 +26,17 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from regles_tarifs import (ACTES_SOUS_ANESTHESIE, anesthesie, bilan_anesthesie, hors_champ,
+from regles_tarifs import (ACTES_MENTION_ANESTHESIE, bilan_anesthesie, hors_champ, mention_anesthesie,
                            periode_fr, premier_par_acte, stats_acte, tarifs_affichables)
 import affiliation
 import budget as budget_vet
-from types_actes import prix_par_type, type_tarif
+from types_actes import prix_par_type, prix_selon_poids, type_tarif
 from statistiques import (SEUIL_REGION, contexte_barometre, essentiel_acte,
                           insecables, mediane, nombre_fr, prix_par_acte, stats_regions)
 import contributions
 import cremation
+import pages_garde
+from francais import un_une
 
 REP_PROJET  = Path(__file__).parent.parent
 REP_DONNEES = REP_PROJET / 'data'
@@ -157,7 +159,7 @@ def detail_acte(acte_id: str, tarifs: list) -> dict:
                     'prix_haut':  t.get('prix_haut'),
                     'type':       (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('nom'),
                     'type_phrase': (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('phrase'),
-                    'anesthesie': anesthesie(acte_id, t.get('libelle_brut', '')),
+                    'anesthesie': mention_anesthesie(acte_id, t.get('libelle_brut', '')),
                 })
                 break
     lignes.sort(key=lambda x: x['prix'])
@@ -180,6 +182,7 @@ def detail_acte(acte_id: str, tarifs: list) -> dict:
 
     return {
         'types':        prix_par_type(acte_id, tarifs),
+        'poids':        prix_selon_poids(acte_id, tarifs),
         'moins_cheres': lignes[:10],
         'plus_cheres':  lignes[-3:][::-1] if len(lignes) > 12 else [],
         'tranches':     tranches,
@@ -221,7 +224,8 @@ def titre_national(acte: dict, st: dict, annee: int) -> str:
     return essais[-1]
 
 
-def description_nationale(acte: dict, st: dict, types: dict | None = None) -> str:
+def description_nationale(acte: dict, st: dict, types: dict | None = None,
+                          poids: dict | None = None) -> str:
     """Description affichée sous le titre dans les résultats de recherche."""
     lib = acte.get('libelle_national', acte['libelle'].lower())
     if not st.get('n'):
@@ -230,6 +234,14 @@ def description_nationale(acte: dict, st: dict, types: dict | None = None) -> st
                 f"de chez vous.")
     # Pas d'article devant le libellé : son genre n'est pas dérivable du
     # libellé, et le mot-clé gagne à être en tête de description.
+    if poids:
+        # Recherches « castration chien prix » : le prix d'un grand chien
+        # manque aux fourchettes qui ne retiennent que le prix bas.
+        d = (f"{lib[0].upper()}{lib[1:]} : de {st['min']} € à {st['max']} €, médiane "
+             f"{st['med']} €. Selon le poids : médiane {poids['med_bas']} € à "
+             f"{poids['med_haut']} €. Prix par commune.")
+        if len(d) <= 165:
+            return d
     if types:
         # Les médianes par type répondent aux recherches « échographie
         # abdominale prix » mieux qu'une fourchette qui mêle tous les examens.
@@ -346,7 +358,7 @@ def faq_nationale(acte: dict, st: dict, detail: dict) -> list[tuple[str, str]]:
     if not st.get('n'):
         return []
     lib = acte.get('libelle_national', acte['libelle'].lower())
-    art = "une" if lib[0] in 'aeéiouh' else "un"
+    art = un_une(lib)
     faq = [
         (f"Quel est le prix d'{art} {lib} en France ?",
          f"Les tarifs relevés vont de {st['min']} € à {st['max']} €, pour une "
@@ -376,6 +388,22 @@ def faq_nationale(acte: dict, st: dict, detail: dict) -> list[tuple[str, str]]:
                 f"espèce. L'écart vient de l'examen lui-même : la médiane va de "
                 f"{bas['med']} € pour {bas['court']} à {haut['med']} € pour "
                 f"{haut['court']}."))
+    po = detail.get('poids')
+    if po:
+        # Castration, stérilisation du chien : le prix bas est surtout celui
+        # des petits chiens ; le haut des fourchettes publiées dit le reste.
+        faq.append((
+            po['question'],
+            f"Sur les {po['total']} cliniques qui publient ce tarif, {po['n']} donnent une "
+            f"fourchette plutôt qu'un prix unique. Le haut de ces fourchettes, qui "
+            f"correspond en général aux chiens les plus lourds, va de {po['min_haut']} € "
+            f"à {po['max_haut']} €, pour une médiane de {po['med_haut']} €."))
+        faq.append((
+            po['question_poids'],
+            f"Oui. Dans les fourchettes publiées, la médiane passe de {po['med_bas']} € "
+            f"en bas de fourchette à {po['med_haut']} € en haut. Beaucoup de cliniques "
+            f"n'affichent que le prix du premier palier (« moins de 10 kg », « petit "
+            f"chien ») : demandez le tarif pour le poids de votre animal."))
     if detail.get('moins_cheres'):
         c = detail['moins_cheres'][0]
         quoi = f" ({c['type_phrase']})" if c.get('type_phrase') else ''
@@ -414,7 +442,7 @@ def donnees_structurees_nationales(acte: dict, st: dict, detail: dict,
         {
             '@type': 'WebPage',
             'name': titre_national(acte, st, annee),
-            'description': description_nationale(acte, st, detail.get('types')),
+            'description': description_nationale(acte, st, detail.get('types'), detail.get('poids')),
             'inLanguage': 'fr-FR',
             **({'dateModified': date_modif} if date_modif else {}),
         },
@@ -487,7 +515,7 @@ def pages_indexables(villes, actes, tarifs, toutes=None, seuil=1, rayon=None) ->
             n = sum(1 for la, lo in points
                     if distance_km(v['lat'], v['lon'], la, lo) <= portee)
             # Les pages annuaire n'ont pas de prix : un seul repère suffit
-            if n >= (1 if a.get('sans_tarif') else seuil):
+            if n >= (1 if a.get('sans_tarif') else seuil) and pages_garde.indexable(a, v['slug']):
                 ok.add((a['id'], v['slug']))
     return ok
 
@@ -640,12 +668,12 @@ def main():
                                        + resume_signalements(signalements, a['id']),
                              regions=stats_regions(prix_a), seuil_region=SEUIL_REGION,
                              titre=titre_national(a, stats[a['id']], annee_donnees),
-                             description=description_nationale(a, stats[a['id']], det.get('types')),
+                             description=description_nationale(a, stats[a['id']], det.get('types'), det.get('poids')),
                              donnees_structurees=donnees_structurees_nationales(
                                  a, stats[a['id']], det, annee_donnees, da['modif']),
                              faq=faq_nationale(a, stats[a['id']], det),
                              bilan_anesthesie=(bilan_anesthesie(a['id'], osm, AUJ)
-                                               if a['id'] in ACTES_SOUS_ANESTHESIE else None),
+                                               if a['id'] in ACTES_MENTION_ANESTHESIE else None),
                              facteurs=FACTEURS.get(a['id'], []), **commun))
     print(f"  ✓ /tarifs/<acte>/ ({len(actes)} pages)")
 

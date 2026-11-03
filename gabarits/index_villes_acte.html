@@ -73,6 +73,33 @@
     </div>
     {% endif %}
 
+    {% if detail.poids %}
+    {% set po = detail.poids %}
+    <h2 class="titre-section">Prix selon le poids du chien</h2>
+    <p class="intro-section">
+      Le prix bas retenu ci-dessus est souvent celui du premier palier (« moins de 10&nbsp;kg »,
+      « petit chien »). Sur {{ po.total }} cliniques, {{ po.n }} publient une fourchette plutôt qu'un
+      prix unique, et {{ po.poids_cite }} libellés citent le poids ou le gabarit. Le haut de
+      fourchette correspond en général aux chiens les plus lourds.
+    </p>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix">
+        <caption class="sr-seul">Prix selon le poids, d'après {{ po.n }} fourchettes publiées</caption>
+        <thead>
+          <tr>
+            <th scope="col">D'après {{ po.n }} fourchettes</th>
+            <th scope="col">Médiane</th>
+            <th scope="col"><span class="col-long">Du moins cher au plus cher</span><span class="col-court">Écart</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Bas de fourchette (petits chiens)</th><td><strong>{{ po.med_bas }}&nbsp;€</strong></td><td>{{ po.min_bas }} à {{ po.max_bas }}&nbsp;€</td></tr>
+          <tr><th scope="row">Haut de fourchette (grands chiens)</th><td><strong>{{ po.med_haut }}&nbsp;€</strong></td><td>{{ po.min_haut }} à {{ po.max_haut }}&nbsp;€</td></tr>
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
     {% if detail.moins_cheres %}
     <h2 class="titre-section" id="moins-cheres">Les tarifs les plus bas relevés en France</h2>
     <p class="intro-section">

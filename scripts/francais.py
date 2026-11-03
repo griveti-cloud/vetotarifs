@@ -37,3 +37,16 @@ def de_lieu(nom: str) -> str:
     if nom[:1].upper() in VOYELLES:
         return "d'" + nom
     return 'de ' + nom
+
+
+# Genre du premier mot des libellés d'actes. La règle « une devant une
+# voyelle » écrivait « le prix d'un castration chien », « d'un consultation »,
+# « d'un stérilisation chatte » dans les questions fréquentes.
+_FEMININS = {'castration', 'consultation', 'stérilisation', 'puce', 'radiographie',
+             'échographie', 'vaccination', 'identification', 'radio', 'ovariectomie'}
+
+
+def un_une(libelle: str) -> str:
+    """Article indéfini du libellé d'un acte : « une castration », « un détartrage »."""
+    mot = (libelle or '').split(' ', 1)[0].lower()
+    return 'une' if mot in _FEMININS else 'un'
