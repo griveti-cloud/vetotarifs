@@ -5,6 +5,10 @@
   "ville": "Samatan",
   "code_postal": "32130",
   "site": "https://bluevet.fr/",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -35,12 +39,8 @@
    }
   ],
   "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
+   "adresse": "bluevet32@gmail.com",
+   "score": 4
   }
  },
  {
@@ -49,19 +49,6 @@
   "ville": "Viarmes",
   "code_postal": "95270",
   "site": "https://www.clinique-veterinaire-les-lions.fr/",
-  "etat": "lu",
-  "reseau": false,
-  "pages_lues": [
-   "https://www.clinique-veterinaire-les-lions.fr/",
-   "https://www.clinique-veterinaire-les-lions.fr/contact",
-   "https://www.clinique-veterinaire-les-lions.fr/l-equipe"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "societe",
    "score": 2,
@@ -77,6 +64,19 @@
      "nature_juridique": "1000"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": false,
+  "pages_lues": [
+   "https://www.clinique-veterinaire-les-lions.fr/",
+   "https://www.clinique-veterinaire-les-lions.fr/contact",
+   "https://www.clinique-veterinaire-les-lions.fr/l-equipe"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -85,19 +85,6 @@
   "ville": "Bayonne",
   "code_postal": "64100",
   "site": "https://www.vetorino.com/veterinaire/bayonne-64100",
-  "etat": "lu",
-  "reseau": true,
-  "pages_lues": [
-   "https://www.vetorino.com/veterinaire/bayonne-64100",
-   "https://www.vetorino.com/veterinaire/bayonne-64100/legalveto/",
-   "https://www.vetorino.com/veterinaire/bayonne-64100/team/"
-  ],
-  "proteges": 3,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "nom_propre",
    "score": 4,
@@ -113,6 +100,19 @@
      "nature_juridique": "1000"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": true,
+  "pages_lues": [
+   "https://www.vetorino.com/veterinaire/bayonne-64100",
+   "https://www.vetorino.com/veterinaire/bayonne-64100/legalveto/",
+   "https://www.vetorino.com/veterinaire/bayonne-64100/team/"
+  ],
+  "proteges": 3,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -121,6 +121,17 @@
   "ville": "Le Vieil-Évreux",
   "code_postal": "27930",
   "site": "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-la-foret/?utm_source=gmb",
+  "forme": {
+   "statut": "societe",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "MON VETO",
+     "siren": "431982461",
+     "nature_juridique": "5710"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -138,15 +149,6 @@
     "lien": true
    },
    {
-    "adresse": "laforet@veterinaire-monveto.com",
-    "classe": "nom_clinique",
-    "domaine": "site",
-    "pages": [
-     "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-la-foret/?utm_source=gmb"
-    ],
-    "lien": true
-   },
-   {
     "adresse": "r**********@groupemonveto.com",
     "classe": "exclue",
     "domaine": "nom",
@@ -154,22 +156,20 @@
      "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-la-foret/?utm_source=gmb"
     ],
     "lien": true
+   },
+   {
+    "adresse": "laforet@veterinaire-monveto.com",
+    "classe": "nom_clinique",
+    "domaine": "site",
+    "pages": [
+     "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-la-foret/?utm_source=gmb"
+    ],
+    "lien": true
    }
   ],
   "choix": {
-   "adresse": "contact@groupemonveto.com",
-   "score": 1
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "MON VETO",
-     "siren": "431982461",
-     "nature_juridique": "5710"
-    }
-   ]
+   "adresse": "laforet@veterinaire-monveto.com",
+   "score": 6
   }
  },
  {
@@ -178,6 +178,17 @@
   "ville": "Courdimanche",
   "code_postal": "95800",
   "site": "http://www.clinique-veterinaire-clement.com/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "SELARL DU DOCTEUR VETERINAIRE CLEMENT",
+     "siren": "892281163",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -191,17 +202,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "SELARL DU DOCTEUR VETERINAIRE CLEMENT",
-     "siren": "892281163",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -210,6 +210,10 @@
   "ville": "La Chaussée-d'Ivry",
   "code_postal": "28260",
   "site": "http://www.epiveto.fr/",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -242,10 +246,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
   }
  },
  {
@@ -254,6 +254,17 @@
   "ville": "Remiremont",
   "code_postal": "88200",
   "site": "https://www.clinique-veto.fr/?utm_source=gmb",
+  "forme": {
+   "statut": "societe",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "MON VETO",
+     "siren": "431982461",
+     "nature_juridique": "5710"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -278,17 +289,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "MON VETO",
-     "siren": "431982461",
-     "nature_juridique": "5710"
-    }
-   ]
   }
  },
  {
@@ -297,6 +297,17 @@
   "ville": "Vernon",
   "code_postal": "27200",
   "site": "http://www.albuferavet.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "ALBUFERA VETERINAIRE",
+     "siren": "532777729",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -308,17 +319,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "ALBUFERA VETERINAIRE",
-     "siren": "532777729",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -327,6 +327,22 @@
   "ville": "Sucé-sur-Erdre",
   "code_postal": "44240",
   "site": "http://animauxetcompagnie44.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "SELARL AUZAS-LE VOT-TESSIER",
+     "siren": "788957645",
+     "nature_juridique": "5485"
+    },
+    {
+     "nom": "S.C.P. DE VETERINAIRES ERDRE ET COMPAGNIE",
+     "siren": "798290615",
+     "nature_juridique": "6585"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -350,22 +366,6 @@
   "choix": {
    "adresse": "veto44240@gmail.com",
    "score": 0
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "SELARL AUZAS-LE VOT-TESSIER",
-     "siren": "788957645",
-     "nature_juridique": "5485"
-    },
-    {
-     "nom": "S.C.P. DE VETERINAIRES ERDRE ET COMPAGNIE",
-     "siren": "798290615",
-     "nature_juridique": "6585"
-    }
-   ]
   }
  },
  {
@@ -374,17 +374,6 @@
   "ville": "Maurecourt",
   "code_postal": "78780",
   "site": "http://confluvet.com/clinique-maurecourt-andresy/",
-  "etat": "lu",
-  "reseau": true,
-  "pages_lues": [
-   "https://confluvet.com/clinique-maurecourt-andresy/"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "societe",
    "score": 4,
@@ -395,6 +384,17 @@
      "nature_juridique": "6585"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": true,
+  "pages_lues": [
+   "https://confluvet.com/clinique-maurecourt-andresy/"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -403,6 +403,17 @@
   "ville": "Montigny-lès-Metz",
   "code_postal": "57950",
   "site": "https://www.argos-veterinaire.com/nos-cliniques-veterinaires-2/clinique/metz-sainte-therese-76",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "ARGOS VETERINAIRE ILE DE FRANCE - NORD - EST",
+     "siren": "893008706",
+     "nature_juridique": "5710"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -421,19 +432,8 @@
    }
   ],
   "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "ARGOS VETERINAIRE ILE DE FRANCE - NORD - EST",
-     "siren": "893008706",
-     "nature_juridique": "5710"
-    }
-   ]
+   "adresse": "metz.ste-therese@argos-veterinaire.com",
+   "score": 6
   }
  },
  {
@@ -442,6 +442,17 @@
   "ville": "Cambrai",
   "code_postal": "59400",
   "site": "https://www.cliniquedesnanas.com/",
+  "forme": {
+   "statut": "societe",
+   "score": 3,
+   "entreprises": [
+    {
+     "nom": "CLINIQUE DES NANAS",
+     "siren": "892904749",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -455,17 +466,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 3,
-   "entreprises": [
-    {
-     "nom": "CLINIQUE DES NANAS",
-     "siren": "892904749",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -474,6 +474,17 @@
   "ville": "Compiègne",
   "code_postal": "60200",
   "site": "https://www.veterinairebellicart.fr/?utm_source=gmb",
+  "forme": {
+   "statut": "nom_propre",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "BENJAMIN DABOVAL",
+     "siren": "495025751",
+     "nature_juridique": "1000"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -494,17 +505,6 @@
   "choix": {
    "adresse": "contact@veterinairebellicart.fr",
    "score": 3
-  },
-  "forme": {
-   "statut": "nom_propre",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "BENJAMIN DABOVAL",
-     "siren": "495025751",
-     "nature_juridique": "1000"
-    }
-   ]
   }
  },
  {
@@ -513,6 +513,17 @@
   "ville": "Villebon-sur-Yvette",
   "code_postal": "91140",
   "site": "https://univet.fr/clinique/clinique-veterinaire-villebon-sur-yvette-91140-univet/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "UNIVET",
+     "siren": "503027534",
+     "nature_juridique": "5710"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -531,19 +542,8 @@
    }
   ],
   "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "UNIVET",
-     "siren": "503027534",
-     "nature_juridique": "5710"
-    }
-   ]
+   "adresse": "villebon.yvette@univet.fr",
+   "score": 6
   }
  },
  {
@@ -552,6 +552,17 @@
   "ville": "Montrouge",
   "code_postal": "92120",
   "site": "http://www.vet92.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "LES CERISIERS",
+     "siren": "451829865",
+     "nature_juridique": "5710"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -575,17 +586,6 @@
   "choix": {
    "adresse": "contact@vet92.fr",
    "score": 3
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "LES CERISIERS",
-     "siren": "451829865",
-     "nature_juridique": "5710"
-    }
-   ]
   }
  },
  {
@@ -594,17 +594,6 @@
   "ville": "Rivière-Saas-et-Gourby",
   "code_postal": "40180",
   "site": "http://www.veterinaire-petitbern.fr/",
-  "etat": "lu",
-  "reseau": false,
-  "pages_lues": [
-   "https://www.veterinaire-petitbern.fr/"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "societe",
    "score": 2,
@@ -625,6 +614,17 @@
      "nature_juridique": "1000"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": false,
+  "pages_lues": [
+   "https://www.veterinaire-petitbern.fr/"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -633,6 +633,17 @@
   "ville": "Cormeilles-en-Parisis",
   "code_postal": "95240",
   "site": "https://www.vetorino.com/veterinaire/cormeillesenparisis-95240",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "SELARL JOFFRE",
+     "siren": "538869397",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -645,17 +656,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "SELARL JOFFRE",
-     "siren": "538869397",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -664,6 +664,17 @@
   "ville": "Jarville-la-Malgrange",
   "code_postal": "54140",
   "site": "http://www.cliniqueveterinairedelamalgrange.com/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "VETERINAIRE DE LA MALGRANGE",
+     "siren": "847992229",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -687,17 +698,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "VETERINAIRE DE LA MALGRANGE",
-     "siren": "847992229",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -706,6 +706,17 @@
   "ville": "Paris",
   "code_postal": "75012",
   "site": "http://www.vetonation.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "LES VETERINAIRES DU BEL AIR (LES VETERINAIRES DU BEL AIR)",
+     "siren": "981543465",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -737,17 +748,6 @@
   "choix": {
    "adresse": "contact@vetonation.fr",
    "score": 3
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "LES VETERINAIRES DU BEL AIR (LES VETERINAIRES DU BEL AIR)",
-     "siren": "981543465",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -756,6 +756,17 @@
   "ville": "Genay",
   "code_postal": "69730",
   "site": "https://www.cliniqueveterinairedulavoir.fr/",
+  "forme": {
+   "statut": "nom_propre",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "MARIE BOUR (CHANFRAY)",
+     "siren": "452952179",
+     "nature_juridique": "1000"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -779,17 +790,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "nom_propre",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "MARIE BOUR (CHANFRAY)",
-     "siren": "452952179",
-     "nature_juridique": "1000"
-    }
-   ]
   }
  },
  {
@@ -798,6 +798,17 @@
   "ville": "La Madeleine",
   "code_postal": "59110",
   "site": "https://www.vet-et-vous.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "VET&VOUS",
+     "siren": "100372820",
+     "nature_juridique": "5499"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -820,17 +831,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "VET&VOUS",
-     "siren": "100372820",
-     "nature_juridique": "5499"
-    }
-   ]
   }
  },
  {
@@ -839,6 +839,10 @@
   "ville": "Châteauneuf-les-Martigues",
   "code_postal": "13220",
   "site": "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-vethorizon/?utm_source=gmb",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -847,18 +851,18 @@
   "proteges": 0,
   "adresses": [
    {
-    "adresse": "contact@groupemonveto.com",
-    "classe": "generique",
-    "domaine": "nom",
+    "adresse": "chateauneuf-martigues@veterinaire-monveto.com",
+    "classe": "nom_clinique",
+    "domaine": "site",
     "pages": [
      "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-vethorizon/?utm_source=gmb"
     ],
     "lien": true
    },
    {
-    "adresse": "chateauneuf-martigues@veterinaire-monveto.com",
-    "classe": "nom_clinique",
-    "domaine": "site",
+    "adresse": "contact@groupemonveto.com",
+    "classe": "generique",
+    "domaine": "nom",
     "pages": [
      "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-vethorizon/?utm_source=gmb"
     ],
@@ -875,12 +879,8 @@
    }
   ],
   "choix": {
-   "adresse": "contact@groupemonveto.com",
-   "score": 1
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
+   "adresse": "chateauneuf-martigues@veterinaire-monveto.com",
+   "score": 6
   }
  },
  {
@@ -889,6 +889,10 @@
   "ville": "Lannion",
   "code_postal": "22300",
   "site": "http://www.veterinaire-lannion-servel.com/",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -913,10 +917,6 @@
   "choix": {
    "adresse": "veterinaire.lannion.servel@gmail.com",
    "score": 4
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
   }
  },
  {
@@ -925,6 +925,17 @@
   "ville": "Troyes",
   "code_postal": "10000",
   "site": "https://vetodampierre.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "SELARL DAMPIERRE",
+     "siren": "312297989",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -938,17 +949,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "SELARL DAMPIERRE",
-     "siren": "312297989",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -957,6 +957,10 @@
   "ville": "Yverdon-les-Bains",
   "code_postal": "1400",
   "site": "http://www.equilibre.vet/",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -970,10 +974,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
   }
  },
  {
@@ -982,37 +982,6 @@
   "ville": "Villeneuve-lès-Avignon",
   "code_postal": "30400",
   "site": "https://cmcveto.com/",
-  "etat": "lu",
-  "reseau": false,
-  "pages_lues": [
-   "https://cmcveto.com/",
-   "https://cmcveto.com/classic-home-2/mentions-legales/"
-  ],
-  "proteges": 0,
-  "adresses": [
-   {
-    "adresse": "a**********@gmail.com",
-    "classe": "indeterminee",
-    "domaine": "messagerie",
-    "pages": [
-     "https://cmcveto.com/classic-home-2/mentions-legales/"
-    ],
-    "lien": false
-   },
-   {
-    "adresse": "contact@photographe-avignon-vaucluse.fr",
-    "classe": "generique",
-    "domaine": "nom",
-    "pages": [
-     "https://cmcveto.com/classic-home-2/mentions-legales/"
-    ],
-    "lien": false
-   }
-  ],
-  "choix": {
-   "adresse": "contact@photographe-avignon-vaucluse.fr",
-   "score": 1
-  },
   "forme": {
    "statut": "societe",
    "score": 2,
@@ -1023,6 +992,37 @@
      "nature_juridique": "5485"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": false,
+  "pages_lues": [
+   "https://cmcveto.com/",
+   "https://cmcveto.com/classic-home-2/mentions-legales/"
+  ],
+  "proteges": 0,
+  "adresses": [
+   {
+    "adresse": "contact@photographe-avignon-vaucluse.fr",
+    "classe": "generique",
+    "domaine": "tiers",
+    "pages": [
+     "https://cmcveto.com/classic-home-2/mentions-legales/"
+    ],
+    "lien": false
+   },
+   {
+    "adresse": "a**********@gmail.com",
+    "classe": "indeterminee",
+    "domaine": "messagerie",
+    "pages": [
+     "https://cmcveto.com/classic-home-2/mentions-legales/"
+    ],
+    "lien": false
+   }
+  ],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -1031,6 +1031,17 @@
   "ville": "Lyon",
   "code_postal": "69007",
   "site": "http://www.veterinaireberthelot.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 3,
+   "entreprises": [
+    {
+     "nom": "SELARL VETERINAIRE LEGRAND",
+     "siren": "790225080",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -1043,17 +1054,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 3,
-   "entreprises": [
-    {
-     "nom": "SELARL VETERINAIRE LEGRAND",
-     "siren": "790225080",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -1062,6 +1062,10 @@
   "ville": "Lille",
   "code_postal": "59800",
   "site": "http://www.original-process.com/",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -1084,10 +1088,6 @@
   "choix": {
    "adresse": "contact@original-process.com",
    "score": 3
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
   }
  },
  {
@@ -1096,6 +1096,17 @@
   "ville": "Clamart",
   "code_postal": "92140",
   "site": "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-dr-aude-xavier/?utm_source=gmb",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "MON VETO",
+     "siren": "431982461",
+     "nature_juridique": "5710"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -1104,18 +1115,18 @@
   "proteges": 0,
   "adresses": [
    {
-    "adresse": "contact@groupemonveto.com",
-    "classe": "generique",
-    "domaine": "nom",
+    "adresse": "clamart@veterinaire-monveto.com",
+    "classe": "nom_clinique",
+    "domaine": "site",
     "pages": [
      "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-du-pave-blanc/"
     ],
     "lien": true
    },
    {
-    "adresse": "clamart@veterinaire-monveto.com",
-    "classe": "nom_clinique",
-    "domaine": "site",
+    "adresse": "contact@groupemonveto.com",
+    "classe": "generique",
+    "domaine": "nom",
     "pages": [
      "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-du-pave-blanc/"
     ],
@@ -1132,19 +1143,8 @@
    }
   ],
   "choix": {
-   "adresse": "contact@groupemonveto.com",
-   "score": 1
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "MON VETO",
-     "siren": "431982461",
-     "nature_juridique": "5710"
-    }
-   ]
+   "adresse": "clamart@veterinaire-monveto.com",
+   "score": 6
   }
  },
  {
@@ -1153,6 +1153,17 @@
   "ville": "Mions",
   "code_postal": "69780",
   "site": "http://vetosymphorines.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "SYMPHOVET",
+     "siren": "804330017",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -1174,17 +1185,6 @@
   "choix": {
    "adresse": "contact@vetosymphorines.fr",
    "score": 1
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "SYMPHOVET",
-     "siren": "804330017",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -1193,27 +1193,6 @@
   "ville": "Soisy-sous-Montmorency",
   "code_postal": "95230",
   "site": "https://univet.fr/clinique/clinique-veterinaire-univet-soisy-sous-montmorency/?gad_source=1&gad_campaignid=23971744740&gbraid=0AAAAAoRPtx5ynmOx38TmTGH10l9tH-Izy&gclid=Cj0KCQjw-MDTBhCgARIsAKAkdlT2jguYpWtgX6iaxFAfpnCfEg2tCj7_QP4ADjvrf9uXodnAFNfn2uYaApCXEALw_wcB",
-  "etat": "lu",
-  "reseau": true,
-  "pages_lues": [
-   "https://univet.fr/clinique/clinique-veterinaire-univet-soisy-sous-montmorency/?gad_source=1&gad_campaignid=23971744740&gbraid=0AAAAAoRPtx5ynmOx38TmTGH10l9tH-Izy&gclid=Cj0KCQjw-MDTBhCgARIsAKAkdlT2jguYpWtgX6iaxFAfpnCfEg2tCj7_QP4ADjvrf9uXodnAFNfn2uYaApCXEALw_wcB"
-  ],
-  "proteges": 0,
-  "adresses": [
-   {
-    "adresse": "cliniqueveterinaire2@univet.fr",
-    "classe": "generique",
-    "domaine": "site",
-    "pages": [
-     "https://univet.fr/clinique/clinique-veterinaire-univet-soisy-sous-montmorency/?gad_source=1&gad_campaignid=23971744740&gbraid=0AAAAAoRPtx5ynmOx38TmTGH10l9tH-Izy&gclid=Cj0KCQjw-MDTBhCgARIsAKAkdlT2jguYpWtgX6iaxFAfpnCfEg2tCj7_QP4ADjvrf9uXodnAFNfn2uYaApCXEALw_wcB"
-    ],
-    "lien": true
-   }
-  ],
-  "choix": {
-   "adresse": "cliniqueveterinaire2@univet.fr",
-   "score": 6
-  },
   "forme": {
    "statut": "societe",
    "score": 2,
@@ -1234,6 +1213,27 @@
      "nature_juridique": "1000"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": true,
+  "pages_lues": [
+   "https://univet.fr/clinique/clinique-veterinaire-univet-soisy-sous-montmorency/?gad_source=1&gad_campaignid=23971744740&gbraid=0AAAAAoRPtx5ynmOx38TmTGH10l9tH-Izy&gclid=Cj0KCQjw-MDTBhCgARIsAKAkdlT2jguYpWtgX6iaxFAfpnCfEg2tCj7_QP4ADjvrf9uXodnAFNfn2uYaApCXEALw_wcB"
+  ],
+  "proteges": 0,
+  "adresses": [
+   {
+    "adresse": "cliniqueveterinaire2@univet.fr",
+    "classe": "generique",
+    "domaine": "site",
+    "pages": [
+     "https://univet.fr/clinique/clinique-veterinaire-univet-soisy-sous-montmorency/?gad_source=1&gad_campaignid=23971744740&gbraid=0AAAAAoRPtx5ynmOx38TmTGH10l9tH-Izy&gclid=Cj0KCQjw-MDTBhCgARIsAKAkdlT2jguYpWtgX6iaxFAfpnCfEg2tCj7_QP4ADjvrf9uXodnAFNfn2uYaApCXEALw_wcB"
+    ],
+    "lien": true
+   }
+  ],
+  "choix": {
+   "adresse": null,
+   "motif": "seulement l'adresse du réseau"
   }
  },
  {
@@ -1242,17 +1242,6 @@
   "ville": "Sarzeau",
   "code_postal": "56370",
   "site": "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-de-rhuys-sarzeau-saz/?utm_source=gmb",
-  "etat": "lu",
-  "reseau": true,
-  "pages_lues": [
-   "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-de-rhuys-sarzeau-saz/?utm_source=gmb"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "societe",
    "score": 2,
@@ -1268,6 +1257,17 @@
      "nature_juridique": "1000"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": true,
+  "pages_lues": [
+   "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-de-rhuys-sarzeau-saz/?utm_source=gmb"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -1276,7 +1276,6 @@
   "ville": "Meylan",
   "code_postal": "38240",
   "site": "https://www.facebook.com/profile.php?id=100076562132514",
-  "etat": "site non exploitable",
   "forme": {
    "statut": "nom_propre",
    "score": 2,
@@ -1287,7 +1286,8 @@
      "nature_juridique": "1000"
     }
    ]
-  }
+  },
+  "etat": "site non exploitable"
  },
  {
   "cle": "ChIJ5Vk2yu575kcRJybS3RucQQk",
@@ -1295,6 +1295,10 @@
   "ville": "Boulogne-Billancourt",
   "code_postal": "92100",
   "site": "https://dr-bismuth-veterinaire-boulogne-92.fr/",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -1308,10 +1312,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
   }
  },
  {
@@ -1320,17 +1320,6 @@
   "ville": "Montpellier",
   "code_postal": "34070",
   "site": "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-villeneuve-d-angouleme-de-montpellier-ang/?utm_source=gmb",
-  "etat": "lu",
-  "reseau": true,
-  "pages_lues": [
-   "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-villeneuve-d-angouleme-de-montpellier-ang/?utm_source=gmb"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "societe",
    "score": 2,
@@ -1351,6 +1340,17 @@
      "nature_juridique": "1000"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": true,
+  "pages_lues": [
+   "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-villeneuve-d-angouleme-de-montpellier-ang/?utm_source=gmb"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -1359,6 +1359,17 @@
   "ville": "Strasbourg",
   "code_postal": "67000",
   "site": "https://www.argos-veterinaire.com/nos-cliniques-veterinaires-2/clinique/strasbourg-les-platanes-249",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "ARGOS VETERINAIRE ILE DE FRANCE - NORD - EST",
+     "siren": "893008706",
+     "nature_juridique": "5710"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -1377,19 +1388,8 @@
    }
   ],
   "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "ARGOS VETERINAIRE ILE DE FRANCE - NORD - EST",
-     "siren": "893008706",
-     "nature_juridique": "5710"
-    }
-   ]
+   "adresse": "strasbourg.lesplatanes@argos-veterinaire.com",
+   "score": 6
   }
  },
  {
@@ -1398,6 +1398,17 @@
   "ville": "Chantepie",
   "code_postal": "35135",
   "site": "https://www.felirennes.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "SELARL FELI'RENNES (CLINIQUE VETERINAIRE FELI'RENNES)",
+     "siren": "929515377",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -1421,17 +1432,6 @@
   "choix": {
    "adresse": "contact@felirennes.fr",
    "score": 3
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "SELARL FELI'RENNES (CLINIQUE VETERINAIRE FELI'RENNES)",
-     "siren": "929515377",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -1440,17 +1440,6 @@
   "ville": "Ruelle-sur-Touvre",
   "code_postal": "16600",
   "site": "http://naquet-bruno-scp.lany.io/",
-  "etat": "lu",
-  "reseau": false,
-  "pages_lues": [
-   "https://naquet-bruno-scp.edan.io"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "societe",
    "score": 4,
@@ -1461,6 +1450,17 @@
      "nature_juridique": "5485"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": false,
+  "pages_lues": [
+   "https://naquet-bruno-scp.edan.io"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -1469,6 +1469,17 @@
   "ville": "Saint-Bonnet-de-Mure",
   "code_postal": "69720",
   "site": "http://www.vetodefamille.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "SELARL VETODEFAMILLE",
+     "siren": "820792224",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -1481,17 +1492,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "SELARL VETODEFAMILLE",
-     "siren": "820792224",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -1500,17 +1500,6 @@
   "ville": "Saint-Dié-des-Vosges",
   "code_postal": "88100",
   "site": "http://duchene-remi.gaqo.net/",
-  "etat": "lu",
-  "reseau": false,
-  "pages_lues": [
-   "https://duchene-remi.edan.io"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "nom_propre",
    "score": 4,
@@ -1521,6 +1510,17 @@
      "nature_juridique": "1000"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": false,
+  "pages_lues": [
+   "https://duchene-remi.edan.io"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -1529,6 +1529,17 @@
   "ville": "Tarascon",
   "code_postal": "13150",
   "site": "http://www.cabinet-veterinaire-tarascon.com/",
+  "forme": {
+   "statut": "societe",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "SOCIETE CIVILE PROFESSIONNELLE DE VETERINAIRES DR C. BLANC- DR V. PETIT- DR S. HOFFMANN- DR A. GARCIA",
+     "siren": "775860307",
+     "nature_juridique": "6576"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -1540,17 +1551,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "SOCIETE CIVILE PROFESSIONNELLE DE VETERINAIRES DR C. BLANC- DR V. PETIT- DR S. HOFFMANN- DR A. GARCIA",
-     "siren": "775860307",
-     "nature_juridique": "6576"
-    }
-   ]
   }
  },
  {
@@ -1559,6 +1559,10 @@
   "ville": "Saint-André",
   "code_postal": "66690",
   "site": "http://www.alberesvet.com/?utm_source=gmb",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -1580,12 +1584,8 @@
    }
   ],
   "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
+   "adresse": "alberesvet66@gmail.com",
+   "score": 4
   }
  },
  {
@@ -1594,6 +1594,10 @@
   "ville": "Nice",
   "code_postal": "06000",
   "site": "https://www.tabbyvet.fr/",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -1618,10 +1622,6 @@
   "choix": {
    "adresse": "contact@tabbyvet.fr",
    "score": 3
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
   }
  },
  {
@@ -1630,6 +1630,10 @@
   "ville": "Grosseto-Prugna",
   "code_postal": "20128",
   "site": "https://www.cabinet-veterinaire-corse.fr/?utm_source=gmb",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -1653,10 +1657,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
   }
  },
  {
@@ -1665,6 +1665,17 @@
   "ville": "Meyzieu",
   "code_postal": "69330",
   "site": "http://www.cabinetveterinairemajolane.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "VETERINAIRE MAJOLANE",
+     "siren": "431994623",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -1688,17 +1699,6 @@
   "choix": {
    "adresse": "cabinet.veterinaire.majolane.69330@orange.fr",
    "score": 4
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "VETERINAIRE MAJOLANE",
-     "siren": "431994623",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -1707,17 +1707,6 @@
   "ville": "Villenave-d'Ornon",
   "code_postal": "33140",
   "site": "https://vet84ruedelapaix-96.webselfsite.net/",
-  "etat": "lu",
-  "reseau": false,
-  "pages_lues": [
-   "https://vet84ruedelapaix-96.webselfsite.net/"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "nom_propre",
    "score": 4,
@@ -1733,6 +1722,17 @@
      "nature_juridique": "1000"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": false,
+  "pages_lues": [
+   "https://vet84ruedelapaix-96.webselfsite.net/"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -1741,6 +1741,10 @@
   "ville": "Étueffont",
   "code_postal": "90170",
   "site": "https://www.vetorino.com/veterinaire/valdoie-90300",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -1751,10 +1755,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
   }
  },
  {
@@ -1763,6 +1763,17 @@
   "ville": "Auxerre",
   "code_postal": "89000",
   "site": "https://www.vetopaulbert.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "LES CERISIERS",
+     "siren": "451829865",
+     "nature_juridique": "5710"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -1787,17 +1798,6 @@
   "choix": {
    "adresse": "contact@vetopaulbert.fr",
    "score": 3
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "LES CERISIERS",
-     "siren": "451829865",
-     "nature_juridique": "5710"
-    }
-   ]
   }
  },
  {
@@ -1806,6 +1806,17 @@
   "ville": "Béziers",
   "code_postal": "34500",
   "site": "https://www.cliniqueveterinaire-beziers.com/",
+  "forme": {
+   "statut": "nom_propre",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "LUCAS POUDOU",
+     "siren": "841506058",
+     "nature_juridique": "1000"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -1818,17 +1829,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "nom_propre",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "LUCAS POUDOU",
-     "siren": "841506058",
-     "nature_juridique": "1000"
-    }
-   ]
   }
  },
  {
@@ -1837,6 +1837,10 @@
   "ville": "Baignes-Sainte-Radegonde",
   "code_postal": "16360",
   "site": "https://vplus.fr/nos-cliniques/baignes/",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -1864,12 +1868,8 @@
    }
   ],
   "choix": {
-   "adresse": null,
-   "motif": "seulement l'adresse du réseau"
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
+   "adresse": "baignes@vplus.fr",
+   "score": 6
   }
  },
  {
@@ -1878,6 +1878,17 @@
   "ville": "Lunéville",
   "code_postal": "54300",
   "site": "http://www.alimavet54.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "ALIMAVET",
+     "siren": "794048892",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -1890,17 +1901,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "ALIMAVET",
-     "siren": "794048892",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -1909,6 +1909,17 @@
   "ville": "Breuillet",
   "code_postal": "91650",
   "site": "http://www.cliniquelarenardiere.com/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "SOCIETE DU DOCTEUR SYLVIE CARRERE",
+     "siren": "397890716",
+     "nature_juridique": "6576"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -1932,17 +1943,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "SOCIETE DU DOCTEUR SYLVIE CARRERE",
-     "siren": "397890716",
-     "nature_juridique": "6576"
-    }
-   ]
   }
  },
  {
@@ -1951,6 +1951,27 @@
   "ville": "Arcachon",
   "code_postal": "33120",
   "site": "http://clinique-veterinaire-arcavet.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "JEAN-FRANCOIS GREE",
+     "siren": "390455574",
+     "nature_juridique": "1000"
+    },
+    {
+     "nom": "MARIE DELAHAUT",
+     "siren": "401284534",
+     "nature_juridique": "1000"
+    },
+    {
+     "nom": "SCP DOCTEURS DELAHAUT-GREE",
+     "siren": "401391271",
+     "nature_juridique": "6576"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -1974,27 +1995,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "JEAN-FRANCOIS GREE",
-     "siren": "390455574",
-     "nature_juridique": "1000"
-    },
-    {
-     "nom": "MARIE DELAHAUT",
-     "siren": "401284534",
-     "nature_juridique": "1000"
-    },
-    {
-     "nom": "SCP DOCTEURS DELAHAUT-GREE",
-     "siren": "401391271",
-     "nature_juridique": "6576"
-    }
-   ]
   }
  },
  {
@@ -2003,6 +2003,17 @@
   "ville": "Nivolas-Vermelle",
   "code_postal": "38300",
   "site": "http://www.veterinaire-ruffieu.com/?utm_source=gmb",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "CLINIQUE VETERINAIRE DU RUFFIEU",
+     "siren": "503731309",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -2016,17 +2027,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "CLINIQUE VETERINAIRE DU RUFFIEU",
-     "siren": "503731309",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -2035,17 +2035,6 @@
   "ville": "Longjumeau",
   "code_postal": "91160",
   "site": "https://www.clinvet-templiers.fr/",
-  "etat": "lu",
-  "reseau": false,
-  "pages_lues": [
-   "https://www.clinvet-templiers.fr/"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "societe",
    "score": 4,
@@ -2056,6 +2045,17 @@
      "nature_juridique": "5485"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": false,
+  "pages_lues": [
+   "https://www.clinvet-templiers.fr/"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -2064,6 +2064,17 @@
   "ville": "Chindrieux",
   "code_postal": "73310",
   "site": "https://www.savoivet.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "SAVOIVET (SAVOIVET)",
+     "siren": "939881934",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -2088,17 +2099,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "SAVOIVET (SAVOIVET)",
-     "siren": "939881934",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -2107,6 +2107,17 @@
   "ville": "Saverne",
   "code_postal": "67700",
   "site": "http://www.veterinaire-saverne.com/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "DR MARX (CLINIQUE VETERINAIRE DU DOCTEUR MARX)",
+     "siren": "840893895",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -2139,17 +2150,6 @@
   "choix": {
    "adresse": "contact@veterinaire-saverne.com",
    "score": 3
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "DR MARX (CLINIQUE VETERINAIRE DU DOCTEUR MARX)",
-     "siren": "840893895",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -2158,6 +2158,17 @@
   "ville": "Lambersart",
   "code_postal": "59130",
   "site": "http://www.coteveto.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "VETERINAIRE BAUDON-SERRES",
+     "siren": "883024630",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -2180,17 +2191,6 @@
   "choix": {
    "adresse": "contact@coteveto.fr",
    "score": 3
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "VETERINAIRE BAUDON-SERRES",
-     "siren": "883024630",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -2199,6 +2199,17 @@
   "ville": "Floirac",
   "code_postal": "33270",
   "site": "http://www.new-vet.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "NEW VET",
+     "siren": "529125379",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -2211,17 +2222,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "NEW VET",
-     "siren": "529125379",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -2230,6 +2230,17 @@
   "ville": "La Rochelle",
   "code_postal": "17000",
   "site": "https://www.argos-veterinaire.com/nos-cliniques-veterinaires-2/clinique/la-rochelle-la-genette-224",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "ARGOS VETERINAIRE ATLANTIQUE",
+     "siren": "802862474",
+     "nature_juridique": "5710"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -2248,19 +2259,8 @@
    }
   ],
   "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "ARGOS VETERINAIRE ATLANTIQUE",
-     "siren": "802862474",
-     "nature_juridique": "5710"
-    }
-   ]
+   "adresse": "lagenette@argos-veterinaire.com",
+   "score": 6
   }
  },
  {
@@ -2269,6 +2269,10 @@
   "ville": "Cabestany",
   "code_postal": "66330",
   "site": "http://www.veterinaire-cabestany.com/",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -2279,15 +2283,6 @@
   "proteges": 0,
   "adresses": [
    {
-    "adresse": "c*******.v************@gmail.com",
-    "classe": "nominative",
-    "domaine": "messagerie",
-    "pages": [
-     "https://www.veterinaire-cabestany.com/"
-    ],
-    "lien": false
-   },
-   {
     "adresse": "vetocabestany@gmail.com",
     "classe": "generique",
     "domaine": "messagerie",
@@ -2296,15 +2291,20 @@
      "https://www.veterinaire-cabestany.com/mentions-legales"
     ],
     "lien": true
+   },
+   {
+    "adresse": "c*******.v************@gmail.com",
+    "classe": "nominative",
+    "domaine": "messagerie",
+    "pages": [
+     "https://www.veterinaire-cabestany.com/"
+    ],
+    "lien": false
    }
   ],
   "choix": {
    "adresse": "vetocabestany@gmail.com",
    "score": 4
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
   }
  },
  {
@@ -2313,11 +2313,11 @@
   "ville": "Ghisonaccia",
   "code_postal": "20240",
   "site": "https://www.instagram.com/veterinaire_drvasseur/?utm_source=gmb",
-  "etat": "site non exploitable",
   "forme": {
    "statut": "inconnue",
    "motif": "aucune entreprise vétérinaire à cette adresse"
-  }
+  },
+  "etat": "site non exploitable"
  },
  {
   "cle": "ChIJ10Bp6rcttBIReLgaMSiNoiI",
@@ -2325,6 +2325,17 @@
   "ville": "Nîmes",
   "code_postal": "30000",
   "site": "http://www.cvrc-nimes.fr/?utm_source=gmb",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "SCP DES VETERINAIRES RAJAUT CAMALLONGA",
+     "siren": "850730862",
+     "nature_juridique": "6585"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -2348,17 +2359,6 @@
   "choix": {
    "adresse": "contact@cvrc-nimes.fr",
    "score": 3
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "SCP DES VETERINAIRES RAJAUT CAMALLONGA",
-     "siren": "850730862",
-     "nature_juridique": "6585"
-    }
-   ]
   }
  },
  {
@@ -2367,18 +2367,6 @@
   "ville": "La Teste-de-Buch",
   "code_postal": "33260",
   "site": "https://www.alpha-vet.fr/",
-  "etat": "lu",
-  "reseau": false,
-  "pages_lues": [
-   "https://www.alpha-vet.fr/",
-   "https://www.alpha-vet.fr/notre-equipe/"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "societe",
    "score": 2,
@@ -2394,6 +2382,18 @@
      "nature_juridique": "1000"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": false,
+  "pages_lues": [
+   "https://www.alpha-vet.fr/",
+   "https://www.alpha-vet.fr/notre-equipe/"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -2402,6 +2402,17 @@
   "ville": "Thonon-les-Bains",
   "code_postal": "74200",
   "site": "http://www.veterinaire-5elements.com/equipe-veterinaire-thonon-les-bains_150.aspx?me=248",
+  "forme": {
+   "statut": "societe",
+   "score": 3,
+   "entreprises": [
+    {
+     "nom": "SELARL DU DOCTEUR CORINNE MICHEL (CABINET VETERINAIRE MEDICO-CHIRURGICAL DES 5 ELEMENTS)",
+     "siren": "814640488",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -2415,17 +2426,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 3,
-   "entreprises": [
-    {
-     "nom": "SELARL DU DOCTEUR CORINNE MICHEL (CABINET VETERINAIRE MEDICO-CHIRURGICAL DES 5 ELEMENTS)",
-     "siren": "814640488",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -2434,17 +2434,6 @@
   "ville": "Beauvais",
   "code_postal": "60000",
   "site": "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-de-beauvais-bea/?utm_source=gmb",
-  "etat": "lu",
-  "reseau": true,
-  "pages_lues": [
-   "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-de-beauvais-bea/?utm_source=gmb"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "societe",
    "score": 2,
@@ -2465,6 +2454,17 @@
      "nature_juridique": "1000"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": true,
+  "pages_lues": [
+   "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-de-beauvais-bea/?utm_source=gmb"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -2473,6 +2473,10 @@
   "ville": "Plonéour-Lanvern",
   "code_postal": "29720",
   "site": "http://tyarveto.fr/",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -2486,10 +2490,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
   }
  },
  {
@@ -2498,6 +2498,22 @@
   "ville": "Saint-Étienne-du-Rouvray",
   "code_postal": "76800",
   "site": "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-bruyeres/?utm_source=gmb",
+  "forme": {
+   "statut": "societe",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "MON VETO",
+     "siren": "431982461",
+     "nature_juridique": "5710"
+    },
+    {
+     "nom": "NICOLAS WOJCICKI",
+     "siren": "502633712",
+     "nature_juridique": "1000"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -2506,18 +2522,18 @@
   "proteges": 0,
   "adresses": [
    {
-    "adresse": "contact@groupemonveto.com",
-    "classe": "generique",
-    "domaine": "nom",
+    "adresse": "bruyeres@veterinaire-monveto.com",
+    "classe": "nom_clinique",
+    "domaine": "site",
     "pages": [
      "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-des-bruyeres/"
     ],
     "lien": true
    },
    {
-    "adresse": "bruyeres@veterinaire-monveto.com",
-    "classe": "nom_clinique",
-    "domaine": "site",
+    "adresse": "contact@groupemonveto.com",
+    "classe": "generique",
+    "domaine": "nom",
     "pages": [
      "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-des-bruyeres/"
     ],
@@ -2534,24 +2550,8 @@
    }
   ],
   "choix": {
-   "adresse": "contact@groupemonveto.com",
-   "score": 1
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "MON VETO",
-     "siren": "431982461",
-     "nature_juridique": "5710"
-    },
-    {
-     "nom": "NICOLAS WOJCICKI",
-     "siren": "502633712",
-     "nature_juridique": "1000"
-    }
-   ]
+   "adresse": "bruyeres@veterinaire-monveto.com",
+   "score": 6
   }
  },
  {
@@ -2560,19 +2560,6 @@
   "ville": "Cagnes-sur-Mer",
   "code_postal": "06800",
   "site": "http://www.cabinet-veterinaire-hallier.fr/",
-  "etat": "lu",
-  "reseau": false,
-  "pages_lues": [
-   "https://www.cabinet-veterinaire-hallier.fr/",
-   "https://www.cabinet-veterinaire-hallier.fr/contact",
-   "https://www.cabinet-veterinaire-hallier.fr/mentions-legales"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "societe",
    "score": 4,
@@ -2588,6 +2575,19 @@
      "nature_juridique": "5485"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": false,
+  "pages_lues": [
+   "https://www.cabinet-veterinaire-hallier.fr/",
+   "https://www.cabinet-veterinaire-hallier.fr/contact",
+   "https://www.cabinet-veterinaire-hallier.fr/mentions-legales"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -2596,6 +2596,17 @@
   "ville": "Abbeville",
   "code_postal": "80100",
   "site": "https://www.vet80.fr/nos-cliniques/clinique-veterinaire-de-la-poste",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "LES CERISIERS",
+     "siren": "451829865",
+     "nature_juridique": "5710"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -2616,17 +2627,6 @@
   "choix": {
    "adresse": "vetoposte@vet80.fr",
    "score": 6
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "LES CERISIERS",
-     "siren": "451829865",
-     "nature_juridique": "5710"
-    }
-   ]
   }
  },
  {
@@ -2635,30 +2635,6 @@
   "ville": "Saintes",
   "code_postal": "17100",
   "site": "http://www.clinique-veterinaire-du-parc.fr/",
-  "etat": "lu",
-  "reseau": false,
-  "pages_lues": [
-   "https://www.vetoparc17.fr/",
-   "https://www.vetoparc17.fr/contactez-nous/urgences",
-   "https://www.vetoparc17.fr/contactez-nous",
-   "https://www.vetoparc17.fr/contactez-nous"
-  ],
-  "proteges": 0,
-  "adresses": [
-   {
-    "adresse": "contact@vetoparc17.fr",
-    "classe": "generique",
-    "domaine": "site",
-    "pages": [
-     "https://www.vetoparc17.fr/contactez-nous"
-    ],
-    "lien": true
-   }
-  ],
-  "choix": {
-   "adresse": "contact@vetoparc17.fr",
-   "score": 3
-  },
   "forme": {
    "statut": "societe",
    "score": 4,
@@ -2684,6 +2660,30 @@
      "nature_juridique": "1000"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": false,
+  "pages_lues": [
+   "https://www.vetoparc17.fr/",
+   "https://www.vetoparc17.fr/contactez-nous/urgences",
+   "https://www.vetoparc17.fr/contactez-nous",
+   "https://www.vetoparc17.fr/contactez-nous"
+  ],
+  "proteges": 0,
+  "adresses": [
+   {
+    "adresse": "contact@vetoparc17.fr",
+    "classe": "generique",
+    "domaine": "site",
+    "pages": [
+     "https://www.vetoparc17.fr/contactez-nous"
+    ],
+    "lien": true
+   }
+  ],
+  "choix": {
+   "adresse": "contact@vetoparc17.fr",
+   "score": 3
   }
  },
  {
@@ -2692,6 +2692,17 @@
   "ville": "Sceaux",
   "code_postal": "92330",
   "site": "https://www.vetorino.com/veterinaire/sceaux-92330/boutique/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "SCP  DE VETERINAIRES BAUDIN-LE QUAN-LEVESQUE",
+     "siren": "431320084",
+     "nature_juridique": "6576"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -2705,17 +2716,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "SCP  DE VETERINAIRES BAUDIN-LE QUAN-LEVESQUE",
-     "siren": "431320084",
-     "nature_juridique": "6576"
-    }
-   ]
   }
  },
  {
@@ -2724,6 +2724,10 @@
   "ville": "Nîmes",
   "code_postal": "30900",
   "site": "https://univet.fr/clinique/clinique-veterinaire-nimes-30900-univet/",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -2742,12 +2746,8 @@
    }
   ],
   "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
+   "adresse": "nimes@univet.fr",
+   "score": 6
   }
  },
  {
@@ -2756,6 +2756,17 @@
   "ville": "Charleville-Mézières",
   "code_postal": "08000",
   "site": "https://www.cliniquevetvaletion.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "VET2B",
+     "siren": "854003290",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -2779,17 +2790,6 @@
   "choix": {
    "adresse": "cliniquevetvaletion@gmail.com",
    "score": 4
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "VET2B",
-     "siren": "854003290",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -2798,6 +2798,17 @@
   "ville": "Paris",
   "code_postal": "75016",
   "site": "http://www.cliniqueamivet.com/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "AMIVET (CLINIQUE VETERINAIRE AMIVET)",
+     "siren": "503606386",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -2811,17 +2822,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "AMIVET (CLINIQUE VETERINAIRE AMIVET)",
-     "siren": "503606386",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -2830,6 +2830,17 @@
   "ville": "Saint-Julien-lès-Metz",
   "code_postal": "57070",
   "site": "https://www.argos-veterinaire.com/nos-cliniques-veterinaires-2/clinique/saint-julien-les-metz-191",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "ARGOS VETERINAIRE ILE DE FRANCE - NORD - EST",
+     "siren": "893008706",
+     "nature_juridique": "5710"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -2848,19 +2859,8 @@
    }
   ],
   "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "ARGOS VETERINAIRE ILE DE FRANCE - NORD - EST",
-     "siren": "893008706",
-     "nature_juridique": "5710"
-    }
-   ]
+   "adresse": "metz.stjulien@argos-veterinaire.com",
+   "score": 6
   }
  },
  {
@@ -2869,6 +2869,17 @@
   "ville": "Agen",
   "code_postal": "47000",
   "site": "http://www.gonin-veterinaire.fr/?utm_source=gmb",
+  "forme": {
+   "statut": "nom_propre",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "PASCAL GONIN",
+     "siren": "332411487",
+     "nature_juridique": "1000"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -2882,17 +2893,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "nom_propre",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "PASCAL GONIN",
-     "siren": "332411487",
-     "nature_juridique": "1000"
-    }
-   ]
   }
  },
  {
@@ -2901,6 +2901,17 @@
   "ville": "Bourges",
   "code_postal": "18000",
   "site": "https://clinique-veterinaire-beregovoy.vetone.fr/",
+  "forme": {
+   "statut": "nom_propre",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "ALAIN LE PENDEVEN",
+     "siren": "348762311",
+     "nature_juridique": "1000"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -2925,17 +2936,6 @@
   "choix": {
    "adresse": "contact@vetoberegovoy.fr",
    "score": 3
-  },
-  "forme": {
-   "statut": "nom_propre",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "ALAIN LE PENDEVEN",
-     "siren": "348762311",
-     "nature_juridique": "1000"
-    }
-   ]
   }
  },
  {
@@ -2944,6 +2944,17 @@
   "ville": "Chassieu",
   "code_postal": "69680",
   "site": "https://www.clinique-veto-luminier.com/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "CLINIQUE VETERINAIRE DU LUMINIER",
+     "siren": "484629035",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -2967,17 +2978,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "CLINIQUE VETERINAIRE DU LUMINIER",
-     "siren": "484629035",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -2986,6 +2986,17 @@
   "ville": "Brive-la-Gaillarde",
   "code_postal": "19100",
   "site": "https://www.argos-veterinaire.com/nos-cliniques-veterinaires-2/clinique/brive-les-cedres-216",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "ARGOS VETERINAIRE ATLANTIQUE",
+     "siren": "802862474",
+     "nature_juridique": "5710"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -3004,19 +3015,8 @@
    }
   ],
   "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "ARGOS VETERINAIRE ATLANTIQUE",
-     "siren": "802862474",
-     "nature_juridique": "5710"
-    }
-   ]
+   "adresse": "brive.lescedres@argos-veterinaire.com",
+   "score": 6
   }
  },
  {
@@ -3025,6 +3025,10 @@
   "ville": "Harly",
   "code_postal": "02100",
   "site": "https://sevetys.fr/cliniques-veterinaires/cabinet-veterinaire-d-harly-har/?utm_source=gmb",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -3035,10 +3039,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
   }
  },
  {
@@ -3047,6 +3047,17 @@
   "ville": "Le Vésinet",
   "code_postal": "78110",
   "site": "http://www.cliniqueducentre.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "SLB VETERINAIRE",
+     "siren": "839159613",
+     "nature_juridique": "5785"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -3059,17 +3070,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "SLB VETERINAIRE",
-     "siren": "839159613",
-     "nature_juridique": "5785"
-    }
-   ]
   }
  },
  {
@@ -3078,6 +3078,17 @@
   "ville": "Publier",
   "code_postal": "74500",
   "site": "http://veterinaire-amphion.com/mentions-legales/",
+  "forme": {
+   "statut": "nom_propre",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "CECILE QUESTE",
+     "siren": "399094358",
+     "nature_juridique": "1000"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -3089,17 +3100,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "nom_propre",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "CECILE QUESTE",
-     "siren": "399094358",
-     "nature_juridique": "1000"
-    }
-   ]
   }
  },
  {
@@ -3108,6 +3108,17 @@
   "ville": "L'Union",
   "code_postal": "31240",
   "site": "http://www.veterinairesaintcaprais.fr/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "CLINIQUE VETERINAIRE SAINT CAPRAIS",
+     "siren": "792187478",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -3131,17 +3142,6 @@
   "choix": {
    "adresse": "vetosaintcaprais@gmail.com",
    "score": 4
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "CLINIQUE VETERINAIRE SAINT CAPRAIS",
-     "siren": "792187478",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -3150,6 +3150,10 @@
   "ville": "Corneilla-la-Rivière",
   "code_postal": "66550",
   "site": "https://cvcvet.fr/",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -3163,10 +3167,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
   }
  },
  {
@@ -3175,6 +3175,10 @@
   "ville": "Bruay-sur-l'Escaut",
   "code_postal": "59860",
   "site": "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-saint-saulve/?utm_source=gmb",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -3183,18 +3187,18 @@
   "proteges": 0,
   "adresses": [
    {
-    "adresse": "contact@groupemonveto.com",
-    "classe": "generique",
-    "domaine": "nom",
+    "adresse": "s****-s*****@veterinaire-monveto.com",
+    "classe": "nominative",
+    "domaine": "site",
     "pages": [
      "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-de-lescaut/?utm_source=gmb"
     ],
     "lien": true
    },
    {
-    "adresse": "s****-s*****@veterinaire-monveto.com",
-    "classe": "nominative",
-    "domaine": "site",
+    "adresse": "contact@groupemonveto.com",
+    "classe": "generique",
+    "domaine": "nom",
     "pages": [
      "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-de-lescaut/?utm_source=gmb"
     ],
@@ -3211,12 +3215,8 @@
    }
   ],
   "choix": {
-   "adresse": "contact@groupemonveto.com",
-   "score": 1
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
+   "adresse": null,
+   "motif": "seulement l'adresse du réseau"
   }
  },
  {
@@ -3225,20 +3225,6 @@
   "ville": "Saint-Germain-en-Laye",
   "code_postal": "78100",
   "site": "https://www.cliniqueveterinairedescoquelicots.com/",
-  "etat": "lu",
-  "reseau": false,
-  "pages_lues": [
-   "https://www.cliniqueveterinairedescoquelicots.com/",
-   "https://www.cliniqueveterinairedescoquelicots.com/contact.php",
-   "https://www.cliniqueveterinairedescoquelicots.com/ressources/ajax/mentions_legales_box.php",
-   "https://www.cliniqueveterinairedescoquelicots.com/clinique-veterinaire-yvelines.php"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "societe",
    "score": 2,
@@ -3264,6 +3250,20 @@
      "nature_juridique": "1000"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": false,
+  "pages_lues": [
+   "https://www.cliniqueveterinairedescoquelicots.com/",
+   "https://www.cliniqueveterinairedescoquelicots.com/contact.php",
+   "https://www.cliniqueveterinairedescoquelicots.com/ressources/ajax/mentions_legales_box.php",
+   "https://www.cliniqueveterinairedescoquelicots.com/clinique-veterinaire-yvelines.php"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -3272,6 +3272,10 @@
   "ville": "Bailleul",
   "code_postal": "59270",
   "site": "http://www.vetalliancehdf.fr/",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -3295,10 +3299,6 @@
   "choix": {
    "adresse": "accueil@vetalliancehdf.fr",
    "score": 3
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
   }
  },
  {
@@ -3307,17 +3307,6 @@
   "ville": "Croissy-sur-Seine",
   "code_postal": "78290",
   "site": "https://veterinaire-montesson-croissy.com/",
-  "etat": "lu",
-  "reseau": false,
-  "pages_lues": [
-   "https://veterinaire-montesson-croissy.com/"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "societe",
    "score": 2,
@@ -3328,6 +3317,17 @@
      "nature_juridique": "5485"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": false,
+  "pages_lues": [
+   "https://veterinaire-montesson-croissy.com/"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -3336,6 +3336,17 @@
   "ville": "Chaville",
   "code_postal": "92370",
   "site": "https://cliniqueveterinairemarivel.com/",
+  "forme": {
+   "statut": "societe",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "NOVAVET VILLIERS",
+     "siren": "884093592",
+     "nature_juridique": "5785"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -3347,17 +3358,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "NOVAVET VILLIERS",
-     "siren": "884093592",
-     "nature_juridique": "5785"
-    }
-   ]
   }
  },
  {
@@ -3366,6 +3366,17 @@
   "ville": "Fleury-les-Aubrais",
   "code_postal": "45400",
   "site": "http://www.clinique-veterinaire-de-la-tangentielle.fr/",
+  "forme": {
+   "statut": "nom_propre",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "BRUNO GASPAR",
+     "siren": "344483599",
+     "nature_juridique": "1000"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -3389,17 +3400,6 @@
   "choix": {
    "adresse": "clinique-tangentielle@live.fr",
    "score": 4
-  },
-  "forme": {
-   "statut": "nom_propre",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "BRUNO GASPAR",
-     "siren": "344483599",
-     "nature_juridique": "1000"
-    }
-   ]
   }
  },
  {
@@ -3408,6 +3408,17 @@
   "ville": "Champs-sur-Marne",
   "code_postal": "77420",
   "site": "https://www.vetorino.com/veterinaire/champs-sur-marne-77420",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "NOVAVET VILLIERS",
+     "siren": "884093592",
+     "nature_juridique": "5785"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -3420,17 +3431,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "NOVAVET VILLIERS",
-     "siren": "884093592",
-     "nature_juridique": "5785"
-    }
-   ]
   }
  },
  {
@@ -3439,6 +3439,17 @@
   "ville": "La Teste-de-Buch",
   "code_postal": "33260",
   "site": "http://www.vetolateste.com/",
+  "forme": {
+   "statut": "societe",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "SELARL VETOLATESTE",
+     "siren": "810000695",
+     "nature_juridique": "5485"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -3450,17 +3461,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "SELARL VETOLATESTE",
-     "siren": "810000695",
-     "nature_juridique": "5485"
-    }
-   ]
   }
  },
  {
@@ -3469,6 +3469,17 @@
   "ville": "Croix",
   "code_postal": "59170",
   "site": "http://www.clinvetsahuterie.com/",
+  "forme": {
+   "statut": "societe",
+   "score": 4,
+   "entreprises": [
+    {
+     "nom": "CLINIQUE VETERINAIRE DE LA SAHUTERIE (CLINIQUE VETERINAIRE DE LA SAHUTERIE)",
+     "siren": "908167828",
+     "nature_juridique": "5785"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -3492,17 +3503,6 @@
   "choix": {
    "adresse": "cliniquevetsahuterie@gmail.com",
    "score": 4
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 4,
-   "entreprises": [
-    {
-     "nom": "CLINIQUE VETERINAIRE DE LA SAHUTERIE (CLINIQUE VETERINAIRE DE LA SAHUTERIE)",
-     "siren": "908167828",
-     "nature_juridique": "5785"
-    }
-   ]
   }
  },
  {
@@ -3511,6 +3511,17 @@
   "ville": "Thonon-les-Bains",
   "code_postal": "74200",
   "site": "https://univet.fr/clinique/clinique-veterinaire-univet-des-marmottes-a-thonon-les-bains/",
+  "forme": {
+   "statut": "societe",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "UNIVET",
+     "siren": "503027534",
+     "nature_juridique": "5710"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": true,
   "pages_lues": [
@@ -3529,19 +3540,8 @@
    }
   ],
   "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "UNIVET",
-     "siren": "503027534",
-     "nature_juridique": "5710"
-    }
-   ]
+   "adresse": "marmottes@univet.fr",
+   "score": 6
   }
  },
  {
@@ -3550,6 +3550,10 @@
   "ville": "Saint-Girons",
   "code_postal": "09200",
   "site": "http://www.viveto.fr/",
+  "forme": {
+   "statut": "inconnue",
+   "motif": "aucune entreprise vétérinaire à cette adresse"
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -3573,10 +3577,6 @@
   "choix": {
    "adresse": "contact@viveto.vet",
    "score": 1
-  },
-  "forme": {
-   "statut": "inconnue",
-   "motif": "aucune entreprise vétérinaire à cette adresse"
   }
  },
  {
@@ -3585,17 +3585,6 @@
   "ville": "Ladoix-Serrigny",
   "code_postal": "21550",
   "site": "http://clinique-veterinaire-des-deux-cepages.rdv-veto.online/",
-  "etat": "lu",
-  "reseau": false,
-  "pages_lues": [
-   "https://eudist.vetstoria.com/booking/606596f7e170b/?r=8"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "societe",
    "score": 4,
@@ -3606,6 +3595,17 @@
      "nature_juridique": "5485"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": false,
+  "pages_lues": [
+   "https://eudist.vetstoria.com/booking/606596f7e170b/?r=8"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -3614,17 +3614,6 @@
   "ville": "Mios",
   "code_postal": "33380",
   "site": "https://fovea-vet.fr/cliniques/clinique-veterinaire-rvet/",
-  "etat": "lu",
-  "reseau": true,
-  "pages_lues": [
-   "https://fovea-vet.fr/cliniques/clinique-veterinaire-rvet/"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "societe",
    "score": 2,
@@ -3640,6 +3629,17 @@
      "nature_juridique": "1000"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": true,
+  "pages_lues": [
+   "https://fovea-vet.fr/cliniques/clinique-veterinaire-rvet/"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -3648,17 +3648,6 @@
   "ville": "Béziers",
   "code_postal": "34500",
   "site": "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-mazeran-de-beziers-bez/?utm_source=gmb",
-  "etat": "lu",
-  "reseau": true,
-  "pages_lues": [
-   "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-mazeran-de-beziers-bez/?utm_source=gmb"
-  ],
-  "proteges": 0,
-  "adresses": [],
-  "choix": {
-   "adresse": null,
-   "motif": "aucune adresse générique"
-  },
   "forme": {
    "statut": "societe",
    "score": 2,
@@ -3669,6 +3658,17 @@
      "nature_juridique": "5710"
     }
    ]
+  },
+  "etat": "lu",
+  "reseau": true,
+  "pages_lues": [
+   "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-mazeran-de-beziers-bez/?utm_source=gmb"
+  ],
+  "proteges": 0,
+  "adresses": [],
+  "choix": {
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -3677,6 +3677,17 @@
   "ville": "Montataire",
   "code_postal": "60160",
   "site": "https://www.veterinaire-lesmillepattes.fr/?utm_source=google&utm_medium=organic&utm_campaign=VPFR8",
+  "forme": {
+   "statut": "societe",
+   "score": 2,
+   "entreprises": [
+    {
+     "nom": "SAS DES VETERINAIRES GRAND NORD 1 (CLINIQUE VETERINAIRE MAISONS MESNIL)",
+     "siren": "908481781",
+     "nature_juridique": "5710"
+    }
+   ]
+  },
   "etat": "lu",
   "reseau": false,
   "pages_lues": [
@@ -3689,17 +3700,6 @@
   "choix": {
    "adresse": null,
    "motif": "aucune adresse générique"
-  },
-  "forme": {
-   "statut": "societe",
-   "score": 2,
-   "entreprises": [
-    {
-     "nom": "SAS DES VETERINAIRES GRAND NORD 1 (CLINIQUE VETERINAIRE MAISONS MESNIL)",
-     "siren": "908481781",
-     "nature_juridique": "5710"
-    }
-   ]
   }
  }
 ]
