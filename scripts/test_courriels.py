@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from collecter_courriels import (choisir, classer, extraire, liens_a_suivre, masquer,  # noqa: E402
                                  mots_de_la_clinique, nature_domaine, nom_de_personne,
-                                 prefixe_clinique, valide)
+                                 personne_morale, prefixe_clinique, valide)
 
 LILAS = {'nom': 'Clinique Vétérinaire des Lilas', 'ville': 'Chatou', 'code_postal': '78400'}
 SITE = 'https://www.clinique-lilas.fr/'
@@ -52,11 +52,49 @@ def test_nom_de_personne():
     assert classer('laurence.coudert', m) == 'nominative'
 
 
+def test_essai_du_3_novembre():
+    """Erreurs relevées à la relecture du premier essai."""
+    # Photographe de Villeneuve-lès-Avignon dans les mentions légales d'une clinique.
+    such = {'nom': 'Veterinaires Such Et Associés', 'ville': 'Villeneuve-lès-Avignon'}
+    m = mots_de_la_clinique(such, 'https://cmcveto.com/')
+    assert nature_domaine('photographe-avignon-vaucluse.fr', 'https://cmcveto.com/', m,
+                          such['ville']) == 'tiers'
+    assert nature_domaine('veto-avignon.fr', 'https://cmcveto.com/', m, such['ville']) == 'nom'
+    # Réseau Mon Véto : l'adresse du groupe n'est pas celle de la clinique ; celle
+    # de la clinique, faite de son nom, est la bonne.
+    site = 'https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-la-foret/'
+    foret = {'nom': 'Clinique Vétérinaire Evreux La Forêt', 'ville': 'Le Vieil-Évreux'}
+    m = mots_de_la_clinique(foret, site)
+    vues = []
+    for a in ('contact@groupemonveto.com', 'laforet@veterinaire-monveto.com'):
+        local, _, dom = a.partition('@')
+        vues.append({'adresse': a, 'classe': classer(local, m),
+                     'domaine': nature_domaine(dom, site, m, foret['ville'])})
+    assert vues[0]['domaine'] == 'nom' and vues[1]['classe'] == 'nom_clinique', vues
+    assert choisir(vues, m, reseau=True)['adresse'] == 'laforet@veterinaire-monveto.com'
+    assert choisir(vues[:1], m, reseau=True)['motif'] == "seulement l'adresse du réseau"
+    # « clinique » ne suffit pas à désigner une clinique précise d'un réseau.
+    soisy = {'nom': 'Clinique Véterinaire', 'ville': 'Soisy-sous-Montmorency'}
+    m = mots_de_la_clinique(soisy, 'https://univet.fr/clinique/soisy/')
+    v = [{'adresse': 'cliniqueveterinaire2@univet.fr', 'classe': 'generique', 'domaine': 'site'}]
+    assert choisir(v, m, reseau=True)['adresse'] is None
+    # Noms des vétérinaires dans le nom de la clinique.
+    assert nom_de_personne('Clinique Vétérinaire du Parc Drs Bétizeau Blanchard Bobet')
+    # Nom d'un dirigeant, même accolé à un mot générique.
+    m = mots_de_la_clinique(LILAS, SITE)
+    assert classer('cliniquemartin', m | {'martin'}, personnes={'martin', 'paul'}) == 'nominative'
+    assert classer('martin', set(), 'martin', personnes={'martin'}) == 'nominative'
+    # Entrepreneur individuel et indivision : pas des personnes morales.
+    assert not personne_morale('1000') and not personne_morale('2210')
+    assert personne_morale('5485') and personne_morale('6585') and personne_morale('9220')
+
+
 def test_domaines():
     m = mots_de_la_clinique(LILAS, SITE)
     assert nature_domaine('clinique-lilas.fr', SITE, m) == 'site'
     assert nature_domaine('orange.fr', SITE, m) == 'messagerie'
-    assert nature_domaine('agence-web.fr', SITE, m) == 'tiers'
+    assert nature_domaine('agence-web.fr', SITE, m, 'Chatou') == 'tiers'
+    assert nature_domaine('veto-chatou.fr', SITE, m, 'Chatou') == 'nom'
     assert masquer('jean.dupont@orange.fr') == 'j***.d*****@orange.fr'
 
 

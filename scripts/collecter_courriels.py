@@ -88,7 +88,7 @@ LOCAUX_EXCLUS = {
     'wordpress', 'test', 'example', 'exemple', 'votre', 'vous', 'nom', 'prenom',
     'adresse', 'xxx', 'monadresse', 'john', 'doe', 'user', 'utilisateur',
 }
-MARQUES_PERSONNE = {'dr', 'docteur', 'doct', 'drv', 'pr', 'professeur'}
+MARQUES_PERSONNE = {'dr', 'drs', 'dres', 'docteur', 'docteurs', 'doct', 'drv', 'pr', 'professeur'}
 DOMAINES_FACTICES = {'example.com', 'exemple.fr', 'exemple.com', 'domain.com', 'domaine.fr',
                      'email.com', 'sentry.io', 'wixpress.com', 'mysite.com', 'votresite.fr',
                      'votresite.com', 'test.com', 'monsite.fr', 'site.com'}
@@ -162,7 +162,8 @@ def segmenter(chaine: str, vocab: set[str]) -> list[str] | None:
     return meilleur[n]
 
 
-def classer(local: str, mots_clinique: set[str], marque: str = '') -> str:
+def classer(local: str, mots_clinique: set[str], marque: str = '',
+            personnes: set[str] = frozenset()) -> str:
     """generique | nom_clinique | nominative | indeterminee | exclue
 
     `marque` : nom de domaine du site de la clinique (« vetocolomby » pour
@@ -171,13 +172,17 @@ def classer(local: str, mots_clinique: set[str], marque: str = '') -> str:
     morceaux = [m for m in re.split(r'[._+\-]+', l) if m]
     if not morceaux:
         return 'exclue'
-    if marque and re.sub(r'[^a-z0-9]', '', l) == re.sub(r'[^a-z0-9]', '', sans_accents(marque)) \
-            and len(l) >= 5:
-        return 'generique'
     if l.replace('.', '').replace('-', '') in LOCAUX_EXCLUS or any(m in LOCAUX_EXCLUS for m in morceaux):
         return 'exclue'
     if any(m in MARQUES_PERSONNE for m in morceaux) or re.match(r'(?:dr|docteur)[a-z]', l):
         return 'nominative'
+    # Nom ou prénom d'un dirigeant de la clinique (annuaire des entreprises),
+    # même accolé à un mot générique : « cliniquemartin », « martin.veto ».
+    if any(p in l for p in personnes if len(p) >= 4) or set(morceaux) & personnes:
+        return 'nominative'
+    if marque and re.sub(r'[^a-z0-9]', '', l) == re.sub(r'[^a-z0-9]', '', sans_accents(marque)) \
+            and len(l) >= 5:
+        return 'generique'
     vocab = GENERIQUES | MOTS_LIAISON | mots_clinique
     decoupes = [segmenter(m, vocab) for m in morceaux]
     if all(d is not None for d in decoupes):
@@ -194,16 +199,27 @@ def masquer(adresse: str) -> str:
     return f"{masque}@{dom}"
 
 
-def nature_domaine(dom: str, site: str, mots_clinique: set[str]) -> str:
-    """site | messagerie | nom | tiers"""
-    d = dom.lower()
+METIER = ('veto', 'vet', 'clinique', 'cabinet', 'animal', 'animaux')
+
+
+def nature_domaine(dom: str, site: str, mots_clinique: set[str], ville: str = '') -> str:
+    """site | messagerie | nom | tiers
+
+    « nom » : le domaine porte un mot propre à la clinique, ou un mot du métier
+    et sa ville. La ville seule ne suffit pas : photographe-avignon.fr est le
+    domaine d'un photographe, pas celui d'une clinique d'Avignon."""
+    d = sans_accents(dom)
     if domaine_principal(d) == domaine_principal(hote(site)):
         return 'site'
     if d in MESSAGERIES:
         return 'messagerie'
-    if any(m in sans_accents(d) for m in mots_clinique if len(m) >= 5):
+    villes = mots(ville)
+    propres = mots_clinique - villes - GENERIQUES
+    if any(m in d for m in propres if len(m) >= 5):
         return 'nom'
-    return 'tiers'          # agence web, hébergeur, réseau…
+    if any(m in d for m in METIER) and any(v in d for v in villes if len(v) >= 4):
+        return 'nom'
+    return 'tiers'          # agence web, photographe, hébergeur…
 
 
 # ── Lecture des pages ─────────────────────────────────────────────────────────
@@ -340,11 +356,18 @@ def numero(adresse: str) -> str:
     return m.group(1) if m else ''
 
 
-def forme_juridique(c: dict) -> dict:
-    """societe | nom_propre | inconnue, avec l'entreprise retenue."""
+def personne_morale(code: str) -> bool:
+    """Catégories juridiques de l'INSEE : 1xxx entrepreneur individuel,
+    2xxx groupement sans personnalité morale (indivision, société de fait…)."""
+    return bool(code) and code[0] not in '12'
+
+
+def forme_juridique(c: dict) -> tuple[dict, set[str]]:
+    """(societe | nom_propre | inconnue avec l'entreprise retenue,
+    noms et prénoms de ses dirigeants, gardés en mémoire seulement)."""
     cp = c.get('code_postal') or ''
     if not cp:
-        return {'statut': 'inconnue', 'motif': 'pas de code postal'}
+        return {'statut': 'inconnue', 'motif': 'pas de code postal'}, set()
     nos_voies = mots(c.get('adresse', '')) - VOIES
     num = numero(c.get('adresse', ''))
     nos_noms = mots(c.get('nom', '').split('—')[0]) - GENERIQUES - MOTS_LIAISON
@@ -364,16 +387,22 @@ def forme_juridique(c: dict) -> dict:
             score = (2 if (num_ok and voie >= 0.5) else 1 if voie >= 0.5 else 0) + (2 if nom_ok else 0)
             if score >= 2:
                 candidats.append((score, str(r.get('nature_juridique') or ''), r.get('nom_complet') or '',
-                                  r.get('siren') or ''))
+                                  r.get('siren') or '', r))
     if not candidats:
-        return {'statut': 'inconnue', 'motif': 'aucune entreprise vétérinaire à cette adresse'}
-    haut = max(s for s, *_ in candidats)
+        return {'statut': 'inconnue', 'motif': 'aucune entreprise vétérinaire à cette adresse'}, set()
+    haut = max(x[0] for x in candidats)
     meilleurs = [x for x in candidats if x[0] == haut]
-    codes = {code for _, code, _, _ in meilleurs}
-    statut = 'nom_propre' if codes and all(code == '1000' for code in codes) else 'societe'
+    statut = 'societe' if any(personne_morale(x[1]) for x in meilleurs) else 'nom_propre'
+    personnes = set()
+    for *_, r in meilleurs:
+        for d in r.get('dirigeants') or []:
+            if d.get('type_dirigeant', 'personne physique') == 'personne physique':
+                personnes |= mots(f"{d.get('nom') or ''} {d.get('prenoms') or ''}")
+        if not personne_morale(str(r.get('nature_juridique') or '')):
+            personnes |= mots(r.get('nom_complet') or '')       # « BENJAMIN DABOVAL »
     return {'statut': statut, 'score': haut,
             'entreprises': [{'nom': n, 'siren': s, 'nature_juridique': code}
-                            for _, code, n, s in meilleurs[:4]]}
+                            for _, code, n, s, _ in meilleurs[:4]]}, personnes - GENERIQUES
 
 
 # ── Une clinique ──────────────────────────────────────────────────────────────
@@ -382,15 +411,14 @@ def traiter(c: dict) -> dict:
     site = c.get('site') or ''
     res = {'cle': cle(c), 'nom': c.get('nom'), 'ville': c.get('ville'),
            'code_postal': c.get('code_postal'), 'site': site}
+    res['forme'], personnes = forme_juridique(c)
     if any(h == hote(site) or hote(site).endswith('.' + h) for h in HOTES_EXCLUS):
         res['etat'] = 'site non exploitable'
-        res['forme'] = forme_juridique(c)
         return res
     session = requests.Session()
     contenu, url, motif = lire(session, site)
     if contenu is None:
         res.update(etat='site illisible', motif=motif)
-        res['forme'] = forme_juridique(c)
         return res
     pages = [(url, contenu)]
     for suivante in liens_a_suivre(contenu, url, site):
@@ -416,15 +444,14 @@ def traiter(c: dict) -> dict:
     vues = []
     for a, info in adresses.items():
         local, _, dom = a.partition('@')
-        classe = classer(local, mots_clinique, marque)
-        domaine = nature_domaine(dom, url, mots_clinique)
+        classe = classer(local, mots_clinique, marque, personnes)
+        domaine = nature_domaine(dom, url, mots_clinique, c.get('ville', ''))
         visible = a if classe in ('generique', 'nom_clinique') else masquer(a)
         vues.append({'adresse': visible, 'classe': classe, 'domaine': domaine,
                      'pages': info['pages'][:2], 'lien': info['lien']})
     res.update(etat='lu', reseau=reseau, pages_lues=[u for u, _ in pages], proteges=proteges,
                adresses=vues)
     res['choix'] = choisir(vues, mots_clinique, reseau)
-    res['forme'] = forme_juridique(c)
     return res
 
 
@@ -433,15 +460,20 @@ def choisir(vues: list[dict], mots_clinique: set[str], reseau: bool = False) -> 
     beaucoup, seulement celle qui porte le nom de la clinique. Sur la page
     d'un réseau, une adresse générale du réseau (contact@reseau.fr) n'est pas
     celle de la clinique."""
+    propres = mots_clinique - GENERIQUES - MOTS_LIAISON     # nom, ville : pas « clinique »
+
     def score(v):
         local = sans_accents(v['adresse'].split('@')[0])
-        return (4 * any(m in local for m in mots_clinique if len(m) >= 4)
+        return (4 * any(m in local for m in propres if len(m) >= 4)
                 + 2 * (v['domaine'] == 'site') + 1 * local.startswith(('contact', 'accueil')))
-    bonnes = [v for v in vues if v['classe'] == 'generique' and v['domaine'] != 'tiers'
-              and not (reseau and v['domaine'] == 'site' and score(v) < 4)]
+
+    def du_reseau(v):
+        return reseau and v['domaine'] in ('site', 'nom') and score(v) < 4
+    bonnes = [v for v in vues if v['classe'] in ('generique', 'nom_clinique')
+              and v['domaine'] != 'tiers' and not du_reseau(v)]
     if not bonnes:
         motif = 'aucune adresse générique'
-        if reseau and any(v['classe'] == 'generique' and v['domaine'] == 'site' for v in vues):
+        if any(v['classe'] in ('generique', 'nom_clinique') and du_reseau(v) for v in vues):
             motif = 'seulement l\'adresse du réseau'
         return {'adresse': None, 'motif': motif}
     bonnes.sort(key=lambda v: (-score(v), v['adresse']))
