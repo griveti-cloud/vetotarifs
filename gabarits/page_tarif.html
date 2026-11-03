@@ -162,6 +162,7 @@
           {% if c.telephone %}
           <a class="carte-tel" href="tel:{{ c.telephone | replace(' ', '') }}">📞 {{ c.telephone }}</a>
           {% endif %}
+          {% if c.courriel %}<button type="button" class="carte-ecrire" data-c="{{ c.courriel }}">✉ Écrire</button>{% endif %}
           <div class="carte-dist">
             📍 {{ c.distance_km | km }} km {{ ville.nom | de_lieu }}
           </div>
@@ -197,6 +198,7 @@
           {% if c.telephone %}
           <a class="carte-tel" href="tel:{{ c.telephone | replace(' ', '') }}">📞 {{ c.telephone }}</a>
           {% endif %}
+          {% if c.courriel %}<button type="button" class="carte-ecrire" data-c="{{ c.courriel }}">✉ Écrire</button>{% endif %}
           <div class="carte-dist">
             📍 {{ c.distance_km | km }} km {{ ville.nom | de_lieu }}
           </div>
@@ -410,5 +412,6 @@
 
 {{ partenaire.barre(acte.especes) }}
 <script src="/static/js/liste.js?v={{ js_version }}" defer></script>
+<script src="/static/js/courriel.js?v={{ js_version }}" defer></script>
 
 {% endblock %}

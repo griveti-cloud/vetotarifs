@@ -1191,6 +1191,34 @@ def test_accessibilite(html: str):
     verifier('lang="fr"' in html, "Langue du document déclarée")
 
 
+def test_courriels(sortie: Path, html: str):
+    """Lien « Écrire » : aucune adresse de clinique en clair dans les pages ni
+    dans les listes nationales ; retraits appliqués à la génération."""
+    sys.path.insert(0, str(REP / 'scripts'))
+    import courriels
+    adresse = 'contact@clinique-des-lilas.fr'
+    verifier(courriels.decoder(courriels.encoder(adresse)) == adresse
+             and adresse not in courriels.encoder(adresse), "Adresse encodée, décodable")
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        (t / 'courriels.json').write_text(json.dumps({
+            'a': {'courriel': 'contact@a.fr'}, 'b': {'courriel': 'contact@b.fr'},
+            'c': {'courriel': 'Accueil@c.fr'}}), encoding='utf-8')
+        (t / 'courriels_retires.json').write_text(json.dumps({'retraits': [
+            {'cle': 'b'}, {'courriel': 'accueil@c.fr'}]}), encoding='utf-8')
+        verifier(courriels.charger(t) == {'a': 'contact@a.fr'}, "Retraits appliqués (clinique, adresse)")
+    adresses = set(courriels.charger().values())
+    fuites = [f.relative_to(sortie) for f in list(sortie.rglob('*.html')) + list(sortie.rglob('*.json'))
+              if any(a in f.read_text(encoding='utf-8', errors='replace') for a in adresses)]
+    verifier(not fuites, f"Aucune des {len(adresses)} adresses en clair dans les pages", str(fuites[:3]))
+    verifier('/static/js/courriel.js' in html, "Script de révélation chargé sur les pages ville")
+    if adresses:
+        codes = [l.get('e') for f in (sortie / 'donnees').glob('france-*.json')
+                 for l in json.loads(f.read_text(encoding='utf-8')) if l.get('e')]
+        verifier(codes and all(courriels.decoder(c) in adresses for c in codes),
+                 "Listes nationales : adresses encodées présentes et valides", f"{len(codes)} codes")
+
+
 def test_scalabilite():
     """Cloudflare Pages plafonne à 20 000 fichiers par déploiement."""
     villes = json.loads((REP / 'data' / 'villes.json').read_text(encoding='utf-8'))
@@ -1272,6 +1300,8 @@ def main():
         test_regles_tarifs()
         print("\nSécurité")
         test_securite(html)
+        print("\nLien « Écrire »")
+        test_courriels(sortie, html)
         print("\nAccessibilité")
         test_accessibilite(html)
         print("\nFichiers de données")

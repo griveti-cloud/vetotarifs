@@ -32,6 +32,7 @@ from regles_tarifs import (ACTES_MENTION_ANESTHESIE, bilan_anesthesie, date_fr, 
                            hors_champ, medianes_par_acte, periode_fr, stats_acte,
                            tarifs_affichables, tarifs_non_compares)
 import contributions
+import courriels
 import pages_garde
 from francais import a_lieu, de_lieu, un_une
 import affiliation
@@ -152,7 +153,7 @@ def listes_france(actes: list[dict], cliniques: list[dict]) -> dict[str, tuple[s
                      'p': t['prix_bas'], 'ph': t.get('prix_haut'),
                      'ty': (type_tarif(a['id'], t.get('libelle_brut', '')) or {}).get('nom'),
                      'an': mention_anesthesie(a['id'], t.get('libelle_brut', '')),
-                     'r': date_fr(t['date_releve'])}
+                     'r': date_fr(t['date_releve']), 'e': courriels.code(c)}
             lignes.append({k: v for k, v in ligne.items() if v or k == 'p'})
         if lignes:
             lignes.sort(key=lambda x: (x['p'], x['n']))
@@ -341,6 +342,7 @@ def fusionner_cliniques_zone(
             'code_postal': o.get('code_postal', ''),
             'telephone':   normaliser_tel(o.get('telephone', '')),
             'site':        o.get('site', ''),
+            'courriel':    courriels.code(o),     # encodé, révélé au clic
             'lat':         o['lat'],
             'lon':         o['lon'],
             'distance_km': round(o['_dist'], 1),
