@@ -164,7 +164,9 @@ h1 em { font-style:italic; font-weight:300; color:var(--vert-clair); }
 
 .carte-nom { font-weight:500; font-size:.92rem; color:var(--vert-fonce); margin-bottom:2px; }
 .carte-adresse { font-size:.75rem; color:var(--texte-doux); margin-bottom:3px; }
-.carte-tel { font-size:.75rem; color:var(--vert-moyen); font-weight:500; text-decoration:none; }
+/* Sur sa propre ligne : dans le classement national, rien ne le séparait de la
+   pastille de prix, collée à sa droite. */
+.carte-tel { display:block; width:fit-content; font-size:.75rem; color:var(--vert-moyen); font-weight:500; text-decoration:none; }
 .carte-tel:hover { text-decoration:underline; }
 .carte-note { font-size:.7rem; color:#bbb; margin-top:3px; }
 .carte-dist { font-size:.69rem; color:#6b6b6b; margin-top:3px; }
