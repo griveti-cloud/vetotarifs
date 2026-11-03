@@ -1,9 +1,11 @@
 name: Essai des adresses de contact
 
-# Essai ponctuel, sur la branche essai-courriels seulement : relève les
-# adresses électroniques génériques affichées par un échantillon de cliniques
-# sur leur propre site, sans rien publier. Les résultats sont déposés sur la
-# même branche (dépôt privé) pour être relus avant toute décision.
+# Sur la branche essai-courriels seulement : relève les adresses électroniques
+# génériques affichées par les cliniques sur leur propre site, sans rien
+# publier. Par défaut sur un échantillon ; sur toutes les cliniques quand le
+# message de la poussée contient « [collecte complète] » (écrit alors
+# data/courriels.json). Les résultats sont déposés sur la même branche (dépôt
+# privé) pour être relus avant toute décision.
 on:
   push:
     branches: [essai-courriels]
@@ -22,13 +24,13 @@ permissions:
 
 concurrency:
   group: essai-courriels
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   essai:
     if: github.ref == 'refs/heads/essai-courriels'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v6
 
@@ -44,15 +46,23 @@ jobs:
       - name: Contrôler le tri des adresses
         run: python3 scripts/test_courriels.py
 
-      - name: Relever les adresses sur l'échantillon
-        run: >
-          python3 scripts/collecter_courriels.py --essai ${{ inputs.nombre || '100' }}
-          --graine 2026 --sortie essai-courriels
+      - name: Relever les adresses
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+          NOMBRE: ${{ inputs.nombre || '100' }}
+        run: |
+          if [[ "$MESSAGE" == *"[collecte complète]"* ]]; then
+            python3 scripts/collecter_courriels.py --complet --sortie essai-courriels
+          else
+            python3 scripts/collecter_courriels.py --essai "$NOMBRE" --graine 2026 --sortie essai-courriels
+          fi
 
       - name: Déposer les résultats sur la branche d'essai
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add essai-courriels/
-          git commit -m "[CF-Pages-Skip] Résultats de l'essai des adresses de contact"
+          if [ -f data/courriels.json ]; then git add data/courriels.json; fi
+          git commit -m "[CF-Pages-Skip] Résultats du relevé des adresses de contact"
+          git pull --rebase origin essai-courriels
           git push origin HEAD:essai-courriels

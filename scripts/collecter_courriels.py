@@ -16,8 +16,12 @@ Règles (option B retenue le 3 novembre 2026) :
     des entreprises : l'adresse d'un vétérinaire qui exerce en nom propre est
     une donnée personnelle.
 
+Une clinique ou une adresse inscrite dans data/courriels_retires.json (retrait
+demandé) n'est jamais relevée.
+
 Usage :
     python3 scripts/collecter_courriels.py --essai 100 --graine 2026 --sortie essai-courriels
+    python3 scripts/collecter_courriels.py --complet --sortie essai-courriels   # écrit data/courriels.json
 """
 from __future__ import annotations
 
@@ -32,6 +36,7 @@ import time
 import unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse
 
@@ -44,10 +49,12 @@ from actualiser_tarifs import autorise, cle          # noqa: E402
 
 REP = Path(__file__).parent.parent / 'data'
 CLINIQUES = REP / 'cliniques_france.json'
+COURRIELS = REP / 'courriels.json'
+RETRAITS = REP / 'courriels_retires.json'
 
-FILS = 8            # sites lus en parallèle, chacun par un seul fil
+FILS = 12           # cliniques traitées en parallèle
 MAX_PAGES = 4       # page d'accueil comprise
-DELAI_PAGE = 1.0    # secondes entre deux pages d'un même site
+DELAI_PAGE = 1.0    # secondes au moins entre deux pages d'un même hôte, tous fils confondus
 API_ENTREPRISES = 'https://recherche-entreprises.api.gouv.fr/search'
 INTERVALLE_API = 0.2  # 5 appels par seconde au plus (limite annoncée : 7)
 
@@ -287,10 +294,29 @@ def liens_a_suivre(html: str | bytes, url: str, site: str) -> list[str]:
     return [u for _, u in sorted(trouves)][:MAX_PAGES - 1]
 
 
+_verrous_hotes: dict[str, threading.Lock] = {}
+_dernier_hote: dict[str, float] = {}
+_verrou_general = threading.Lock()
+
+
+def politesse(url: str) -> None:
+    """Espace les requêtes vers un même hôte, même quand plusieurs cliniques
+    d'un réseau sont traitées en même temps."""
+    h = hote(url)
+    with _verrou_general:
+        verrou = _verrous_hotes.setdefault(h, threading.Lock())
+    with verrou:
+        attente = DELAI_PAGE - (time.monotonic() - _dernier_hote.get(h, 0.0))
+        if attente > 0:
+            time.sleep(attente)
+        _dernier_hote[h] = time.monotonic()
+
+
 def lire(session: requests.Session, url: str) -> tuple[bytes | None, str, str]:
     """(contenu, url finale, motif d'échec)"""
     if not autorise(url):
         return None, url, 'robots.txt'
+    politesse(url)
     try:
         r = session.get(url, timeout=12, headers=collecte_tarifs.EN_TETE_HTTP, allow_redirects=True)
     except requests.RequestException as e:
@@ -422,7 +448,6 @@ def traiter(c: dict) -> dict:
         return res
     pages = [(url, contenu)]
     for suivante in liens_a_suivre(contenu, url, site):
-        time.sleep(DELAI_PAGE)
         page, url_finale, _ = lire(session, suivante)
         if page is not None:
             pages.append((url_finale, page))
@@ -482,6 +507,48 @@ def choisir(vues: list[dict], mots_clinique: set[str], reseau: bool = False) -> 
     return {'adresse': bonnes[0]['adresse'], 'score': score(bonnes[0])}
 
 
+def appliquer_reseaux(resultats: list[dict]) -> int:
+    """Une clinique de réseau que l'annuaire n'a pas rapprochée est rattachée
+    à la société du réseau quand au moins deux autres cliniques du même site
+    l'ont été à la même société (Mon Véto, Univet…). Renvoie le nombre de
+    rattachements."""
+    par_domaine: dict[str, Counter] = {}
+    noms: dict[str, dict] = {}
+    for r in resultats:
+        if not r.get('reseau') or r['forme']['statut'] != 'societe':
+            continue
+        d = domaine_principal(hote(r['site']))
+        for e in r['forme'].get('entreprises', [])[:1]:
+            if personne_morale(e.get('nature_juridique', '')):
+                par_domaine.setdefault(d, Counter())[e['siren']] += 1
+                noms[e['siren']] = e
+    n = 0
+    for r in resultats:
+        if r.get('reseau') and r['forme']['statut'] == 'inconnue':
+            compte = par_domaine.get(domaine_principal(hote(r['site'])))
+            if compte:
+                siren, k = compte.most_common(1)[0]
+                if k >= 2:
+                    r['forme'] = {'statut': 'societe', 'motif': f'réseau ({k} cliniques rapprochées)',
+                                  'entreprises': [noms[siren]]}
+                    n += 1
+    return n
+
+
+def retenue(r: dict) -> bool:
+    return r['etat'] == 'lu' and bool(r['choix'].get('adresse')) and r['forme']['statut'] == 'societe'
+
+
+def charger_retraits() -> tuple[set[str], set[str]]:
+    """(clés de cliniques, adresses) dont le retrait a été demandé."""
+    if not RETRAITS.exists():
+        return set(), set()
+    d = json.loads(RETRAITS.read_text(encoding='utf-8'))
+    cles = {str(x['cle']) for x in d.get('retraits', []) if x.get('cle')}
+    adresses = {x['courriel'].lower() for x in d.get('retraits', []) if x.get('courriel')}
+    return cles, adresses
+
+
 # ── Rapport ───────────────────────────────────────────────────────────────────
 
 def rapport(resultats: list[dict]) -> str:
@@ -496,10 +563,11 @@ def rapport(resultats: list[dict]) -> str:
     proteges_seules = sum(1 for r in lus if r.get('proteges') and not r.get('adresses'))
     formes = Counter(r['forme']['statut'] for r in resultats)
     choisies = [r for r in lus if r['choix'].get('adresse')]
-    retenues = [r for r in choisies if r['forme']['statut'] == 'societe']
+    retenues = [r for r in choisies if retenue(r)]
+    par_reseau = sum(1 for r in retenues if r['forme'].get('motif', '').startswith('réseau'))
     si_inconnue = [r for r in choisies if r['forme']['statut'] in ('societe', 'inconnue')]
     pc = lambda k: f"{k} ({100 * k / n:.0f} %)" if n else str(k)   # noqa: E731
-    l = [f"# Essai des adresses de contact ({n} cliniques tirées au hasard)", '',
+    l = [f"# Adresses de contact : {n} cliniques", '',
          '## Entonnoir', '', '| Étape | Cliniques |', '|---|---|',
          f"| Échantillon (cliniques avec un site) | {n} |",
          f"| Site non exploitable (réseau social, annuaire) | {pc(etats['site non exploitable'])} |",
@@ -508,7 +576,8 @@ def rapport(resultats: list[dict]) -> str:
          f"| Au moins une adresse visible | {pc(len(avec_adresse))} |",
          f"| Adresse protégée par le site (non décodée) | {pc(proteges)}, dont {proteges_seules} sans autre adresse |",
          f"| Adresse générique choisie | {pc(len(choisies))} |",
-         f"| **Retenue : générique et clinique en société** | **{pc(len(retenues))}** |",
+         f"| **Retenue : générique et clinique en société** | **{pc(len(retenues))}**, "
+         f"dont {par_reseau} rattachées à la société de leur réseau |",
          f"| Retenue si l'on acceptait une forme juridique inconnue | {pc(len(si_inconnue))} |",
          '', '## Adresses vues, par classe', '', '| Classe | Adresses |', '|---|---|']
     l += [f"| {k} | {v} |" for k, v in classes.most_common()]
@@ -536,31 +605,53 @@ def rapport(resultats: list[dict]) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[1])
-    ap.add_argument('--essai', type=int, required=True, help="taille de l'échantillon tiré au hasard")
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--essai', type=int, help="taille de l'échantillon tiré au hasard")
+    mode.add_argument('--complet', action='store_true', help="toutes les cliniques ; écrit data/courriels.json")
     ap.add_argument('--graine', type=int, default=2026)
     ap.add_argument('--sortie', type=Path, required=True)
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s', datefmt='%H:%M:%S')
 
-    cliniques = [c for c in json.loads(CLINIQUES.read_text(encoding='utf-8')) if c.get('site')]
-    echantillon = random.Random(args.graine).sample(cliniques, min(args.essai, len(cliniques)))
-    log.info("%d cliniques tirées parmi %d ayant un site", len(echantillon), len(cliniques))
+    cles_retirees, adresses_retirees = charger_retraits()
+    cliniques = [c for c in json.loads(CLINIQUES.read_text(encoding='utf-8'))
+                 if c.get('site') and cle(c) not in cles_retirees]
+    if args.complet:
+        echantillon = cliniques[:]
+        random.Random(args.graine).shuffle(echantillon)   # répartit les réseaux entre les fils
+    else:
+        echantillon = random.Random(args.graine).sample(cliniques, min(args.essai, len(cliniques)))
+    log.info("%d cliniques à traiter parmi %d ayant un site", len(echantillon), len(cliniques))
 
     def sur(c):
         try:
             return traiter(c)
         except Exception as e:          # un site atypique ne doit pas arrêter l'essai
             return {'cle': cle(c), 'nom': c.get('nom'), 'ville': c.get('ville'), 'site': c.get('site'),
-                    'etat': 'site illisible', 'motif': f"erreur : {type(e).__name__}",
+                    'reseau': False, 'etat': 'site illisible', 'motif': f"erreur : {type(e).__name__}",
                     'forme': {'statut': 'inconnue', 'motif': 'non cherchée'}}
 
     with ThreadPoolExecutor(FILS) as pool:
         resultats = list(pool.map(sur, echantillon))
+    for r in resultats:                       # retrait demandé pour une adresse précise
+        if r.get('choix', {}).get('adresse') in adresses_retirees:
+            r['choix'] = {'adresse': None, 'motif': 'retrait demandé'}
+    log.info("%d cliniques rattachées à la société de leur réseau", appliquer_reseaux(resultats))
+
+    if args.complet:
+        jour = date.today().isoformat()
+        sortie = {r['cle']: {'courriel': r['choix']['adresse'], 'releve': jour,
+                             'page': next((v['pages'][0] for v in r['adresses']
+                                           if v['adresse'] == r['choix']['adresse']), r['site'])}
+                  for r in sorted(resultats, key=lambda r: r['cle']) if retenue(r)}
+        COURRIELS.write_text(json.dumps(sortie, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        log.info("%d adresses écrites dans %s", len(sortie), COURRIELS)
 
     args.sortie.mkdir(parents=True, exist_ok=True)
-    (args.sortie / 'resultats.json').write_text(
+    suffixe = '-complet' if args.complet else ''
+    (args.sortie / f'resultats{suffixe}.json').write_text(
         json.dumps(resultats, ensure_ascii=False, indent=1), encoding='utf-8')
-    (args.sortie / 'rapport.md').write_text(rapport(resultats), encoding='utf-8')
+    (args.sortie / f'rapport{suffixe}.md').write_text(rapport(resultats), encoding='utf-8')
     (args.sortie / 'annuaire-exemple.json').write_text(
         json.dumps(_exemple_api[:1], ensure_ascii=False, indent=1)[:20000], encoding='utf-8')
     log.info("rapport écrit dans %s", args.sortie)

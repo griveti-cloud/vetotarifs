@@ -5,7 +5,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from collecter_courriels import (choisir, classer, extraire, liens_a_suivre, masquer,  # noqa: E402
                                  mots_de_la_clinique, nature_domaine, nom_de_personne,
-                                 personne_morale, prefixe_clinique, valide)
+                                 personne_morale, prefixe_clinique, valide, appliquer_reseaux,
+                                 retenue)
 
 LILAS = {'nom': 'Clinique Vétérinaire des Lilas', 'ville': 'Chatou', 'code_postal': '78400'}
 SITE = 'https://www.clinique-lilas.fr/'
@@ -87,6 +88,22 @@ def test_essai_du_3_novembre():
     # Entrepreneur individuel et indivision : pas des personnes morales.
     assert not personne_morale('1000') and not personne_morale('2210')
     assert personne_morale('5485') and personne_morale('6585') and personne_morale('9220')
+
+
+def test_reseaux():
+    """Une clinique de réseau non rapprochée prend la société du réseau si deux
+    autres cliniques du même site y sont rattachées ; sinon elle reste inconnue."""
+    def r(site, statut, siren=None):
+        f = {'statut': statut}
+        if siren:
+            f['entreprises'] = [{'nom': 'MON VETO', 'siren': siren, 'nature_juridique': '5710'}]
+        return {'site': site, 'reseau': True, 'etat': 'lu', 'forme': f,
+                'choix': {'adresse': 'x@veterinaire-monveto.com'}}
+    base = 'https://www.veterinaire-monveto.com/cliniques/'
+    res = [r(base + 'a/', 'societe', '1'), r(base + 'b/', 'societe', '1'), r(base + 'c/', 'inconnue')]
+    assert appliquer_reseaux(res) == 1 and retenue(res[2])
+    seul = [r(base + 'a/', 'societe', '1'), r(base + 'c/', 'inconnue')]
+    assert appliquer_reseaux(seul) == 0 and not retenue(seul[1])
 
 
 def test_domaines():
