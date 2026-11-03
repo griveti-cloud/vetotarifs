@@ -271,6 +271,30 @@ def _titre(prefixe: str, f: tuple[int, int] | None, suffixe: str = '') -> str:
     return next((e for e in essais if len(e) <= 60), essais[-1])
 
 
+def titre_departement(dep: dict, ref: dict, indiv: tuple[int, int] | None) -> str:
+    """
+    Titre d'une page départementale, ville principale comprise : les recherches
+    « crématorium animaux Toulouse », « … Lyon », « … Bordeaux » plafonnaient en
+    16e à 31e position (Search Console, 3/11/2026). Pas de page par ville : sur
+    les 30 plus grandes, 28 sont déjà la ville de référence de leur département
+    et les 2 autres (Villeurbanne, Aix-en-Provence) auraient la même liste de
+    crématoriums que lui. Ordre : ville et fourchette, puis fourchette seule,
+    puis ville et « dès », puis les repli de _titre.
+    """
+    avec = f"Crémation animale {dep['nom']} ({ref['nom']})" if ref['nom'] != dep['nom'] else None
+    sans = f"Crémation animale {dep['nom']}"
+    if indiv:
+        essais = ([f"{avec} : {texte_fourchette(indiv)}"] if avec else []) + \
+                 [f"{sans} : {texte_fourchette(indiv)}"] + \
+                 ([f"{avec} : dès {indiv[0]} €"] if avec else [])
+        for e in essais:
+            # Espace ordinaire dans le titre, comme _titre
+            e = e.replace(' ', ' ')
+            if len(e) <= 60:
+                return e
+    return _titre(avec if avec and len(avec) <= 60 else sans, indiv)
+
+
 def faq_commune(nb_tarifes: int, nb_total: int) -> list[tuple[str, str]]:
     return [
         ("Quelle différence entre crémation collective et individuelle ?",
@@ -324,7 +348,7 @@ def contexte_departement(dep: dict, ref: dict, donnees: dict, domaine: str) -> d
     date_modif = max([g['date_modif'] for g in vues] + [e['date_modif'] for e in euth],
                      default=max(g['date_modif'] for g in grilles.values()))
 
-    titre = _titre(f"Crémation animale {dep['nom']}", indiv)
+    titre = titre_departement(dep, ref, indiv)
     if tarifes:
         formules = [f"collective dès {coll[0]} €" if coll else "collective non affichée",
                     f"individuelle {texte_fourchette(indiv)}" if indiv else "individuelle sur devis"]

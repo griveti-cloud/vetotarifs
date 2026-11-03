@@ -36,6 +36,7 @@ from statistiques import (SEUIL_REGION, contexte_barometre, essentiel_acte,
 import contributions
 import cremation
 import pages_garde
+import questions_actes
 from francais import un_une
 
 REP_PROJET  = Path(__file__).parent.parent
@@ -225,7 +226,7 @@ def titre_national(acte: dict, st: dict, annee: int) -> str:
 
 
 def description_nationale(acte: dict, st: dict, types: dict | None = None,
-                          poids: dict | None = None) -> str:
+                          poids: dict | None = None, accroche: str = '') -> str:
     """Description affichée sous le titre dans les résultats de recherche."""
     lib = acte.get('libelle_national', acte['libelle'].lower())
     if not st.get('n'):
@@ -240,6 +241,11 @@ def description_nationale(acte: dict, st: dict, types: dict | None = None,
         d = (f"{lib[0].upper()}{lib[1:]} : de {st['min']} € à {st['max']} €, médiane "
              f"{st['med']} €. Selon le poids : médiane {poids['med_bas']} € à "
              f"{poids['med_haut']} €. Prix par commune.")
+        if len(d) <= 165:
+            return d
+    if accroche:
+        d = (f"{lib[0].upper()}{lib[1:]} : de {st['min']} € à {st['max']} €, médiane "
+             f"{st['med']} € sur {st['n']} cliniques. {accroche} Prix par commune.")
         if len(d) <= 165:
             return d
     if types:
@@ -388,6 +394,8 @@ def faq_nationale(acte: dict, st: dict, detail: dict) -> list[tuple[str, str]]:
                 f"espèce. L'écart vient de l'examen lui-même : la médiane va de "
                 f"{bas['med']} € pour {bas['court']} à {haut['med']} € pour "
                 f"{haut['court']}."))
+    # Consultation, vaccins, puce : questions précises tirées des tarifs
+    faq += detail.get('questions', [])
     po = detail.get('poids')
     if po:
         # Castration, stérilisation du chien : le prix bas est surtout celui
@@ -442,7 +450,8 @@ def donnees_structurees_nationales(acte: dict, st: dict, detail: dict,
         {
             '@type': 'WebPage',
             'name': titre_national(acte, st, annee),
-            'description': description_nationale(acte, st, detail.get('types'), detail.get('poids')),
+            'description': description_nationale(acte, st, detail.get('types'), detail.get('poids'),
+                                                 detail.get('accroche', '')),
             'inLanguage': 'fr-FR',
             **({'dateModified': date_modif} if date_modif else {}),
         },
@@ -657,6 +666,9 @@ def main():
         # 984 liens par page dilueraient un budget d'exploration déjà rare.
         villes_liees = [v for v in villes if (a['id'], v['slug']) in indexables]
         det = detail_acte(a['id'], tarifs)
+        det['questions'] = questions_actes.questions(a['id'], stats[a['id']], tarifs, stats,
+                                                     pa.get(a['id'], []))
+        det['accroche'] = questions_actes.accroche(a['id'], stats[a['id']], tarifs)
         da = dd['actes'][a['id']]
         prix_a = pa.get(a['id'], [])
         ecrire(f"tarifs/{a['id']}/index.html",
@@ -668,7 +680,8 @@ def main():
                                        + resume_signalements(signalements, a['id']),
                              regions=stats_regions(prix_a), seuil_region=SEUIL_REGION,
                              titre=titre_national(a, stats[a['id']], annee_donnees),
-                             description=description_nationale(a, stats[a['id']], det.get('types'), det.get('poids')),
+                             description=description_nationale(a, stats[a['id']], det.get('types'), det.get('poids'),
+                                                                det.get('accroche', '')),
                              donnees_structurees=donnees_structurees_nationales(
                                  a, stats[a['id']], det, annee_donnees, da['modif']),
                              faq=faq_nationale(a, stats[a['id']], det),

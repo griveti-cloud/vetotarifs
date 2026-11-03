@@ -710,6 +710,42 @@ def test_prix_selon_poids(sortie: Path):
              "Article des actes : « d'une castration », « d'un détartrage »")
 
 
+def test_questions_actes(sortie: Path):
+    """
+    Consultation, vaccins, puce : pages nationales en 40e à 70e position sur des
+    recherches précises (« prix consultation vétérinaire chat », « prix vaccin
+    et puce chat »). Questions chiffrées, visibles et balisées ; crémation : la
+    ville principale dans le titre de la page départementale.
+    """
+    import html as _h
+    sys.path.insert(0, str(REP / 'scripts'))
+    import pages_annexes as pa
+    from regles_tarifs import stats_acte
+    tarifs = pa.charger()[2]
+    st = {a: stats_acte(a, tarifs) for a in ('consultation', 'vaccination-chat', 'vaccination-chien', 'puce-electronique')}
+    attendues = {
+        'consultation': ["Une consultation coûte-t-elle plus cher pour un chien ou pour un chat ?",
+                         "Le vaccin est-il compris dans le prix de la consultation ?"],
+        'vaccination-chat': ["Combien coûtent le vaccin et la puce d'un chaton ?"],
+        'vaccination-chien': ["Combien coûtent le vaccin et la puce d'un chiot ?"],
+        'puce-electronique': ["Le puçage coûte-t-il plus cher pour un chien ou pour un chat ?"],
+    }
+    for acte, qs in attendues.items():
+        page = (sortie / 'tarifs' / acte / 'index.html').read_text(encoding='utf-8')
+        visible = _h.unescape(page)
+        ld = json.loads(_json_ld_brut(page) or '{}')
+        balisees = [q['name'] for b in ld.get('@graph', []) if b.get('@type') == 'FAQPage' for q in b['mainEntity']]
+        manquantes = [q for q in qs if q not in visible or q not in balisees]
+        verifier(not manquantes, f"{acte} : questions ajoutées, visibles et balisées", str(manquantes))
+    somme = st['vaccination-chat']['med'] + st['puce-electronique']['med']
+    page = _h.unescape((sortie / 'tarifs' / 'vaccination-chat' / 'index.html').read_text(encoding='utf-8'))
+    verifier(f"Comptez environ {somme} €" in page,
+             f"Vaccin et puce d'un chaton : somme des médianes ({somme} €)")
+    crema = _h.unescape((sortie / 'cremation-animaux' / '31-haute-garonne' / 'index.html').read_text(encoding='utf-8'))
+    titre = re.search(r'<title>(.*?)</title>', crema).group(1)
+    verifier('Toulouse' in titre and len(titre) <= 60, f"Crémation : ville principale dans le titre ({titre})")
+
+
 def _json_ld_brut(html: str) -> str:
     m = re.search(r'application/ld\+json[^>]*>(.*?)</script>', html, re.S)
     return m.group(1) if m else ''
@@ -1215,6 +1251,8 @@ def main():
         test_pages_garde(sortie)
         print("\nPrix selon le poids du chien")
         test_prix_selon_poids(sortie)
+        print("\nQuestions chiffrées des pages nationales et titres crémation")
+        test_questions_actes(sortie)
         print("\nRecherche de commune")
         test_recherche_communes(sortie)
         print("\nBaromètre des prix")

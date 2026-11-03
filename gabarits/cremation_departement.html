@@ -10,7 +10,7 @@
    Aucun prix estimé : un crématorium sans grille apparaît sans montant. #}
 <div class="conteneur conteneur-texte">
   <div class="colonne-principale">
-    <h1 class="titre-page">Crémation d'un chien ou d'un chat : {{ dep.nom }} ({{ dep.code }})</h1>
+    <h1 class="titre-page">Crémation d'un chien ou d'un chat : {{ dep.nom }} ({{ dep.code }}){% if ref.nom != dep.nom %}, autour {{ pres }}{% endif %}</h1>
     <p class="chapeau">
       {% if tarifes %}
       {{ tarifes|length }} crématorium{{ 's' if tarifes|length > 1 }} publiant {{ 'leurs' if tarifes|length > 1 else 'ses' }} prix
