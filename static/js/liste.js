@@ -87,6 +87,12 @@
     var adresse = [c.a, [c.v, c.cp].filter(Boolean).join(' ')].filter(Boolean).join(', ');
     if (adresse) g.appendChild(el('div', 'carte-adresse', adresse));
     if (tel) g.appendChild(lien('carte-tel', 'tel:' + tel.replace(/ /g, ''), '📞 ' + tel));
+    if (c.e) {                                   // adresse encodée, révélée par courriel.js
+      var ecrire = el('button', 'carte-ecrire', '✉ Écrire');
+      ecrire.type = 'button';
+      ecrire.setAttribute('data-c', c.e);
+      g.appendChild(ecrire);
+    }
     g.appendChild(el('div', 'carte-dist', '📍 ' + km(d) + ' km ' + DE_LIEU));
     var badge = el('div', 'badge-prix');
     badge.appendChild(el('span', 'libelle-prix', 'Tarif documenté :'));

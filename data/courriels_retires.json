@@ -1,0 +1,4 @@
+{
+ "_description": "Cliniques ou adresses dont le retrait a été demandé : jamais relevées par scripts/collecter_courriels.py ni affichées. Une entrée par demande : {\"cle\": \"<place_id ou osm_id>\"} ou {\"courriel\": \"contact@exemple.fr\"}, avec \"date\" et \"motif\".",
+ "retraits": []
+}

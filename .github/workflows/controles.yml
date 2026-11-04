@@ -25,6 +25,9 @@ jobs:
       - name: Contrôles de non-régression
         run: python3 scripts/test_generation.py
 
+      - name: Contrôles du tri des adresses de contact
+        run: python3 scripts/test_courriels.py
+
       - name: Vérifier la syntaxe JavaScript
         run: for f in static/js/*.js; do node --check "$f"; done
 

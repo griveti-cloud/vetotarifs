@@ -34,6 +34,7 @@ from types_actes import prix_par_type, prix_selon_poids, type_tarif
 from statistiques import (SEUIL_REGION, contexte_barometre, essentiel_acte,
                           insecables, mediane, nombre_fr, prix_par_acte, stats_regions)
 import contributions
+import courriels
 import cremation
 import pages_garde
 import questions_actes
@@ -153,6 +154,7 @@ def detail_acte(acte_id: str, tarifs: list) -> dict:
                     'ville':      c.get('ville', ''),
                     'cp':         c.get('code_postal', ''),
                     'telephone':  c.get('telephone', ''),
+                    'courriel':   courriels.code(c),    # encodé, révélé au clic
                     'source':     c.get('url_tarifs', ''),
                     'lat':        c.get('lat'),
                     'lon':        c.get('lon'),

@@ -113,6 +113,7 @@
           <div class="carte-nom">{% if loop.first %}🏆 {% endif %}{{ c.nom }}</div>
           <div class="carte-adresse">{{ c.ville }}{% if c.cp %} ({{ c.cp }}){% endif %}</div>
           {% if c.telephone %}<a class="carte-tel" href="tel:{{ c.telephone|replace(' ','') }}">📞 {{ c.telephone }}</a>{% endif %}
+          {% if c.courriel %}<button type="button" class="carte-ecrire" data-c="{{ c.courriel }}">✉ Écrire</button>{% endif %}
           <div class="badge-prix{% if loop.first %} badge-top{% endif %}">
             <span>{% if loop.first %}Le moins cher :{% else %}Tarif publié :{% endif %}</span>
             <span class="montant">{{ c.prix }}€</span>
@@ -263,4 +264,5 @@
   </aside>
 </div>
 {{ partenaire.barre(acte.especes) }}
+{% if detail.moins_cheres | selectattr('courriel') | list %}<script src="/static/js/courriel.js?v={{ js_version }}" defer></script>{% endif %}
 {% endblock %}
