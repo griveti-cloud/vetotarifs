@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from collecter_courriels import (choisir, classer, extraire, liens_a_suivre, masquer,  # noqa: E402
                                  mots_de_la_clinique, nature_domaine, nom_de_personne,
                                  personne_morale, prefixe_clinique, valide, appliquer_reseaux,
-                                 retenue)
+                                 retenue, porte_un_signe)
 
 LILAS = {'nom': 'Clinique Vétérinaire des Lilas', 'ville': 'Chatou', 'code_postal': '78400'}
 SITE = 'https://www.clinique-lilas.fr/'
@@ -104,6 +104,26 @@ def test_reseaux():
     assert appliquer_reseaux(res) == 1 and retenue(res[2])
     seul = [r(base + 'a/', 'societe', '1'), r(base + 'c/', 'inconnue')]
     assert appliquer_reseaux(seul) == 0 and not retenue(seul[1])
+
+
+def test_collecte_du_3_novembre():
+    """Cas relevés à la relecture de la collecte complète."""
+    # Site d'une auto-école attribué par erreur à la clinique « Lancier ».
+    assert not porte_un_signe('autoecolerichard13@hotmail.com', 'Lancier', 'Marseille')
+    assert not porte_un_signe('contact@autoecolerichard.fr', 'Lancier', 'Marseille')
+    vues = [{'adresse': 'contact@autoecolerichard.fr', 'classe': 'generique', 'domaine': 'site'}]
+    assert choisir(vues, set(), nom='Lancier', ville='Marseille')['motif'] == \
+        'adresse sans rapport visible avec la clinique'
+    # Sigles et noms accolés : bien la clinique.
+    for a, nom, ville in (('contact@cvdl.fr', 'Clinique Vétérinaire Du Lycée', 'Pibrac'),
+                          ('contact@ricetrac.fr', 'Clinique Vétérinaire Ric et Rac', 'Le Cannet'),
+                          ('contact@aunys.fr', 'Clinique vétérinaire Aunys', 'Caen'),
+                          ('contact@oscaretcompagnie.fr', 'Clinique Oscar & Compagnie', 'Niort'),
+                          ('chatou@monreseau.fr', 'Clinique des Lilas', 'Chatou')):
+        assert porte_un_signe(a, nom, ville), a
+    # Adresse mal écrite par le site : ni corrigée ni retenue.
+    vues = [{'adresse': 'contact@www.mysweetvet.com', 'classe': 'generique', 'domaine': 'site'}]
+    assert choisir(vues, set())['adresse'] is None
 
 
 def test_domaines():

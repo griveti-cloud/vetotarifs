@@ -476,15 +476,41 @@ def traiter(c: dict) -> dict:
                      'pages': info['pages'][:2], 'lien': info['lien']})
     res.update(etat='lu', reseau=reseau, pages_lues=[u for u, _ in pages], proteges=proteges,
                adresses=vues)
-    res['choix'] = choisir(vues, mots_clinique, reseau)
+    res['choix'] = choisir(vues, mots_clinique, reseau, c.get('nom', ''), c.get('ville', ''))
     return res
 
 
-def choisir(vues: list[dict], mots_clinique: set[str], reseau: bool = False) -> dict:
+SIGNES_METIER = ('vet', 'clini', 'cabinet', 'animal', 'animaux', 'chien', 'chat', 'cheva',
+                 'equin', 'felin', 'canin', 'patte', 'patoune')
+
+
+def porte_un_signe(adresse: str, nom: str, ville: str) -> bool:
+    """L'adresse se rattache à la clinique : un mot du métier, un mot de son nom
+    ou de sa ville, le sigle « cv » (clinique vétérinaire) ou son nom accolé
+    (ricetrac.fr pour « Ric et Rac »). Écarte l'adresse d'un site sans rapport,
+    attribué par erreur à la clinique dans la base (une auto-école, relevé du
+    3 novembre 2026)."""
+    a = sans_accents(adresse)
+    local, _, dom = a.partition('@')
+    etiquette = domaine_principal(dom).split('.')[0]
+    if any(m in a for m in SIGNES_METIER) or local.startswith('cv') or etiquette.startswith('cv'):
+        return True
+    propres = {m for m in (mots((nom or '').split('—')[0]) | mots(ville or ''))
+               - GENERIQUES - MOTS_LIAISON if len(m) >= 4}
+    if any(m in a for m in propres):
+        return True
+    compact = re.sub(r'[^a-z0-9]', '', sans_accents(nom or ''))
+    return any(len(x) >= 5 and x in compact
+               for x in (re.sub(r'[^a-z0-9]', '', local), re.sub(r'[^a-z0-9]', '', etiquette)))
+
+
+def choisir(vues: list[dict], mots_clinique: set[str], reseau: bool = False,
+            nom: str = '', ville: str = '') -> dict:
     """Une adresse générique au domaine cohérent. Si la page en affiche
     beaucoup, seulement celle qui porte le nom de la clinique. Sur la page
     d'un réseau, une adresse générale du réseau (contact@reseau.fr) n'est pas
-    celle de la clinique."""
+    celle de la clinique. Avec le nom et la ville de la clinique, l'adresse
+    doit en outre s'y rattacher (porte_un_signe)."""
     propres = mots_clinique - GENERIQUES - MOTS_LIAISON     # nom, ville : pas « clinique »
 
     def score(v):
@@ -494,12 +520,16 @@ def choisir(vues: list[dict], mots_clinique: set[str], reseau: bool = False) -> 
 
     def du_reseau(v):
         return reseau and v['domaine'] in ('site', 'nom') and score(v) < 4
-    bonnes = [v for v in vues if v['classe'] in ('generique', 'nom_clinique')
-              and v['domaine'] != 'tiers' and not du_reseau(v)]
+    candidates = [v for v in vues if v['classe'] in ('generique', 'nom_clinique')
+                  and v['domaine'] != 'tiers' and not du_reseau(v)
+                  and '@www.' not in v['adresse']]          # adresse mal écrite par le site
+    bonnes = [v for v in candidates if not (nom or ville) or porte_un_signe(v['adresse'], nom, ville)]
     if not bonnes:
         motif = 'aucune adresse générique'
         if any(v['classe'] in ('generique', 'nom_clinique') and du_reseau(v) for v in vues):
             motif = 'seulement l\'adresse du réseau'
+        elif candidates:
+            motif = 'adresse sans rapport visible avec la clinique'
         return {'adresse': None, 'motif': motif}
     bonnes.sort(key=lambda v: (-score(v), v['adresse']))
     if len(bonnes) >= 4 and score(bonnes[0]) < 4:
@@ -608,6 +638,9 @@ def main() -> None:
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument('--essai', type=int, help="taille de l'échantillon tiré au hasard")
     mode.add_argument('--complet', action='store_true', help="toutes les cliniques ; écrit data/courriels.json")
+    mode.add_argument('--refiltrer', type=Path, metavar='RESULTATS',
+                      help="réapplique le choix à un relevé complet déjà fait, sans rien télécharger ; "
+                           "écrit data/courriels.json")
     ap.add_argument('--graine', type=int, default=2026)
     ap.add_argument('--sortie', type=Path, required=True)
     args = ap.parse_args()
@@ -616,6 +649,10 @@ def main() -> None:
     cles_retirees, adresses_retirees = charger_retraits()
     cliniques = [c for c in json.loads(CLINIQUES.read_text(encoding='utf-8'))
                  if c.get('site') and cle(c) not in cles_retirees]
+    if args.refiltrer:
+        resultats = refiltrer(json.loads(args.refiltrer.read_text(encoding='utf-8')), cliniques)
+        ecrire_sorties(resultats, args.sortie, adresses_retirees, complet=True)
+        return
     if args.complet:
         echantillon = cliniques[:]
         random.Random(args.graine).shuffle(echantillon)   # répartit les réseaux entre les fils
@@ -633,12 +670,35 @@ def main() -> None:
 
     with ThreadPoolExecutor(FILS) as pool:
         resultats = list(pool.map(sur, echantillon))
+    ecrire_sorties(resultats, args.sortie, adresses_retirees, complet=args.complet)
+
+
+def refiltrer(anciens: list[dict], cliniques: list[dict]) -> list[dict]:
+    """Recalcule le choix de chaque clinique lue à partir des adresses déjà
+    classées (les nominatives, masquées, ne sont jamais choisies) ; les
+    cliniques retirées depuis le relevé disparaissent."""
+    par_cle = {cle(c): c for c in cliniques}
+    resultats = []
+    for r in anciens:
+        c = par_cle.get(r['cle'])
+        if not c:
+            continue
+        if r['etat'] == 'lu':
+            url = (r.get('pages_lues') or [r['site']])[0]
+            r['choix'] = choisir(r['adresses'], mots_de_la_clinique(c, url), r.get('reseau', False),
+                                 c.get('nom', ''), c.get('ville', ''))
+        resultats.append(r)
+    return resultats
+
+
+def ecrire_sorties(resultats: list[dict], dossier: Path, adresses_retirees: set[str],
+                   complet: bool) -> None:
     for r in resultats:                       # retrait demandé pour une adresse précise
         if r.get('choix', {}).get('adresse') in adresses_retirees:
             r['choix'] = {'adresse': None, 'motif': 'retrait demandé'}
     log.info("%d cliniques rattachées à la société de leur réseau", appliquer_reseaux(resultats))
 
-    if args.complet:
+    if complet:
         jour = date.today().isoformat()
         sortie = {r['cle']: {'courriel': r['choix']['adresse'], 'releve': jour,
                              'page': next((v['pages'][0] for v in r['adresses']
@@ -647,14 +707,15 @@ def main() -> None:
         COURRIELS.write_text(json.dumps(sortie, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
         log.info("%d adresses écrites dans %s", len(sortie), COURRIELS)
 
-    args.sortie.mkdir(parents=True, exist_ok=True)
-    suffixe = '-complet' if args.complet else ''
-    (args.sortie / f'resultats{suffixe}.json').write_text(
+    dossier.mkdir(parents=True, exist_ok=True)
+    suffixe = '-complet' if complet else ''
+    (dossier / f'resultats{suffixe}.json').write_text(
         json.dumps(resultats, ensure_ascii=False, indent=1), encoding='utf-8')
-    (args.sortie / f'rapport{suffixe}.md').write_text(rapport(resultats), encoding='utf-8')
-    (args.sortie / 'annuaire-exemple.json').write_text(
-        json.dumps(_exemple_api[:1], ensure_ascii=False, indent=1)[:20000], encoding='utf-8')
-    log.info("rapport écrit dans %s", args.sortie)
+    (dossier / f'rapport{suffixe}.md').write_text(rapport(resultats), encoding='utf-8')
+    if _exemple_api:
+        (dossier / 'annuaire-exemple.json').write_text(
+            json.dumps(_exemple_api[:1], ensure_ascii=False, indent=1)[:20000], encoding='utf-8')
+    log.info("rapport écrit dans %s", dossier)
 
 
 if __name__ == '__main__':
