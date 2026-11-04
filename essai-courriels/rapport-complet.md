@@ -10,9 +10,9 @@
 | Site lu | 2874 (93 %) |
 | Au moins une adresse visible | 1743 (56 %) |
 | Adresse protégée par le site (non décodée) | 202 (7 %), dont 183 sans autre adresse |
-| Adresse générique choisie | 1209 (39 %) |
-| **Retenue : générique et clinique en société** | **979 (32 %)**, dont 65 rattachées à la société de leur réseau |
-| Retenue si l'on acceptait une forme juridique inconnue | 1125 (36 %) |
+| Adresse générique choisie | 1200 (39 %) |
+| **Retenue : générique et clinique en société** | **974 (31 %)**, dont 65 rattachées à la société de leur réseau |
+| Retenue si l'on acceptait une forme juridique inconnue | 1117 (36 %) |
 
 ## Adresses vues, par classe
 
@@ -350,7 +350,6 @@
 | Cabinet Vétérinaire Médico Chirurgical des Coteaux | Jurançon | cabinetveterinairedescoteaux@gmail.com | societe | SELARL DE VETERINAIRES GUIGNARD (5485) |
 | Clinique vétérinaire de Cornouaille | Quimper | cliniqueveterinairecornouaille@gmail.com | societe | QOVETIA CLINIQUES (5710) |
 | Clinique Vétérinaire de la Primaube | Luc-la-Primaube | asv.primaube@av3s.fr | societe | AV3S (6576) |
-| Cabinet vétérinaire — 570 Route du Rogas | Sainte-Livrade-sur-Lot | contact@vplus.fr | societe | VPLUS SAINTE-LIVRADE-SUR-LOT (5485) |
 | Clinique vétérinaire des plages de Saint-Tropez | Saint-Tropez | cvdesplages@gmail.com | societe | SELARL DE VETERINAIRES DE SAINT TROPEZ (5485) |
 | Cabinet vétérinaire — 50 Allée des colombes | Cusy | cusy@veterinaire-albanais.com | societe | SELARL VETALBANAIS (CLINIQUE VETERINAIRE DE L'ALBANAIS) (5485) |
 | Cabinet Vétérinaire Argos Aulnaies Maison Rouge | Saint-Fargeau-Ponthierry | maisonrouge@argos-veterinaire.com | societe | ARGOS VETERINAIRE ILE DE FRANCE - NORD - EST (5710) |
@@ -429,7 +428,6 @@
 | Clinique Vétérinaire de l'Héritan | Mâcon | vet.heritan@wanadoo.fr | societe | QOVETIA CLINIQUES (5710) |
 | Clinique vétérinaire — 3 route de Picardie | Aumale | aumale@veterinaire-monveto.com | societe | MON VETO (5710) |
 | Cabinet Vétérinaire Artémis des Drs Achcar, de Cussac et Mayère - Vaucresson | Vaucresson | clinique-artemis@orange.fr | societe | CLINIQUE VETERINAIRE ARTEMIS (CLINIQUE VETERINAIRE ARTEMIS) (5485) |
-| My Sweet Vet | Offemont | contact@www.mysweetvet.com | societe | QOVETIA CLINIQUES (5710) |
 | Clinique Vétérinaire Medivet | Corneilla-del-Vercol | contact@medivet66.fr | societe | MEDIVET (5499) |
 | Clinique Vétérinaire — 10 Grande Rue | Orchamps-Vennes | cliniqueveterinaire3v@gmail.com | inconnue |  () |
 | Clinique Vétérinaire Argos Sainte-Luce-sur-Loire | Sainte-Luce-sur-Loire | steluce@argos-veterinaire.com | societe | ARGOS VETERINAIRE ATLANTIQUE (5710) |
@@ -561,7 +559,6 @@
 | Clinique vétérinaire Zatozte - Drs de Odriozola, Deullin, Inghilleri, O'Sullivan, Ranedo | Bidart | contact@zatozte.fr | societe | JON DE ODRIOZOLA (1000) |
 | Clinique Vétérinaire de l'Arche Epinal | Épinal | contact@vetoarche.fr | societe | SAS DU MITTELBERG (CABINET VETERINAIRES DES 3 VILLES) (5710) |
 | Clinique Vétérinaire la Croix des Pyrénées | Ibos | contact@vetocroixdespyrenees.fr | societe | SAS DU MITTELBERG (CABINET VETERINAIRES DES 3 VILLES) (5710) |
-| Dr Gerber Céline ostéopathie acupuncture phytotherapie veterinaire | Sélestat | contact@phytosteo.com | nom_propre | CELINE GERBER (1000) |
 | Cabinet Vétérinaire du Val de Seine | Le Grand-Quevilly | contact@vetovaldeseine.fr | societe | CABINET VETERINAIRE DU VAL DE SEINE (5485) |
 | Vet'à la Maison | Gujan-Mestras | vetalahume@gmail.com | inconnue |  () |
 | Cabinet vétérinaire — 4 Place de l'Église | Condé-en-Brie | veterinaireconde@gmail.com | societe | DIDIER FOURNAISE (1000) |
@@ -581,7 +578,6 @@
 | Clinique Vétérinaire du Moulin - Dr Mayer / Chelles - Montfermeil | Chelles | contact@vetochelles.fr | societe | LES CERISIERS (5710) |
 | Clinique Vétérinaire Ani-Maux Vét | Elne | clinique.animauxvet@gmail.com | societe | CLINIQUE VETERINAIRE ANI-MAUX VET (ANI-MAUX VET) (5485) |
 | Clinique vétérinaire du Centre | Condé-sur-Sarthe | contact@anovet.fr | societe | LES CERISIERS (5710) |
-| André Robert | Villenave-d'Ornon | contact@espace-montage.fr | inconnue |  () |
 | Clinique Vétérinaire du Sillon | Blain | cliniquedusillon@gmail.com | societe | SELARL VETERINAIRE DU SILLON (5485) |
 | Cabinet vétérinaire — 11 Rue du Thimerais | Maurepas | maurepas@veterinaire-monveto.com | societe | MON VETO (5710) |
 | Clinique Vétérinaire Le Pontet Pigeonnier | Le Pontet | pigeonnier@argos-veterinaire.com | societe | ARGOS VETERINAIRE MEDITERRANEE (5710) |
@@ -660,7 +656,6 @@
 | Clinique vétérinaire Univet AMCB Eckbolsheim | Eckbolsheim | amcb@univet.fr | societe | UNIVET (5710) |
 | Clinique Vétérinaire d'Ahuy | Ahuy | contact@veterinaire-ahuy.fr | societe | CLINIQUE VETERINAIRE D'AHUY (5485) |
 | Cabinet vétérinaire — Sevran | Sevran | clinique@vetomichelet.fr | inconnue |  () |
-| Lancier | Marseille | autoecolerichard13@hotmail.com | societe | SELARL DE VETERINAIRES DU LANCIER (5485) |
 | Vétérinaires du Clos des Anges Cabinet médico-chirurgical | Saint-Cyr-sur-Mer | vetos.anges@free.fr | societe | SELARL CHEVALLIER-ROGER (5485) |
 | Clinique Vétérinaire Halle'Vet | Vernon | cvhallevet@gmail.com | societe | FAMILYVETS (5710) |
 | Vétérinaire de l'Arche | Bellême | veterinairesdelarche3@gmail.com | societe | VETERINAIRES DE L ARCHE (5485) |
@@ -795,7 +790,6 @@
 | VétoNation | Paris | contact@vetonation.fr | societe | ARGOS VETERINAIRE ILE DE FRANCE - NORD - EST (5710) |
 | Cabinet vétérinaire — 1 Boulevard du 11 Novembre 1918 | Le beausset | le-beausset@veterinaire-monveto.com | societe | ISABELLE GAUTHIER (1000) |
 | Clinique Vétérinaire Mon Véto Saint-Priest | Saint-Priest | stpriest@veterinaire-monveto.com | societe | MON VETO (5710) |
-| Dispensaire SPA de Perpignan | Perpignan | contact@la-spa.fr | inconnue |  () |
 | Clinique Vétérinaire de Sologne | Vierzon | vetovierzon@orange.fr | societe | SELARL CLINIQUE VETERINAIRE DE SOLOGNE (5485) |
 | Clinique vétérinaire de la Garenne | Jonzac | jonzac@vplus.fr | societe | JOHANNA SALMONT (SALMONT JOHANNA) (1000) |
 | Clinique Vétérinaire de la Neuve | Viriat | vetartemis.clinique@gmail.com | inconnue |  () |
@@ -1113,7 +1107,6 @@
 | Clinique Vétérinaire du Lys | Dammarie-les-Lys | contact@vetodulys.fr | societe | SAS DU MITTELBERG (CABINET VETERINAIRES DES 3 VILLES) (5710) |
 | Clinique Vétérinaire Pagés et Lesenfant | Pibrac | clinique@eauveto.fr | societe | PATRICIA LESENFANT (1000) |
 | docteur vétérinaire | Toulouse | cliniquestaubin@wanadoo.fr | societe | CITIZEN VET-DOCTEUR STEPHANE CLUSEAU VETERINAIRE (5499) |
-| My Sweet Vet | Masevaux-Niederbruck | contact@www.mysweetvet.com | societe | QOVETIA CLINIQUES (5710) |
 | Clinique Vétérinaire de la Poste | Abbeville | vetoposte@vet80.fr | societe | LES CERISIERS (5710) |
 | Drs Bouharaoua & Neveu | Rennes | vetoruedevern@orange.fr | societe | VETERINAIRE BOUHARAOUA & NEVEU (5485) |
 | Clinique Vétérinaire le Mounestié | Aussonne | cliniquelemounestie@gmail.com | societe | LE MOUNESTIE (5499) |
@@ -1134,7 +1127,6 @@
 | Clinique Vétérinaire de St Cyr | Saint-Cyr-sur-Loire | contact@vetostcyr.fr | societe | SCP DE VETERINAIRES CABE-SAUVAGE PAR ABREVIATION SCPV CABE-SAUVAGE (6576) |
 | CLINQUE VETERINAIRE de Mornant | Mornant | cliniqueveterinairemornant@gmail.com | societe | CLINIQUE VETERINAIRE DE MORNANT LES PLATIERES (5485) |
 | Clinique Vétérinaire Mora | Enghien-les-Bains | clinique.mora@gmail.com | societe | SOCIETE D'EXERCICE LIBERAL V.S.H. (5485) |
-| Cabinet vétérinaire — 8a Route Joffre | Masevaux-Niederbruck | contact@www.mysweetvet.com | inconnue |  () |
 | Clinique vétérinaire Saint-Just | Marseille | contact@veterinaire-saintjust.fr | societe | CLINIQUE VETERINAIRE DE SAINT JUST (5485) |
 | Clinique Vétérinaire Mon Véto Bourgtheroulde | Grand Bourgtheroulde | bourgtheroulde@veterinaire-monveto.com | societe | MON VETO (5710) |
 | Clinique Vétérinaire de Villepinte | Villepinte | villepinte@veterinaire-monveto.com | societe | MON VETO (5710) |
@@ -1229,7 +1221,6 @@
 | Clinique Veterinaire Univet Sarcelles | Sarcelles | sarcelles@univet-veterinaire.com | societe | UNIVET (5710) |
 | Clinique Vétérinaire du Grand Paris - Choisy - URGENCES en journée 7j/7 (sans majoration le dimanche) | Choisy-le-Roi | vetochoisy@vetogp.fr | societe | LES CERISIERS (5710) |
 | Stadium Vet - Urgences Vétérinaires Béziers - Nuits Weekend Fériés | Villeneuve-lès-Béziers | stadiumvet@gmail.com | societe | STADIUM VET (5785) |
-| Cabinet Vétérinaire De la Ferme de Proverville | Proverville | cbvtbassin@gmail.com | societe | CABINET VETERINAIRE DE LA FERME DU BASSIN (5485) |
 | Clinique Vétérinaire de Pluguffan | Pluguffan | vetopluguffan@wanadoo.fr | inconnue |  () |
 | Clinique Vétérinaire de la Sarre | Sarrebourg | contact@vetsarre.fr | societe | LES CERISIERS (5710) |
 | Clinique Vétérinaire de Ris Orangis | Ris-Orangis | ris-orangis@veterinaire-monveto.com | societe | MON VETO (5710) |
@@ -1640,6 +1631,7 @@
 | Clinique Vétérinaire de la Primaube | a**.b***********@av3s.fr | nominative | site |
 | Clinique Vétérinaire de la Primaube | contact@av-3s.fr | generique | tiers |
 | Clinique Vétérinaire de la Primaube | p.a****@av3s.fr | nominative | site |
+| Cabinet vétérinaire — 570 Route du Rogas | contact@vplus.fr | generique | site |
 | Cabinet vétérinaire — 50 Allée des colombes | contact@veterinaire-albanais.com | generique | site |
 | Cabinet vétérinaire — 50 Allée des colombes | contact@comindesign.fr | generique | tiers |
 | Clinique Vétérinaire du Suquet | contact@groupemonveto.com | generique | nom |
@@ -1762,6 +1754,7 @@
 | Clinique vétérinaire — 3 route de Picardie | contact@groupemonveto.com | generique | nom |
 | My Sweet Vet | contact@msvet.fr | generique | tiers |
 | My Sweet Vet | contact@askovet.com | generique | tiers |
+| My Sweet Vet | contact@www.mysweetvet.com | generique | site |
 | Clinique Vétérinaire Saint-Pierre | v****.g***@wanadoo.fr | nominative | messagerie |
 | MC Vet Conseil Searl | sable@mcvet.fr | nom_clinique | tiers |
 | MC Vet Conseil Searl | v*****.a*******@reseaucristal.fr | nominative | tiers |
@@ -1914,6 +1907,7 @@
 | Clinique vétérinaire Zatozte - Drs de Odriozola, Deullin, Inghilleri, O'Sullivan, Ranedo | c********.b******@gmail.com | nominative | messagerie |
 | Clinique Vétérinaire — 8 Rue Ybry | c*****@gmail.com | indeterminee | messagerie |
 | La Bonne Patte | v***************@gmail.com | nominative | messagerie |
+| Dr Gerber Céline ostéopathie acupuncture phytotherapie veterinaire | contact@phytosteo.com | generique | site |
 | Clinique Vétérinaire Anibio- Sauvagnon | contact@vet-h24.fr | generique | tiers |
 | Clinique Vétérinaire Anibio- Sauvagnon | contact@agence-a.fr | generique | tiers |
 | Vet'à la Maison | v**********@gmail.com | indeterminee | messagerie |
@@ -1945,6 +1939,7 @@
 | Clinique Vétérinaire du Héron | r**********@groupemonveto.com | exclue | nom |
 | Clinique Vétérinaire du Héron | v*******@veterinaire-monveto.com | indeterminee | site |
 | Clinique Vétérinaire du Héron | contact@groupemonveto.com | generique | nom |
+| André Robert | contact@espace-montage.fr | generique | site |
 | Clinique Vétérinaire du Sillon | v***********@orange.fr | indeterminee | messagerie |
 | Clinique Vétérinaire du Sillon | p******@wix.com | exclue | tiers |
 | Cabinet vétérinaire — 11 Rue du Thimerais | r**********@groupemonveto.com | exclue | nom |
@@ -2064,6 +2059,7 @@
 | Clinique Vétérinaire d'Ahuy | s****@ovh.net | indeterminee | tiers |
 | Clinique Vétérinaire d'Ahuy | contact@agencecitrongivre.com | generique | tiers |
 | CRECS | c************@fovea-vet.fr | exclue | tiers |
+| Lancier | autoecolerichard13@hotmail.com | nom_clinique | messagerie |
 | Lancier | contact@autoecolerichard.fr | generique | site |
 | Clinique vétérinaire de la Risle de Pont Audemer | g*********@outlook.fr | indeterminee | messagerie |
 | Clinique vétérinaire de la Risle de Pont Audemer | c****************************@orange.fr | indeterminee | messagerie |
@@ -2230,6 +2226,7 @@
 | Dispensaire SPA de Perpignan | contact@novius.fr | generique | tiers |
 | Dispensaire SPA de Perpignan | hello@clickarmy.net | generique | tiers |
 | Dispensaire SPA de Perpignan | contact@iraiser.eu | generique | tiers |
+| Dispensaire SPA de Perpignan | contact@la-spa.fr | generique | site |
 | Clinique vétérinaire de la Garenne | contact@vplus.fr | generique | site |
 | Maison des Urgences Vétérinaires | veto@vetoadom.com | generique | tiers |
 | Vétérinaire — 411 Route de longchamp | c*.d****@gmail.com | nominative | messagerie |
@@ -2703,6 +2700,7 @@
 | Deulin Alix | c****************@gmail.com | indeterminee | messagerie |
 | My Sweet Vet | contact@msvet.fr | generique | tiers |
 | My Sweet Vet | contact@askovet.com | generique | tiers |
+| My Sweet Vet | contact@www.mysweetvet.com | generique | site |
 | Coupry Vincent | c*****.c*****@gmail.com | nominative | messagerie |
 | Drs Bouharaoua & Neveu | contact@vetoruedevern.com | generique | site |
 | Drs Bouharaoua & Neveu | contact@algoart.fr | generique | tiers |
@@ -2726,6 +2724,7 @@
 | LuteceVet Passy | c******@vetenseine.fr | indeterminee | site |
 | Cabinet vétérinaire — 8a Route Joffre | contact@msvet.fr | generique | tiers |
 | Cabinet vétérinaire — 8a Route Joffre | contact@askovet.com | generique | tiers |
+| Cabinet vétérinaire — 8a Route Joffre | contact@www.mysweetvet.com | generique | site |
 | Clinique Vétérinaire Mon Véto Bourgtheroulde | r**********@groupemonveto.com | exclue | nom |
 | Clinique Vétérinaire Mon Véto Bourgtheroulde | contact@groupemonveto.com | generique | nom |
 | Clinique Vétérinaire de Villepinte | r**********@groupemonveto.com | exclue | nom |
@@ -2834,6 +2833,7 @@
 | Clinique Vétérinaire OSCAR & Cie MENDES FRANCE | cliniques@oscaretcompagnie.fr | generique | site |
 | Clinique vétérinaire Argos | b********@argos-veterinaire.com | indeterminee | site |
 | Cabinet vétérinaire — 1170 Chemin des Ames du Purgatoire | b*****@argos-veterinaire.com | indeterminee | site |
+| Cabinet Vétérinaire De la Ferme de Proverville | cbvtbassin@gmail.com | generique | messagerie |
 | Cabinet Vétérinaire La Garance | c*******.v**********.a**@gmail.com | nominative | messagerie |
 | Clinique Vétérinaire de Ris Orangis | r**********@groupemonveto.com | exclue | nom |
 | Clinique Vétérinaire de Ris Orangis | contact@groupemonveto.com | generique | nom |

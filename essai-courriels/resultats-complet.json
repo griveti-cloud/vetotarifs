@@ -28586,8 +28586,8 @@
    }
   ],
   "choix": {
-   "adresse": "contact@vplus.fr",
-   "score": 3
+   "adresse": null,
+   "motif": "adresse sans rapport visible avec la clinique"
   }
  },
  {
@@ -36812,8 +36812,8 @@
    }
   ],
   "choix": {
-   "adresse": "contact@www.mysweetvet.com",
-   "score": 3
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -50460,8 +50460,8 @@
    }
   ],
   "choix": {
-   "adresse": "contact@phytosteo.com",
-   "score": 3
+   "adresse": null,
+   "motif": "adresse sans rapport visible avec la clinique"
   }
  },
  {
@@ -52908,8 +52908,8 @@
    }
   ],
   "choix": {
-   "adresse": "contact@espace-montage.fr",
-   "score": 3
+   "adresse": null,
+   "motif": "adresse sans rapport visible avec la clinique"
   }
  },
  {
@@ -61151,8 +61151,8 @@
    }
   ],
   "choix": {
-   "adresse": "autoecolerichard13@hotmail.com",
-   "score": 4
+   "adresse": null,
+   "motif": "adresse sans rapport visible avec la clinique"
   }
  },
  {
@@ -74525,8 +74525,8 @@
    }
   ],
   "choix": {
-   "adresse": "contact@la-spa.fr",
-   "score": 3
+   "adresse": null,
+   "motif": "adresse sans rapport visible avec la clinique"
   }
  },
  {
@@ -106884,8 +106884,8 @@
    }
   ],
   "choix": {
-   "adresse": "contact@www.mysweetvet.com",
-   "score": 3
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -108499,8 +108499,8 @@
    }
   ],
   "choix": {
-   "adresse": "contact@www.mysweetvet.com",
-   "score": 3
+   "adresse": null,
+   "motif": "aucune adresse générique"
   }
  },
  {
@@ -117717,8 +117717,8 @@
    }
   ],
   "choix": {
-   "adresse": "cbvtbassin@gmail.com",
-   "score": 4
+   "adresse": null,
+   "motif": "adresse sans rapport visible avec la clinique"
   }
  },
  {
