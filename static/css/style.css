@@ -165,8 +165,9 @@ h1 em { font-style:italic; font-weight:300; color:var(--vert-clair); }
 .carte-nom { font-weight:500; font-size:.92rem; color:var(--vert-fonce); margin-bottom:2px; }
 .carte-adresse { font-size:.75rem; color:var(--texte-doux); margin-bottom:3px; }
 /* Sur sa propre ligne : dans le classement national, rien ne le séparait de la
-   pastille de prix, collée à sa droite. */
-.carte-tel { display:block; width:fit-content; font-size:.75rem; color:var(--vert-moyen); font-weight:500; text-decoration:none; }
+   pastille de prix, collée à sa droite. 24 px de haut : suivi du lien « Écrire »,
+   il doit rester une cible facile à toucher (audit d'accessibilité). */
+.carte-tel { display:block; width:fit-content; font-size:.75rem; line-height:24px; color:var(--vert-moyen); font-weight:500; text-decoration:none; }
 /* Lien « Écrire » sous le téléphone : un bouton qui révèle l'adresse encodée
    (static/js/courriel.js), puis le lien d'écriture lui-même. Même allure que
    le téléphone ; 24 px de haut pour rester facile à toucher. */
