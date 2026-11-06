@@ -391,7 +391,7 @@
     var titre = document.getElementById('modal-titre');
     var champ = document.getElementById('modal-clinique');
     var boite = document.getElementById('modal');
-    if (titre) titre.textContent = 'Prix — ' + nom;
+    if (titre) titre.textContent = 'Votre prix chez ' + nom;
     if (champ) champ.value = nom;
     if (boite) boite.setAttribute('aria-hidden', 'false');
   }

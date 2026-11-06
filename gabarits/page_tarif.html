@@ -335,12 +335,13 @@
     {% endif %}
 
     <div class="bloc">
-      <div class="bloc-entete">💬 Vous connaissez un tarif ?</div>
+      <div class="bloc-entete">💬 Vous avez payé ce soin ?</div>
       <div class="bloc-corps">
-        <p class="intro">Partagez le prix que vous avez payé. Anonyme : il sera affiché à part, comme prix signalé par un propriétaire.</p>
+        <p class="intro">Indiquez le prix payé, quelle que soit la clinique. Il sera publié pour la commune, sans nom de clinique, à part des prix relevés sur les sites des cliniques.</p>
         <form action="/api/signalement" method="POST" class="form-contrib">
           <input type="hidden" name="acte" value="{{ acte.id }}">
           <div class="piege" aria-hidden="true"><label>Laissez ce champ vide<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+          <p class="soin-fixe">Soin : <strong>{{ acte.libelle_long }}</strong></p>
           <div class="grille2">
             <div>
               <label for="s-prix">Prix (€)</label>
@@ -392,8 +393,8 @@
 <div id="modal" class="modal-fond" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-titre">
   <div class="modal-boite">
     <button class="modal-fermer" data-action="fermer-modal" aria-label="Fermer">✕</button>
-    <h3 id="modal-titre">Renseigner le prix</h3>
-    <p>Vous avez utilisé cette clinique ? Aidez les propriétaires du secteur.</p>
+    <h3 id="modal-titre">Votre prix</h3>
+    <p>Soin : <strong>{{ acte.libelle_long }}</strong></p>
     <form action="/api/signalement" method="POST">
       <input type="hidden" name="acte" value="{{ acte.id }}">
       <div class="piege" aria-hidden="true"><label>Laissez ce champ vide<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
@@ -406,7 +407,7 @@
       <input id="m-email" type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email">
       <button type="submit" class="btn-submit">Envoyer →</button>
     </form>
-    <p class="note">Anonyme : le nom de la clinique et votre courriel ne sont jamais affichés.</p>
+    <p class="note">Anonyme : le prix est publié pour la commune ; ni le nom de la clinique ni votre courriel ne sont affichés.</p>
   </div>
 </div>
 

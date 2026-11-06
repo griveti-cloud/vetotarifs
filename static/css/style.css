@@ -229,6 +229,7 @@ h1 em { font-style:italic; font-weight:300; color:var(--vert-clair); }
 
 .form-contrib { display:flex; flex-direction:column; gap:8px; }
 .form-contrib label { font-size:.71rem; font-weight:500; }
+.form-contrib .soin-fixe { font-size:.8rem; margin:0; padding:7px 10px; border-radius:7px; background:var(--creme); border:1px dashed var(--bordure); }
 .form-contrib input, .form-contrib select { width:100%; padding:8px 10px; border:1px solid var(--bordure); border-radius:7px; font-size:.84rem; font-family:inherit; background:var(--creme); }
 .form-contrib input:focus, .form-contrib select:focus { outline:none; border-color:var(--vert-clair); background:#fff; }
 .grille2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
