@@ -7,20 +7,28 @@
 
 {% macro _animal(especes) %}votre {{ espece_affiliation(especes) or 'animal' }}{% endmacro %}
 
-{# Sous les prix, dans le bandeau de tête : le prix vu, puis la question. #}
-{% macro bandeau(especes, libelle='', prix=None, lieu='') %}
+{# Sous les prix, dans le bandeau de tête : le prix vu, puis la question.
+   Sur les actes du jeune animal (vaccins, puce, stérilisations, castrations),
+   la question porte sur l'adoption et le lien mène à la page chiots et chatons :
+   c'est le seul moment où une assurance souscrite servira au visiteur. #}
+{% macro bandeau(especes, libelle='', prix=None, lieu='', acte_id='') %}
 {% if affiliation %}
-<div class="partenaire-bandeau">
+{% set j = jeune_affiliation(acte_id) %}
+{% set esp = espece_affiliation(especes) %}
+{% set petit = 'un chiot' if esp == 'chien' else ('un chaton' if esp == 'chat' else 'un chiot ou un chaton') %}
+{% set question = ("Vous venez d'adopter " ~ petit ~ "&nbsp;? Combien coûterait son assurance&nbsp;?") | safe if j
+                  else ("Combien coûterait une assurance pour " ~ _animal(especes) ~ "&nbsp;?") | safe %}
+<div class="partenaire-bandeau{% if j %} partenaire-jeune{% endif %}">
   <p class="partenaire-accroche">
     {# Avec un prix, deux formulations : liste.js montre la seconde quand le
        rayon choisi ne contient plus aucun prix (médiane périmée sinon) #}
     {% if prix %}<span data-si-prix><strong>{{ libelle }} : prix médian <span data-stat="med">{{ prix }}</span>&nbsp;€ {{ lieu }}.</strong>
-    Et une assurance pour {{ _animal(especes) }}, combien coûterait-elle&nbsp;?</span>
-    <strong data-sans-prix hidden>Combien coûterait une assurance pour {{ _animal(especes) }}&nbsp;?</strong>
-    {% else %}<strong>Combien coûterait une assurance pour {{ _animal(especes) }}&nbsp;?</strong>{% endif %}
+    {% if j %}{{ question }}{% else %}Et une assurance pour {{ _animal(especes) }}, combien coûterait-elle&nbsp;?{% endif %}</span>
+    <strong data-sans-prix hidden>{{ question }}</strong>
+    {% else %}<strong>{{ question }}</strong>{% endif %}
   </p>
   <div class="partenaire-action">
-    <a class="partenaire-bouton" href="{{ lien_affiliation(especes, 'bandeau') }}" rel="sponsored noopener" target="_blank">Voir le prix chez {{ affiliation.partenaire }}&nbsp;→</a>
+    <a class="partenaire-bouton" href="{{ lien_affiliation(especes, 'bandeau-jeune' if j else 'bandeau') }}" rel="sponsored noopener" target="_blank">Voir le prix chez {{ affiliation.partenaire }}&nbsp;→</a>
     <span class="partenaire-mention">Lien commercial</span>
   </div>
 </div>

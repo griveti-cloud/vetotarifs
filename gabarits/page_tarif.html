@@ -103,7 +103,7 @@
     <p class="ligne-nationale" data-hors-france>En France : {{ national.min }} à {{ national.max }}&nbsp;€, prix médian {{ national.med }}&nbsp;€ ({{ national.n }} cliniques).
       <a href="/tarifs/{{ acte.id }}/">Les prix partout en France</a></p>
     {% endif %}
-    {% if not page_annuaire %}{{ partenaire.bandeau(acte.especes, acte.libelle, prix_median, ville.nom | a_lieu) }}{% endif %}
+    {% if not page_annuaire %}{{ partenaire.bandeau(acte.especes, acte.libelle, prix_median, ville.nom | a_lieu, acte.id) }}{% endif %}
 
   </div>
 </section>

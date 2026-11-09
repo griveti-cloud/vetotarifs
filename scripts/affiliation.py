@@ -56,7 +56,17 @@ def charger(chemin: Path = FICHIER) -> dict:
         'liens': {e: str(c[f'url_{e}']).strip() for e in ('chien', 'chat', 'jeune')
                   if str(c.get(f'url_{e}') or '').startswith('https://')},
         'actes_jeune': [str(x) for x in c.get('actes_jeune') or []],
+        'actes_exclus': [str(x) for x in c.get('actes_exclus') or []],
     }
+
+
+def exclu(conf: dict, acte_id: str) -> bool:
+    """
+    Vrai si aucune offre ne doit paraître sur les pages de cet acte. Urgence et
+    garde : le visiteur fait face à un problème en cours, qu'aucune assurance
+    souscrite aujourd'hui ne prendrait en charge (affections antérieures exclues).
+    """
+    return acte_id in conf.get('actes_exclus', [])
 
 
 def espece(especes) -> str:

@@ -938,6 +938,24 @@ def test_affiliation(sortie: Path, html: str):
                                  if re.search(rf'[?&]{cle}=', href)]),
                  "Chaque lien commercial d'une page ville porte sa référence")
 
+    # Moment de l'offre : adoption sur les actes du jeune animal, rien en urgence
+    if actif:
+        with tempfile.TemporaryDirectory() as tmp2:
+            env2 = dict(os.environ, VETO_SORTIE=tmp2)
+            for a_id in ('castration-chat', 'consultation-urgence'):
+                subprocess.run([sys.executable, str(REP / 'scripts' / 'generation.py'),
+                                '--acte', a_id, '--ville', 'viroflay'],
+                               check=True, capture_output=True, env=env2)
+            hj = (Path(tmp2) / 'tarifs' / 'castration-chat' / 'viroflay' / 'index.html').read_text(encoding='utf-8')
+            hu = (Path(tmp2) / 'tarifs' / 'consultation-urgence' / 'viroflay' / 'index.html').read_text(encoding='utf-8')
+        bj = [pl for pl in _emplacements_commerciaux(hj) if pl['classe'] == 'partenaire-bandeau']
+        verifier(bj and 'adopter un chaton' in bj[0]['texte']
+                 and all('chiot-chaton' in href for href, _ in bj[0]['liens']),
+                 "Acte du jeune animal : bandeau de tête sur l'adoption, lien vers la page chiots et chatons")
+        hnu = (sortie / 'tarifs' / 'consultation-urgence' / 'index.html').read_text(encoding='utf-8')
+        verifier(not _emplacements_commerciaux(hu) and not _emplacements_commerciaux(hnu),
+                 "Urgence : aucun lien commercial (page ville et page nationale)")
+
 
 def _emplacements_commerciaux(html: str) -> list[dict]:
     """Emplacements du lien commercial : classe, texte visible, liens (adresse, rel)."""

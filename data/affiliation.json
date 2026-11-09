@@ -16,5 +16,9 @@
     "sterilisation-chienne",
     "sterilisation-chatte"
   ],
-  "parametre_reference": "r"
+  "parametre_reference": "r",
+  "actes_exclus": [
+    "consultation-urgence",
+    "garde-veterinaire"
+  ]
 }

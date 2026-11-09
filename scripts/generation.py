@@ -723,7 +723,8 @@ def generer(
     for ville in villes_t:
         for acte in actes_t:
             ctx = preparer_contexte(acte, ville, cliniques, osm, actes, villes)
-            html = minifier(gabarit.render(**ctx, ref_page='ville'))
+            sans_offre = {'affiliation': None} if affiliation.exclu(env.globals['affiliation'], acte['id']) else {}
+            html = minifier(gabarit.render(**ctx, ref_page='ville', **sans_offre))
 
             dossier = REP_SORTIE / 'tarifs' / acte['id'] / ville['slug']
             dossier.mkdir(parents=True, exist_ok=True)

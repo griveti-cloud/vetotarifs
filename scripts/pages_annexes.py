@@ -545,21 +545,38 @@ def pages_indexables(villes, actes, tarifs, toutes=None, seuil=1, rayon=None) ->
 def contexte_frais(b: dict, annee: int, periode: str, date_modif: str | None) -> dict:
     """
     Page /frais-veterinaires/ : budget d'un chien et d'un chat aux prix médians.
-    Elle vise les recherches générales (« frais vétérinaire », « prix vétérinaire »)
-    où le site était au-delà de la 50e position. Questions fréquentes : même source
-    pour le JSON-LD et la page.
+    Elle vise les recherches par espèce, que l'accueil ne couvre pas : au 9 novembre
+    2026 (28 jours), « tarif vétérinaire chien » 69 affichages en position 28,
+    « prix vétérinaire chien » 60 en position 24, « tarif vétérinaire chat » 21,
+    « frais vétérinaire(s) » une trentaine. Questions fréquentes : même source pour
+    le JSON-LD et la page.
     """
     ch, ct, imp = b['especes']['chien'], b['especes']['chat'], b['imprevu']
     l = {x['acte']: x for x in ch['annuel'] + imp['lignes']}
     titre = next(t for t in (
+        f"Prix vétérinaire chien et chat {annee} : dès {min(ch['total_annuel'], ct['total_annuel'])} €/an",
         f"Frais vétérinaires {annee} : chien et chat, dès {min(ch['total_annuel'], ct['total_annuel'])} €/an",
         f"Frais vétérinaires {annee} : budget chien et chat",
         "Frais vétérinaires : budget chien et chat") if len(t) <= 60)
     description = insecables(
-        f"Budget vétérinaire aux prix des cliniques : première année d'un chiot {ch['total_male']} à "
+        f"Frais vétérinaires d'un chien ou d'un chat aux prix des cliniques : première année d'un chiot {ch['total_male']} à "
         f"{ch['total_femelle']} €, d'un chaton {ct['total_male']} à {ct['total_femelle']} €, "
         f"puis environ {ch['total_annuel']} € par an. Un imprévu : {imp['total']} €.")
+    def tarifs_espece(e: dict) -> str:
+        """Prix médians d'une espèce, dans l'ordre de la première année, puis le détartrage."""
+        noms = {'consultation': 'consultation', 'puce-electronique': 'puce électronique',
+                'vaccination-chien': 'vaccin', 'vaccination-chat': 'vaccin',
+                'castration-chien': 'castration', 'castration-chat': 'castration',
+                'sterilisation-chienne': 'stérilisation', 'sterilisation-chatte': 'stérilisation'}
+        lignes = [l for l in e['premiere_annee'] if l['acte'] in noms] + [e['occasionnel']]
+        return ', '.join(f"{noms.get(l['acte'], 'détartrage')} {l['med']} €" for l in lignes if l)
+
     faq = [(q, insecables(r)) for q, r in (
+        ("Quels sont les tarifs d'un vétérinaire pour un chien ?",
+         f"Aux prix médians publiés par les cliniques : {tarifs_espece(ch)}. Les prix varient "
+         f"d'une clinique à l'autre : comparez ceux de votre ville."),
+        ("Quels sont les tarifs d'un vétérinaire pour un chat ?",
+         f"Aux prix médians publiés par les cliniques : {tarifs_espece(ct)}."),
         ("Combien coûtent les frais vétérinaires d'un chien par an ?",
          f"Après la première année, une visite annuelle et un rappel de vaccin coûtent "
          f"{ch['total_annuel']} € aux prix médians ({l['consultation']['med']} € + "
@@ -688,6 +705,7 @@ def main():
         prix_a = pa.get(a['id'], [])
         ecrire(f"tarifs/{a['id']}/index.html",
                gab_va.render(acte=a, ref_page='nat', villes=villes_liees or villes[:60], st=stats[a['id']],
+                             **({'affiliation': None} if affiliation.exclu(env.globals['affiliation'], a['id']) else {}),
                              detail=det,
                              periode_acte=periode_fr(da['releves']),
                              essentiel=essentiel_acte(a, stats[a['id']], prix_a,

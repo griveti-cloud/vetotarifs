@@ -3,6 +3,6 @@
     <div class="imprevu">
       <div class="imprevu-titre">Le coût d'un imprévu</div>
       <p>Prix médians en France : {% for l in imprevu.lignes %}{{ l.libelle | lower }} {{ l.med }}&nbsp;€{{ ', ' if not loop.last }}{% endfor %}. Les quatre ensemble&nbsp;: {{ imprevu.total }}&nbsp;€.</p>
-      <a href="/frais-veterinaires/">Budget d'un chien ou d'un chat, première année comprise&nbsp;→</a>
+      <a href="/frais-veterinaires/">Frais vétérinaires d'un chien ou d'un chat, première année comprise&nbsp;→</a>
     </div>
 {% endif %}

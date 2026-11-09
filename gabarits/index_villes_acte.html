@@ -24,7 +24,7 @@
     <div class="chiffre"><div class="valeur">{{ st.max }}<small>€</small></div><div class="libelle">Le plus haut</div></div>
   </div>
   {% endif %}
-  {% if acte.id != 'garde-veterinaire' %}{{ partenaire.bandeau(acte.especes, acte.libelle, st.med if st.n else None, 'en France') }}{% endif %}
+  {% if acte.id != 'garde-veterinaire' %}{{ partenaire.bandeau(acte.especes, acte.libelle, st.med if st.n else None, 'en France', acte.id) }}{% endif %}
 </div></section>
 
 <div class="conteneur">
