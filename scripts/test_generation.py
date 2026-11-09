@@ -288,6 +288,11 @@ def test_titres_seo(sortie: Path):
         if '€' not in titre and p.parent.name != 'garde-veterinaire':
             sans_prix.append(p.parent.name)
     verifier(not trop_longs, "Titres nationaux sous 60 caractères", str(trop_longs))
+    t_acc = _h.unescape(re.search(r'<title>(.*?)</title>', (sortie / 'index.html').read_text(encoding='utf-8'), re.S).group(1))
+    verifier('€' in t_acc and len(t_acc) <= 60, f"Titre de l'accueil avec un prix, sous 60 caractères ({t_acc})")
+    plan_echo = (sortie / 'sitemaps' / 'echographie.xml').read_text(encoding='utf-8')
+    verifier('/tarifs/echographie/angers/' in plan_echo,
+             "Grandes villes au sitemap même sous le seuil (échographie à Angers)")
     verifier(not sans_prix, "Titres nationaux portant un prix", str(sans_prix))
 
 

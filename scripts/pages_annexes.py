@@ -500,6 +500,11 @@ def distance_km(lat1, lon1, lat2, lon2):
 # les plus riches ; les autres restent indexables mais ne sollicitent pas
 # l'exploration. Ce seuil sera abaissé à mesure que l'autorité progressera.
 SEUIL_SITEMAP = 10
+# Exception : les pages indexables des grandes villes vont au sitemap même sous
+# ce seuil. La demande y est la plus forte et le seuil les écartait d'abord :
+# au 9 novembre 2026, 308 affichages en 28 jours sur des recherches « Angers »
+# (159 000 habitants), dont aucune des 11 pages indexables n'était au sitemap.
+POPULATION_SITEMAP = 100_000
 
 
 def pages_indexables(villes, actes, tarifs, toutes=None, seuil=1, rayon=None) -> set:
@@ -648,6 +653,9 @@ def main():
     # Seuil apprécié sur le rayon d'affichage par défaut, pas sur le plus large
     indexables = pages_indexables(villes, actes, tarifs, osm,
                                   seuil=SEUIL_SITEMAP, rayon=PALIERS_INDEX[0])
+    grandes = {v['slug'] for v in villes if (v.get('population') or 0) >= POPULATION_SITEMAP}
+    indexables |= {(a, s) for a, s in pages_indexables(villes, actes, tarifs, osm)
+                   if s in grandes}
     n_exclues = len(villes) * len(actes) - len(indexables)
 
     ecrire('index.html', env.get_template('accueil.html').render(**commun))

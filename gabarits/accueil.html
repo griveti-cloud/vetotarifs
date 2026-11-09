@@ -1,6 +1,9 @@
 {% extends "base.html" %}
-{% block titre %}VétoTarifs — Comparez les prix des vétérinaires en France{% endblock %}
-{% block description %}Comparez les tarifs vétérinaires partout en France. {{ nb_cliniques|nombre }} cliniques référencées avec adresse, téléphone et itinéraire. Consultation, castration, stérilisation, vaccination, détartrage.{% endblock %}
+{# Titre avec un prix : levier de taux de clic constaté sur les pages ville et
+   nationales. L'accueil est en position 5 sur « tarif veterinaire » depuis
+   novembre 2026, sans prix dans son titre jusque-là. #}
+{% block titre %}{% set c = stats['consultation'] %}{% if c.n %}Prix et tarifs vétérinaires {{ annee_donnees }} : consultation {{ c.min }} à {{ c.max }} €{% else %}VétoTarifs : comparez les prix des vétérinaires en France{% endif %}{% endblock %}
+{% block description %}Les prix publiés par {{ nb_cliniques_tarifees|nombre }} cliniques vétérinaires, comparés ville par ville : consultation, vaccins, castration, stérilisation, détartrage, échographie.{% endblock %}
 {% block meta_extra %}<link rel="canonical" href="{{ domaine }}/">{% endblock %}
 
 {% block contenu %}
