@@ -22,7 +22,7 @@ import re
 from datetime import date
 from pathlib import Path
 
-from jinja2 import Environment, FileSystemLoader, select_autoescape
+from jinja2 import Environment, FileSystemLoader, pass_context, select_autoescape
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
@@ -609,7 +609,12 @@ def main():
     # 3945 → « 3 945 », avec une espace insécable : le nombre ne se coupe pas
     env.filters['nombre'] = lambda n: f"{n:,}".replace(',', '\u00a0')
     env.globals['affiliation'] = affiliation.charger()
-    env.globals['lien_affiliation'] = lambda especes, emplacement='': affiliation.lien(env.globals['affiliation'], especes, emplacement)
+    # Le type de page (ref_page, passé au rendu) précède l'emplacement dans la
+    # référence de clic : « ville-bandeau », « nat-carte », « accueil-carte »…
+    env.globals['lien_affiliation'] = pass_context(
+        lambda ctx, especes, emplacement='': affiliation.lien(
+            env.globals['affiliation'], especes,
+            affiliation.reference(ctx.get('ref_page'), emplacement)))
     env.globals['espece_affiliation'] = affiliation.espece
     env.globals['jeune_affiliation'] = lambda acte_id: affiliation.jeune(env.globals['affiliation'], acte_id)
     # Budget vétérinaire : cartes « Pour aller plus loin » et encart « coût d'un imprévu »
@@ -658,12 +663,12 @@ def main():
                    if s in grandes}
     n_exclues = len(villes) * len(actes) - len(indexables)
 
-    ecrire('index.html', env.get_template('accueil.html').render(**commun))
+    ecrire('index.html', env.get_template('accueil.html').render(**commun, ref_page='accueil'))
     print('  ✓ /')
 
     ecrire('tarifs/index.html', env.get_template('index_actes.html').render(
         **{**contexte_index_actes(actes, stats, nb_cliniques, annee_donnees, modif_tout),
-           **commun}))
+           **commun}, ref_page='tarifs'))
     print('  ✓ /tarifs/')
 
     pa = prix_par_acte(tarifs)
@@ -682,7 +687,7 @@ def main():
         da = dd['actes'][a['id']]
         prix_a = pa.get(a['id'], [])
         ecrire(f"tarifs/{a['id']}/index.html",
-               gab_va.render(acte=a, villes=villes_liees or villes[:60], st=stats[a['id']],
+               gab_va.render(acte=a, ref_page='nat', villes=villes_liees or villes[:60], st=stats[a['id']],
                              detail=det,
                              periode_acte=periode_fr(da['releves']),
                              essentiel=essentiel_acte(a, stats[a['id']], prix_a,
@@ -701,7 +706,7 @@ def main():
     print(f"  ✓ /tarifs/<acte>/ ({len(actes)} pages)")
 
     for slug, titre, gab, _ in PAGES_FIXES:
-        ecrire(f'{slug}/index.html', env.get_template(gab).render(titre=titre, **commun))
+        ecrire(f'{slug}/index.html', env.get_template(gab).render(titre=titre, ref_page=slug, **commun))
         print(f'  ✓ /{slug}/')
 
     # Baromètre : la page à proposer aux journalistes et aux associations
@@ -718,7 +723,8 @@ def main():
 
     # Budget vétérinaire et guide de l'assurance : informations, sans classement de contrats
     ecrire(f'{SLUG_FRAIS}/index.html', env.get_template('frais-veterinaires.html').render(
-        **contexte_frais(b, annee_donnees, commun['periode_donnees'], modif_tout), **commun))
+        **contexte_frais(b, annee_donnees, commun['periode_donnees'], modif_tout), **commun,
+        ref_page='frais'))
     print(f'  ✓ /{SLUG_FRAIS}/')
     echo = next(x['med'] for x in b['imprevu']['lignes'] if x['acte'] == 'echographie')
     ecrire(f'{SLUG_GUIDE}/index.html', env.get_template('guide-assurance.html').render(

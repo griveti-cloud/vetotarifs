@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 
 FICHIER = Path(os.environ.get('VETO_AFFILIATION',
@@ -67,6 +68,16 @@ def espece(especes) -> str:
 def jeune(conf: dict, acte_id: str) -> bool:
     """Vrai si la carte de cet acte doit renvoyer vers la page chiots et chatons."""
     return bool(conf.get('liens', {}).get('jeune')) and acte_id in conf.get('actes_jeune', [])
+
+
+def reference(page: str | None, emplacement: str) -> str:
+    """
+    Référence de clic : type de page puis emplacement (« ville-bandeau »,
+    « nat-carte-jeune », « accueil-laterale »), en minuscules, chiffres et
+    tirets seulement. Les rapports du réseau la regroupent ligne par ligne.
+    """
+    brut = f"{page}-{emplacement}" if page and emplacement else (emplacement or '')
+    return re.sub(r'[^a-z0-9-]+', '-', brut.lower()).strip('-')
 
 
 def lien(conf: dict, especes, emplacement: str = '') -> str:

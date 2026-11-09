@@ -844,7 +844,8 @@ def test_affiliation(sortie: Path, html: str):
                  "Sans partenaire : mentions et « Qui sommes-nous » le disent")
     else:
         import html as _h
-        lien = f'href="{_h.escape(actif["url"])}"'
+        # Le lien peut porter ensuite la référence de clic (&r=ville-bandeau…)
+        lien = f'href="{_h.escape(actif["url"])}'
         verifier(lien in html and lien in accueil,
                  f"Lien {actif['partenaire']} présent sur les pages locales et l'accueil")
         verifier(all(actif['partenaire'] in t and "aucun lien d'affiliation" not in t
@@ -877,8 +878,8 @@ def test_affiliation(sortie: Path, html: str):
         liens = [l for p in places for l in p['liens']]
         verifier(liens and all('sponsored' in rel for _, rel in liens),
                  "Tous les liens commerciaux sont qualifiés « sponsored »")
-        verifier(any(href.endswith('ref=bandeau') for href, _ in liens)
-                 and any(href.endswith('ref=barre') for href, _ in liens),
+        verifier(any(href.endswith('ref=ville-bandeau') for href, _ in liens)
+                 and any(href.endswith('ref=ville-barre') for href, _ in liens),
                  "Chaque emplacement est identifié dans la référence de clic")
         verifier(any('contrat souscrit' in p['texte'] for p in places),
                  "Mode de rémunération indiqué")
@@ -912,6 +913,30 @@ def test_affiliation(sortie: Path, html: str):
                  and 'pour votre chat' in hc
                  and all(href.startswith('https://exemple.fr/suivi?id=1&c=2') for href, _ in liens),
                  "Lien vers la page chat du partenaire sur un acte propre au chat, accueil sinon")
+
+    # Référence de clic : type de page puis emplacement, sur chaque lien commercial
+    import affiliation as af2
+    verifier(af2.reference('ville', 'carte-jeune') == 'ville-carte-jeune'
+             and af2.reference(None, 'bandeau') == 'bandeau'
+             and af2.reference('nat', 'Barre É') == 'nat-barre',
+             "Référence de clic : type de page et emplacement, caractères sûrs")
+    actif = af.charger()
+    if actif.get('parametre_reference'):
+        cle = actif['parametre_reference']
+        refs = lambda h: sorted({re.search(rf'[?&]{cle}=([a-z0-9-]+)', href).group(1)
+                                 for pl in _emplacements_commerciaux(h) for href, _ in pl['liens']
+                                 if re.search(rf'[?&]{cle}=', href)})
+        r_ville = refs(html)
+        r_acc = refs((sortie / 'index.html').read_text(encoding='utf-8'))
+        r_nat = refs((sortie / 'tarifs' / 'echographie' / 'index.html').read_text(encoding='utf-8'))
+        verifier(r_ville and all(r.startswith('ville-') for r in r_ville)
+                 and r_acc and all(r.startswith('accueil-') for r in r_acc)
+                 and r_nat and all(r.startswith('nat-') for r in r_nat),
+                 f"Références de clic par type de page ({', '.join(r_ville + r_acc + r_nat)})")
+        n_liens = sum(len(pl['liens']) for pl in _emplacements_commerciaux(html))
+        verifier(n_liens == len([1 for pl in _emplacements_commerciaux(html) for href, _ in pl['liens']
+                                 if re.search(rf'[?&]{cle}=', href)]),
+                 "Chaque lien commercial d'une page ville porte sa référence")
 
 
 def _emplacements_commerciaux(html: str) -> list[dict]:

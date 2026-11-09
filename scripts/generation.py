@@ -24,7 +24,7 @@ from datetime import date
 from pathlib import Path
 from typing import Optional
 
-from jinja2 import Environment, FileSystemLoader, select_autoescape
+from jinja2 import Environment, FileSystemLoader, pass_context, select_autoescape
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
@@ -723,7 +723,7 @@ def generer(
     for ville in villes_t:
         for acte in actes_t:
             ctx = preparer_contexte(acte, ville, cliniques, osm, actes, villes)
-            html = minifier(gabarit.render(**ctx))
+            html = minifier(gabarit.render(**ctx, ref_page='ville'))
 
             dossier = REP_SORTIE / 'tarifs' / acte['id'] / ville['slug']
             dossier.mkdir(parents=True, exist_ok=True)
@@ -783,7 +783,12 @@ def main():
     env.filters['de_lieu'] = de_lieu
     env.filters['km'] = km_fr
     env.globals['affiliation'] = affiliation.charger()
-    env.globals['lien_affiliation'] = lambda especes, emplacement='': affiliation.lien(env.globals['affiliation'], especes, emplacement)
+    # Le type de page (ref_page, passé au rendu) précède l'emplacement dans la
+    # référence de clic : « ville-bandeau », « nat-carte », « accueil-carte »…
+    env.globals['lien_affiliation'] = pass_context(
+        lambda ctx, especes, emplacement='': affiliation.lien(
+            env.globals['affiliation'], especes,
+            affiliation.reference(ctx.get('ref_page'), emplacement)))
     env.globals['espece_affiliation'] = affiliation.espece
     env.globals['jeune_affiliation'] = lambda acte_id: affiliation.jeune(env.globals['affiliation'], acte_id)
     _budget = budget.budget(cliniques)
