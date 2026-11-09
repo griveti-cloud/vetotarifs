@@ -1,0 +1,4 @@
+{
+ "_description": "Cliniques qui ont demandé que les prix déclarés par des propriétaires ne soient plus affichés sur leur fiche (scripts/contributions.py). Une entrée par demande : {\"cle\": \"<clé de fiche, o + identifiant OpenStreetMap ou g + identifiant Google>\", \"date\": \"AAAA-MM-JJ\", \"motif\": \"...\"}. Retrait sans condition ni justification.",
+ "retraits": []
+}

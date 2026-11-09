@@ -1,8 +1,9 @@
 /*
- * POST /api/signalement — reçoit un prix signalé par un propriétaire.
+ * POST /api/signalement — reçoit le prix qu'un propriétaire déclare avoir payé
+ * dans une clinique (bouton « + Mon prix » de la fiche).
  *
  * Fonction Cloudflare Pages : le formulaire est envoyé au site lui-même.
- *   1. contrôle minimal (acte, prix, année, ville ou page d'origine) ;
+ *   1. contrôle minimal (acte, prix, année, clé de la fiche de la clinique) ;
  *   2. piège à robots (champ invisible) et une seule soumission par minute
  *      et par adresse IP, tenue dans le cache du centre Cloudflare qui répond
  *      (Workers KV met jusqu'à une minute à voir ses propres écritures, ce qui
@@ -19,7 +20,9 @@
 
 const FORMSPREE = 'https://formspree.io/f/xnpabpqe';
 
-// Contrôle de forme ; les règles de fond (médiane, commune) viennent à l'import.
+// Contrôle de forme ; les règles de fond (clinique connue, médiane, prix publié
+// par la clinique) viennent à l'import (scripts/contributions.py).
+// Clé de fiche : « o » + identifiant OpenStreetMap, ou « g » + identifiant Google.
 export function valider(champs, maintenant = new Date()) {
   const annee = maintenant.getUTCFullYear();
   const acte = String(champs.acte || '').trim();
@@ -27,14 +30,15 @@ export function valider(champs, maintenant = new Date()) {
   const anneePaiement = parseInt(champs.annee || annee, 10);
   const ville = String(champs.ville || '').trim().slice(0, 80);
   const page = String(champs.page || '').slice(0, 120);
+  const clinique = String(champs.clinique || '').trim();
   if (!/^[a-z][a-z-]{2,39}$/.test(acte)) return { erreur: 'acte' };
   if (!(prix >= 5 && prix <= 5000)) return { erreur: 'prix' };
   if (!(anneePaiement >= annee - 3 && anneePaiement <= annee)) return { erreur: 'annee' };
-  if (!ville && !page.startsWith('/tarifs/')) return { erreur: 'ville' };
+  if (!/^(o\d{1,15}|g[A-Za-z0-9_-]{10,80})$/.test(clinique)) return { erreur: 'clinique' };
   return {
     signalement: {
       date: maintenant.toISOString().slice(0, 19) + 'Z',
-      acte, prix, ville, annee: anneePaiement, page,
+      acte, prix, ville, annee: anneePaiement, page, clinique,
       ...(champs.essai ? { essai: true } : {}),
     },
   };
@@ -90,12 +94,13 @@ export async function onRequestPost(context) {
   }
 
   // Copie par courriel, sans retarder la réponse ; l'adresse facultative du
-  // visiteur et le nom de clinique ne vont qu'au courriel, jamais au stockage.
+  // visiteur ne va qu'au courriel, jamais au stockage. Le nom de la clinique,
+  // lisible, accompagne sa clé dans le courriel.
   // Un essai (champ essai=1) suit tout le circuit, courriel compris, mais
   // l'import le laisse de côté : il n'est jamais publié.
   const copie = { ...s, _subject: (s.essai ? '[ESSAI] ' : '') + 'Signalement de prix VétoTarifs' };
   if (champs.email) copie.email = String(champs.email).slice(0, 120);
-  if (champs.clinique) copie.clinique = String(champs.clinique).slice(0, 120);
+  if (champs.nom_clinique) copie.nom_clinique = String(champs.nom_clinique).slice(0, 120);
   context.waitUntil(fetch(FORMSPREE, {
     method: 'POST',
     // Formspree peut n'accepter que les envois provenant du domaine du site

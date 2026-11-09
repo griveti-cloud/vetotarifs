@@ -32,7 +32,7 @@ import affiliation
 import budget as budget_vet
 from types_actes import prix_par_type, prix_selon_poids, type_tarif
 from statistiques import (SEUIL_REGION, contexte_barometre, essentiel_acte,
-                          insecables, mediane, nombre_fr, prix_par_acte, stats_regions)
+                          insecables, nombre_fr, prix_par_acte, stats_regions)
 import contributions
 import courriels
 import cremation
@@ -661,7 +661,7 @@ def main():
     pa = prix_par_acte(tarifs)
     signalements = contributions.publiables(
         contributions.charger(), actes, {a: s['med'] for a, s in stats.items() if s['n']},
-        contributions.Localisateur(villes), AUJ)
+        contributions.index_cliniques(osm, AUJ), AUJ)
     gab_va = env.get_template('index_villes_acte.html')
     for a in actes:
         # Les liens d'exploration ne pointent que vers les pages du sitemap :
@@ -795,19 +795,18 @@ def main():
 
 
 def resume_signalements(signalements: list[dict], acte_id: str) -> list[str]:
-    """Ligne « prix signalés par des propriétaires » du bloc L'essentiel."""
-    prix = [s['prix'] for s in signalements if s['acte'] == acte_id]
-    if not prix:
+    """
+    Ligne « prix déclarés par des propriétaires » du bloc L'essentiel. Un nombre,
+    jamais une médiane : chaque déclaration reste un fait individuel, attaché
+    à sa clinique.
+    """
+    n = sum(1 for s in signalements if s['acte'] == acte_id)
+    if not n:
         return []
-    n = len(prix)
-    if n >= 5:
-        return [insecables(f"Prix signalés par des propriétaires : {n} déclarations, "
-                           f"médiane {mediane(prix)} €. Non vérifiés, ils ne sont pas "
-                           f"inclus dans les chiffres ci-dessus.")]
     if n == 1:
-        return ["1 prix signalé par un propriétaire, affiché sur la page de la commune "
+        return ["1 prix déclaré par un propriétaire, affiché sur la fiche de la clinique "
                 "concernée. Non vérifié, il n'est pas inclus dans les chiffres ci-dessus."]
-    return [f"{n} prix signalés par des propriétaires, affichés sur les pages des communes "
+    return [f"{n} prix déclarés par des propriétaires, affichés sur la fiche des cliniques "
             f"concernées. Non vérifiés, ils ne sont pas inclus dans les chiffres ci-dessus."]
 
 

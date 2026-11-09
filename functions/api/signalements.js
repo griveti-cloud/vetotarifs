@@ -2,8 +2,8 @@
  * GET /api/signalements — liste des prix signalés en attente de publication.
  *
  * Lu chaque nuit par .github/workflows/signalements.yml. Ne contient que des
- * champs destinés à être publiés (acte, prix, ville, année, page d'origine,
- * date) : ni adresse électronique, ni nom de clinique, ni adresse IP.
+ * champs destinés à être publiés (acte, prix, année, clé de la fiche de la
+ * clinique, page d'origine, date) : ni adresse électronique, ni adresse IP.
  * Chaque signalement est rangé dans les métadonnées de sa clé : une seule
  * requête de liste par tranche de 1 000, sans lecture individuelle.
  */

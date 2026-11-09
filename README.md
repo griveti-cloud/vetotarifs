@@ -109,9 +109,11 @@ des tarifs », *Run workflow*. En local :
 python3 scripts/actualiser_tarifs.py --lot 20 --simulation
 ```
 
-### Prix signalés par les propriétaires : automatique, chaque nuit
+### Prix déclarés par les propriétaires : automatique, chaque nuit
 
-Les formulaires « Vous connaissez un tarif ? » sont envoyés au site lui-même
+Le bouton « + Mon prix » de chaque fiche de clinique ouvre un formulaire envoyé
+au site lui-même, avec la clé de la fiche (`contributions.cle_clinique` :
+`o` + identifiant OpenStreetMap, sinon `g` + identifiant Google)
 (`functions/api/signalement.js`, fonction Cloudflare Pages) : contrôle de forme,
 piège à robots, une soumission par minute et par IP (empreinte, jamais l'IP en
 clair), enregistrement dans l'espace de stockage Workers KV lié au projet sous
@@ -119,17 +121,23 @@ le nom `SIGNALEMENTS`, et copie par courriel via Formspree.
 `.github/workflows/signalements.yml` lit chaque nuit `/api/signalements` et
 importe. Sans stockage lié, seule la copie par courriel est faite.
 
-Les signalements sont affichés à part (« prix signalés par des
-propriétaires »), jamais mêlés aux prix des cliniques, après filtrage
-(`scripts/contributions.py` : acte connu, commune reconnue, année récente,
-prix entre 0,4 et 3 fois la médiane). Ni adresse ni nom de clinique affichés.
+Les déclarations sont affichées sur la fiche de la clinique (« un propriétaire
+déclare avoir payé… », non vérifié), jamais mêlées aux prix, fourchettes,
+titres ni classements, après filtrage (`scripts/contributions.py` : clinique
+connue et sans demande de retrait, acte connu, année récente, prix entre 0,4 et
+3 fois la médiane nationale et, si la clinique publie un prix, entre la moitié
+de son prix le plus bas et le double de son prix le plus haut ; une par jour,
+clinique et acte). Adresse électronique jamais conservée.
+
+Retrait demandé par une clinique : ajouter sa clé dans
+`data/signalements_retires.json`. Les règles publiques sont sur `/methode/#declarations`.
 
 Import manuel, toujours possible :
 
 ```bash
 # Depuis le courriel de notification
 python3 scripts/importer_contributions.py --ajouter date=2026-10-01 \
-    acte=vaccination-chien prix=60 ville=Beauvais annee=2026
+    acte=vaccination-chien prix=60 annee=2026 clinique=o1219738409
 # Ou depuis un export Formspree (offres payantes : onglet Submissions, Export)
 python3 scripts/importer_contributions.py --fichier export.json
 ```

@@ -27,10 +27,10 @@ def verifier(condition: bool, libelle: str, detail: str = ''):
         echecs.append(libelle)
 
 
-def generer(sortie: Path, acte: str, ville: str) -> str:
+def generer(sortie: Path, acte: str, ville: str, env_extra: dict | None = None) -> str:
     """Génère une page et retourne son HTML."""
     import os
-    env = dict(os.environ, VETO_SORTIE=str(sortie))
+    env = dict(os.environ, VETO_SORTIE=str(sortie), **(env_extra or {}))
     subprocess.run([sys.executable, str(REP / 'scripts' / 'generation.py'),
                     '--acte', acte, '--ville', ville],
                    check=True, capture_output=True, env=env)
@@ -947,9 +947,10 @@ def _emplacements_commerciaux(html: str) -> list[dict]:
 
 def test_contributions(sortie: Path):
     """
-    Les prix signalés par les propriétaires arrivaient par courriel et n'étaient
-    jamais publiés, alors que le site affirmait le contraire. Ils sont publiés
-    à part, filtrés, sans adresse ni nom de clinique.
+    Les prix déclarés par les propriétaires sont affichés sur la fiche de la
+    clinique, marqués non vérifiés, hors de toute comparaison. Sans clinique
+    identifiée, une déclaration n'est pas publiée : un prix par commune
+    n'apprenait rien au visiteur.
     """
     sys.path.insert(0, str(REP / 'scripts'))
     from datetime import date
@@ -957,37 +958,56 @@ def test_contributions(sortie: Path):
     from importer_contributions import normaliser_soumission
     actes = {'vaccination-chien': {'id': 'vaccination-chien'},
              'garde-veterinaire': {'id': 'garde-veterinaire', 'sans_tarif': True}}
-    med, lieu, auj = {'vaccination-chien': 62}, ('Beauvais', 49.4, 2.1), date(2026, 10, 13)
+    med, auj = {'vaccination-chien': 62}, date(2026, 10, 13)
+    fiches = {'o1': {'nom': 'A', 'ville': 'Beauvais', 'prix': {'vaccination-chien': (55, 70)}},
+              'o2': {'nom': 'B', 'ville': 'Beauvais', 'prix': {}}}
     base = {'date': '2026-10-01', 'acte': 'vaccination-chien', 'prix': 60,
-            'ville': 'Beauvais', 'annee': 2026}
-    m = lambda **k: ct.motif_rejet({**base, **k}, actes, med, k.pop('_lieu', lieu), auj)
-    verifier(m() is None, "Signalement vraisemblable publié")
+            'annee': 2026, 'clinique': 'o1'}
+    m = lambda retires=frozenset(), **k: ct.motif_rejet({**base, **k}, actes, med, fiches, auj, retires)
+    verifier(m() is None, "Déclaration vraisemblable publiée")
+    verifier(m(clinique=None) is not None and m(clinique='o999') is not None,
+             "Clinique absente ou inconnue : déclaration écartée")
+    verifier(m(retires={'o1'}) is not None, "Retrait demandé par la clinique respecté")
     verifier(m(prix=5) and m(prix=900), "Prix invraisemblable écarté (bornes de la médiane)")
+    verifier(m(prix=150) is not None and m(prix=150, clinique='o2') is None,
+             "Prix trop éloigné du tarif publié par la clinique écarté (150 € pour 55 à 70 €)")
     verifier(m(annee=2021) is not None, "Paiement trop ancien écarté")
     verifier(m(acte='garde-veterinaire') is not None, "Acte sans tarif écarté")
-    verifier(ct.motif_rejet(base, actes, med, None, auj) is not None, "Commune inconnue écartée")
     verifier(m(ecarte=True) is not None, "Écartement manuel respecté")
+    rafale = [{**base, 'prix': 58 + i} for i in range(5)]
+    pub = ct.publiables(rafale, list(actes.values()), med, fiches, auj, set())
+    verifier(len(pub) == ct.MAX_PAR_JOUR_CLINIQUE,
+             f"Rafale limitée à {ct.MAX_PAR_JOUR_CLINIQUE} déclaration par jour, clinique et acte")
+    plusieurs = [{**base, 'date': f'2026-10-0{j}', 'prix': 60 + j} for j in range(1, 6)]
+    groupe = ct.par_fiche(ct.publiables(plusieurs, list(actes.values()), med, fiches, auj, set()))
+    liste = groupe[('o1', 'vaccination-chien')]
+    verifier(len(liste) == ct.MAX_PAR_FICHE and liste[0]['date'] == '2026-10-05',
+             f"Fiche : {ct.MAX_PAR_FICHE} déclarations au plus, la plus récente d'abord")
     verifier(normaliser_soumission({'_date': '2026-10-02T10:00', 'type': 'contact',
                                     'email': 'a@b.fr', 'message': 'Bonjour'}) is None,
              "Message de contact ignoré à l'import")
     c = normaliser_soumission({'_date': '2026-10-02T10:00', 'acte': 'vaccination-chien',
-                               'prix': '60 €', 'ville': 'Beauvais', 'annee': '2026',
-                               'email': 'a@b.fr', 'clinique': 'X'})
-    verifier(c and 'email' not in c and c['prix'] == 60, "Adresse électronique jamais conservée")
-    rafale = [{**base, 'prix': 60 + i} for i in range(5)]
-    loc = type('L', (), {'localiser': lambda self, c: lieu})()
-    verifier(len(ct.publiables(rafale, list(actes.values()), med, loc, auj)) == ct.MAX_PAR_JOUR_COMMUNE,
-             f"Rafale limitée à {ct.MAX_PAR_JOUR_COMMUNE} signalements par jour, acte et commune")
+                               'prix': '60 €', 'annee': '2026', 'email': 'a@b.fr', 'clinique': 'o1'})
+    verifier(c and 'email' not in c and c['prix'] == 60 and c['clinique'] == 'o1',
+             "Import : clé de clinique gardée, adresse électronique jamais conservée")
+    base_cl = json.loads((REP / 'data' / 'cliniques_france.json').read_text(encoding='utf-8'))
+    cles = [ct.cle_clinique(x) for x in base_cl]
+    motif_js = re.compile(r'^(o\d{1,15}|g[A-Za-z0-9_-]{10,80})$')
+    verifier(len(set(cles)) == len(cles) and all(motif_js.match(k) for k in cles),
+             f"Clés de fiche uniques et acceptées par la réception ({len(cles)})")
     stockees = ct.charger()
     verifier(not any('email' in s for s in stockees), "Aucune adresse dans data/contributions.json")
 
-    # Rendu : bloc séparé, après la liste des cliniques, sans nom de clinique
-    # Les formulaires de signalement vont au site lui-même, piège à robots compris
-    for g in ('page_tarif.html', 'index_villes_acte.html', 'index_actes.html'):
-        t = (REP / 'gabarits' / g).read_text(encoding='utf-8')
-        n = t.count('action="/api/signalement"')
-        verifier(n >= 1 and t.count('name="site_web"') == n,
-                 f"{g} : signalements envoyés au site, avec piège à robots ({n})")
+    # Une seule entrée : le bouton « + Mon prix » de la fiche, qui porte la clé
+    t = (REP / 'gabarits' / 'page_tarif.html').read_text(encoding='utf-8')
+    verifier(t.count('action="/api/signalement"') == 1 and t.count('name="site_web"') == 1
+             and 'name="clinique"' in t, "Fiche : formulaire unique, clé de clinique et piège à robots")
+    boutons = re.findall(r'<button[^>]*data-action="contrib"[^>]*>', t)
+    verifier(len(boutons) == 2 and all('data-cle="{{ c.cle }}"' in b for b in boutons),
+             "Bouton « + Mon prix » sur les fiches avec et sans prix, avec la clé")
+    for g in ('index_villes_acte.html', 'index_actes.html'):
+        verifier('action="/api/signalement"' not in (REP / 'gabarits' / g).read_text(encoding='utf-8'),
+                 f"{g} : plus de formulaire sans clinique")
     entetes = (REP / 'static' / '_headers').read_text(encoding='utf-8')
     verifier("form-action 'self'" in entetes, "Politique de sécurité : envoi de formulaire au site autorisé")
     import shutil
@@ -998,31 +1018,50 @@ def test_contributions(sortie: Path):
             essai = (f"const m = await import({json.dumps(module.as_uri())});"
                      "const d = new Date('2026-10-13T12:00:00Z');"
                      "console.log(JSON.stringify(["
-                     "m.valider({acte:'vaccination-chien',prix:'60',ville:'Beauvais',annee:'2026'}, d),"
-                     "m.valider({acte:'vaccination-chien',prix:'2',ville:'Beauvais'}, d),"
-                     "m.valider({acte:'<b>',prix:'60',ville:'Beauvais'}, d),"
-                     "m.valider({acte:'vaccination-chien',prix:'60',ville:'',page:'/'}, d)]));")
+                     "m.valider({acte:'vaccination-chien',prix:'60',annee:'2026',clinique:'o1219738409'}, d),"
+                     "m.valider({acte:'vaccination-chien',prix:'2',clinique:'o1'}, d),"
+                     "m.valider({acte:'<b>',prix:'60',clinique:'o1'}, d),"
+                     "m.valider({acte:'vaccination-chien',prix:'60',ville:'Beauvais'}, d)]));")
             r = subprocess.run(['node', '--input-type=module', '-e', essai], capture_output=True, text=True)
             if r.returncode:
                 verifier(False, "Fonction de réception exécutable", r.stderr[-300:])
             else:
-                ok, bas, acte, lieu = json.loads(r.stdout)
-                verifier(ok.get('signalement', {}).get('prix') == 60 and 'email' not in ok['signalement'],
-                         "Réception : signalement valide accepté, sans adresse")
+                ok, bas, acte, sans = json.loads(r.stdout)
+                s = ok.get('signalement', {})
+                verifier(s.get('prix') == 60 and s.get('clinique') == 'o1219738409' and 'email' not in s,
+                         "Réception : déclaration valide acceptée, clé gardée, sans adresse")
                 verifier(bas.get('erreur') == 'prix' and acte.get('erreur') == 'acte'
-                         and lieu.get('erreur') == 'ville', "Réception : saisies invalides refusées")
+                         and sans.get('erreur') == 'clinique', "Réception : saisies invalides refusées")
     merci = sortie / 'merci' / 'index.html'
     verifier(merci.exists() and 'noindex' in merci.read_text(encoding='utf-8')
              and '/merci/' not in (sortie / 'sitemaps' / 'pages.xml').read_text(encoding='utf-8'),
              "Page de remerciement générée, hors index et hors sitemap")
 
-    if any(s['acte'] == 'vaccination-chien' and s['ville'] == 'Beauvais' for s in stockees):
-        # Dossier à part : la génération écrit son propre fichier de dates
+    # Rendu : une déclaration d'essai sur la clinique tarifée la plus proche de
+    # Viroflay apparaît sur sa fiche et ne change ni le titre ni les chiffres
+    villes = json.loads((REP / 'data' / 'villes.json').read_text(encoding='utf-8'))
+    vf = next(v for v in villes if v['slug'] == 'viroflay')
+    from regles_tarifs import tarifs_affichables
+    tarifees = [(ct.distance_km(vf['lat'], vf['lon'], x['lat'], x['lon']), x, t)
+                for x in base_cl if x.get('lat')
+                for t in tarifs_affichables(x, date.today()) if t['acte_id'] == 'consultation']
+    if tarifees:
+        _, cl, tf = min(tarifees, key=lambda e: e[0])
         with tempfile.TemporaryDirectory() as autre:
-            h = generer(Path(autre), 'vaccination-chien', 'beauvais')
-        i, j = h.find('Prix signalés par des propriétaires'), h.find('id="liste"')
-        verifier(i > j > 0, "Prix signalés affichés à part, après les prix des cliniques")
-        verifier('ne sont pas inclus' in h[i:i + 600], "Mention : non vérifiés, non inclus")
+            essai_f = Path(autre) / 'contributions.json'
+            essai_f.write_text(json.dumps([{'date': date.today().isoformat(), 'acte': 'consultation',
+                                            'prix': tf['prix_bas'], 'annee': date.today().year,
+                                            'clinique': ct.cle_clinique(cl)}]), encoding='utf-8')
+            h = generer(Path(autre) / 'site', 'consultation', 'viroflay', {'VETO_CONTRIBUTIONS': str(essai_f)})
+            h0 = generer(Path(autre) / 'temoin', 'consultation', 'viroflay')
+        bloc = h.find('Un propriétaire déclare avoir payé')
+        verifier(bloc > h.find('id="liste"') > 0, "Déclaration affichée sur la fiche, dans la liste des cliniques")
+        verifier('Non vérifié' in h[bloc:bloc + 800] and '/methode/#declarations' in h[bloc:bloc + 800],
+                 "Mention : non vérifié, lien vers les règles et le retrait")
+        titre = lambda x: re.search(r'<title>(.*?)</title>', x, re.S).group(1)
+        stats = lambda x: re.findall(r'data-stat="\w+">([^<]+)<', x)
+        verifier(titre(h) == titre(h0) and stats(h) == stats(h0),
+                 "Titre et chiffres inchangés par une déclaration")
 
 
 def test_donnees_sources():
@@ -1267,7 +1306,7 @@ def main():
         print("\nDonnées structurées des pages d'index")
         test_donnees_structurees(
             (sortie / 'tarifs' / 'index.html').read_text(encoding='utf-8'))
-        print("\nPrix signalés par des propriétaires")
+        print("\nPrix déclarés par des propriétaires")
         test_contributions(sortie)
         print("\nLien commercial")
         test_affiliation(sortie, html)

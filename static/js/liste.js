@@ -387,13 +387,18 @@
     }, 60);
   });
 
-  function ouvrirContrib(nom) {
+  // La déclaration est rattachée à la fiche par sa clé (contributions.cle_clinique)
+  function ouvrirContrib(nom, cle) {
     var titre = document.getElementById('modal-titre');
-    var champ = document.getElementById('modal-clinique');
+    var champCle = document.getElementById('modal-clinique');
+    var champNom = document.getElementById('modal-nom');
     var boite = document.getElementById('modal');
     if (titre) titre.textContent = 'Votre prix chez ' + nom;
-    if (champ) champ.value = nom;
+    if (champCle) champCle.value = cle || '';
+    if (champNom) champNom.value = nom;
     if (boite) boite.setAttribute('aria-hidden', 'false');
+    var prix = document.getElementById('m-prix');
+    if (prix) setTimeout(function () { prix.focus(); }, 30);
   }
   function fermerContrib() {
     var boite = document.getElementById('modal');
@@ -401,7 +406,7 @@
   }
   document.addEventListener('click', function (e) {
     var c = e.target.closest('[data-action="contrib"]');
-    if (c) { ouvrirContrib(c.getAttribute('data-clinique')); return; }
+    if (c) { ouvrirContrib(c.getAttribute('data-clinique'), c.getAttribute('data-cle')); return; }
     if (e.target.closest('[data-action="fermer-modal"]')) fermerContrib();
   });
   document.addEventListener('keydown', function (e) {

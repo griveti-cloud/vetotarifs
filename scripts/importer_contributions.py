@@ -1,9 +1,13 @@
 """
-importer_contributions.py — Ajoute des prix signalés à data/contributions.json
-=============================================================================
+importer_contributions.py — Ajoute des prix déclarés à data/contributions.json
+==============================================================================
 Sources acceptées :
+  - la liste /api/signalements du site (chaque nuit, .github/workflows/signalements.yml) ;
   - un export Formspree (onglet Submissions, bouton Export, JSON ou CSV) ;
   - une saisie à la main, à partir du courriel de notification.
+
+Chaque déclaration doit porter la clé de la fiche de la clinique (champ
+clinique, voir contributions.cle_clinique) : sans elle, elle n'est pas publiée.
 
 Les messages de contact ou d'inscription des vétérinaires, envoyés au même
 formulaire, sont ignorés : seuls comptent ceux qui portent un acte et un prix.
@@ -12,7 +16,7 @@ L'adresse électronique éventuelle n'est jamais conservée.
 Usage :
     python3 scripts/importer_contributions.py --fichier export.json
     python3 scripts/importer_contributions.py --ajouter date=2026-10-01 \\
-        acte=vaccination-chien prix=60 ville=Beauvais annee=2026
+        acte=vaccination-chien prix=60 annee=2026 clinique=o1219738409
     python3 scripts/importer_contributions.py            # état des signalements
 
 Pour écarter un signalement (test, doublon, abus) : dans le fichier, ajouter
@@ -28,7 +32,8 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from contributions import FICHIER, Localisateur, charger, ecrire, motif_rejet, normaliser  # noqa: E402
+from contributions import (FICHIER, charger, ecrire, index_cliniques, motif_rejet,  # noqa: E402
+                           normaliser, retraits)
 from regles_tarifs import medianes_par_acte, tarifs_affichables  # noqa: E402
 
 REP = Path(__file__).parent.parent / 'data'
@@ -73,7 +78,7 @@ def lire_export(chemin: Path) -> list[dict]:
 
 
 def cle(c: dict) -> tuple:
-    return (c['date'], c['acte'], c['prix'], normaliser(c.get('ville', '')))
+    return (c['date'], c['acte'], c['prix'], c.get('clinique', ''), normaliser(c.get('ville', '')))
 
 
 def main() -> int:
@@ -99,19 +104,18 @@ def main() -> int:
         ecrire(existantes + nouvelles)
 
     # État de chaque signalement, avec les règles appliquées à la publication
-    villes = json.loads((REP / 'villes.json').read_text(encoding='utf-8'))
     actes = {a['id']: a for a in json.loads((REP / 'actes.json').read_text(encoding='utf-8'))}
     cliniques = json.loads((REP / 'cliniques_france.json').read_text(encoding='utf-8'))
     aujourd = date.today()
     medianes = medianes_par_acte([dict(c, tarifs=tarifs_affichables(c, aujourd)) for c in cliniques])
-    loc = Localisateur(villes)
+    fiches, retires = index_cliniques(cliniques, aujourd), retraits()
     print(f"{len(nouvelles)} signalement(s) ajouté(s), {len(existantes) + len(nouvelles)} au total\n")
     for c in charger():
-        lieu = loc.localiser(c)
-        motif = motif_rejet(c, actes, medianes, lieu, aujourd)
+        motif = motif_rejet(c, actes, medianes, fiches, aujourd, retires)
         etat = 'publié' if motif is None else f'non publié : {motif}'
-        print(f"  {c['date']} | {c['acte']:22s} | {c['prix']:>5} € | "
-              f"{(lieu[0] if lieu else c.get('ville', '?'))[:28]:28s} | {etat}")
+        fiche = fiches.get(c.get('clinique', ''))
+        lieu = f"{fiche['nom']} ({fiche['ville']})" if fiche else c.get('ville') or '?'
+        print(f"  {c['date']} | {c['acte']:22s} | {c['prix']:>5} € | {lieu[:44]:44s} | {etat}")
     return 0
 
 

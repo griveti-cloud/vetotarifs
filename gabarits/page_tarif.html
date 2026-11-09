@@ -1,5 +1,18 @@
 {% extends "base.html" %}
 
+{# Prix déclarés par des propriétaires : faits individuels, sur la fiche de la
+   clinique, hors de toute comparaison (scripts/contributions.py) #}
+{% macro declarations(c) %}
+{% if c.declarations %}
+<div class="carte-declarations">
+  {% for s in c.declarations %}
+  <p>💬 Un propriétaire déclare avoir payé <strong>{{ s.prix }}&nbsp;€</strong> en {{ s.annee }} <span class="declare-le">(déclaré le {{ s.date_fr }})</span></p>
+  {% endfor %}
+  <p class="declarations-note">Non vérifié, hors comparaison : contrôle de vraisemblance seulement. <a href="/methode/#declarations">Règles et retrait</a></p>
+</div>
+{% endif %}
+{% endmacro %}
+
 {% block titre %}{{ titre_page }}{% endblock %}
 
 {% block description %}{% if prix_min %}{{ nb_avec_tarif }} clinique{{ 's' if nb_avec_tarif > 1 }} comparée{{ 's' if nb_avec_tarif > 1 }} autour {{ ville.nom | de_lieu }}. {% if prix_min == prix_max %}Tarif relevé : {{ prix_min }} €. {% else %}Prix médian {{ prix_median }} €, le moins cher à {{ prix_min }} €. {% endif %}{% if acte.id == 'consultation-urgence' %}Numéros à appeler, adresses et itinéraires.{% else %}Adresses, téléphones et itinéraires.{% endif %}{% elif page_annuaire and nb_tel %}Urgence la nuit ou le week-end près {{ ville.nom | de_lieu }} ({{ ville.code_postal }}) : les numéros de {{ nb_tel }} clinique{{ 's' if nb_tel > 1 }} vétérinaire{{ 's' if nb_tel > 1 }} du secteur, à appeler pour joindre celle de garde.{% else %}{{ nb_total }} clinique{{ 's' if nb_total > 1 }} vétérinaire{{ 's' if nb_total > 1 }} près {{ ville.nom | de_lieu }} ({{ ville.code_postal }}) pour {{ acte.libelle_long | lower }}. Adresses, téléphones et itinéraires.{% endif %}{% endblock %}
@@ -174,6 +187,7 @@
           {% if c.type_nom %}<div class="carte-type">{{ c.type_nom }}</div>{% endif %}
           {{ anesthesie.mention(c.anesthesie) }}
           {% if c.releve_fr %}<div class="carte-releve">Prix relevé le {{ c.releve_fr }}</div>{% endif %}
+          {{ declarations(c) }}
         </div>
         <div class="carte-actions">
           {% if c.telephone %}
@@ -184,6 +198,7 @@
           {% endif %}
           <a class="btn-itineraire" target="_blank" rel="noopener"
              href="https://www.google.com/maps/dir/?api=1&destination={{ c.lat }},{{ c.lon }}">Itinéraire</a>
+          <button class="btn-contrib" data-action="contrib" data-clinique="{{ c.nom }}" data-cle="{{ c.cle }}">+ Mon prix</button>
         </div>
       </div>
       {% endfor %}
@@ -207,6 +222,7 @@
           {% else %}
           <div class="badge-vide">⚪ Prix non renseigné</div>
           {% endif %}
+          {{ declarations(c) }}
         </div>
         <div class="carte-actions">
           {% if c.telephone %}
@@ -217,7 +233,7 @@
           {% endif %}
           <a class="btn-itineraire" target="_blank" rel="noopener"
              href="https://www.google.com/maps/dir/?api=1&destination={{ c.lat }},{{ c.lon }}">Itinéraire</a>
-          <button class="btn-contrib" data-action="contrib" data-clinique="{{ c.nom }}">+ Mon prix</button>
+          <button class="btn-contrib" data-action="contrib" data-clinique="{{ c.nom }}" data-cle="{{ c.cle }}">+ Mon prix</button>
         </div>
       </div>
       {% endfor %}
@@ -292,20 +308,6 @@
     </div>
     {% endif %}
 
-    {% if signalements %}
-    <h2 class="titre-section">Prix signalés par des propriétaires</h2>
-    <p class="intro-section">
-      Prix payés, déclarés anonymement par des visiteurs du site. Ils ne peuvent pas être
-      vérifiés : ils ne sont pas inclus dans les prix et fourchettes ci-dessus.
-    </p>
-    <ul class="liste-texte signalements">
-      {% for s in signalements %}
-      <li><strong>{{ s.prix }}&nbsp;€</strong> {{ s.commune | a_lieu }}{% if s.distance_km %} ({{ s.distance_km | km }}&nbsp;km){% endif %},
-        payé en {{ s.annee }}, signalé le {{ s.date_fr }}</li>
-      {% endfor %}
-    </ul>
-    {% endif %}
-
     <div class="avertissement">
       <strong>Source des données :</strong> cartographie OpenStreetMap, tarifs extraits des sites
       publics des cliniques. Les prix sont indicatifs et varient selon l'animal et les examens
@@ -337,25 +339,10 @@
     <div class="bloc">
       <div class="bloc-entete">💬 Vous avez payé ce soin ?</div>
       <div class="bloc-corps">
-        <p class="intro">Indiquez le prix payé, quelle que soit la clinique. Il sera publié pour la commune, sans nom de clinique, à part des prix relevés sur les sites des cliniques.</p>
-        <form action="/api/signalement" method="POST" class="form-contrib">
-          <input type="hidden" name="acte" value="{{ acte.id }}">
-          <div class="piege" aria-hidden="true"><label>Laissez ce champ vide<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
-          <p class="soin-fixe">Soin : <strong>{{ acte.libelle_long }}</strong></p>
-          <div class="grille2">
-            <div>
-              <label for="s-prix">Prix (€)</label>
-              <input id="s-prix" type="number" name="prix" placeholder="115" min="5" max="5000" required>
-            </div>
-            <div>
-              <label for="s-ville">Ville</label>
-              <input id="s-ville" type="text" name="ville" value="{{ ville.nom }}" required>
-            </div>
-          </div>
-          <label for="s-annee">Année</label>
-          <select id="s-annee" name="annee"><option>{{ annee }}</option><option>{{ annee - 1 }}</option><option>{{ annee - 2 }}</option></select>
-          <button type="submit" class="btn-submit">Partager mon prix →</button>
-        </form>
+        <p class="soin-fixe">Soin : <strong>{{ acte.libelle_long }}</strong></p>
+        <p class="intro">Trouvez votre clinique dans la liste et cliquez sur <strong>«&nbsp;+ Mon prix&nbsp;»</strong>.
+          Votre prix sera affiché sur sa fiche, comme prix déclaré par un propriétaire, non vérifié et hors comparaison.</p>
+        <a class="btn-submit btn-lien" href="#liste">Choisir ma clinique ↓</a>
       </div>
     </div>
 
@@ -399,6 +386,7 @@
       <input type="hidden" name="acte" value="{{ acte.id }}">
       <div class="piege" aria-hidden="true"><label>Laissez ce champ vide<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="clinique" id="modal-clinique" value="">
+      <input type="hidden" name="nom_clinique" id="modal-nom" value="">
       <label for="m-prix">Prix payé (€)</label>
       <input id="m-prix" type="number" name="prix" placeholder="110" min="5" max="5000" required>
       <label for="m-annee">Année</label>
@@ -407,7 +395,7 @@
       <input id="m-email" type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email">
       <button type="submit" class="btn-submit">Envoyer →</button>
     </form>
-    <p class="note">Anonyme : le prix est publié pour la commune ; ni le nom de la clinique ni votre courriel ne sont affichés.</p>
+    <p class="note">Votre prix sera affiché sur la fiche de cette clinique, comme prix déclaré par un propriétaire, non vérifié. Votre courriel n'est jamais affiché ni conservé. Un prix trop éloigné des prix connus n'est pas publié : <a href="/methode/#declarations">règles</a>.</p>
   </div>
 </div>
 

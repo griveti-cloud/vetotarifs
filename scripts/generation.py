@@ -73,7 +73,7 @@ CSS_INLINE = ''
 CSS_VERSION = ''
 JS_VERSION = ''
 FACTEURS: dict = {}
-SIGNALEMENTS: list[dict] = []   # prix signalés par des propriétaires, publiables
+SIGNALEMENTS: dict = {}         # prix déclarés par des propriétaires : (clé de fiche, acte) → liste
 NATIONAL: dict[str, dict] = {}  # fourchette nationale par acte (mêmes chiffres que /tarifs/<acte>/)
 MOINS_CHERES_FRANCE: dict[str, list[dict]] = {}  # cliniques au prix national le plus bas, par acte
 # Liste nationale de chaque acte pour le cran « Toute la France » : un fichier
@@ -248,6 +248,7 @@ def _index_tarifs(acte_id: str, cliniques_tarifs: list[dict]) -> list[dict]:
         for t in c.get('tarifs', []):
             if t.get('acte_id') == acte_id:
                 index.append({
+                    'cle':           contributions.cle_clinique(c),
                     'nom_source':    c['nom'],
                     'ville_source':  c.get('ville', ''),
                     'lat':           c['lat'],
@@ -336,6 +337,7 @@ def fusionner_cliniques_zone(
 
     for i, o in enumerate(osm_zone):
         fiche = {
+            'cle':         contributions.cle_clinique(o),   # déclarations des propriétaires
             'nom':         o['nom'],
             'adresse':     o.get('adresse', ''),
             'ville':       o.get('ville', ''),
@@ -369,6 +371,7 @@ def fusionner_cliniques_zone(
     # Cliniques avec tarif hors zone d'affichage mais dans le rayon élargi
     for t in orphelins:
         avec_tarif.append({
+            'cle':           t['cle'],
             'nom':           t['nom_source'],
             'adresse':       '',
             'ville':         t['ville_source'],
@@ -677,12 +680,15 @@ def preparer_contexte(
     }
     # La FAQ nourrit à la fois le JSON-LD et la section visible : construite
     # une seule fois, après le contexte dont elle tire ses chiffres.
-    # Prix signalés par des propriétaires : affichés à part, jamais mêlés aux
-    # prix des cliniques ni aux statistiques ci-dessus.
-    ctx['signalements'] = contributions.autour(
-        SIGNALEMENTS, acte['id'], ville['lat'], ville['lon'], ctx['rayon_km'])
-    if ctx['signalements']:
-        ctx['date_maj'] = max(filter(None, [ctx['date_maj']] + [s['date'] for s in ctx['signalements']]))
+    # Prix déclarés par des propriétaires : sur la fiche de la clinique, marqués
+    # « non vérifié », jamais mêlés aux prix, fourchettes, titres ni classements
+    # ci-dessus (ils sont rattachés après ces calculs).
+    declares = []
+    for f in avec + sans:
+        f['declarations'] = SIGNALEMENTS.get((f.get('cle'), acte['id']), [])
+        declares += f['declarations']
+    if declares:
+        ctx['date_maj'] = max(filter(None, [ctx['date_maj']] + [s['date'] for s in declares]))
     ctx['faq'] = faq_locale(acte, ville, ctx)
     ctx['donnees_structurees'] = donnees_structurees_locales(acte, ville, ctx)
     return ctx
@@ -759,10 +765,11 @@ def main():
     NATIONAL = {a['id']: stats_acte(a['id'], cliniques) for a in actes}
     MOINS_CHERES_FRANCE.update({a['id']: moins_cheres_france(a['id'], cliniques, NATIONAL[a['id']]['min'])
                                 for a in actes if NATIONAL[a['id']]['n']})
-    SIGNALEMENTS = contributions.publiables(
+    publies = contributions.publiables(
         contributions.charger(), actes, medianes_par_acte(cliniques),
-        contributions.Localisateur(villes), date.today())
-    logger.info(f"{len(SIGNALEMENTS)} prix signalés par des propriétaires publiables")
+        contributions.index_cliniques(osm, date.today()), date.today())
+    SIGNALEMENTS = contributions.par_fiche(publies)
+    logger.info(f"{len(publies)} prix déclarés par des propriétaires publiables")
     n_tarifs = sum(1 for c in cliniques if c.get('statut') == 'ok' and c.get('lat'))
     logger.info(f"Données : {len(villes)} villes, {len(actes)} actes, "
                 f"{n_tarifs} cliniques avec tarifs, {len(osm)} cliniques OSM")
