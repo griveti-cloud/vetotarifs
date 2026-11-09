@@ -1,14 +1,15 @@
 {% extends "base.html" %}
 
-{# Prix déclarés par des propriétaires : faits individuels, sur la fiche de la
-   clinique, hors de toute comparaison (scripts/contributions.py) #}
-{% macro declarations(c) %}
+{# Prix déclarés par des visiteurs : faits individuels, sur la fiche de la
+   clinique, hors de toute comparaison (scripts/contributions.py). « Visiteur »
+   et non « propriétaire » : rien ne prouve que l'auteur soit client. #}
+{% macro declarations(c, acte) %}
 {% if c.declarations %}
 <div class="carte-declarations">
   {% for s in c.declarations %}
-  <p>💬 Un propriétaire déclare avoir payé <strong>{{ s.prix }}&nbsp;€</strong> en {{ s.annee }} <span class="declare-le">(déclaré le {{ s.date_fr }})</span></p>
+  <p>💬 {{ acte.libelle_long }} : <strong>{{ s.prix }}&nbsp;€</strong> payés en {{ s.annee }}, selon un visiteur du site <span class="declare-le">(déclaré le {{ s.date_fr }})</span></p>
   {% endfor %}
-  <p class="declarations-note">Non vérifié, hors comparaison : contrôle de vraisemblance seulement. <a href="/methode/#declarations">Règles et retrait</a></p>
+  <p class="declarations-note">Non vérifié : ni l'auteur, ni le montant, ni la clinique ne sont contrôlés, seulement la vraisemblance du prix. Hors comparaison. <a href="/methode/#declarations">Règles et retrait</a></p>
 </div>
 {% endif %}
 {% endmacro %}
@@ -187,7 +188,7 @@
           {% if c.type_nom %}<div class="carte-type">{{ c.type_nom }}</div>{% endif %}
           {{ anesthesie.mention(c.anesthesie) }}
           {% if c.releve_fr %}<div class="carte-releve">Prix relevé le {{ c.releve_fr }}</div>{% endif %}
-          {{ declarations(c) }}
+          {{ declarations(c, acte) }}
         </div>
         <div class="carte-actions">
           {% if c.telephone %}
@@ -222,7 +223,7 @@
           {% else %}
           <div class="badge-vide">⚪ Prix non renseigné</div>
           {% endif %}
-          {{ declarations(c) }}
+          {{ declarations(c, acte) }}
         </div>
         <div class="carte-actions">
           {% if c.telephone %}
@@ -341,7 +342,7 @@
       <div class="bloc-corps">
         <p class="soin-fixe">Soin : <strong>{{ acte.libelle_long }}</strong></p>
         <p class="intro">Trouvez votre clinique dans la liste et cliquez sur <strong>«&nbsp;+ Mon prix&nbsp;»</strong>.
-          Votre prix sera affiché sur sa fiche, comme prix déclaré par un propriétaire, non vérifié et hors comparaison.</p>
+          Votre prix sera affiché sur sa fiche, comme prix déclaré par un visiteur du site, non vérifié et hors comparaison.</p>
         <a class="btn-submit btn-lien" href="#liste">Choisir ma clinique ↓</a>
       </div>
     </div>
@@ -381,13 +382,13 @@
   <div class="modal-boite">
     <button class="modal-fermer" data-action="fermer-modal" aria-label="Fermer">✕</button>
     <h3 id="modal-titre">Votre prix</h3>
-    <p>Soin : <strong>{{ acte.libelle_long }}</strong></p>
+    <p class="soin-fixe">Soin : <strong>{{ acte.libelle_long }}</strong></p>
     <form action="/api/signalement" method="POST">
       <input type="hidden" name="acte" value="{{ acte.id }}">
       <div class="piege" aria-hidden="true"><label>Laissez ce champ vide<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="clinique" id="modal-clinique" value="">
       <input type="hidden" name="nom_clinique" id="modal-nom" value="">
-      <label for="m-prix">Prix payé (€)</label>
+      <label for="m-prix">Prix payé pour ce soin (€)</label>
       <input id="m-prix" type="number" name="prix" placeholder="110" min="5" max="5000" required>
       <label for="m-annee">Année</label>
       <select id="m-annee" name="annee"><option>{{ annee }}</option><option>{{ annee - 1 }}</option><option>{{ annee - 2 }}</option></select>
@@ -395,7 +396,7 @@
       <input id="m-email" type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email">
       <button type="submit" class="btn-submit">Envoyer →</button>
     </form>
-    <p class="note">Votre prix sera affiché sur la fiche de cette clinique, comme prix déclaré par un propriétaire, non vérifié. Votre courriel n'est jamais affiché ni conservé. Un prix trop éloigné des prix connus n'est pas publié : <a href="/methode/#declarations">règles</a>.</p>
+    <p class="note">Votre prix sera affiché sur la fiche de cette clinique, comme prix déclaré par un visiteur du site, non vérifié. Votre courriel n'est jamais affiché ni conservé. Un prix trop éloigné des prix connus n'est pas publié : <a href="/methode/#declarations">règles</a>.</p>
   </div>
 </div>
 

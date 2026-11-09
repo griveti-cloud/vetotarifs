@@ -947,7 +947,7 @@ def _emplacements_commerciaux(html: str) -> list[dict]:
 
 def test_contributions(sortie: Path):
     """
-    Les prix déclarés par les propriétaires sont affichés sur la fiche de la
+    Les prix déclarés par les visiteurs sont affichés sur la fiche de la
     clinique, marqués non vérifiés, hors de toute comparaison. Sans clinique
     identifiée, une déclaration n'est pas publiée : un prix par commune
     n'apprenait rien au visiteur.
@@ -1054,7 +1054,7 @@ def test_contributions(sortie: Path):
                                             'clinique': ct.cle_clinique(cl)}]), encoding='utf-8')
             h = generer(Path(autre) / 'site', 'consultation', 'viroflay', {'VETO_CONTRIBUTIONS': str(essai_f)})
             h0 = generer(Path(autre) / 'temoin', 'consultation', 'viroflay')
-        bloc = h.find('Un propriétaire déclare avoir payé')
+        bloc = h.find('selon un visiteur du site')
         verifier(bloc > h.find('id="liste"') > 0, "Déclaration affichée sur la fiche, dans la liste des cliniques")
         verifier('Non vérifié' in h[bloc:bloc + 800] and '/methode/#declarations' in h[bloc:bloc + 800],
                  "Mention : non vérifié, lien vers les règles et le retrait")
@@ -1306,7 +1306,7 @@ def main():
         print("\nDonnées structurées des pages d'index")
         test_donnees_structurees(
             (sortie / 'tarifs' / 'index.html').read_text(encoding='utf-8'))
-        print("\nPrix déclarés par des propriétaires")
+        print("\nPrix déclarés par des visiteurs")
         test_contributions(sortie)
         print("\nLien commercial")
         test_affiliation(sortie, html)

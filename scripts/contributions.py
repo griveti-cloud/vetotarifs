@@ -1,10 +1,11 @@
 """
-contributions.py — Prix déclarés par les propriétaires
-======================================================
-Un propriétaire déclare, depuis la fiche d'une clinique (bouton « + Mon prix »),
-le prix qu'il y a payé pour un acte. Ces déclarations sont invérifiables : elles
-sont affichées sur la fiche de la clinique, chacune comme un fait individuel
-(« un propriétaire déclare avoir payé… »), marquées « non vérifié », et n'entrent
+contributions.py — Prix déclarés par les visiteurs
+==================================================
+Un visiteur déclare, depuis la fiche d'une clinique (bouton « + Mon prix »),
+le prix qu'il dit y avoir payé pour un acte. Ces déclarations sont invérifiables
+(rien ne prouve que l'auteur soit client) : elles sont affichées sur la fiche de
+la clinique, chacune comme un fait individuel (« … € payés en 2026, selon un
+visiteur du site »), marquées « non vérifié », et n'entrent
 jamais dans les prix comparés, les fourchettes, les titres, les classements ni
 le baromètre.
 

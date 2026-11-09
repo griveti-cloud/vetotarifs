@@ -796,7 +796,7 @@ def main():
 
 def resume_signalements(signalements: list[dict], acte_id: str) -> list[str]:
     """
-    Ligne « prix déclarés par des propriétaires » du bloc L'essentiel. Un nombre,
+    Ligne « prix déclarés par des visiteurs » du bloc L'essentiel. Un nombre,
     jamais une médiane : chaque déclaration reste un fait individuel, attaché
     à sa clinique.
     """
@@ -804,9 +804,9 @@ def resume_signalements(signalements: list[dict], acte_id: str) -> list[str]:
     if not n:
         return []
     if n == 1:
-        return ["1 prix déclaré par un propriétaire, affiché sur la fiche de la clinique "
+        return ["1 prix déclaré par un visiteur du site, affiché sur la fiche de la clinique "
                 "concernée. Non vérifié, il n'est pas inclus dans les chiffres ci-dessus."]
-    return [f"{n} prix déclarés par des propriétaires, affichés sur la fiche des cliniques "
+    return [f"{n} prix déclarés par des visiteurs du site, affichés sur la fiche des cliniques "
             f"concernées. Non vérifiés, ils ne sont pas inclus dans les chiffres ci-dessus."]
 
 

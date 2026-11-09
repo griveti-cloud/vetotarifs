@@ -73,7 +73,7 @@ CSS_INLINE = ''
 CSS_VERSION = ''
 JS_VERSION = ''
 FACTEURS: dict = {}
-SIGNALEMENTS: dict = {}         # prix déclarés par des propriétaires : (clé de fiche, acte) → liste
+SIGNALEMENTS: dict = {}         # prix déclarés par des visiteurs : (clé de fiche, acte) → liste
 NATIONAL: dict[str, dict] = {}  # fourchette nationale par acte (mêmes chiffres que /tarifs/<acte>/)
 MOINS_CHERES_FRANCE: dict[str, list[dict]] = {}  # cliniques au prix national le plus bas, par acte
 # Liste nationale de chaque acte pour le cran « Toute la France » : un fichier
@@ -337,7 +337,7 @@ def fusionner_cliniques_zone(
 
     for i, o in enumerate(osm_zone):
         fiche = {
-            'cle':         contributions.cle_clinique(o),   # déclarations des propriétaires
+            'cle':         contributions.cle_clinique(o),   # déclarations des visiteurs
             'nom':         o['nom'],
             'adresse':     o.get('adresse', ''),
             'ville':       o.get('ville', ''),
@@ -680,7 +680,7 @@ def preparer_contexte(
     }
     # La FAQ nourrit à la fois le JSON-LD et la section visible : construite
     # une seule fois, après le contexte dont elle tire ses chiffres.
-    # Prix déclarés par des propriétaires : sur la fiche de la clinique, marqués
+    # Prix déclarés par des visiteurs : sur la fiche de la clinique, marqués
     # « non vérifié », jamais mêlés aux prix, fourchettes, titres ni classements
     # ci-dessus (ils sont rattachés après ces calculs).
     declares = []
@@ -769,7 +769,7 @@ def main():
         contributions.charger(), actes, medianes_par_acte(cliniques),
         contributions.index_cliniques(osm, date.today()), date.today())
     SIGNALEMENTS = contributions.par_fiche(publies)
-    logger.info(f"{len(publies)} prix déclarés par des propriétaires publiables")
+    logger.info(f"{len(publies)} prix déclarés par des visiteurs publiables")
     n_tarifs = sum(1 for c in cliniques if c.get('statut') == 'ok' and c.get('lat'))
     logger.info(f"Données : {len(villes)} villes, {len(actes)} actes, "
                 f"{n_tarifs} cliniques avec tarifs, {len(osm)} cliniques OSM")

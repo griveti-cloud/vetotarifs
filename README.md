@@ -109,7 +109,7 @@ des tarifs », *Run workflow*. En local :
 python3 scripts/actualiser_tarifs.py --lot 20 --simulation
 ```
 
-### Prix déclarés par les propriétaires : automatique, chaque nuit
+### Prix déclarés par les visiteurs : automatique, chaque nuit
 
 Le bouton « + Mon prix » de chaque fiche de clinique ouvre un formulaire envoyé
 au site lui-même, avec la clé de la fiche (`contributions.cle_clinique` :
@@ -121,8 +121,9 @@ le nom `SIGNALEMENTS`, et copie par courriel via Formspree.
 `.github/workflows/signalements.yml` lit chaque nuit `/api/signalements` et
 importe. Sans stockage lié, seule la copie par courriel est faite.
 
-Les déclarations sont affichées sur la fiche de la clinique (« un propriétaire
-déclare avoir payé… », non vérifié), jamais mêlées aux prix, fourchettes,
+Les déclarations sont affichées sur la fiche de la clinique (« … € payés en
+2026, selon un visiteur du site », non vérifié ; rien ne prouve que l'auteur
+soit client), jamais mêlées aux prix, fourchettes,
 titres ni classements, après filtrage (`scripts/contributions.py` : clinique
 connue et sans demande de retrait, acte connu, année récente, prix entre 0,4 et
 3 fois la médiane nationale et, si la clinique publie un prix, entre la moitié

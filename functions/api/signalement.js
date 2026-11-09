@@ -1,5 +1,5 @@
 /*
- * POST /api/signalement — reçoit le prix qu'un propriétaire déclare avoir payé
+ * POST /api/signalement — reçoit le prix qu'un visiteur déclare avoir payé
  * dans une clinique (bouton « + Mon prix » de la fiche).
  *
  * Fonction Cloudflare Pages : le formulaire est envoyé au site lui-même.
