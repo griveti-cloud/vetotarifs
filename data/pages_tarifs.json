@@ -652,12 +652,12 @@
  "ChIJVQSNXgZy5kcRiwd4wa1iMKg": {
   "nom": "VETINPARIS",
   "ville": "Paris",
-  "url_tarifs": "https://www.vetinparis.com/tarifs",
-  "nb_montants": 7,
+  "code_postal": "75011",
   "lat": 48.8519702,
   "lon": 2.3753656,
-  "code_postal": "75011",
-  "telephone": "+33 1 43 07 01 06"
+  "telephone": "01 43 07 01 06",
+  "url_tarifs": "https://www.vetinparis.com/les-tarifs",
+  "nb_montants": 11
  },
  "ChIJyewhFlxz5kcRS-pmPj6VYIc": {
   "nom": "La Clinique Vétérinaire de Bercy",
@@ -1590,14 +1590,14 @@
   "nb_montants": 34
  },
  "ChIJ2927BKJy5kcR5MD8J8EuNmk": {
-  "nom": "Cabinet Vétérinaire du Château",
+  "nom": "Cabinet vétérinaire Laroye",
   "ville": "Vincennes",
   "code_postal": "94300",
   "lat": 48.8487164,
   "lon": 2.4345039,
   "telephone": "01 43 28 01 93",
-  "url_tarifs": "https://www.vetovincennes.fr",
-  "nb_montants": 8
+  "url_tarifs": "https://vetovincennes.fr/",
+  "nb_montants": 9
  },
  "ChIJJ_q60cBv5kcR1_-gbD4EQXE": {
   "nom": "Clinique vétérinaire Metivet",
@@ -1881,13 +1881,13 @@
  },
  "ChIJQ2ON_dmSC0ER2wIWyC5xyb8": {
   "nom": "Clinique Vétérinaire du Docteur Lustman",
-  "ville": "",
-  "code_postal": "",
+  "ville": "Saint-Denis",
+  "code_postal": "93200",
   "lat": 48.9405511,
   "lon": 2.371464,
   "telephone": "01 48 22 43 43",
   "url_tarifs": "http://www.clinique-veterinaire-lustman.squarespace.com/nos-tarifs-clinique-veterinaire-lustman",
-  "nb_montants": 51
+  "nb_montants": 5
  },
  "ChIJQ2WIq5Di9kcRAQyehqFsJnI": {
   "nom": "Clinique Vétérinaire Avenue des Dômes à Cournon",
@@ -4008,5 +4008,135 @@
   "telephone": "02 33 72 25 18",
   "url_tarifs": "http://www.cabinetveterinairepaliere.fr/services-et-honoraires",
   "nb_montants": 6
+ },
+ "ChIJVfRQ8uV65kcRUjFZUFUNqPA": {
+  "nom": "Clinique Vétérinaire — 6 Rue Liot",
+  "ville": "Boulogne-Billancourt",
+  "code_postal": "92100",
+  "lat": 48.8320345,
+  "lon": 2.2408931,
+  "telephone": "01 47 61 99 33",
+  "url_tarifs": "https://cliniqueliot.com/",
+  "nb_montants": 1
+ },
+ "ChIJaUsKsaBt5kcR4WMOq7syPIA": {
+  "nom": "Cabinet vétérinaire des Lilas",
+  "ville": "Les Lilas",
+  "code_postal": "93260",
+  "lat": 48.8797544,
+  "lon": 2.4131416,
+  "telephone": "01 43 60 06 16",
+  "url_tarifs": "https://www.veterinaireleslilas.com/nos-tarifs/",
+  "nb_montants": 17
+ },
+ "ChIJJZjjXlRu5kcRyJKY0VsJhpI": {
+  "nom": "Clinique vétérinaire Championnet",
+  "ville": "Paris",
+  "code_postal": "75018",
+  "lat": 48.8932562,
+  "lon": 2.328971,
+  "telephone": "01 46 27 85 63",
+  "url_tarifs": "https://www.cliniqueveterinairechampionnet.com/",
+  "nb_montants": 15
+ },
+ "ChIJd4TlWq9y5kcRr5XcIq68aoc": {
+  "nom": "Cabinet Vétérinaire du Passage du Loup",
+  "ville": "Vincennes",
+  "code_postal": "94300",
+  "lat": 48.848211,
+  "lon": 2.4457122,
+  "telephone": "01 48 08 66 41",
+  "url_tarifs": "https://www.vetoloup.com/services/tarifs/",
+  "nb_montants": 14
+ },
+ "ChIJdRNbar5t5kcR1YzKXFPmbU0": {
+  "nom": "Clinique vétérinaire Place des Fêtes",
+  "ville": "Paris",
+  "code_postal": "75019",
+  "lat": 48.8768083,
+  "lon": 2.3953414,
+  "telephone": "01 42 03 51 51",
+  "url_tarifs": "https://www.cliniqueplacedesfetes.com/nos-tarifs/",
+  "nb_montants": 17
+ },
+ "ChIJ4SBUF_V65kcRKWvyTYdgw30": {
+  "nom": "Clinique vétérinaire du Dr Chastang",
+  "ville": "Issy-les-Moulineaux",
+  "code_postal": "92130",
+  "lat": 48.8197723,
+  "lon": 2.2499081,
+  "telephone": "01 46 38 20 20",
+  "url_tarifs": "https://www.vetoissy.fr/tarifs",
+  "nb_montants": 8
+ },
+ "ChIJtdTdaaxv5kcRBUBABJDGIIc": {
+  "nom": "Clinique vétérinaire Batignolles-Epinettes",
+  "ville": "Paris",
+  "code_postal": "75017",
+  "lat": 48.8907257,
+  "lon": 2.3210648,
+  "telephone": "01 46 27 24 86",
+  "url_tarifs": "https://xn--clinique-vtrinaire-batignolles-pinettes-kpdbu.fr/nos-tarifs",
+  "nb_montants": 9
+ },
+ "ChIJBzSAq7x65kcRw3pU5k7vQBw": {
+  "nom": "Clinique vétérinaire Amivet",
+  "ville": "Paris",
+  "code_postal": "75016",
+  "lat": 48.8433658,
+  "lon": 2.2699158,
+  "telephone": "01 42 88 74 17",
+  "url_tarifs": "https://www.cliniqueamivet.com/tarification/",
+  "nb_montants": 12
+ },
+ "ChIJIbGZYDhv5kcRgBpQfrJK3E8": {
+  "nom": "Les Vétos Parisiens - Clinique Vétérinaire - Rue de la Pompe (Paris 16ème)",
+  "ville": "Paris",
+  "code_postal": "75116",
+  "lat": 48.8683757,
+  "lon": 2.2813464999999997,
+  "telephone": "01 80 27 54 75",
+  "url_tarifs": "https://www.lesvetosparisiens.fr/tarifs",
+  "nb_montants": 6
+ },
+ "ChIJVVXxaAVu5kcRFrzN_RUGU70": {
+  "nom": "Clinique vétérinaire du Temple",
+  "ville": "Paris",
+  "code_postal": "75003",
+  "lat": 48.8652112,
+  "lon": 2.3581352,
+  "telephone": "01 42 72 28 86",
+  "url_tarifs": "https://www.cliniqueveterinairedutemple.com/services-et-honoraires",
+  "nb_montants": 1
+ },
+ "ChIJa8wNt_px5kcRLcUZJY_6wSc": {
+  "nom": "Messica",
+  "ville": "Paris",
+  "code_postal": "75015",
+  "lat": 48.8372899,
+  "lon": 2.279152,
+  "telephone": "01 40 67 75 61",
+  "url_tarifs": "https://messicaveterinaire.com/",
+  "nb_montants": 7
+ },
+ "ChIJKcJUeHBl5kcRXeOFdFSrQY4": {
+  "nom": "Maison des Urgences Vétérinaires",
+  "ville": "Neuilly-sur-Seine",
+  "code_postal": "92200",
+  "lat": 48.8825636,
+  "lon": 2.2608323,
+  "telephone": "01 74 74 63 63",
+  "url_tarifs": "https://www.maisondesurgences-neuilly.com/tarif-veterinaire.php",
+  "nb_montants": 1
+ },
+ "ChIJ29ZDaDpz5kcR-1FFaOKsa7g": {
+  "nom": "Maison des Urgences Vétérinaires",
+  "ville": "Maisons-Alfort",
+  "code_postal": "94700",
+  "lat": 48.8084284,
+  "lon": 2.4497329,
+  "telephone": "01 48 45 94 59",
+  "url_tarifs": "https://www.maisondesurgences.com/tarif-veterinaire.php",
+  "nb_montants": 1
  }
 }
