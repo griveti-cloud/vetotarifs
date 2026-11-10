@@ -5,7 +5,7 @@
     <div class="champ-recherche">
       <label for="acte">Quel soin ?</label>
       <select id="acte">
-        {% for a in actes %}
+        {% for a in actes if not a.national_seul %}
         <option value="{{ a.id }}"{% if a.id == (acte_defaut | default('consultation')) %} selected{% endif %}>{{ a.libelle_long }}</option>
         {% endfor %}
       </select>

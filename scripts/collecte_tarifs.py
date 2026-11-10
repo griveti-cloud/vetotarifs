@@ -56,6 +56,18 @@ PATTERNS_ACTES: dict[str, list[str]] = {
     'radio-veterinaire':     [r'radiograph', r'radio\b'],
     'echographie':           [r'échograph', r'echograph'],
     'bilan-sanguin':         [r'bilan sanguin', r'analyses? sanguine'],
+    # Actes nationaux (pas de pages ville) : vaccin contre la rage seul, passeport seul
+    'vaccin-rage':           [r'\brage\b', r'antirabique'],
+    'passeport':             [r'passeport'],
+}
+
+# Un libellé qui contient aussi l'un de ces mots est un forfait ou une autre
+# prestation : il n'est pas rattaché à l'acte.
+EXCLUSIONS_ACTES: dict[str, str] = {
+    'vaccin-rage': r'chppi|chpl|\bl4\b|\bl\b|typhus|coryza|leucose|felv|\btc\b|carr[ée]|h[ée]patite|parvo|'
+                   r'lepto|chenil|\bkc\b|\+/-|\+ ?/|sans|hors|passeport|titrage|s[ée]rologie|certificat|chiot|chaton|'
+                   r'primo|lapin|furet|myxo|rappel|consultation vaccinale\s*\(|\+|avec|en plus|\bctl\b|\bcrp\b',
+    'passeport':   r'vaccin|rage|\bcrp\b|leucose|\btc\b|chppi|identif|puce|\+|certificat|titrage|s[ée]rologie|avec',
 }
 
 PATTERN_MONTANT = re.compile(
@@ -83,6 +95,9 @@ def detecter_acte(libelle: str) -> Optional[str]:
     for acte_id, patterns in PATTERNS_ACTES.items():
         for pattern in patterns:
             if re.search(pattern, libelle_norm):
+                exclusion = EXCLUSIONS_ACTES.get(acte_id)
+                if exclusion and re.search(exclusion, libelle_norm):
+                    break
                 return acte_id
     return None
 

@@ -1316,6 +1316,26 @@ def test_couverture(sortie: Path):
              "Aucun « toujours » dans la section")
 
 
+def test_actes_nationaux(sortie: Path):
+    """Les actes « national seulement » ont leur page nationale, et rien d'autre."""
+    actes = json.loads((REP / 'data' / 'actes.json').read_text(encoding='utf-8'))
+    nat = [a['id'] for a in actes if a.get('national_seul')]
+    verifier(set(nat) == {'vaccin-rage', 'passeport'}, "Deux actes nationaux : vaccin contre la rage, passeport")
+    for a in nat:
+        page = sortie / 'tarifs' / a / 'index.html'
+        verifier(page.exists() and len(list((sortie / 'tarifs' / a).iterdir())) == 1,
+                 f"/tarifs/{a}/ : page nationale seule, aucune page ville")
+        h = page.read_text(encoding='utf-8')
+        verifier('id="toutes-les-cliniques"' in h and f'/tarifs/{a}/' in h and not re.search(rf'/tarifs/{a}/[a-z]', h),
+                 f"/tarifs/{a}/ : liste complète des cliniques, aucun lien vers une page ville")
+        verifier('commune par commune' not in h, f"/tarifs/{a}/ : description sans « commune par commune »")
+        sm = (sortie / 'sitemaps' / f'{a}.xml').read_text(encoding='utf-8')
+        verifier(sm.count('<url>') == 1, f"Sitemap de {a} : une seule adresse")
+    accueil = (sortie / 'index.html').read_text(encoding='utf-8')
+    verifier('option value="passeport"' not in accueil and 'option value="vaccin-rage"' not in accueil,
+             "Recherche par ville : les actes nationaux ne sont pas proposés")
+
+
 def test_accessibilite(html: str):
     """Repères, états et annonces attendus par les technologies d'assistance."""
     verifier('lien-evitement' in html, "Lien d'évitement présent")
@@ -1438,6 +1458,8 @@ def main():
         test_protection_donnees(sortie)
         print("\nCe que couvre le tarif")
         test_couverture(sortie)
+        print("\nActes nationaux")
+        test_actes_nationaux(sortie)
         print("\nLien « Écrire »")
         test_courriels(sortie, html)
         print("\nAccessibilité")

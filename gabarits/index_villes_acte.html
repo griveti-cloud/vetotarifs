@@ -227,6 +227,21 @@
     </div>
     {% endif %}
 
+    {% if acte.national_seul %}
+    <h2 class="titre-section" id="toutes-les-cliniques">Toutes les cliniques qui publient ce prix</h2>
+    <p class="intro-section">Cet acte n'a pas de page par ville : voici les {{ detail.total }} cliniques
+      de notre base qui affichent ce tarif, du moins cher au plus cher.</p>
+    <table class="tableau-actes tableau-cliniques">
+      <thead><tr><th scope="col">Clinique</th><th scope="col">Ville</th><th scope="col">Prix</th></tr></thead>
+      <tbody>
+      {% for c in detail.toutes %}
+      <tr><td>{% if c.source %}<a href="{{ c.source }}" target="_blank" rel="noopener nofollow">{{ c.nom }}</a>{% else %}{{ c.nom }}{% endif %}</td>
+          <td>{{ c.ville }}{% if c.cp %} ({{ c.cp }}){% endif %}</td>
+          <td><strong>{{ c.prix }} €</strong>{% if c.prix_haut %} – {{ c.prix_haut }} €{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
     <h2 class="titre-section">Trouver une clinique près de chez vous</h2>
     <p class="intro-section">
       Les tarifs ci-dessus concernent l'ensemble du territoire. Utilisez la recherche
@@ -236,6 +251,7 @@
     <div class="grille-villes">
       {% for v in villes_top[:12] %}<a class="lien-acte" href="/tarifs/{{ acte.id }}/{{ v.slug }}/">{{ v.nom }}</a>{% endfor %}
     </div>
+    {% endif %}
 
     <div class="avertissement">
       <strong>Source des données :</strong> tarifs relevés sur les sites publics des cliniques
@@ -245,9 +261,9 @@
     </div>
 
     {# Liens conservés pour l'exploration par les moteurs de recherche #}
-    <div class="liens-seo">
+    {% if not acte.national_seul %}<div class="liens-seo">
       {% for v in villes %}<a href="/tarifs/{{ acte.id }}/{{ v.slug }}/">{{ v.nom }}</a>{% endfor %}
-    </div>
+    </div>{% endif %}
   </div>
 
   <aside class="laterale">

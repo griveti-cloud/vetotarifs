@@ -695,3 +695,6 @@ body.avec-barre { padding-bottom:62px; }
 }
 .sous-titre-section { font-family:'Fraunces',serif; font-size:.95rem; font-weight:600; color:var(--vert-fonce); margin:20px 0 6px; }
 .tableau-euthanasie tbody th { width:60%; }
+
+.tableau-cliniques td, .tableau-cliniques th { font-size:.84rem; padding:7px 10px; }
+.tableau-cliniques a { color:var(--vert-moyen); }

@@ -148,6 +148,30 @@
     ]
   },
   {
+    "id": "vaccin-rage",
+    "libelle": "Vaccin antirabique",
+    "libelle_long": "Vaccin contre la rage (chien et chat)",
+    "libelle_seo": "Vaccin rage chien et chat",
+    "libelle_national": "vaccin contre la rage",
+    "especes": [
+      "chien",
+      "chat"
+    ],
+    "national_seul": true
+  },
+  {
+    "id": "passeport",
+    "libelle": "Passeport européen",
+    "libelle_long": "Passeport européen pour animal de compagnie",
+    "libelle_seo": "Passeport animal",
+    "libelle_national": "passeport européen",
+    "especes": [
+      "chien",
+      "chat"
+    ],
+    "national_seul": true
+  },
+  {
     "id": "garde-veterinaire",
     "libelle": "Urgences",
     "libelle_long": "Vétérinaire d'urgence (nuit, week-end)",

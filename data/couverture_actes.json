@@ -178,5 +178,29 @@
       "Le déplacement à domicile, quand il existe, à un tarif distinct."
     ],
     "conseil": "Appelez avant de vous déplacer : le service de garde vous indique le prix de la consultation et l'acompte demandé."
+  },
+  "vaccin-rage": {
+    "comprend": [
+      "L'injection du vaccin antirabique et son inscription sur le passeport, avec la signature du vétérinaire.",
+      "L'examen clinique préalable, quand le vaccin est fait seul."
+    ],
+    "exclut": [
+      "Le passeport européen lui-même, si l'animal n'en a pas encore.",
+      "L'identification par puce, obligatoire avant toute vaccination antirabique valable.",
+      "Le titrage des anticorps (sérologie), exigé par certains pays, et le certificat de bonne santé."
+    ],
+    "conseil": "Pour un voyage, comptez le vaccin, le passeport et, selon la destination, la sérologie : demandez le total à la clinique en indiquant le pays."
+  },
+  "passeport": {
+    "comprend": [
+      "Le carnet officiel (passeport européen pour animal de compagnie) rempli par le vétérinaire : identité de l'animal, numéro de puce, propriétaire.",
+      "La prise en main administrative, parfois comptée comme une consultation courte."
+    ],
+    "exclut": [
+      "Le vaccin contre la rage, indispensable pour voyager, à son propre tarif.",
+      "L'identification par puce, préalable obligatoire.",
+      "Les traitements exigés par certains pays (vermifuge contre l'échinocoque, par exemple) et la sérologie antirabique."
+    ],
+    "conseil": "Demandez le passeport pendant la visite vaccinale : beaucoup de cliniques le délivrent alors pour quelques euros de plus que le prix affiché seul."
   }
 }

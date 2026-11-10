@@ -622,7 +622,7 @@ def preparer_contexte(
     nb_tel = len([c for c in avec + sans if c['distance_km'] <= rayon and c.get('telephone')])
     nb_sans = comptes[rayon]['sans']
     nb_total = len(dans_rayon) + nb_sans
-    actes_connexes = [a for a in actes if a['id'] != acte['id']][:6]
+    actes_connexes = [a for a in actes if a['id'] != acte['id'] and not a.get('national_seul')][:6]
     national = NATIONAL.get(acte['id'], {})
     if national.get('n', 0) < SEUIL_NATIONAL or acte.get('sans_tarif'):
         national = None
@@ -729,7 +729,7 @@ def generer(
     compteur = 0
     dates_pages: dict[str, str] = {}
 
-    actes_t  = [a for a in actes  if not filtre_acte  or a['id']   == filtre_acte]
+    actes_t  = [a for a in actes  if (not filtre_acte or a['id'] == filtre_acte) and not a.get('national_seul')]
     villes_t = [v for v in villes if not filtre_ville or v['slug'] == filtre_ville]
     villes_t = [v for v in villes_t if v.get('lat')]  # skip villes sans GPS
 

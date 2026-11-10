@@ -188,6 +188,7 @@ def detail_acte(acte_id: str, tarifs: list) -> dict:
         'types':        prix_par_type(acte_id, tarifs),
         'poids':        prix_selon_poids(acte_id, tarifs),
         'moins_cheres': lignes[:10],
+        'toutes':       lignes,
         'plus_cheres':  lignes[-3:][::-1] if len(lignes) > 12 else [],
         'tranches':     tranches,
         'total':        len(lignes),
@@ -260,9 +261,10 @@ def description_nationale(acte: dict, st: dict, types: dict | None = None,
              f"{b['med']} € pour {b['court']}. Moins chères et prix par commune.")
         if len(d) <= 165:
             return d
+    fin = ("Liste complète des cliniques qui publient ce prix, du moins cher au plus cher."
+           if acte.get('national_seul') else "Classement des moins chères et prix commune par commune.")
     return (f"{lib[0].upper()}{lib[1:]} : de {st['min']} € à {st['max']} €, "
-            f"médiane {st['med']} € sur {st['n']} cliniques françaises. "
-            f"Classement des moins chères et prix commune par commune.")
+            f"médiane {st['med']} € sur {st['n']} cliniques françaises. {fin}")
 
 
 def contexte_index_actes(actes: list, stats: dict, nb_cliniques: int,
@@ -515,10 +517,11 @@ def pages_indexables(villes, actes, tarifs, toutes=None, seuil=1, rayon=None) ->
     le sous-ensemble proposé à l'exploration.
     """
     par_acte = {}
+    nationaux = {a['id'] for a in actes if a.get('national_seul')}
     for c in tarifs:
         for t in c.get('tarifs', []):
             a = t.get('acte_id')
-            if a:
+            if a and a not in nationaux:
                 par_acte.setdefault(a, []).append((c['lat'], c['lon']))
     # Les pages annuaire (urgences) sont indexables sans prix : elles valent
     # par les numéros de téléphone qu'elles rassemblent.
