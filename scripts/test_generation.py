@@ -1336,6 +1336,16 @@ def test_actes_nationaux(sortie: Path):
              "Recherche par ville : les actes nationaux ne sont pas proposés")
 
 
+def test_observatoire(sortie: Path):
+    """Le baromètre dit qui publie ses prix et donne la consultation par département."""
+    h = (sortie / 'barometre-prix-veterinaires' / 'index.html').read_text(encoding='utf-8')
+    verifier('id="qui-publie"' in h and re.search(r'affichent au moins un prix sur leur site,\s*soit <strong>\d+,\d', h),
+             "Baromètre : part des cliniques qui publient, avec une décimale")
+    verifier('Seules ' in h and '% des cliniques référencées publient' in h, "Constat sur la part qui publie")
+    verifier('id="departements"' in h and h.count('<th scope="row">') > 20, "Consultation par département : tableau fourni")
+    verifier('(75)' in h, "Paris figure dans le tableau des départements")
+
+
 def test_accessibilite(html: str):
     """Repères, états et annonces attendus par les technologies d'assistance."""
     verifier('lien-evitement' in html, "Lien d'évitement présent")
@@ -1460,6 +1470,8 @@ def main():
         test_couverture(sortie)
         print("\nActes nationaux")
         test_actes_nationaux(sortie)
+        print("\nObservatoire")
+        test_observatoire(sortie)
         print("\nLien « Écrire »")
         test_courriels(sortie, html)
         print("\nAccessibilité")

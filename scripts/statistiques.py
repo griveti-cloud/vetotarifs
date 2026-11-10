@@ -163,3 +163,50 @@ def contexte_barometre(actes: list, stats: dict, tarifs: list, periode: str) -> 
     return {'lignes_actes': lignes_actes, 'regions_consult': regions_consult,
             'capitale': capitale, 'constats': [insecables(c) for c in constats],
             'seuil_region': SEUIL_REGION}
+
+
+# ── Observatoire : qui publie ses prix, et la consultation par département ───
+
+SEUIL_DEPARTEMENT = 5
+
+
+def publication_par_region(osm: list, tarifs: list) -> dict:
+    """
+    Part des cliniques qui publient au moins un prix, en France et par région.
+    `osm` : toutes les cliniques référencées ; `tarifs` : celles qui ont un prix
+    affichable. Une région n'est listée qu'à partir de 30 cliniques référencées.
+    """
+    cles = {(c.get('lat'), c.get('lon')) for c in tarifs}
+    total: dict[str, int] = {}
+    avec: dict[str, int] = {}
+    for c in osm:
+        r = region(c.get('code_postal', ''))
+        if not r:
+            continue
+        total[r] = total.get(r, 0) + 1
+        if (c.get('lat'), c.get('lon')) in cles:
+            avec[r] = avec.get(r, 0) + 1
+    lignes = [{'nom': r, 'total': n, 'avec': avec.get(r, 0), 'pct': round(avec.get(r, 0) * 100 / n, 1)}
+              for r, n in total.items() if n >= 30]
+    lignes.sort(key=lambda x: (-x['pct'], x['nom']))
+    n_tot, n_avec = len(osm), len(tarifs)
+    return {'regions': lignes, 'total': n_tot, 'avec': n_avec,
+            'pct': round(n_avec * 100 / n_tot, 1) if n_tot else 0}
+
+
+def consultation_par_departement(tarifs: list, departements: list[dict]) -> list[dict]:
+    """Médiane de la consultation par département, dès SEUIL_DEPARTEMENT prix."""
+    noms = {d['code']: d['nom'] for d in departements}
+    par: dict[str, list[int]] = {}
+    for c in tarifs:
+        t = premier_par_acte(c.get('tarifs', [])).get('consultation')
+        cp = str(c.get('code_postal', ''))
+        if not t or len(cp) < 2:
+            continue
+        code = '2A' if cp.startswith('200') or cp.startswith('201') else ('2B' if cp.startswith('20') else cp[:2])
+        if cp.startswith('97') or cp.startswith('98'):
+            code = cp[:3]
+        par.setdefault(code, []).append(t['prix_bas'])
+    lignes = [{'code': k, 'nom': noms.get(k, k), 'n': len(v), 'med': mediane(v), 'min': min(v), 'max': max(v)}
+              for k, v in par.items() if len(v) >= SEUIL_DEPARTEMENT]
+    return sorted(lignes, key=lambda x: (-x['med'], x['code']))

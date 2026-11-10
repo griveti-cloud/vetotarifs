@@ -31,7 +31,8 @@ from regles_tarifs import (ACTES_MENTION_ANESTHESIE, bilan_anesthesie, hors_cham
 import affiliation
 import budget as budget_vet
 from types_actes import prix_par_type, prix_selon_poids, type_tarif
-from statistiques import (SEUIL_REGION, contexte_barometre, essentiel_acte,
+from statistiques import (SEUIL_DEPARTEMENT, SEUIL_REGION, consultation_par_departement,
+                          contexte_barometre, essentiel_acte, publication_par_region,
                           insecables, nombre_fr, prix_par_acte, stats_regions)
 import contributions
 import courriels
@@ -629,6 +630,7 @@ def main():
                       trim_blocks=True, lstrip_blocks=True)
     # 3945 → « 3 945 », avec une espace insécable : le nombre ne se coupe pas
     env.filters['nombre'] = lambda n: f"{n:,}".replace(',', '\u00a0')
+    env.filters['remplace_point'] = lambda x: str(x).replace('.', ',')
     env.globals['affiliation'] = affiliation.charger()
     # Le type de page (ref_page, passé au rendu) précède l'emplacement dans la
     # référence de clic : « ville-bandeau », « nat-carte », « accueil-carte »…
@@ -734,6 +736,17 @@ def main():
 
     # Baromètre : la page à proposer aux journalistes et aux associations
     ctx_b = contexte_barometre(actes, stats, tarifs, commun['periode_donnees'])
+    # Observatoire : qui publie ses prix, et la consultation par département
+    ctx_b['publication'] = publication_par_region(osm, tarifs)
+    ctx_b['departements'] = consultation_par_departement(
+        tarifs, json.loads((REP_DONNEES / 'departements.json').read_text(encoding='utf-8')))
+    ctx_b['seuil_departement'] = SEUIL_DEPARTEMENT
+    pub = ctx_b['publication']
+    if len(pub['regions']) >= 3:
+        haut, bas = pub['regions'][0], pub['regions'][-1]
+        ctx_b['constats'].append(insecables(
+            f"Seules {str(pub['pct']).replace('.', ',')} % des cliniques référencées publient un prix sur leur site : "
+            f"{str(haut['pct']).replace('.', ',')} % en {haut['nom']}, {str(bas['pct']).replace('.', ',')} % en {bas['nom']}."))
     ctx_b['donnees_structurees'] = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', 'name': f"Baromètre des prix vétérinaires {annee_donnees}",
          'inLanguage': 'fr-FR', **({'dateModified': modif_tout} if modif_tout else {})},

@@ -114,6 +114,69 @@
     </div>
     {% endif %}
 
+    {% if publication %}
+    <h2 class="titre-section" id="qui-publie">Qui publie ses prix ?</h2>
+    <p class="intro-section">
+      Sur {{ publication.total|nombre }} cliniques et cabinets référencés en France,
+      <strong>{{ publication.avec|nombre }}</strong> affichent au moins un prix sur leur site,
+      soit <strong>{{ publication.pct|remplace_point }}&nbsp;%</strong>. Part par région, pour les régions
+      comptant au moins 30 établissements référencés.
+    </p>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix">
+        <caption class="sr-seul">Part des cliniques vétérinaires publiant leurs prix, par région</caption>
+        <thead>
+          <tr>
+            <th scope="col">Région</th>
+            <th scope="col"><span class="col-long">Publient un prix</span><span class="col-court">Part</span></th>
+            <th scope="col"><span class="col-long">Cliniques référencées</span><span class="col-court">Total</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in publication.regions %}
+          <tr>
+            <th scope="row">{{ r.nom }}</th>
+            <td><strong>{{ r.pct|remplace_point }}&nbsp;%</strong> <span class="col-long">({{ r.avec }})</span></td>
+            <td>{{ r.total }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if departements|length >= 5 %}
+    <h2 class="titre-section" id="departements">La consultation, département par département</h2>
+    <p class="intro-section">
+      Départements comptant au moins {{ seuil_departement }} cliniques dont le prix de consultation
+      est publié, du plus cher au moins cher. En dessous de 10 prix, la médiane reste fragile :
+      le nombre de cliniques est indiqué pour chaque ligne.
+    </p>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix">
+        <caption class="sr-seul">Prix médian de la consultation vétérinaire par département</caption>
+        <thead>
+          <tr>
+            <th scope="col">Département</th>
+            <th scope="col">Médiane</th>
+            <th scope="col"><span class="col-long">Du moins cher au plus cher</span><span class="col-court">Écart</span></th>
+            <th scope="col"><span class="col-long">Cliniques</span><span class="col-court">Nb</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in departements %}
+          <tr>
+            <th scope="row">{{ d.nom }} ({{ d.code }})</th>
+            <td><strong>{{ d.med }}&nbsp;€</strong></td>
+            <td>{{ d.min }} à {{ d.max }}&nbsp;€</td>
+            <td>{{ d.n }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
     <h2 class="titre-section">Méthode et limites</h2>
     <ul class="liste-texte">
       <li><strong>Source.</strong> Prix publiés par les cliniques sur leur propre site,
@@ -122,8 +185,13 @@
       <li><strong>Représentativité.</strong> Seules {{ part_tarifees }}&nbsp;% des cliniques
       référencées publient leurs prix. Rien ne garantit qu'elles pratiquent les mêmes
       tarifs que les autres : ce baromètre décrit les prix affichés, pas l'ensemble du marché.</li>
-      <li><strong>Régions.</strong> Une clinique est rattachée à sa région par son code postal.
-      Aucune médiane n'est publiée en dessous de {{ seuil_region }} prix.</li>
+      <li><strong>Régions et départements.</strong> Une clinique est rattachée à sa région et à
+      son département par son code postal. Aucune médiane régionale n'est publiée en dessous de
+      {{ seuil_region }} prix, aucune médiane départementale en dessous de {{ seuil_departement }}.</li>
+      <li><strong>Part des cliniques qui publient.</strong> Rapport entre les établissements où
+      au moins un prix a pu être relevé et tous les établissements référencés (OpenStreetMap et
+      Google Places croisés). Un établissement sans site, ou dont le site n'a pas pu être lu,
+      compte parmi ceux qui ne publient pas.</li>
       <li><strong>Prix affichés.</strong> Il s'agit du prix de base annoncé, sans les examens,
       médicaments ou suppléments éventuels. Les prix « à partir de » ne sont pas retenus.</li>
       <li><strong>Contenu des actes.</strong> Un même intitulé recouvre des prestations
