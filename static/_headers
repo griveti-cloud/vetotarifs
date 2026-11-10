@@ -21,3 +21,10 @@
 
 /villes-index.json
   Cache-Control: public, max-age=86400
+
+# Fichiers de données bruts : jamais indexés, jamais mis en cache par les
+# intermédiaires. Servis par functions/donnees/[[fichier]].js aux seules pages
+# du site (voir cette fonction).
+/donnees/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: private, max-age=86400

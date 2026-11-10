@@ -156,7 +156,10 @@ def test_synthese_rayon(sortie: Path):
     # plus lointaine et moins chère
     import hashlib
     url = re.search(r'data-france-url="([^"]*)"', html)
-    liste_fr = json.loads(texte_france) if texte_france else []
+    doc_fr = json.loads(texte_france) if texte_france else {}
+    liste_fr = doc_fr.get('v', [])
+    verifier(doc_fr.get('source') == 'https://vetotarifs.fr' and 'L. 342-1' in doc_fr.get('conditions', ''),
+             "Liste nationale : enveloppe de provenance (source, conditions de reprise)")
     verifier(bool(url and url.group(1).startswith('/donnees/france-consultation.json?v=')
                   and url.group(1).endswith(hashlib.md5(texte_france.encode('utf-8')).hexdigest()[:8])),
              "Adresse de la liste nationale versionnée par son contenu")
@@ -1269,6 +1272,31 @@ def test_securite(html: str):
              "Politique sans 'unsafe-inline' pour les scripts")
 
 
+def test_protection_donnees(sortie: Path):
+    """La base des prix est annoncée comme protégée et ses fichiers bruts ne sont pas offerts aux robots."""
+    robots = (sortie / 'robots.txt').read_text(encoding='utf-8')
+    verifier('Disallow: /donnees/' in robots and 'User-agent: GPTBot' in robots
+             and 'User-agent: *\nAllow: /' in robots,
+             "robots.txt : données brutes fermées, robots d'entraînement cantonnés, moteurs libres")
+    verifier('ChatGPT-User' not in robots and 'Perplexity-User' not in robots,
+             "robots.txt : les outils qui citent une page à la demande ne sont pas bloqués")
+    llms = (sortie / 'llms.txt').read_text(encoding='utf-8')
+    verifier(llms.startswith('# VétoTarifs') and 'L. 342-1' in llms and 'médiane' in llms
+             and 'https://vetotarifs.fr/tarifs/consultation/' in llms,
+             "llms.txt : présentation, ordres de grandeur, conditions de reprise")
+    mentions = (sortie / 'mentions-legales' / 'index.html').read_text(encoding='utf-8')
+    verifier('id="base-de-donnees"' in mentions and 'L. 342-1' in mentions and 'source : VétoTarifs' in mentions,
+             "Mentions légales : base de données nommée, interdiction et autorisation de citer")
+    entetes = (REP / 'static' / '_headers').read_text(encoding='utf-8')
+    verifier('/donnees/*' in entetes and 'X-Robots-Tag: noindex' in entetes.split('/donnees/*')[1],
+             "En-têtes : /donnees/ non indexable")
+    fonction = (REP / 'functions' / 'donnees' / '[[fichier]].js').read_text(encoding='utf-8')
+    verifier('Sec-Fetch-Site' in fonction and 'env.ASSETS.fetch' in fonction and '403' in fonction,
+             "Fonction /donnees/ : servie aux pages du site seulement")
+    js = (REP / 'static' / 'js' / 'liste.js').read_text(encoding='utf-8')
+    verifier('donnees.v || donnees' in js, "liste.js lit l'enveloppe de provenance")
+
+
 def test_accessibilite(html: str):
     """Repères, états et annonces attendus par les technologies d'assistance."""
     verifier('lien-evitement' in html, "Lien d'évitement présent")
@@ -1301,7 +1329,7 @@ def test_courriels(sortie: Path, html: str):
     verifier('/static/js/courriel.js' in html, "Script de révélation chargé sur les pages ville")
     if adresses:
         codes = [l.get('e') for f in (sortie / 'donnees').glob('france-*.json')
-                 for l in json.loads(f.read_text(encoding='utf-8')) if l.get('e')]
+                 for l in json.loads(f.read_text(encoding='utf-8'))['v'] if l.get('e')]
         verifier(codes and all(courriels.decoder(c) in adresses for c in codes),
                  "Listes nationales : adresses encodées présentes et valides", f"{len(codes)} codes")
 
@@ -1387,6 +1415,8 @@ def main():
         test_regles_tarifs()
         print("\nSécurité")
         test_securite(html)
+        print("\nProtection de la base des prix")
+        test_protection_donnees(sortie)
         print("\nLien « Écrire »")
         test_courriels(sortie, html)
         print("\nAccessibilité")

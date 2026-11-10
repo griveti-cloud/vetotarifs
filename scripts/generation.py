@@ -157,7 +157,15 @@ def listes_france(actes: list[dict], cliniques: list[dict]) -> dict[str, tuple[s
             lignes.append({k: v for k, v in ligne.items() if v or k == 'p'})
         if lignes:
             lignes.sort(key=lambda x: (x['p'], x['n']))
-            texte = json.dumps(lignes, ensure_ascii=False, separators=(',', ':'))
+            # Enveloppe de provenance : chaque fichier dit d'où il vient et ce
+            # qu'il est permis d'en faire. Une copie qui l'oublie se trahit ;
+            # une copie qui la garde cite sa source.
+            doc = {'source': 'https://vetotarifs.fr', 'acte': a['id'],
+                   'conditions': 'Base de données protégée (CPI, art. L. 342-1 et L. 342-2). '
+                                 'Extraction interdite ; citation ponctuelle avec lien bienvenue : '
+                                 'https://vetotarifs.fr/mentions-legales/#base-de-donnees',
+                   'v': lignes}
+            texte = json.dumps(doc, ensure_ascii=False, separators=(',', ':'))
             res[a['id']] = (texte, hashlib.md5(texte.encode('utf-8')).hexdigest()[:8])
     return res
 

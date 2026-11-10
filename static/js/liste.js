@@ -126,7 +126,7 @@
     fetch(URL_FRANCE)
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (donnees) {
-        cartesFrance = donnees.map(carteFrance);
+        cartesFrance = (donnees.v || donnees).map(carteFrance);
         cartesFrance.forEach(function (c) { liste.appendChild(c); });
         if (france) afficher();
       })

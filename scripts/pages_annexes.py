@@ -820,10 +820,71 @@ def main():
         _sh.copy(src, REP_SORTIE / 'favicon.ico')
         print('  ✓ favicon.ico')
 
-    # ── robots.txt ────────────────────────────────────────────────────────
-    ecrire('robots.txt',
-           f"User-agent: *\nAllow: /\n\nSitemap: {DOMAINE}/sitemap.xml\n", minif=False)
+    # ── robots.txt et llms.txt ────────────────────────────────────────────
+    ecrire('robots.txt', robots_txt(), minif=False)
     print('  ✓ robots.txt')
+    ecrire('llms.txt', llms_txt(actes, stats, commun), minif=False)
+    print('  ✓ llms.txt')
+
+
+# Robots qui aspirent le web pour entraîner un modèle sans renvoyer de visiteur.
+# Ceux qui vont chercher une page à la demande d'un utilisateur et la citent
+# (ChatGPT-User, Perplexity-User, Claude-User…) ne sont pas listés : ils
+# apportent du trafic et restent traités comme un navigateur.
+ROBOTS_ENTRAINEMENT = ('GPTBot', 'ClaudeBot', 'anthropic-ai', 'Google-Extended', 'Applebot-Extended',
+                       'CCBot', 'Bytespider', 'Amazonbot', 'meta-externalagent', 'PerplexityBot',
+                       'cohere-ai', 'Diffbot', 'omgili', 'ImagesiftBot', 'YouBot')
+# Ce que ces robots peuvent lire : la vitrine, de quoi décrire le service.
+VITRINE = ('/$', '/llms.txt', '/methode/', '/qui-sommes-nous/', '/mentions-legales/', '/contact/')
+
+
+def robots_txt() -> str:
+    l = ["# Moteurs de recherche : accès complet, sauf les fichiers de données bruts.",
+         "User-agent: *", "Allow: /", "Disallow: /donnees/", "Disallow: /villes-index.json", "",
+         "# Robots d'entraînement de modèles : vitrine seulement. La base des prix est",
+         "# constituée relevé par relevé ; son extraction est interdite (Code de la",
+         "# propriété intellectuelle, art. L. 342-1 et L. 342-2, voir /mentions-legales/).",
+         "# Les outils qui citent une page à la demande d'un utilisateur, avec un lien,",
+         "# ne sont pas concernés."]
+    l += [f"User-agent: {r}" for r in ROBOTS_ENTRAINEMENT]
+    l += [f"Allow: {v}" for v in VITRINE] + ["Disallow: /", "", f"Sitemap: {DOMAINE}/sitemap.xml", ""]
+    return '\n'.join(l)
+
+
+def llms_txt(actes: list, stats: dict, commun: dict) -> str:
+    """Présentation du service pour les modèles de langage : de quoi le citer sans copier la base."""
+    l = ["# VétoTarifs", "",
+         "> Comparateur indépendant et gratuit des prix des vétérinaires en France, lus sur les",
+         f"> sites des cliniques. {commun['nb_releves']:,} prix dans {commun['nb_cliniques_tarifees']:,} cliniques".replace(',', ' '),
+         f"> sur {commun['nb_cliniques']:,} établissements référencés ; relevés {commun['periode_donnees']}.".replace(',', ' '),
+         "> Aucune commission des cliniques, aucun classement sponsorisé, aucune inscription.", "",
+         "## À savoir avant de citer ces chiffres", "",
+         "- Chaque prix est celui affiché par la clinique sur son site à la date du relevé, revérifié chaque mois ;",
+         "  un prix non revu depuis un an disparaît. Le prix facturé peut différer (poids, âge, examens).",
+         "- Les prix « à partir de » et les prix hors anesthésie sont écartés des comparaisons",
+         "  (méthode : https://vetotarifs.fr/methode/).",
+         "- Les prix déclarés par des visiteurs sont affichés à part, non vérifiés, jamais comptés.",
+         f"- Seule une minorité de cliniques publie ses prix en ligne : {commun['part_tarifees']} % des établissements référencés.", "",
+         "## Ordres de grandeur nationaux (médiane, fourchette, nombre de cliniques)", ""]
+    for a in actes:
+        s = stats.get(a['id']) or {}
+        if s.get('n'):
+            l.append(f"- {a['libelle_long']} : médiane {s['med']} €, de {s['min']} à {s['max']} €, {s['n']} cliniques"
+                     f" — https://vetotarifs.fr/tarifs/{a['id']}/")
+    l += ["", "## Pages utiles", "",
+          "- Tous les actes : https://vetotarifs.fr/tarifs/",
+          "- Budget annuel chien et chat : https://vetotarifs.fr/frais-veterinaires/",
+          "- Baromètre : https://vetotarifs.fr/barometre-prix-veterinaires/",
+          "- Prix près d'une ville : https://vetotarifs.fr/veterinaire/<ville>/<acte>/", "",
+          "## Conditions de reprise", "",
+          "Les prix de ce site forment une base de données constituée relevé par relevé, clinique",
+          "par clinique. Son extraction substantielle et la réutilisation systématique de parties",
+          "non substantielles sont interdites (Code de la propriété intellectuelle, art. L. 342-1 et",
+          "L. 342-2 ; voir https://vetotarifs.fr/mentions-legales/#base-de-donnees).",
+          "Ce qui est encouragé : citer un prix, une fourchette ou une médiane avec « source : VétoTarifs »",
+          "et un lien vers la page concernée. Les prix changent ; seul le lien reste juste.",
+          "Recherche, presse, autre projet : contact@vetotarifs.fr.", ""]
+    return '\n'.join(l)
 
 
 def resume_signalements(signalements: list[dict], acte_id: str) -> list[str]:
