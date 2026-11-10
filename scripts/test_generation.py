@@ -444,6 +444,11 @@ def test_dates_reelles(sortie: Path, html: str):
     cartes = len(re.findall(r'class="carte" data-dist', html))
     verifier(cartes and html.count('Prix relevé le') == cartes,
              f"Chaque fiche tarifée affiche sa date de relevé ({cartes})")
+    preuves = re.findall(r'Prix relevé le [^<]+ sur <a href="(https?://[^"]+)" target="_blank" rel="noopener nofollow">la page tarifs de la clinique</a>', html)
+    verifier(preuves and len(preuves) >= cartes * 0.8,
+             f"Preuve par prix : lien vers la page de la clinique sur {len(preuves)} fiches sur {cartes}")
+    js = (REP / 'static' / 'js' / 'liste.js').read_text(encoding='utf-8')
+    verifier("'la page tarifs de la clinique'" in js and "c.u" in js, "liste.js : preuve par prix sur les fiches de toute la France")
     verifier(not (sortie / '_dates_pages.json').exists(),
              "Fichier de travail des dates non publié")
 

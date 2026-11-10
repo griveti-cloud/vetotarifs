@@ -108,7 +108,16 @@
     if (c.an === 'comprise') g.appendChild(el('div', 'carte-anesthesie', 'Anesthésie comprise, selon la clinique'));
     else if (c.an === 'non_precisee')
       g.appendChild(el('div', 'carte-anesthesie', 'Anesthésie : la clinique ne précise pas si elle est comprise'));
-    if (c.r) g.appendChild(el('div', 'carte-releve', 'Prix relevé le ' + c.r));
+    if (c.r) {
+      var releve = el('div', 'carte-releve', 'Prix relevé le ' + c.r);
+      if (/^https?:\/\//.test(c.u || '')) {          // preuve : la page de la clinique
+        releve.appendChild(document.createTextNode(' sur '));
+        var src = lien('', c.u, 'la page tarifs de la clinique', true);
+        src.rel = 'noopener nofollow';
+        releve.appendChild(src);
+      }
+      g.appendChild(releve);
+    }
     var actions = el('div', 'carte-actions');
     if (tel) actions.appendChild(lien('btn-appeler', 'tel:' + tel.replace(/ /g, ''), '📞 Appeler'));
     if (/^https?:\/\//.test(c.s || '')) actions.appendChild(lien('btn-site', c.s, '🌐 Site web', true));

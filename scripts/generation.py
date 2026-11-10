@@ -153,7 +153,8 @@ def listes_france(actes: list[dict], cliniques: list[dict]) -> dict[str, tuple[s
                      'p': t['prix_bas'], 'ph': t.get('prix_haut'),
                      'ty': (type_tarif(a['id'], t.get('libelle_brut', '')) or {}).get('nom'),
                      'an': mention_anesthesie(a['id'], t.get('libelle_brut', '')),
-                     'r': date_fr(t['date_releve']), 'e': courriels.code(c)}
+                     'r': date_fr(t['date_releve']), 'e': courriels.code(c),
+                     'u': c.get('url_tarifs', '') if str(c.get('url_tarifs', '')).startswith('http') else ''}
             lignes.append({k: v for k, v in ligne.items() if v or k == 'p'})
         if lignes:
             lignes.sort(key=lambda x: (x['p'], x['n']))
@@ -265,6 +266,8 @@ def _index_tarifs(acte_id: str, cliniques_tarifs: list[dict]) -> list[dict]:
                     'prix_haut':     t.get('prix_haut'),
                     'date_releve':   t['date_releve'],
                     'date_modif':    t.get('date_modif', t['date_releve']),
+                    # Preuve : la page de la clinique où le prix a été lu
+                    'url_tarifs':    (c.get('url_tarifs') or '') if str(c.get('url_tarifs', '')).startswith('http') else '',
                     # « Échographie cardiaque » et « de gestation » n'ont pas le même prix
                     'type_nom':      (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('nom'),
                     'type_phrase':   (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('phrase'),
@@ -366,6 +369,7 @@ def fusionner_cliniques_zone(
             fiche['date_releve']   = t['date_releve']
             fiche['date_modif']    = t['date_modif']
             fiche['releve_fr']     = date_fr(t['date_releve'])
+            fiche['url_tarifs']    = t.get('url_tarifs', '')
             fiche['type_nom']      = t.get('type_nom')
             fiche['type_phrase']   = t.get('type_phrase')
             fiche['anesthesie']    = t.get('anesthesie')
@@ -394,6 +398,7 @@ def fusionner_cliniques_zone(
             'date_releve':   t['date_releve'],
             'date_modif':    t['date_modif'],
             'releve_fr':     date_fr(t['date_releve']),
+            'url_tarifs':    t.get('url_tarifs', ''),
             'type_nom':      t.get('type_nom'),
             'type_phrase':   t.get('type_phrase'),
             'anesthesie':    t.get('anesthesie'),

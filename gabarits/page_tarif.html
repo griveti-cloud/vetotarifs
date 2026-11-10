@@ -187,7 +187,7 @@
           </div>
           {% if c.type_nom %}<div class="carte-type">{{ c.type_nom }}</div>{% endif %}
           {{ anesthesie.mention(c.anesthesie) }}
-          {% if c.releve_fr %}<div class="carte-releve">Prix relevé le {{ c.releve_fr }}</div>{% endif %}
+          {% if c.releve_fr %}<div class="carte-releve">Prix relevé le {{ c.releve_fr }}{% if c.url_tarifs %} sur <a href="{{ c.url_tarifs }}" target="_blank" rel="noopener nofollow">la page tarifs de la clinique</a>{% endif %}</div>{% endif %}
           {{ declarations(c, acte) }}
         </div>
         <div class="carte-actions">
