@@ -15,7 +15,7 @@ data/                          Données sources versionnées (~2 Mo)
                                propose chacune et mène à la ville dotée d'une page
                                la plus proche ; rafraîchi chaque 15 janvier par
                                .github/workflows/communes.yml
-  actes.json                   15 actes vétérinaires
+  actes.json                   17 actes vétérinaires (2 nationaux seulement : vaccin-rage, passeport)
   cliniques_france.json        4021 cliniques : contacts, notes Google, tarifs
   cliniques_osm_france.json    Cartographie OpenStreetMap brute (source)
   crematoriums.json            43 crématoriums pour animaux et les grilles de prix
