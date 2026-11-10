@@ -1346,6 +1346,22 @@ def test_observatoire(sortie: Path):
     verifier('(75)' in h, "Paris figure dans le tableau des départements")
 
 
+def test_facture(html: str):
+    """Facture facultative : formulaire, réception bornée, lecture protégée, mention légale."""
+    verifier('enctype="multipart/form-data"' in html and 'name="facture"' in html
+             and 'accept="image/jpeg,image/png,image/webp,image/heic,application/pdf"' in html,
+             "Formulaire : facture facultative, types restreints")
+    verifier("jamais publiée" in html and "90 jours" in html, "Formulaire : durée et usage de la facture annoncés")
+    fn = (REP / 'functions' / 'api' / 'signalement.js').read_text(encoding='utf-8')
+    verifier('FACTURE_MAX = 5 * 1024 * 1024' in fn and 'expirationTtl: FACTURE_TTL' in fn and 's.facture = true' in fn,
+             "Réception : 5 Mo, effacement automatique, seul un drapeau exporté")
+    lecture = (REP / 'functions' / 'api' / 'facture' / '[id].js').read_text(encoding='utf-8')
+    verifier('env.CLE_ADMIN' in lecture and '404' in lecture and 'no-store' in lecture,
+             "Lecture : clé secrète exigée, 404 sinon, jamais en cache")
+    mentions = (REP / 'gabarits' / 'mentions.html').read_text(encoding='utf-8')
+    verifier('90 jours' in mentions and 'effacement anticipé' in mentions, "Mentions légales : conservation et effacement")
+
+
 def test_accessibilite(html: str):
     """Repères, états et annonces attendus par les technologies d'assistance."""
     verifier('lien-evitement' in html, "Lien d'évitement présent")
@@ -1472,6 +1488,8 @@ def main():
         test_actes_nationaux(sortie)
         print("\nObservatoire")
         test_observatoire(sortie)
+        print("\nFacture jointe")
+        test_facture(html)
         print("\nLien « Écrire »")
         test_courriels(sortie, html)
         print("\nAccessibilité")

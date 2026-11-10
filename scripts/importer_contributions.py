@@ -62,6 +62,10 @@ def normaliser_soumission(s: dict) -> dict | None:
         valeur = s.get(champ) or s.get('_' + champ) or s.get('_referrer' if champ == 'page' else '')
         if valeur:
             c[champ] = str(valeur).strip()
+    if s.get('facture'):
+        c['facture'] = True          # une facture a été jointe ; « verifie » est posé à la main
+    if s.get('verifie'):
+        c['verifie'] = str(s['verifie'])[:10]
     if c.get('page', '').startswith('http'):
         c['page'] = '/' + c['page'].split('://', 1)[1].split('/', 1)[-1]
     return c

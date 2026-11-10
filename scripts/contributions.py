@@ -155,7 +155,9 @@ def publiables(contributions: list[dict], actes: list[dict], medianes: dict,
                 continue
             out.append({'acte': c['acte'], 'prix': c['prix'], 'annee': c['annee'],
                         'date': c['date'], 'date_fr': date_fr(c['date']),
-                        'clinique': c['clinique']})
+                        'clinique': c['clinique'],
+                        # Posé à la main après lecture de la facture jointe (date de la vérification)
+                        **({'verifie': c['verifie']} if c.get('verifie') else {})})
     return out
 
 

@@ -13,12 +13,19 @@
  *      lu chaque nuit par .github/workflows/signalements.yml, qui applique
  *      les règles de publication (scripts/contributions.py) ;
  *   4. copie à Formspree, pour que le propriétaire du site reçoive toujours
- *      un courriel par signalement.
+ *      un courriel par signalement ;
+ *   5. facture facultative (image ou PDF, 5 Mo au plus) : rangée à part dans
+ *      SIGNALEMENTS sous « f: », effacée d'elle-même au bout de 90 jours,
+ *      jamais publiée ni exportée. Seul le propriétaire du site la lit
+ *      (functions/api/facture/[id].js, clé CLE_ADMIN) pour vérifier le montant.
  * Sans espace de stockage configuré, seule la copie par courriel est faite :
  * le formulaire fonctionne comme avant.
  */
 
 const FORMSPREE = 'https://formspree.io/f/xnpabpqe';
+const FACTURE_MAX = 5 * 1024 * 1024;                 // 5 Mo
+const FACTURE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'application/pdf']);
+const FACTURE_TTL = 90 * 24 * 3600;                   // secondes : 90 jours
 
 // Contrôle de forme ; les règles de fond (clinique connue, médiane, prix publié
 // par la clinique) viennent à l'import (scripts/contributions.py).
@@ -61,11 +68,19 @@ async function empreinte(texte) {
 export async function onRequestPost(context) {
   const { request, env } = context;
   const merci = new URL('/merci/', request.url).toString();
-  let champs;
+  let champs, facture = null;
   try {
-    champs = Object.fromEntries(await request.formData());
+    const donnees = await request.formData();
+    champs = Object.fromEntries(donnees);
+    const f = donnees.get('facture');
+    if (f && typeof f === 'object' && f.size > 0) facture = f;
+    delete champs.facture;
   } catch {
     return new Response('Formulaire illisible', { status: 400 });
+  }
+  if (facture && (facture.size > FACTURE_MAX || !FACTURE_TYPES.has(facture.type))) {
+    return new Response('Facture : image (JPEG, PNG, WebP, HEIC) ou PDF de 5 Mo au plus. Revenez en arrière pour la changer ou la retirer.',
+                        { status: 400, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   }
   // Page d'origine : seul son chemin est gardé
   try {
@@ -88,8 +103,17 @@ export async function onRequestPost(context) {
   if (await dejaVu(context, await empreinte(ip + (env.SEL || 'vetotarifs')))) {
     return Response.redirect(merci, 303);
   }
+  let idFacture = '';
   if (env.SIGNALEMENTS) {
-    const cle = 's:' + s.date + ':' + crypto.randomUUID().slice(0, 8);
+    const id = crypto.randomUUID().slice(0, 8);
+    if (facture) {
+      idFacture = s.date.slice(0, 10) + '-' + id;
+      await env.SIGNALEMENTS.put('f:' + idFacture, await facture.arrayBuffer(),
+        { expirationTtl: FACTURE_TTL, metadata: { type: facture.type, taille: facture.size, acte: s.acte,
+                                                   prix: s.prix, clinique: s.clinique, date: s.date } });
+      s.facture = true;                         // seul un drapeau est exporté
+    }
+    const cle = 's:' + s.date + ':' + id;
     await env.SIGNALEMENTS.put(cle, '1', { metadata: s });
   }
 
@@ -101,6 +125,7 @@ export async function onRequestPost(context) {
   const copie = { ...s, _subject: (s.essai ? '[ESSAI] ' : '') + 'Signalement de prix VétoTarifs' };
   if (champs.email) copie.email = String(champs.email).slice(0, 120);
   if (champs.nom_clinique) copie.nom_clinique = String(champs.nom_clinique).slice(0, 120);
+  if (idFacture) copie.facture = new URL('/api/facture/' + idFacture, request.url).toString() + ' (clé CLE_ADMIN, 90 jours)';
   context.waitUntil(fetch(FORMSPREE, {
     method: 'POST',
     // Formspree peut n'accepter que les envois provenant du domaine du site

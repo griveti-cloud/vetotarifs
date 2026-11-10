@@ -7,9 +7,13 @@
 {% if c.declarations %}
 <div class="carte-declarations">
   {% for s in c.declarations %}
-  <p>💬 {{ acte.libelle_long }} : <strong>{{ s.prix }}&nbsp;€</strong> payés en {{ s.annee }}, selon un visiteur du site <span class="declare-le">(déclaré le {{ s.date_fr }})</span></p>
+  <p>💬 {{ acte.libelle_long }} : <strong>{{ s.prix }}&nbsp;€</strong> payés en {{ s.annee }}, selon un visiteur du site <span class="declare-le">(déclaré le {{ s.date_fr }})</span>{% if s.verifie %} <span class="declare-verifie">✔ montant et clinique vérifiés sur facture par VétoTarifs</span>{% endif %}</p>
   {% endfor %}
+  {% if c.declarations | selectattr('verifie') | list | length == c.declarations | length %}
+  <p class="declarations-note">Vérifié sur facture : le montant et la clinique correspondent au document reçu ; l'auteur n'est pas identifié. Hors comparaison. <a href="/methode/#declarations">Règles et retrait</a></p>
+  {% else %}
   <p class="declarations-note">Non vérifié : ni l'auteur, ni le montant, ni la clinique ne sont contrôlés, seulement la vraisemblance du prix. Hors comparaison. <a href="/methode/#declarations">Règles et retrait</a></p>
+  {% endif %}
 </div>
 {% endif %}
 {% endmacro %}
@@ -383,7 +387,7 @@
     <button class="modal-fermer" data-action="fermer-modal" aria-label="Fermer">✕</button>
     <h3 id="modal-titre">Votre prix</h3>
     <p class="soin-fixe">Soin : <strong>{{ acte.libelle_long }}</strong></p>
-    <form action="/api/signalement" method="POST">
+    <form action="/api/signalement" method="POST" enctype="multipart/form-data">
       <input type="hidden" name="acte" value="{{ acte.id }}">
       <div class="piege" aria-hidden="true"><label>Laissez ce champ vide<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="clinique" id="modal-clinique" value="">
@@ -394,6 +398,9 @@
       <select id="m-annee" name="annee"><option>{{ annee }}</option><option>{{ annee - 1 }}</option><option>{{ annee - 2 }}</option></select>
       <label for="m-email">Courriel (facultatif)</label>
       <input id="m-email" type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email">
+      <label for="m-facture">Facture (facultatif, photo ou PDF, 5 Mo max.)</label>
+      <input id="m-facture" type="file" name="facture" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf">
+      <p class="note note-facture">La facture n'est jamais publiée. Elle sert uniquement à vérifier le montant et la clinique, puis elle est effacée, au plus tard 90 jours après l'envoi. Vous pouvez masquer votre nom et votre adresse avant de la photographier.</p>
       <button type="submit" class="btn-submit">Envoyer →</button>
     </form>
     <p class="note">Votre prix sera affiché sur la fiche de cette clinique, comme prix déclaré par un visiteur du site, non vérifié. Votre courriel n'est jamais affiché ni conservé. Un prix trop éloigné des prix connus n'est pas publié : <a href="/methode/#declarations">règles</a>.</p>
