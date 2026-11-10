@@ -196,6 +196,25 @@
     </div>
     {% endif %}
 
+    {% if couverture %}
+    <h2 class="titre-section" id="ce-que-couvre">Ce que couvre le tarif</h2>
+    <div class="couverture">
+      <div class="facteur couvre-oui">
+        <h3>Compris, en général</h3>
+        <ul>{% for l in couverture.comprend %}<li>{{ l }}</li>{% endfor %}</ul>
+      </div>
+      <div class="facteur couvre-non">
+        <h3>En plus, le plus souvent</h3>
+        <ul>{% for l in couverture.exclut %}<li>{{ l }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    {% if couverture.releves %}
+    <p class="couverture-releves"><strong>Dans nos relevés</strong> ({{ couverture.n }} cliniques comparées) :
+      {% for r in couverture.releves %}{{ r }} {% endfor %}</p>
+    {% endif %}
+    {% if couverture.conseil %}<p class="couverture-conseil">💡 {{ couverture.conseil }}</p>{% endif %}
+    {% endif %}
+
     {% if faq %}
     <h2 class="titre-section">Questions fréquentes</h2>
     <div class="faq">

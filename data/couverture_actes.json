@@ -1,0 +1,182 @@
+{
+  "_description": "Section « Ce que couvre le tarif » des pages nationales. Rédigé à la main, en termes généraux (« en général », « souvent ») : aucune règle n'est universelle, et la page complète chaque ligne par ce que disent les libellés relevés (couverture_actes.py). Relu par Gilles.",
+  "consultation": {
+    "comprend": [
+      "L'examen clinique complet : auscultation, palpation, prise de température, pesée, et les conseils qui en découlent.",
+      "Le temps de la consultation, le plus souvent 15 à 30 minutes."
+    ],
+    "exclut": [
+      "Les médicaments et les injections faites pendant la visite, facturés à part.",
+      "Les examens complémentaires (analyses, radiographie, échographie), chacun avec son propre tarif.",
+      "La majoration de soirée, de week-end ou d'urgence, qui relève du tarif d'urgence."
+    ],
+    "conseil": "Demandez à l'accueil si la visite de contrôle, quelques jours plus tard, est facturée au même prix : beaucoup de cliniques appliquent un tarif réduit pour un suivi."
+  },
+  "consultation-urgence": {
+    "comprend": [
+      "L'examen de l'animal en dehors des horaires ou sans rendez-vous, avec la majoration liée à l'horaire.",
+      "Les premiers gestes de stabilisation, selon la clinique."
+    ],
+    "exclut": [
+      "Les examens d'urgence (radiographie, échographie, analyses), facturés en plus et souvent majorés la nuit.",
+      "L'hospitalisation et les soins intensifs, comptés par jour ou par nuit.",
+      "Les médicaments et les perfusions."
+    ],
+    "conseil": "Au téléphone, demandez le prix de la consultation et le montant de l'acompte éventuel : la plupart des services d'urgence annoncent les deux avant votre arrivée."
+  },
+  "castration-chien": {
+    "comprend": [
+      "L'intervention chirurgicale et l'anesthésie générale, dans la grande majorité des tarifs.",
+      "La surveillance au réveil et, souvent, l'hospitalisation de la journée."
+    ],
+    "exclut": [
+      "Le bilan sanguin préanesthésique, proposé en option, surtout pour un chien âgé.",
+      "La collerette, les antidouleurs à la maison et parfois la visite de contrôle pour le retrait des points.",
+      "Le supplément de poids : au-delà d'un seuil (souvent 10, 20 ou 30 kg), le prix monte avec la dose d'anesthésique et la durée."
+    ],
+    "conseil": "Demandez un devis écrit avec le poids de votre chien : c'est le premier facteur du prix, et le tarif affiché correspond souvent au plus petit gabarit."
+  },
+  "sterilisation-chienne": {
+    "comprend": [
+      "L'ovariectomie (ablation des ovaires) ou l'ovario-hystérectomie, sous anesthésie générale.",
+      "L'hospitalisation de la journée et la surveillance du réveil, le plus souvent."
+    ],
+    "exclut": [
+      "Le bilan sanguin préanesthésique, en option dans la plupart des cliniques.",
+      "Les antidouleurs à poursuivre à la maison, la collerette ou le body de protection.",
+      "Le supplément de poids ou de race : une chienne de grande taille paie l'anesthésie et le temps opératoire plus cher."
+    ],
+    "conseil": "Précisez si votre chienne a déjà eu des chaleurs : une stérilisation avant la puberté est parfois tarifée moins cher, et le choix du moment se discute avec le vétérinaire."
+  },
+  "castration-chat": {
+    "comprend": [
+      "L'intervention et l'anesthésie générale ; c'est l'acte de chirurgie le plus standardisé.",
+      "Le retour à la maison le jour même, sans hospitalisation de nuit."
+    ],
+    "exclut": [
+      "L'identification par puce, obligatoire pour un chat, souvent proposée en même temps à prix réduit.",
+      "Le bilan sanguin préanesthésique, rarement nécessaire chez un jeune chat mais proposé en option.",
+      "Les antidouleurs à la maison, parfois compris, parfois facturés."
+    ],
+    "conseil": "Si votre chat n'est pas encore identifié, demandez le prix du forfait castration et puce : l'anesthésie sert aux deux et le total est souvent inférieur à la somme des deux actes."
+  },
+  "sterilisation-chatte": {
+    "comprend": [
+      "L'ovariectomie sous anesthésie générale, avec la surveillance du réveil.",
+      "Le retour à la maison le jour même dans la plupart des cliniques."
+    ],
+    "exclut": [
+      "Le body ou la collerette, et les antidouleurs à poursuivre à la maison.",
+      "Le bilan sanguin préanesthésique, en option.",
+      "La visite de contrôle et le retrait des points, parfois compris, parfois facturés."
+    ],
+    "conseil": "Une chatte en chaleur ou gestante se stérilise, mais l'intervention est plus longue : certaines cliniques appliquent un supplément. Demandez-le avant de prendre rendez-vous."
+  },
+  "vaccination-chien": {
+    "comprend": [
+      "L'injection du vaccin, avec le nombre de valences indiqué sur la grille (CHPPi, L4, parfois la rage).",
+      "L'examen clinique préalable, quand la clinique parle de « consultation vaccinale » ; sinon il est parfois facturé en plus."
+    ],
+    "exclut": [
+      "Les valences optionnelles : toux du chenil, piroplasmose, leishmaniose, Lyme, chacune à son prix.",
+      "Le passeport européen, nécessaire pour inscrire le premier vaccin contre la rage.",
+      "La primovaccination du chiot, qui demande deux ou trois injections à quelques semaines d'intervalle."
+    ],
+    "conseil": "Demandez le détail des valences : deux cliniques peuvent afficher « vaccin chien » pour des protections différentes. Le prix d'un rappel annuel n'est comparable qu'à valences égales."
+  },
+  "vaccination-chat": {
+    "comprend": [
+      "L'injection du vaccin de base (typhus et coryza, « TC »), avec ou sans la leucose selon le libellé.",
+      "L'examen clinique préalable, quand la clinique parle de « consultation vaccinale »."
+    ],
+    "exclut": [
+      "La leucose, souvent en option pour un chat qui sort, et la rage, obligatoire pour voyager.",
+      "Le test de dépistage FIV et FeLV avant la première vaccination contre la leucose.",
+      "Le passeport européen et la primovaccination du chaton en deux injections."
+    ],
+    "conseil": "Pour un chat d'appartement, le vaccin de base suffit souvent ; pour un chat qui sort, comparez les prix avec la leucose comprise, c'est l'écart le plus fréquent entre deux grilles."
+  },
+  "detartrage-chien": {
+    "comprend": [
+      "Le détartrage aux ultrasons et le polissage, sous anesthésie générale.",
+      "La surveillance du réveil et l'hospitalisation de la journée, le plus souvent."
+    ],
+    "exclut": [
+      "Les extractions dentaires, facturées à l'unité, qui peuvent dépasser le prix du détartrage lui-même.",
+      "La radiographie dentaire et le bilan sanguin préanesthésique, souvent conseillés chez un chien âgé.",
+      "L'anesthésie, dans certaines grilles qui l'affichent à part : vérifiez la mention sur chaque fiche."
+    ],
+    "conseil": "Demandez un devis après examen de la bouche : le nombre de dents à extraire n'est connu qu'une fois l'animal endormi, et c'est lui qui fait la facture finale."
+  },
+  "detartrage-chat": {
+    "comprend": [
+      "Le détartrage aux ultrasons et le polissage, sous anesthésie générale.",
+      "La surveillance du réveil, avec retour à la maison le jour même."
+    ],
+    "exclut": [
+      "Les extractions, fréquentes chez le chat (résorption dentaire), facturées à l'unité.",
+      "La radiographie dentaire, utile pour voir les racines, et le bilan préanesthésique.",
+      "L'anesthésie, quand la grille l'affiche séparément : la fiche le précise."
+    ],
+    "conseil": "Un devis en deux parties (détartrage seul, puis extractions éventuelles) évite les surprises : demandez-le ainsi."
+  },
+  "puce-electronique": {
+    "comprend": [
+      "La pose de la puce sous la peau, en quelques secondes, sans anesthésie.",
+      "L'enregistrement au fichier national I-CAD, dans la plupart des tarifs ; certaines cliniques facturent les frais de fichier à part."
+    ],
+    "exclut": [
+      "La consultation, quand la pose n'est pas faite pendant une visite déjà prévue.",
+      "Le passeport européen, à ajouter si l'animal doit voyager.",
+      "Le changement de propriétaire ultérieur, géré directement auprès de l'I-CAD."
+    ],
+    "conseil": "Faites poser la puce pendant la visite vaccinale ou la stérilisation : vous évitez une consultation dédiée."
+  },
+  "radio-veterinaire": {
+    "comprend": [
+      "Un cliché, le plus souvent ; une seconde incidence est facturée en plus ou comprise dans un forfait « deux clichés ».",
+      "La lecture par le vétérinaire traitant."
+    ],
+    "exclut": [
+      "La sédation ou l'anesthésie, nécessaires pour un animal douloureux ou agité.",
+      "La consultation qui précède l'examen.",
+      "L'interprétation par un spécialiste en imagerie, quand elle est demandée."
+    ],
+    "conseil": "Demandez si le prix est par cliché ou par examen : c'est la première source d'écart entre deux grilles."
+  },
+  "echographie": {
+    "comprend": [
+      "L'examen échographique de l'abdomen, complet ou ciblé sur un organe selon le libellé.",
+      "Le compte rendu du vétérinaire qui réalise l'examen."
+    ],
+    "exclut": [
+      "La tonte de la zone et la sédation, si l'animal ne se laisse pas examiner.",
+      "La consultation préalable et les ponctions ou biopsies guidées par l'échographie.",
+      "L'échographie cardiaque, un autre examen, à un autre prix."
+    ],
+    "conseil": "Précisez s'il s'agit d'une échographie abdominale complète ou d'un contrôle d'un seul organe : le temps d'examen, et le prix, vont du simple au double."
+  },
+  "bilan-sanguin": {
+    "comprend": [
+      "L'analyse des paramètres indiqués (numération, biochimie de base), sur place ou en laboratoire.",
+      "La prise de sang, dans la plupart des tarifs ; certaines cliniques la comptent à part."
+    ],
+    "exclut": [
+      "Les paramètres supplémentaires (thyroïde, ionogramme, marqueurs), chacun à son prix.",
+      "La consultation qui prescrit l'analyse.",
+      "Les tests spécifiques (FIV et FeLV, parasites), facturés séparément."
+    ],
+    "conseil": "Un « bilan préanesthésique » et un « bilan complet » ne mesurent pas la même chose : demandez la liste des paramètres avant de comparer deux prix."
+  },
+  "garde-veterinaire": {
+    "comprend": [
+      "L'accès à un vétérinaire la nuit, le week-end ou un jour férié, avec la majoration de garde.",
+      "L'examen de l'animal."
+    ],
+    "exclut": [
+      "Les examens, les médicaments et l'hospitalisation, facturés en plus.",
+      "Le déplacement à domicile, quand il existe, à un tarif distinct."
+    ],
+    "conseil": "Appelez avant de vous déplacer : le service de garde vous indique le prix de la consultation et l'acompte demandé."
+  }
+}

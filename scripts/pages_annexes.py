@@ -38,6 +38,7 @@ import courriels
 import cremation
 import pages_garde
 import questions_actes
+import couverture_actes
 from francais import un_une
 
 REP_PROJET  = Path(__file__).parent.parent
@@ -720,7 +721,8 @@ def main():
                              faq=faq_nationale(a, stats[a['id']], det),
                              bilan_anesthesie=(bilan_anesthesie(a['id'], osm, AUJ)
                                                if a['id'] in ACTES_MENTION_ANESTHESIE else None),
-                             facteurs=FACTEURS.get(a['id'], []), **commun))
+                             facteurs=FACTEURS.get(a['id'], []),
+                             couverture=couverture_actes.couverture(a['id'], tarifs), **commun))
     print(f"  ✓ /tarifs/<acte>/ ({len(actes)} pages)")
 
     for slug, titre, gab, _ in PAGES_FIXES:

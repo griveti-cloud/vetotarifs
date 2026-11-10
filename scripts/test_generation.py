@@ -1302,6 +1302,20 @@ def test_protection_donnees(sortie: Path):
     verifier('donnees.v || donnees' in js, "liste.js lit l'enveloppe de provenance")
 
 
+def test_couverture(sortie: Path):
+    """Chaque page nationale explique ce que le tarif comprend, avec le comptage des libellés."""
+    import couverture_actes
+    actes = json.loads((REP / 'data' / 'actes.json').read_text(encoding='utf-8'))
+    manquantes = [a['id'] for a in actes if a['id'] not in couverture_actes.TEXTES]
+    verifier(not manquantes, "Texte « Ce que couvre le tarif » rédigé pour chaque acte", str(manquantes))
+    html = (sortie / 'tarifs' / 'vaccination-chat' / 'index.html').read_text(encoding='utf-8')
+    verifier('id="ce-que-couvre"' in html and 'Compris, en général' in html and 'Dans nos relevés' in html
+             and re.search(r'\(\d+ cliniques comparées\)', html),
+             "Page du vaccin chat : section présente, comptage des libellés affiché")
+    verifier('toujours' not in html.split('id="ce-que-couvre"')[1].split('Questions fréquentes')[0].lower(),
+             "Aucun « toujours » dans la section")
+
+
 def test_accessibilite(html: str):
     """Repères, états et annonces attendus par les technologies d'assistance."""
     verifier('lien-evitement' in html, "Lien d'évitement présent")
@@ -1422,6 +1436,8 @@ def main():
         test_securite(html)
         print("\nProtection de la base des prix")
         test_protection_donnees(sortie)
+        print("\nCe que couvre le tarif")
+        test_couverture(sortie)
         print("\nLien « Écrire »")
         test_courriels(sortie, html)
         print("\nAccessibilité")
