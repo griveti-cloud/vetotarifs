@@ -28,6 +28,12 @@
 
     {{ guides.cartes() }}
 
+    <h2 class="titre-section">Un devis ou une facture en main&nbsp;?</h2>
+    <div class="outil-entree">
+      <a href="/verifier-mon-devis/"><strong>Vérifier un devis</strong><span>Chaque ligne comparée aux prix de {{ nb_cliniques_tarifees }} cliniques. Gratuit, rien n'est envoyé.</span></a>
+      <a href="/partager-ma-facture/"><strong>Partager ma facture</strong><span>Aucun prix en ligne trouvé pour {{ 100 - part_tarifees }}&nbsp;% des cliniques : les vôtres aident les autres.</span></a>
+    </div>
+
     <h2 class="titre-section">Prix moyens constatés en France</h2>
     <div class="liste-cliniques">
       {% for a in actes %}

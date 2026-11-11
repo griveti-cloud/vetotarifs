@@ -1084,17 +1084,32 @@ def test_contributions(sortie: Path):
                      "m.valider({acte:'vaccination-chien',prix:'60',annee:'2026',clinique:'o1219738409'}, d),"
                      "m.valider({acte:'vaccination-chien',prix:'2',clinique:'o1'}, d),"
                      "m.valider({acte:'<b>',prix:'60',clinique:'o1'}, d),"
-                     "m.valider({acte:'vaccination-chien',prix:'60',ville:'Beauvais'}, d)]));")
+                     "m.valider({acte:'vaccination-chien',prix:'60',ville:'Beauvais'}, d),"
+                     "m.validerLot({lignes:JSON.stringify([{acte:'consultation',prix:'45'},{acte:'vaccination-chien',prix:'62'}]),"
+                     "nature:'devis',annee:'2026',clinique:'o1219738409',lot:'ab12'}, d),"
+                     "m.validerLot({lignes:JSON.stringify([{acte:'consultation',prix:'45'},{acte:'x',prix:'1'}]),clinique:'o1'}, d),"
+                     "m.validerLot({lignes:JSON.stringify(Array(13).fill({acte:'consultation',prix:'45'})),clinique:'o1'}, d),"
+                     "m.validerLot({acte:'consultation',prix:'45',clinique:'o1',nature:'gratuit',lot:'zz'}, d)]));")
             r = subprocess.run(['node', '--input-type=module', '-e', essai], capture_output=True, text=True)
             if r.returncode:
                 verifier(False, "Fonction de réception exécutable", r.stderr[-300:])
             else:
-                ok, bas, acte, sans = json.loads(r.stdout)
+                ok, bas, acte, sans, lot, lot_faux, lot_long, seul = json.loads(r.stdout)
                 s = ok.get('signalement', {})
                 verifier(s.get('prix') == 60 and s.get('clinique') == 'o1219738409' and 'email' not in s,
                          "Réception : déclaration valide acceptée, clé gardée, sans adresse")
                 verifier(bas.get('erreur') == 'prix' and acte.get('erreur') == 'acte'
                          and sans.get('erreur') == 'clinique', "Réception : saisies invalides refusées")
+                ls = lot.get('signalements', [])
+                verifier(len(ls) == 2 and all(x.get('nature') == 'devis' and x.get('lot') == 'ab12'
+                                              and x.get('clinique') == 'o1219738409' for x in ls)
+                         and [x['prix'] for x in ls] == [45, 62],
+                         "Réception : devis de deux lignes, même clinique, même lot")
+                verifier(lot_faux.get('erreur') == 'acte' and lot_long.get('erreur') == 'lignes',
+                         "Réception : une ligne invalide ou plus de 12 lignes refusent tout l'envoi")
+                s1 = (seul.get('signalements') or [{}])[0]
+                verifier(len(seul.get('signalements', [])) == 1 and 'nature' not in s1 and 'lot' not in s1,
+                         "Réception : « + Mon prix » inchangé (prix payé, sans lot)")
     merci = sortie / 'merci' / 'index.html'
     verifier(merci.exists() and 'noindex' in merci.read_text(encoding='utf-8')
              and '/merci/' not in (sortie / 'sitemaps' / 'pages.xml').read_text(encoding='utf-8'),
@@ -1421,6 +1436,56 @@ def test_mediane_poids(sortie: Path):
              "Moitié centrale : même calcul en tête de page et dans « L'essentiel »")
 
 
+def test_outil_devis(sortie: Path):
+    """Vérificateur de devis et partage de facture : pages, données, liste des cliniques."""
+    import html as _h
+    for slug in ('verifier-mon-devis', 'partager-ma-facture'):
+        f = sortie / slug / 'index.html'
+        verifier(f.exists(), f"/{slug}/ générée")
+        if not f.exists():
+            return
+    page = (sortie / 'verifier-mon-devis' / 'index.html').read_text(encoding='utf-8')
+    verifier(all(f'/{s}/' in (sortie / 'sitemaps' / 'pages.xml').read_text(encoding='utf-8')
+                 for s in ('verifier-mon-devis', 'partager-ma-facture')), "Outil de devis : les deux pages au plan du site")
+    m = re.search(r'<script type="application/json" id="donnees-outil">(.*?)</script>', page, re.S)
+    donnees = json.loads(_h.unescape(m.group(1))) if m else {'actes': []}
+    par_id = {a['id']: a for a in donnees['actes']}
+    sys.path.insert(0, str(REP / 'scripts'))
+    import pages_annexes as pa
+    from regles_tarifs import stats_acte
+    tarifs = pa.charger()[2]
+    st = stats_acte('consultation', tarifs)
+    c = par_id.get('consultation', {})
+    verifier(c.get('med') == st['med'] and c.get('q1') == st['q1'] and c.get('q3') == st['q3'],
+             f"Outil de devis : mêmes chiffres que la page nationale (consultation, médiane {st['med']} €)")
+    verifier(len(par_id.get('castration-chien', {}).get('poids', [])) == 2 and 'poids' not in c,
+             "Outil de devis : repères petit et très grand chien pour la castration")
+    verifier('test-fiv-felv' in par_id and par_id['test-fiv-felv']['especes'] == ['chat'],
+             "Outil de devis : actes nationaux proposés, avec leur espèce")
+    liste = json.loads((sortie / 'donnees' / 'cliniques.json').read_text(encoding='utf-8'))
+    cles = {x[0] for x in liste['v']}
+    verifier(len(cles) > 3000 and all(re.fullmatch(r'o\d{1,15}|g[A-Za-z0-9_-]{10,80}', k) for k in cles)
+             and 'conditions' in liste,
+             f"Liste des cliniques : {len(cles)} clés au format attendu par la réception, conditions de reprise")
+    france = json.loads((sortie / 'donnees' / 'france-consultation.json').read_text(encoding='utf-8'))['v']
+    absentes = [x.get('k') for x in france if x.get('k') not in cles]
+    verifier(not absentes, "Chaque clinique tarifée se retrouve dans la liste (clé commune)", str(absentes[:3]))
+    js = (REP / 'static' / 'js' / 'devis.js').read_text(encoding='utf-8')
+    r = subprocess.run(['node', '--check', str(REP / 'static' / 'js' / 'devis.js')], capture_output=True, text=True)
+    verifier(r.returncode == 0, "devis.js : syntaxe", r.stderr[-200:])
+    verifier(not re.search(r'fetch\(\s*[\'"]https?:', js) and "'/api/signalement'" not in js
+             and 'id="form-partage"' in page and 'action="/api/signalement"' in page,
+             "Outil de devis : aucun envoi pendant la comparaison ; partage par formulaire vers le site seul")
+    verifier('id="p-accord"' in page and 'required' in page.split('id="p-accord"')[1][:20],
+             "Partage : accord explicite exigé")
+    accueil = (sortie / 'index.html').read_text(encoding='utf-8')
+    verifier('href="/verifier-mon-devis/"' in accueil and 'href="/partager-ma-facture/"' in accueil,
+             "Accueil : entrées « Vérifier un devis » et « Partager ma facture »")
+    mentions = (sortie / 'mentions-legales' / 'index.html').read_text(encoding='utf-8')
+    verifier('Partager mes prix' in re.sub(r'\s+', ' ', _h.unescape(mentions)),
+             "Mentions légales : traitement des devis et factures décrit")
+
+
 def test_facture(html: str):
     """Facture facultative : formulaire, réception bornée, lecture protégée, mention légale."""
     verifier('enctype="multipart/form-data"' in html and 'name="facture"' in html
@@ -1428,7 +1493,7 @@ def test_facture(html: str):
              "Formulaire : facture facultative, types restreints")
     verifier("jamais publiée" in html and "90 jours" in html, "Formulaire : durée et usage de la facture annoncés")
     fn = (REP / 'functions' / 'api' / 'signalement.js').read_text(encoding='utf-8')
-    verifier('FACTURE_MAX = 5 * 1024 * 1024' in fn and 'expirationTtl: FACTURE_TTL' in fn and 's.facture = true' in fn,
+    verifier('FACTURE_MAX = 5 * 1024 * 1024' in fn and 'expirationTtl: FACTURE_TTL' in fn and 'l.facture = true' in fn,
              "Réception : 5 Mo, effacement automatique, seul un drapeau exporté")
     lecture = (REP / 'functions' / 'api' / 'facture' / '[id].js').read_text(encoding='utf-8')
     verifier('env.CLE_ADMIN' in lecture and '404' in lecture and 'no-store' in lecture,
@@ -1567,6 +1632,8 @@ def main():
         test_facture(html)
         print("\nMédiane, moitié centrale et poids du chien")
         test_mediane_poids(sortie)
+        print("\nVérificateur de devis et partage de facture")
+        test_outil_devis(sortie)
         print("\nLien « Écrire »")
         test_courriels(sortie, html)
         print("\nAccessibilité")

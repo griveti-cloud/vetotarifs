@@ -32,6 +32,7 @@ import affiliation
 import budget as budget_vet
 from types_actes import POIDS, prix_par_type, prix_selon_poids, type_tarif
 import poids_chien
+import outil_devis
 from statistiques import (SEUIL_DEPARTEMENT, SEUIL_REGION, consultation_par_departement,
                           contexte_barometre, essentiel_acte, publication_par_region,
                           insecables, nombre_fr, prix_par_acte, stats_regions)
@@ -648,6 +649,9 @@ PAGES_FIXES = [
     ('merci',                     'Merci',                     'merci.html',      False),
 ]
 
+# Outil de devis : (adresse, mode du gabarit outil_devis.html), tous au sitemap
+PAGES_OUTIL = [('verifier-mon-devis', 'devis'), ('partager-ma-facture', 'facture')]
+
 
 def main():
     villes, actes, tarifs, osm = charger()
@@ -761,6 +765,16 @@ def main():
         ecrire(f'{slug}/index.html', env.get_template(gab).render(titre=titre, ref_page=slug, **commun))
         print(f'  ✓ /{slug}/')
 
+    # Vérificateur de devis et partage de facture : même outil, comparaison
+    # faite dans le navigateur (outil_devis.py, static/js/devis.js)
+    donnees_devis = outil_devis.donnees_outil(actes, tarifs)
+    gab_outil = env.get_template('outil_devis.html')
+    for slug, mode in PAGES_OUTIL:
+        ecrire(f'{slug}/index.html', gab_outil.render(mode=mode, ref_page=slug, donnees=donnees_devis, **commun))
+        print(f'  ✓ /{slug}/')
+    # Liste des cliniques pour choisir la sienne : /donnees/, réservée aux pages du site
+    ecrire('donnees/cliniques.json', outil_devis.cliniques_json(osm), minif=False)
+
     # Baromètre : la page à proposer aux journalistes et aux associations
     ctx_b = contexte_barometre(actes, stats, tarifs, commun['periode_donnees'])
     # Observatoire : qui publie ses prix, et la consultation par département
@@ -827,7 +841,8 @@ def main():
              (f"{DOMAINE}/{SLUG_BAROMETRE}/", modif_tout),
              (f"{DOMAINE}/{SLUG_FRAIS}/", modif_tout),
              (f"{DOMAINE}/{SLUG_GUIDE}/", None)] + [
-        (f"{DOMAINE}/{slug}/", None) for slug, _, _, au_sitemap in PAGES_FIXES if au_sitemap]
+        (f"{DOMAINE}/{slug}/", None) for slug, _, _, au_sitemap in PAGES_FIXES if au_sitemap] + [
+        (f"{DOMAINE}/{slug}/", modif_tout) for slug, _ in PAGES_OUTIL]
     ecrire('sitemaps/pages.xml', sitemap_xml(fixes, prio='0.9'), minif=False)
     noms_sitemaps.append(('sitemaps/pages.xml', max_date(fixes)))
 
@@ -924,7 +939,9 @@ def llms_txt(actes: list, stats: dict, commun: dict) -> str:
           "- Tous les actes : https://vetotarifs.fr/tarifs/",
           "- Budget annuel chien et chat : https://vetotarifs.fr/frais-veterinaires/",
           "- Baromètre : https://vetotarifs.fr/barometre-prix-veterinaires/",
-          "- Prix près d'une ville : https://vetotarifs.fr/veterinaire/<ville>/<acte>/", "",
+          "- Prix près d'une ville : https://vetotarifs.fr/tarifs/<acte>/<ville>/",
+          "- Vérifier un devis, ligne par ligne (gratuit, calcul dans le navigateur) : https://vetotarifs.fr/verifier-mon-devis/",
+          "- Partager une facture : https://vetotarifs.fr/partager-ma-facture/", "",
           "## Conditions de reprise", "",
           "Les prix de ce site forment une base de données constituée relevé par relevé, clinique",
           "par clinique. Son extraction substantielle et la réutilisation systématique de parties",

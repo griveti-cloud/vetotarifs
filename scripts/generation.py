@@ -148,7 +148,8 @@ def listes_france(actes: list[dict], cliniques: list[dict]) -> dict[str, tuple[s
             t = next((t for t in c.get('tarifs', []) if t.get('acte_id') == a['id']), None)
             if not t:
                 continue
-            ligne = {'n': c['nom'], 'a': c.get('adresse', ''), 'v': c.get('ville', ''),
+            ligne = {'k': contributions.cle_clinique(c),     # rapproche la fiche choisie dans l'outil de devis
+                     'n': c['nom'], 'a': c.get('adresse', ''), 'v': c.get('ville', ''),
                      'cp': c.get('code_postal', ''), 't': normaliser_tel(c.get('telephone', '')),
                      's': c.get('site', ''), 'la': round(c['lat'], 6), 'lo': round(c['lon'], 6),
                      'p': t['prix_bas'], 'ph': t.get('prix_haut'),

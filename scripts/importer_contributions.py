@@ -64,6 +64,10 @@ def normaliser_soumission(s: dict) -> dict | None:
             c[champ] = str(valeur).strip()
     if s.get('facture'):
         c['facture'] = True          # une facture a été jointe ; « verifie » est posé à la main
+    if s.get('nature') == 'devis':
+        c['nature'] = 'devis'        # prix proposé sur un devis, pas encore payé
+    if s.get('lot'):
+        c['lot'] = str(s['lot'])[:12]   # lignes d'un même devis ou d'une même facture
     if s.get('verifie'):
         c['verifie'] = str(s['verifie'])[:10]
     if c.get('page', '').startswith('http'):

@@ -703,3 +703,49 @@ body.avec-barre { padding-bottom:62px; }
 .tableau-cliniques a { color:var(--vert-moyen); }
 .note-ligne { font-weight:400; font-size:.78em; color:var(--texte-doux); }
 .carte-poids { font-size:.7rem; color:var(--texte-doux); margin-top:3px; line-height:1.4; }
+/* ── Vérificateur de devis et partage de facture ── */
+.outil-form label, .outil-partage label { font-size:.8rem; font-weight:500; display:block; margin:8px 0 3px; }
+.outil-form input[type=number], .outil-form input[type=search], .outil-form select,
+.outil-partage input[type=email], .outil-partage input[type=file], .outil-partage select {
+  width:100%; padding:9px 10px; border:1px solid var(--bordure); border-radius:7px; font-size:.9rem; font-family:inherit; background:#fff; }
+.outil-espece, .outil-nature { border:none; display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; padding:0; margin:0 0 6px; }
+.outil-espece > label, .outil-nature > label { display:flex; align-items:center; gap:6px; margin:0; font-size:.9rem; font-weight:400; }
+.outil-nature legend { font-size:.8rem; font-weight:500; margin:8px 0 3px; }
+.outil-espece .outil-poids input { width:5.5em; }
+.outil-espece .outil-poids[hidden] { display:none; }
+.outil-clinique { position:relative; }
+.outil-suggestions { position:absolute; z-index:5; left:0; right:0; top:100%; background:#fff; border:1px solid var(--bordure);
+  border-radius:0 0 8px 8px; list-style:none; margin:0; padding:0; max-height:300px; overflow-y:auto; box-shadow:0 6px 16px rgba(0,0,0,.08); }
+.outil-suggestions li { padding:9px 11px; font-size:.85rem; cursor:pointer; border-top:1px solid var(--bordure); }
+.outil-suggestions li span { color:var(--texte-doux); }
+.outil-suggestions li[aria-selected=true], .outil-suggestions li:hover { background:var(--creme); }
+.outil-suggestions .outil-aucune { cursor:default; color:var(--texte-doux); }
+.outil-choisie { background:#fff; border:1px solid var(--bordure); border-radius:8px; padding:9px 11px; font-size:.9rem; }
+.outil-changer, .outil-retirer, .outil-ajouter { background:none; border:none; color:var(--vert-moyen); font:inherit; cursor:pointer; text-decoration:underline; padding:0 4px; }
+.outil-retirer { text-decoration:none; color:var(--texte-doux); font-size:1rem; }
+.outil-lignes { display:flex; flex-direction:column; gap:8px; }
+.outil-ligne { display:grid; grid-template-columns:minmax(0,1fr) 7.5em auto; gap:6px; align-items:center; }
+.outil-ajouter { margin:8px 0 4px; font-size:.85rem; }
+.outil-comparer { margin-top:12px; font-size:.95rem; padding:12px; }
+.outil-resultats { margin-top:8px; }
+.outil-carte { background:#fff; border:1px solid var(--bordure); border-radius:12px; padding:12px 14px; margin-bottom:10px; }
+.outil-carte-tete { display:flex; justify-content:space-between; gap:10px; align-items:baseline; margin-bottom:6px; }
+.outil-soin { font-weight:500; }
+.outil-montant { font-family:'Fraunces',serif; font-size:1.1rem; white-space:nowrap; }
+.outil-verdict { border-left:3px solid var(--bordure); padding:4px 0 4px 10px; font-size:.88rem; margin:6px 0; }
+.outil-verdict.bas { border-color:var(--vert-clair); }
+.outil-verdict.moyen { border-color:var(--vert-moyen); }
+.outil-verdict.haut { border-color:var(--or-bouton); }
+.outil-verdict.tres-haut { border-color:#c0392b; }
+.outil-propre, .outil-voisins { font-size:.84rem; margin:4px 0; }
+.outil-verifier summary { cursor:pointer; font-size:.84rem; color:var(--vert-moyen); margin-top:6px; }
+.outil-verifier ul { font-size:.82rem; margin:6px 0 0 18px; }
+.outil-total { font-weight:500; margin:6px 0 10px; }
+.outil-partage { background:#fff; border:1px solid var(--bordure); border-radius:12px; padding:4px 16px 16px; margin:18px 0; }
+.outil-partage .outil-accord { display:flex; gap:8px; align-items:flex-start; font-weight:400; font-size:.86rem; margin-top:12px; }
+.outil-partage .btn-submit { margin-top:10px; font-size:.95rem; padding:12px; }
+.outil-partage .btn-submit:disabled { opacity:.55; cursor:not-allowed; }
+.outil-entree { display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 4px; }
+.outil-entree a { flex:1 1 220px; background:#fff; border:1px solid var(--bordure); border-radius:12px; padding:12px 14px; text-decoration:none; color:var(--texte); }
+.outil-entree a strong { display:block; font-family:'Fraunces',serif; color:var(--vert-fonce); margin-bottom:3px; }
+.outil-entree a span { font-size:.8rem; color:var(--texte-doux); }

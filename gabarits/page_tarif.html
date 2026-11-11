@@ -7,10 +7,10 @@
 {% if c.declarations %}
 <div class="carte-declarations">
   {% for s in c.declarations %}
-  <p>💬 {{ acte.libelle_long }} : <strong>{{ s.prix }}&nbsp;€</strong> payés en {{ s.annee }}, selon un visiteur du site <span class="declare-le">(déclaré le {{ s.date_fr }})</span>{% if s.verifie %} <span class="declare-verifie">✔ montant et clinique vérifiés sur facture par VétoTarifs</span>{% endif %}</p>
+  <p>💬 {{ acte.libelle_long }} : <strong>{{ s.prix }}&nbsp;€</strong> {% if s.nature == 'devis' %}sur un devis de {{ s.annee }}{% else %}payés en {{ s.annee }}{% endif %}, selon un visiteur du site <span class="declare-le">(déclaré le {{ s.date_fr }})</span>{% if s.verifie %} <span class="declare-verifie">✔ montant et clinique vérifiés sur {{ 'devis' if s.nature == 'devis' else 'facture' }} par VétoTarifs</span>{% endif %}</p>
   {% endfor %}
   {% if c.declarations | selectattr('verifie') | list | length == c.declarations | length %}
-  <p class="declarations-note">Vérifié sur facture : le montant et la clinique correspondent au document reçu ; l'auteur n'est pas identifié. Hors comparaison. <a href="/methode/#declarations">Règles et retrait</a></p>
+  <p class="declarations-note">Vérifié : le montant et la clinique correspondent au document reçu (facture ou devis) ; l'auteur n'est pas identifié. Hors comparaison. <a href="/methode/#declarations">Règles et retrait</a></p>
   {% else %}
   <p class="declarations-note">Non vérifié : ni l'auteur, ni le montant, ni la clinique ne sont contrôlés, seulement la vraisemblance du prix. Hors comparaison. <a href="/methode/#declarations">Règles et retrait</a></p>
   {% endif %}
@@ -353,6 +353,15 @@
         <p class="intro">Trouvez votre clinique dans la liste et cliquez sur <strong>«&nbsp;+ Mon prix&nbsp;»</strong>.
           Votre prix sera affiché sur sa fiche, comme prix déclaré par un visiteur du site, non vérifié et hors comparaison.</p>
         <a class="btn-submit btn-lien" href="#liste">Choisir ma clinique ↓</a>
+        <p class="note">Plusieurs soins sur la même facture ? <a href="/partager-ma-facture/?acte={{ acte.id }}">Partagez-la en une fois</a>.</p>
+      </div>
+    </div>
+
+    <div class="bloc">
+      <div class="bloc-entete">🧾 Vous avez un devis ?</div>
+      <div class="bloc-corps">
+        <p class="intro">Comparez chaque ligne aux prix publiés, dont ceux des cliniques voisines. Gratuit : le calcul se fait sur votre appareil.</p>
+        <a class="btn-submit btn-lien" href="/verifier-mon-devis/?acte={{ acte.id }}">Vérifier mon devis →</a>
       </div>
     </div>
 

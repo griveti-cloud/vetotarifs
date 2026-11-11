@@ -11,6 +11,8 @@ le baromètre.
 
 Données : data/contributions.json, une déclaration par ligne, alimenté chaque
 nuit par scripts/importer_contributions.py. Champs : date (de la déclaration),
+nature (« devis » pour un prix proposé et non payé ; absent : prix payé), lot
+(lignes envoyées ensemble depuis un devis ou une facture),
 acte, prix, annee (du paiement), clinique (clé de la fiche, voir cle_clinique),
 page (adresse d'où la déclaration a été envoyée, facultative), ville (anciennes
 déclarations), ecarte / motif (modération manuelle).
@@ -157,7 +159,8 @@ def publiables(contributions: list[dict], actes: list[dict], medianes: dict,
                         'date': c['date'], 'date_fr': date_fr(c['date']),
                         'clinique': c['clinique'],
                         # Posé à la main après lecture de la facture jointe (date de la vérification)
-                        **({'verifie': c['verifie']} if c.get('verifie') else {})})
+                        **({'verifie': c['verifie']} if c.get('verifie') else {}),
+                        **({'nature': 'devis'} if c.get('nature') == 'devis' else {})})
     return out
 
 

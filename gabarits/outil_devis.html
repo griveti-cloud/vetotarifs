@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{# Vérificateur de devis (mode « devis ») et partage de facture (mode « facture »).
+   Même outil : static/js/devis.js compare dans le navigateur, rien n'est envoyé
+   avant le bouton « Partager ». Données : scripts/outil_devis.py #}
+{% set devis = mode == 'devis' %}
+{% block titre %}{% if devis %}Vérifier un devis vétérinaire : comparez chaque ligne, gratuit | VétoTarifs{% else %}Partager sa facture vétérinaire et comparer ce que vous avez payé | VétoTarifs{% endif %}{% endblock %}
+{% block description %}{% if devis %}Comparez gratuitement chaque ligne de votre devis vétérinaire aux prix publiés par {{ nb_cliniques_tarifees }} cliniques : médiane, prix habituels, poids du chien, cliniques voisines.{% else %}Vous avez payé votre vétérinaire ? Comparez votre facture aux prix de {{ nb_cliniques_tarifees }} cliniques et partagez vos prix : aucun prix en ligne trouvé pour {{ 100 - part_tarifees }} % des cliniques.{% endif %}{% endblock %}
+{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/{{ ref_page }}/">{% endblock %}
+{% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span>{{ 'Vérifier un devis' if devis else 'Partager ma facture' }}</div></div>{% endblock %}
+{% block contenu %}
+<section class="heros"><div class="heros-centre">
+  {% if devis %}
+  <h1>Vérifier un devis<br><em>vétérinaire, ligne par ligne</em></h1>
+  <p class="sous-titre">Comparez chaque ligne de votre devis aux prix publiés par {{ nb_cliniques_tarifees }} cliniques.
+    Gratuit, sans inscription : le calcul se fait sur votre appareil, rien n'est envoyé.</p>
+  {% else %}
+  <h1>Partager ma facture<br><em>et comparer ce que j'ai payé</em></h1>
+  <p class="sous-titre">Pour {{ 100 - part_tarifees }} % des cliniques, aucun prix n'est publié en ligne à notre connaissance. Les vôtres aident les autres
+    propriétaires, et vous voyez tout de suite si vous avez payé le prix habituel.</p>
+  {% endif %}
+</div></section>
+
+<div class="conteneur">
+  <div class="colonne-principale outil">
+    <noscript><p class="bloc-vide">Cet outil a besoin de JavaScript : il compare vos prix sur votre appareil, sans rien envoyer.</p></noscript>
+
+    <form id="outil" class="outil-form" data-mode="{{ mode }}" novalidate>
+      <h2 class="titre-section">1. Votre animal</h2>
+      <fieldset class="outil-espece">
+        <legend class="sr-seul">Espèce</legend>
+        <label><input type="radio" name="espece" value="chien" checked> Chien</label>
+        <label><input type="radio" name="espece" value="chat"> Chat</label>
+        <label class="outil-poids" id="bloc-poids">Poids
+          <input type="number" id="poids" min="1" max="100" step="1" placeholder="25" inputmode="numeric"> kg
+        </label>
+      </fieldset>
+
+      <h2 class="titre-section">2. La clinique <span class="note-ligne">(facultatif pour comparer, nécessaire pour partager)</span></h2>
+      <div class="outil-clinique">
+        <label for="recherche-clinique">Nom de la clinique ou commune</label>
+        <input id="recherche-clinique" type="search" autocomplete="off" placeholder="Clinique des Lilas, Chatou, 78400…"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions-clinique">
+        <ul id="suggestions-clinique" class="outil-suggestions" role="listbox" hidden></ul>
+        <p id="clinique-choisie" class="outil-choisie" hidden></p>
+      </div>
+
+      <h2 class="titre-section">3. Les lignes {{ 'du devis' if devis else 'de la facture' }}</h2>
+      <p class="intro-section">Une ligne par soin. Les médicaments, l'hospitalisation ou les soins sans équivalent
+        dans nos relevés vont dans « Autre ligne » : ils comptent dans le total, sans comparaison.</p>
+      <div id="lignes" class="outil-lignes"></div>
+      <button type="button" class="outil-ajouter" id="ajouter-ligne">+ Ajouter une ligne</button>
+      <button type="submit" class="btn-submit outil-comparer">Comparer</button>
+    </form>
+
+    <section id="resultats" class="outil-resultats" aria-live="polite" hidden>
+      <h2 class="titre-section">Ce que disent les prix publiés</h2>
+      <div id="resultats-lignes"></div>
+      <p id="resultats-total" class="outil-total"></p>
+      <p class="note">Repères tirés des grilles que les cliniques publient sur leur site, pas une norme :
+        les honoraires sont libres, et un prix plus élevé peut couvrir davantage (anesthésie, examens, suivi).
+        Posez la question à votre vétérinaire. <a href="/methode/">Notre méthode</a></p>
+    </section>
+
+    <section id="partage" class="outil-partage" hidden>
+      <h2 class="titre-section">4. Partager ces prix <span class="note-ligne">(facultatif)</span></h2>
+      <p>Pour {{ 100 - part_tarifees }} % des cliniques, aucun prix n'est publié en ligne à notre connaissance : les vôtres seront affichés sur la fiche de la
+        clinique, comme prix déclarés par un visiteur, sans votre nom. Seules les lignes comparées sont partagées.</p>
+      <form action="/api/signalement" method="POST" enctype="multipart/form-data" id="form-partage">
+        <div class="piege" aria-hidden="true"><label>Laissez ce champ vide<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="clinique" id="p-clinique">
+        <input type="hidden" name="nom_clinique" id="p-nom">
+        <input type="hidden" name="lignes" id="p-lignes">
+        <input type="hidden" name="ville" id="p-ville">
+        <fieldset class="outil-nature">
+          <legend>Ces prix viennent</legend>
+          <label><input type="radio" name="nature" value="devis"{% if devis %} checked{% endif %}> d'un devis (pas encore payé)</label>
+          <label><input type="radio" name="nature" value="paye"{% if not devis %} checked{% endif %}> d'une facture (payé)</label>
+        </fieldset>
+        <label for="p-annee">Année</label>
+        <select id="p-annee" name="annee"><option>{{ annee }}</option><option>{{ annee - 1 }}</option><option>{{ annee - 2 }}</option></select>
+        <label for="p-fichier">Le document (facultatif, photo ou PDF, 5 Mo max.)</label>
+        <input id="p-fichier" type="file" name="facture" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf">
+        <p class="note note-facture">Le document n'est jamais publié. Il sert uniquement à vérifier les montants et la
+          clinique, puis il est effacé, au plus tard 90 jours après l'envoi. Masquez votre nom et votre adresse
+          avant de le photographier.</p>
+        <label for="p-email">Courriel (facultatif, jamais affiché ni conservé)</label>
+        <input id="p-email" type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email">
+        <label class="outil-accord"><input type="checkbox" id="p-accord" required>
+          J'accepte que ces prix soient publiés sur la fiche de la clinique, sans mon nom.</label>
+        <p id="partage-manque" class="note"></p>
+        <button type="submit" class="btn-submit" id="p-envoyer" disabled>Partager mes prix →</button>
+      </form>
+      <p class="note">Un prix trop éloigné des prix connus n'est pas publié ; une clinique peut demander le retrait des
+        prix déclarés sur sa fiche : <a href="/methode/#declarations">règles</a>.</p>
+    </section>
+
+    <h2 class="titre-section">Comment ça marche</h2>
+    <ul class="liste-texte">
+      <li>Chaque ligne est comparée aux prix publiés pour le même soin : médiane, et « moitié des cliniques »,
+        la fourchette des prix du milieu, sans le quart le moins cher ni le quart le plus cher.</li>
+      <li>Pour la castration et la stérilisation du chien, le poids compte : la comparaison se fait avec un petit
+        (7&nbsp;kg) ou un très grand chien (47&nbsp;kg), calculés sur les mêmes cliniques.</li>
+      <li>Si vous indiquez la clinique, l'outil montre le prix qu'elle publie elle-même, s'il existe, et les prix des
+        cliniques situées à moins de 20&nbsp;km.</li>
+      <li>Le calcul se fait sur votre appareil. Rien n'est envoyé, sauf si vous choisissez de partager vos prix.</li>
+    </ul>
+    <p>{% if devis %}Vous avez déjà payé ? <a href="/partager-ma-facture/">Partagez votre facture</a>.{% else %}Pas encore payé ? <a href="/verifier-mon-devis/">Vérifiez votre devis</a>.{% endif %}</p>
+  </div>
+</div>
+
+<script type="application/json" id="donnees-outil">{{ donnees | tojson }}</script>
+<script src="/static/js/devis.js?v={{ js_version }}" defer></script>
+{% endblock %}
