@@ -34,6 +34,11 @@ JOURS_VALIDITE = 365
 # prix est conservé et l'écart signalé dans le rapport.
 RATIO_VARIATION_MAX = 1.5
 
+# En dessous de cinq prix, une médiane ne dit presque rien (deux prix sur
+# trois font la « médiane » d'une petite ville) : on montre alors les prix
+# observés et leur nombre, sans médiane ni moitié centrale.
+SEUIL_MEDIANE = 5
+
 # Bornes relatives à la médiane nationale de l'acte. La borne basse est la
 # règle « quart de la médiane » de la page méthode ; la borne haute protège
 # les ajouts automatiques (aucun prix publié ne dépasse aujourd'hui 4 fois
@@ -151,17 +156,42 @@ def stats_acte(acte_id: str, tarifs: list) -> dict:
                 prix.append(t['prix_bas'])
                 break
     if not prix:
-        return {'n': 0, 'min': 0, 'max': 0, 'med': 0}
+        return {'n': 0, 'min': 0, 'max': 0, 'med': 0, 'q1': 0, 'q3': 0, 'med_ok': False}
     tri = sorted(prix)
     n = len(tri)
     med = tri[n // 2] if n % 2 else (tri[n // 2 - 1] + tri[n // 2]) // 2
-    return {'n': n, 'min': min(tri), 'max': max(tri), 'med': med}
+    q1, q3 = quartiles(tri)
+    return {'n': n, 'min': min(tri), 'max': max(tri), 'med': med, 'q1': q1, 'q3': q3,
+            'med_ok': n >= SEUIL_MEDIANE}
+
+
+def quartiles(valeurs: list) -> tuple[int, int]:
+    """
+    Premier et troisième quartiles, pris parmi les prix relevés (même calcul
+    que statistiques.quartiles, qui sert à « L'essentiel » et au baromètre) :
+    la moitié des prix se situe entre les deux. (0, 0) sous SEUIL_MEDIANE.
+    """
+    if len(valeurs) < SEUIL_MEDIANE:
+        return 0, 0
+    t = sorted(valeurs)
+    n = len(t)
+    return t[max(0, (n + 1) // 4 - 1)], t[min(n - 1, (3 * (n + 1)) // 4 - 1)]
 
 
 # ── Fusion d'un nouveau relevé ────────────────────────────────────────────────
 
 def _cle_prix(t: dict) -> tuple:
-    return (t.get('prix_bas'), t.get('prix_haut'))
+    return (t.get('prix_bas'), t.get('prix_haut'), bool(t.get('a_partir_de')))
+
+
+def _details(n: dict) -> dict:
+    """Ce que le nouveau relevé dit en plus du montant : prix plancher, grille par poids."""
+    return {**({'a_partir_de': True} if n.get('a_partir_de') else {}),
+            **({'tranches': n['tranches']} if n.get('tranches') else {})}
+
+
+def _sans_details(t: dict) -> dict:
+    return {k: v for k, v in t.items() if k not in ('a_partir_de', 'tranches')}
 
 
 def fusionner_clinique(anciens: list[dict], extraits: Optional[list[dict]],
@@ -201,15 +231,17 @@ def fusionner_clinique(anciens: list[dict], extraits: Optional[list[dict]],
             resultat.append(t)
             continue
         if _cle_prix(n) == _cle_prix(t):
-            resultat.append(dict(t, date_releve=jour))
+            # Montant inchangé : la grille par poids suit la page si elle est lue
+            garde = t if not n.get('tranches') else {**t, 'tranches': n['tranches']}
+            resultat.append(dict(garde, date_releve=jour))
             evenements.append({'type': 'confirmé', 'acte': a, 'prix': t['prix_bas']})
             continue
         ratio = n['prix_bas'] / t['prix_bas']
         if 1 / RATIO_VARIATION_MAX <= ratio <= RATIO_VARIATION_MAX:
-            resultat.append({**t, 'libelle_brut': n.get('libelle_brut', t.get('libelle_brut')),
+            resultat.append({**_sans_details(t), 'libelle_brut': n.get('libelle_brut', t.get('libelle_brut')),
                              'prix_bas': n['prix_bas'], 'prix_haut': n.get('prix_haut'),
                              'source_extraction': n.get('source_extraction', t.get('source_extraction')),
-                             'date_releve': jour, 'date_modif': jour})
+                             'date_releve': jour, 'date_modif': jour, **_details(n)})
             evenements.append({'type': 'modifié', 'acte': a, 'ancien': t['prix_bas'],
                                'nouveau': n['prix_bas']})
         else:
@@ -222,7 +254,7 @@ def fusionner_clinique(anciens: list[dict], extraits: Optional[list[dict]],
             resultat.append({'libelle_brut': n.get('libelle_brut', ''), 'acte_id': a,
                              'prix_bas': n['prix_bas'], 'prix_haut': n.get('prix_haut'),
                              'source_extraction': n.get('source_extraction', ''),
-                             'date_releve': jour, 'date_modif': jour})
+                             'date_releve': jour, 'date_modif': jour, **_details(n)})
             evenements.append({'type': 'ajouté', 'acte': a, 'prix': n['prix_bas']})
     return resultat, evenements
 
@@ -292,8 +324,19 @@ def mention_anesthesie(acte_id: str, libelle: str) -> Optional[str]:
 
 
 def comparable(t: dict) -> bool:
-    """Faux pour un prix publié sans l'anesthésie que l'acte exige."""
+    """
+    Faux pour un prix publié sans l'anesthésie que l'acte exige, et pour un
+    prix plancher (« à partir de 250 € ») : le prix réel est inconnu, il
+    tirerait la médiane et le classement vers le bas.
+    """
+    if t.get('a_partir_de'):
+        return False
     return anesthesie(t.get('acte_id', ''), t.get('libelle_brut', '')) != 'exclue'
+
+
+def motif_non_compare(t: dict) -> str:
+    """'a_partir_de' ou 'hors_anesthesie' : la mention affichée sur la fiche."""
+    return 'a_partir_de' if t.get('a_partir_de') else 'hors_anesthesie'
 
 
 def tarifs_affichables(clinique: dict, aujourd: date) -> list[dict]:

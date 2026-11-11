@@ -202,5 +202,17 @@
       "Les traitements exigés par certains pays (vermifuge contre l'échinocoque, par exemple) et la sérologie antirabique."
     ],
     "conseil": "Demandez le passeport pendant la visite vaccinale : beaucoup de cliniques le délivrent alors pour quelques euros de plus que le prix affiché seul."
+  },
+  "test-fiv-felv": {
+    "comprend": [
+      "Le test de dépistage du virus de l'immunodéficience féline (FIV, le « sida du chat ») et du virus de la leucose (FeLV), le plus souvent sur un test rapide fait à la clinique.",
+      "La lecture du résultat par le vétérinaire, en général le jour même."
+    ],
+    "exclut": [
+      "La consultation, quand le test n'est pas fait pendant une visite déjà prévue.",
+      "La prise de sang, dans certaines grilles qui la facturent à part.",
+      "Un second test de confirmation au laboratoire, parfois conseillé après un résultat positif."
+    ],
+    "conseil": "Avant la première vaccination contre la leucose ou à l'adoption d'un chat adulte, demandez le test pendant la même visite : vous évitez une consultation dédiée."
   }
 }

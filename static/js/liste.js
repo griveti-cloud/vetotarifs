@@ -103,6 +103,7 @@
       badge.appendChild(el('span', 'fourchette', '– ' + c.ph + '€'));
     }
     g.appendChild(badge);
+    if (c.g) g.appendChild(el('div', 'carte-poids', 'Selon le poids : ' + c.g));
     if (c.ty) g.appendChild(el('div', 'carte-type', c.ty));
     // Détartrage : même mention que le gabarit _anesthesie.html
     if (c.an === 'comprise') g.appendChild(el('div', 'carte-anesthesie', 'Anesthésie comprise, selon la clinique'));
@@ -181,6 +182,9 @@
     return copie;
   }
 
+  // Même seuil que la génération (regles_tarifs.SEUIL_MEDIANE)
+  var SEUIL_MEDIANE = 5;
+
   function mediane(t) {
     if (!t.length) return 0;
     var s = t.slice().sort(function (a, b) { return a - b; }), n = s.length;
@@ -219,6 +223,13 @@
     var local = !france && prix.length > 0;
     document.querySelectorAll('[data-si-prix]').forEach(function (e) { e.hidden = !local; });
     document.querySelectorAll('[data-sans-prix]').forEach(function (e) { e.hidden = local; });
+    // Médiane : à partir de SEUIL_MEDIANE prix dans le rayon (ou la France entière)
+    var medOk = france || prix.length >= SEUIL_MEDIANE;
+    document.querySelectorAll('[data-bloc-med]').forEach(function (e) { e.hidden = !medOk; });
+    // Bandeau : médiane locale seulement (« à Chatou » serait faux sur la France entière)
+    var medLocale = local && prix.length >= SEUIL_MEDIANE;
+    document.querySelectorAll('[data-si-med]').forEach(function (e) { e.hidden = !medLocale; });
+    document.querySelectorAll('[data-sans-med]').forEach(function (e) { e.hidden = medLocale; });
     // La ligne « En France » ferait doublon avec la synthèse nationale
     document.querySelectorAll('[data-hors-france]').forEach(function (e) { e.hidden = france; });
     var etiquette = document.getElementById('enc-label');

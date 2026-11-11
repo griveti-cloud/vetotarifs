@@ -11,20 +11,22 @@
    Sur les actes du jeune animal (vaccins, puce, stérilisations, castrations),
    la question porte sur l'adoption et le lien mène à la page chiots et chatons :
    c'est le seul moment où une assurance souscrite servira au visiteur. #}
-{% macro bandeau(especes, libelle='', prix=None, lieu='', acte_id='') %}
+{% macro bandeau(especes, libelle='', prix=None, lieu='', acte_id='', mediane_ok=true) %}
 {% if affiliation %}
 {% set j = jeune_affiliation(acte_id) %}
 {% set esp = espece_affiliation(especes) %}
 {% set petit = 'un chiot' if esp == 'chien' else ('un chaton' if esp == 'chat' else 'un chiot ou un chaton') %}
-{% set question = ("Vous venez d'adopter " ~ petit ~ "&nbsp;? Combien coûterait son assurance&nbsp;?") | safe if j
-                  else ("Combien coûterait une assurance pour " ~ _animal(especes) ~ "&nbsp;?") | safe %}
+{# Espace insécable en caractère, pas en entité : concaténée à la sortie d'une
+   macro, l'entité était échappée et s'affichait « animal&nbsp;? » #}
+{% set question = "Vous venez d'adopter " ~ petit ~ " ? Combien coûterait son assurance ?" if j
+                  else "Combien coûterait une assurance pour " ~ _animal(especes) ~ " ?" %}
 <div class="partenaire-bandeau{% if j %} partenaire-jeune{% endif %}">
   <p class="partenaire-accroche">
     {# Avec un prix, deux formulations : liste.js montre la seconde quand le
-       rayon choisi ne contient plus aucun prix (médiane périmée sinon) #}
-    {% if prix %}<span data-si-prix><strong>{{ libelle }} : prix médian <span data-stat="med">{{ prix }}</span>&nbsp;€ {{ lieu }}.</strong>
+       rayon choisi contient moins de 5 prix (pas de médiane sous ce seuil) #}
+    {% if prix %}<span data-si-med{% if not mediane_ok %} hidden{% endif %}><strong>{{ libelle }} : prix médian <span data-stat="med">{{ prix }}</span>&nbsp;€ {{ lieu }}.</strong>
     {% if j %}{{ question }}{% else %}Et une assurance pour {{ _animal(especes) }}, combien coûterait-elle&nbsp;?{% endif %}</span>
-    <strong data-sans-prix hidden>{{ question }}</strong>
+    <strong data-sans-med{% if mediane_ok %} hidden{% endif %}>{{ question }}</strong>
     {% else %}<strong>{{ question }}</strong>{% endif %}
   </p>
   <div class="partenaire-action">

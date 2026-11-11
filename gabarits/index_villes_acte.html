@@ -12,19 +12,22 @@
 <section class="heros"><div class="heros-centre">
   <h1>Prix {{ acte.libelle_national }}<br><em>en France en {{ annee_donnees }}</em></h1>
   <p class="sous-titre">
-    {% if st.n %}De <strong>{{ st.min }} €</strong> à <strong>{{ st.max }} €</strong>,
-    médiane <strong>{{ st.med }} €</strong> — relevés sur {{ st.n }} clinique{{ 's' if st.n > 1 }} publiant leurs prix.
+    {% if st.med_ok %}De <strong>{{ st.min }} €</strong> à <strong>{{ st.max }} €</strong>,
+    médiane <strong>{{ st.med }} €</strong> : relevés sur {{ st.n }} cliniques publiant leurs prix.
+    {% elif st.n %}{{ st.n }} prix relevé{{ 's' if st.n > 1 }}{% if st.min != st.max %}, de <strong>{{ st.min }} €</strong> à <strong>{{ st.max }} €</strong>{% else %} : <strong>{{ st.min }} €</strong>{% endif %}.
+    Pas encore de médiane : il en faut au moins {{ seuil_mediane }}.
     {% else %}Aucun tarif public relevé pour cet acte à ce jour.{% endif %}
   </p>
   {% with acte_defaut = acte.id, suit_acte = true %}{% include "_recherche.html" %}{% endwith %}
-  {% if st.n %}
+  {% if st.med_ok %}
   <div class="chiffres">
     <div class="chiffre"><div class="valeur">{{ st.min }}<small>€</small></div><div class="libelle">Le plus bas</div></div>
+    <div class="chiffre"><div class="valeur">{{ st.q1 }} à {{ st.q3 }}<small>€</small></div><div class="libelle">La moitié des cliniques</div></div>
     <div class="chiffre"><div class="valeur">{{ st.med }}<small>€</small></div><div class="libelle">Médiane</div></div>
     <div class="chiffre"><div class="valeur">{{ st.max }}<small>€</small></div><div class="libelle">Le plus haut</div></div>
   </div>
   {% endif %}
-  {% if acte.id != 'garde-veterinaire' %}{{ partenaire.bandeau(acte.especes, acte.libelle, st.med if st.n else None, 'en France', acte.id) }}{% endif %}
+  {% if acte.id != 'garde-veterinaire' %}{{ partenaire.bandeau(acte.especes, acte.libelle, st.med if st.med_ok else None, 'en France', acte.id) }}{% endif %}
 </div></section>
 
 <div class="conteneur">
@@ -73,7 +76,38 @@
     </div>
     {% endif %}
 
-    {% if detail.poids %}
+    {% if detail.poids_ref %}
+    {% set pr = detail.poids_ref %}
+    <h2 class="titre-section" id="selon-le-poids">Prix selon le poids du chien</h2>
+    <p class="intro-section">
+      Deux chiens types, comparés sur les mêmes {{ pr.n }} cliniques. Le prix retenu pour chaque
+      poids vient de la grille par poids de la clinique ({{ pr.avec_grille }} cliniques), des deux
+      bornes de sa fourchette ({{ pr.fourchettes }} cliniques : le bas pour le petit chien, le haut
+      pour le très grand) ou de son prix unique, valable pour tous les poids ({{ pr.uniques }} cliniques).
+    </p>
+    <div class="tableau-enveloppe">
+      <table class="tableau-prix">
+        <caption class="sr-seul">Prix selon le poids du chien, sur {{ pr.n }} cliniques</caption>
+        <thead>
+          <tr>
+            <th scope="col">Chien type</th>
+            <th scope="col">Médiane</th>
+            <th scope="col"><span class="col-long">La moitié des cliniques</span><span class="col-court">Moitié</span></th>
+            <th scope="col"><span class="col-long">Du moins cher au plus cher</span><span class="col-court">Écart</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for l in pr.lignes %}
+          <tr><th scope="row">{{ l.libelle }}, {{ l.kg }}&nbsp;kg <span class="note-ligne">({{ l.exemple }})</span></th>
+            <td><strong>{{ l.med }}&nbsp;€</strong></td><td>{{ l.q1 }} à {{ l.q3 }}&nbsp;€</td><td>{{ l.min }} à {{ l.max }}&nbsp;€</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Dans une même clinique, un très grand chien coûte en médiane {{ pr.ecart_med }}&nbsp;€ de plus
+      qu'un petit chien ; {{ pr.part_prix_unique }}&nbsp;% des cliniques comparées affichent un prix unique.
+      Demandez toujours le tarif pour le poids de votre chien.</p>
+    {% elif detail.poids %}
     {% set po = detail.poids %}
     <h2 class="titre-section">Prix selon le poids du chien</h2>
     <p class="intro-section">

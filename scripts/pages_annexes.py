@@ -27,10 +27,11 @@ from jinja2 import Environment, FileSystemLoader, pass_context, select_autoescap
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
 from regles_tarifs import (ACTES_MENTION_ANESTHESIE, bilan_anesthesie, hors_champ, mention_anesthesie,
-                           periode_fr, premier_par_acte, stats_acte, tarifs_affichables)
+                           periode_fr, premier_par_acte, stats_acte, tarifs_affichables, SEUIL_MEDIANE)
 import affiliation
 import budget as budget_vet
-from types_actes import prix_par_type, prix_selon_poids, type_tarif
+from types_actes import POIDS, prix_par_type, prix_selon_poids, type_tarif
+import poids_chien
 from statistiques import (SEUIL_DEPARTEMENT, SEUIL_REGION, consultation_par_departement,
                           contexte_barometre, essentiel_acte, publication_par_region,
                           insecables, nombre_fr, prix_par_acte, stats_regions)
@@ -188,6 +189,8 @@ def detail_acte(acte_id: str, tarifs: list) -> dict:
     return {
         'types':        prix_par_type(acte_id, tarifs),
         'poids':        prix_selon_poids(acte_id, tarifs),
+        # Petit et très grand chien, sur les mêmes cliniques (poids_chien.py)
+        'poids_ref':    poids_chien.stats_poids(acte_id, tarifs),
         'moins_cheres': lignes[:10],
         'toutes':       lignes,
         'plus_cheres':  lignes[-3:][::-1] if len(lignes) > 12 else [],
@@ -231,7 +234,8 @@ def titre_national(acte: dict, st: dict, annee: int) -> str:
 
 
 def description_nationale(acte: dict, st: dict, types: dict | None = None,
-                          poids: dict | None = None, accroche: str = '') -> str:
+                          poids: dict | None = None, accroche: str = '',
+                          poids_ref: dict | None = None) -> str:
     """Description affichée sous le titre dans les résultats de recherche."""
     lib = acte.get('libelle_national', acte['libelle'].lower())
     if not st.get('n'):
@@ -240,6 +244,12 @@ def description_nationale(acte: dict, st: dict, types: dict | None = None,
                 f"de chez vous.")
     # Pas d'article devant le libellé : son genre n'est pas dérivable du
     # libellé, et le mot-clé gagne à être en tête de description.
+    if poids_ref:
+        petit, grand = poids_ref['lignes']
+        d = (f"{lib[0].upper()}{lib[1:]} : médiane {petit['med']} € pour un petit chien, "
+             f"{grand['med']} € pour un très grand, sur {poids_ref['n']} cliniques. Prix par commune.")
+        if len(d) <= 165:
+            return d
     if poids:
         # Recherches « castration chien prix » : le prix d'un grand chien
         # manque aux fourchettes qui ne retiennent que le prix bas.
@@ -403,7 +413,23 @@ def faq_nationale(acte: dict, st: dict, detail: dict) -> list[tuple[str, str]]:
     # Consultation, vaccins, puce : questions précises tirées des tarifs
     faq += detail.get('questions', [])
     po = detail.get('poids')
-    if po:
+    pr = detail.get('poids_ref')
+    if pr and acte['id'] in POIDS:
+        q = POIDS[acte['id']]
+        petit, grand = pr['lignes']
+        faq.append((
+            q['question'],
+            f"Pour un très grand chien ({grand['kg']} kg), le prix médian est de {grand['med']} € : "
+            f"la moitié des cliniques demande entre {grand['q1']} et {grand['q3']} €. Pour un petit "
+            f"chien ({petit['kg']} kg), la médiane est de {petit['med']} €. Calcul sur les mêmes "
+            f"{pr['n']} cliniques, d'après leur grille par poids ou les deux bornes de leur fourchette."))
+        faq.append((
+            q['question_poids'],
+            f"Le plus souvent, oui. Dans une même clinique, un très grand chien coûte en médiane "
+            f"{pr['ecart_med']} € de plus qu'un petit chien. {pr['part_prix_unique']} % des cliniques "
+            f"comparées affichent pourtant un prix unique, quel que soit le poids : demandez le "
+            f"tarif pour le poids de votre chien."))
+    elif po:
         # Castration, stérilisation du chien : le prix bas est surtout celui
         # des petits chiens ; le haut des fourchettes publiées dit le reste.
         faq.append((
@@ -457,7 +483,7 @@ def donnees_structurees_nationales(acte: dict, st: dict, detail: dict,
             '@type': 'WebPage',
             'name': titre_national(acte, st, annee),
             'description': description_nationale(acte, st, detail.get('types'), detail.get('poids'),
-                                                 detail.get('accroche', '')),
+                                                 detail.get('accroche', ''), detail.get('poids_ref')),
             'inLanguage': 'fr-FR',
             **({'dateModified': date_modif} if date_modif else {}),
         },
@@ -630,6 +656,7 @@ def main():
                       trim_blocks=True, lstrip_blocks=True)
     # 3945 → « 3 945 », avec une espace insécable : le nombre ne se coupe pas
     env.filters['nombre'] = lambda n: f"{n:,}".replace(',', '\u00a0')
+    env.globals['seuil_mediane'] = SEUIL_MEDIANE
     env.filters['remplace_point'] = lambda x: str(x).replace('.', ',')
     env.globals['affiliation'] = affiliation.charger()
     # Le type de page (ref_page, passé au rendu) précède l'emplacement dans la
@@ -720,7 +747,7 @@ def main():
                              regions=stats_regions(prix_a), seuil_region=SEUIL_REGION,
                              titre=titre_national(a, stats[a['id']], annee_donnees),
                              description=description_nationale(a, stats[a['id']], det.get('types'), det.get('poids'),
-                                                                det.get('accroche', '')),
+                                                                det.get('accroche', ''), det.get('poids_ref')),
                              donnees_structurees=donnees_structurees_nationales(
                                  a, stats[a['id']], det, annee_donnees, da['modif']),
                              faq=faq_nationale(a, stats[a['id']], det),
@@ -883,12 +910,16 @@ def llms_txt(actes: list, stats: dict, commun: dict) -> str:
          "  (méthode : https://vetotarifs.fr/methode/).",
          "- Les prix déclarés par des visiteurs sont affichés à part, non vérifiés, jamais comptés.",
          f"- Seule une minorité de cliniques publie ses prix en ligne : {commun['part_tarifees']} % des établissements référencés.", "",
-         "## Ordres de grandeur nationaux (médiane, fourchette, nombre de cliniques)", ""]
+         "## Ordres de grandeur nationaux (médiane, moitié centrale, fourchette, nombre de cliniques)", ""]
     for a in actes:
         s = stats.get(a['id']) or {}
-        if s.get('n'):
-            l.append(f"- {a['libelle_long']} : médiane {s['med']} €, de {s['min']} à {s['max']} €, {s['n']} cliniques"
-                     f" — https://vetotarifs.fr/tarifs/{a['id']}/")
+        if s.get('med_ok'):
+            l.append(f"- {a['libelle_long']} : médiane {s['med']} €, la moitié des cliniques entre "
+                     f"{s['q1']} et {s['q3']} €, de {s['min']} à {s['max']} €, {s['n']} cliniques"
+                     f" : https://vetotarifs.fr/tarifs/{a['id']}/")
+        elif s.get('n'):
+            l.append(f"- {a['libelle_long']} : {s['n']} prix relevés, de {s['min']} à {s['max']} € "
+                     f"(pas de médiane sous {SEUIL_MEDIANE} prix) : https://vetotarifs.fr/tarifs/{a['id']}/")
     l += ["", "## Pages utiles", "",
           "- Tous les actes : https://vetotarifs.fr/tarifs/",
           "- Budget annuel chien et chat : https://vetotarifs.fr/frais-veterinaires/",

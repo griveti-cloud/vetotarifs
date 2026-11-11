@@ -20,7 +20,7 @@
 
 {% block titre %}{{ titre_page }}{% endblock %}
 
-{% block description %}{% if prix_min %}{{ nb_avec_tarif }} clinique{{ 's' if nb_avec_tarif > 1 }} comparée{{ 's' if nb_avec_tarif > 1 }} autour {{ ville.nom | de_lieu }}. {% if prix_min == prix_max %}Tarif relevé : {{ prix_min }} €. {% else %}Prix médian {{ prix_median }} €, le moins cher à {{ prix_min }} €. {% endif %}{% if acte.id == 'consultation-urgence' %}Numéros à appeler, adresses et itinéraires.{% else %}Adresses, téléphones et itinéraires.{% endif %}{% elif page_annuaire and nb_tel %}Urgence la nuit ou le week-end près {{ ville.nom | de_lieu }} ({{ ville.code_postal }}) : les numéros de {{ nb_tel }} clinique{{ 's' if nb_tel > 1 }} vétérinaire{{ 's' if nb_tel > 1 }} du secteur, à appeler pour joindre celle de garde.{% else %}{{ nb_total }} clinique{{ 's' if nb_total > 1 }} vétérinaire{{ 's' if nb_total > 1 }} près {{ ville.nom | de_lieu }} ({{ ville.code_postal }}) pour {{ acte.libelle_long | lower }}. Adresses, téléphones et itinéraires.{% endif %}{% endblock %}
+{% block description %}{% if prix_min %}{{ nb_avec_tarif }} clinique{{ 's' if nb_avec_tarif > 1 }} comparée{{ 's' if nb_avec_tarif > 1 }} autour {{ ville.nom | de_lieu }}. {% if prix_min == prix_max %}Tarif relevé : {{ prix_min }} €. {% elif mediane_ok %}Prix médian {{ prix_median }} €, le moins cher à {{ prix_min }} €. {% else %}Prix relevés de {{ prix_min }} à {{ prix_max }} €. {% endif %}{% if acte.id == 'consultation-urgence' %}Numéros à appeler, adresses et itinéraires.{% else %}Adresses, téléphones et itinéraires.{% endif %}{% elif page_annuaire and nb_tel %}Urgence la nuit ou le week-end près {{ ville.nom | de_lieu }} ({{ ville.code_postal }}) : les numéros de {{ nb_tel }} clinique{{ 's' if nb_tel > 1 }} vétérinaire{{ 's' if nb_tel > 1 }} du secteur, à appeler pour joindre celle de garde.{% else %}{{ nb_total }} clinique{{ 's' if nb_total > 1 }} vétérinaire{{ 's' if nb_total > 1 }} près {{ ville.nom | de_lieu }} ({{ ville.code_postal }}) pour {{ acte.libelle_long | lower }}. Adresses, téléphones et itinéraires.{% endif %}{% endblock %}
 
 {% block meta_extra %}
 {% if not indexable %}<meta name="robots" content="noindex,follow">{% endif %}
@@ -99,7 +99,7 @@
 
     <div class="chiffres" id="chiffres"{% if not m %} hidden{% endif %}>
       <div class="chiffre"><div class="valeur"><span data-stat="min">{{ prix_min if m }}</span><small>€</small></div><div class="libelle">Prix le plus bas</div></div>
-      <div class="chiffre"><div class="valeur"><span data-stat="med">{{ prix_median if m }}</span><small>€</small></div><div class="libelle">Prix médian</div></div>
+      <div class="chiffre" data-bloc-med{% if not mediane_ok %} hidden{% endif %}><div class="valeur"><span data-stat="med">{{ prix_median if m }}</span><small>€</small></div><div class="libelle">Prix médian</div></div>
       <div class="chiffre"><div class="valeur"><span data-stat="max">{{ prix_max if m }}</span><small>€</small></div><div class="libelle">Prix le plus haut</div></div>
     </div>
     {% endif %}
@@ -107,7 +107,7 @@
     <p class="ligne-nationale" data-hors-france>En France : {{ national.min }} à {{ national.max }}&nbsp;€, prix médian {{ national.med }}&nbsp;€ ({{ national.n }} cliniques).
       <a href="/tarifs/{{ acte.id }}/">Les prix partout en France</a></p>
     {% endif %}
-    {% if not page_annuaire %}{{ partenaire.bandeau(acte.especes, acte.libelle, prix_median, ville.nom | a_lieu, acte.id) }}{% endif %}
+    {% if not page_annuaire %}{{ partenaire.bandeau(acte.especes, acte.libelle, prix_median, ville.nom | a_lieu, acte.id, mediane_ok) }}{% endif %}
 
   </div>
 </section>
@@ -189,6 +189,7 @@
             <span class="montant">{{ c.prix_bas }}€</span>
             {% if c.prix_haut %}<span class="fourchette">– {{ c.prix_haut }}€</span>{% endif %}
           </div>
+          {% if c.poids %}<div class="carte-poids">Selon le poids : {{ c.poids }}</div>{% endif %}
           {% if c.type_nom %}<div class="carte-type">{{ c.type_nom }}</div>{% endif %}
           {{ anesthesie.mention(c.anesthesie) }}
           {% if c.releve_fr %}<div class="carte-releve">Prix relevé le {{ c.releve_fr }}{% if c.url_tarifs %} sur <a href="{{ c.url_tarifs }}" target="_blank" rel="noopener nofollow">la page tarifs de la clinique</a>{% endif %}</div>{% endif %}
@@ -223,7 +224,11 @@
             📍 {{ c.distance_km | km }} km {{ ville.nom | de_lieu }}
           </div>
           {% if c.non_compare %}
+          {% if c.non_compare.motif == 'a_partir_de' %}
+          <div class="badge-vide">À partir de {{ c.non_compare.prix }}&nbsp;€ : prix plancher, non comparé</div>
+          {% else %}
           <div class="badge-vide">{{ c.non_compare.prix }}&nbsp;€ hors anesthésie : prix non comparé</div>
+          {% endif %}
           {% else %}
           <div class="badge-vide">⚪ Prix non renseigné</div>
           {% endif %}
@@ -332,7 +337,7 @@
       <div class="bloc-entete">📊 Récapitulatif — {{ acte.libelle }}</div>
       <div class="bloc-corps">
         <div class="stat stat-top"><span>🏆 Prix le plus bas</span><span class="stat-val"><span data-stat="min">{{ prix_min }}</span> €</span></div>
-        <div class="stat"><span>Prix médian</span><span class="stat-val"><span data-stat="med">{{ prix_median }}</span> €</span></div>
+        <div class="stat" data-bloc-med{% if not mediane_ok %} hidden{% endif %}><span>Prix médian</span><span class="stat-val"><span data-stat="med">{{ prix_median }}</span> €</span></div>
         <div class="stat"><span>Prix le plus haut</span><span class="stat-val"><span data-stat="max">{{ prix_max }}</span> €</span></div>
         <div class="stat"><span>Cliniques documentées</span><span class="stat-val" data-stat="avec">{{ nb_avec_tarif }}</span></div>
         <div class="stat"><span>Cliniques dans un rayon de <span data-stat="rayon">{{ rayon_km }}</span> km</span><span class="stat-val" data-stat="total">{{ nb_total }}</span></div>

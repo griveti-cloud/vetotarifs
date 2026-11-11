@@ -183,5 +183,16 @@
       "nac"
     ],
     "sans_tarif": true
+  },
+  {
+    "id": "test-fiv-felv",
+    "libelle": "Test FIV et FeLV",
+    "libelle_long": "Test de dépistage FIV et FeLV du chat",
+    "libelle_seo": "Test FIV FeLV chat",
+    "libelle_national": "test FIV et FeLV du chat",
+    "especes": [
+      "chat"
+    ],
+    "national_seul": true
   }
 ]

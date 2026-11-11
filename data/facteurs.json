@@ -240,5 +240,19 @@
       "Renouvellement",
       "Un passeport perdu ou plein se remplace au même tarif."
     ]
+  ],
+  "test-fiv-felv": [
+    [
+      "Test rapide ou laboratoire",
+      "Le test rapide fait à la clinique donne un résultat en une dizaine de minutes ; un envoi au laboratoire coûte en général plus cher et prend quelques jours."
+    ],
+    [
+      "Prise de sang",
+      "Certaines cliniques comptent la prise de sang à part, d'autres la comprennent dans le prix du test."
+    ],
+    [
+      "Avec ou sans consultation",
+      "Fait lors d'une visite déjà prévue (vaccination, castration), le test n'ajoute souvent que son propre prix."
+    ]
   ]
 }

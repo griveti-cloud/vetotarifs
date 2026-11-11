@@ -701,3 +701,5 @@ body.avec-barre { padding-bottom:62px; }
 
 .tableau-cliniques td, .tableau-cliniques th { font-size:.84rem; padding:7px 10px; }
 .tableau-cliniques a { color:var(--vert-moyen); }
+.note-ligne { font-weight:400; font-size:.78em; color:var(--texte-doux); }
+.carte-poids { font-size:.7rem; color:var(--texte-doux); margin-top:3px; line-height:1.4; }

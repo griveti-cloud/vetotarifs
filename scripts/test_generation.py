@@ -703,15 +703,22 @@ def test_prix_selon_poids(sortie: Path):
     from types_actes import prix_selon_poids
     import html as _h
     tarifs = pa.charger()[2]
+    import poids_chien
     for acte in ('castration-chien', 'sterilisation-chienne'):
         po = prix_selon_poids(acte, tarifs)
+        pr = poids_chien.stats_poids(acte, tarifs)
         page = _h.unescape((sortie / 'tarifs' / acte / 'index.html').read_text(encoding='utf-8'))
         verifier(po and po['med_haut'] > po['med_bas'], f"{acte} : haut de fourchette au-dessus du bas",
                  str(po))
-        if not po:
+        verifier(pr and pr['lignes'][1]['med'] > pr['lignes'][0]['med'] and pr['ecart_med'] > 0,
+                 f"{acte} : très grand chien plus cher que le petit, sur les mêmes cliniques", str(pr))
+        if not po or not pr:
             continue
-        verifier('Prix selon le poids du chien' in page and f"{po['med_haut']} €" in page,
-                 f"{acte} : tableau selon le poids ({po['n']} fourchettes, médiane haute {po['med_haut']} €)")
+        petit, grand = pr['lignes']
+        verifier('id="selon-le-poids"' in page and f"{petit['med']}\xa0€" in page and f"{grand['med']}\xa0€" in page
+                 and f"{grand['q1']} à {grand['q3']}\xa0€" in page,
+                 f"{acte} : tableau petit et très grand chien ({pr['n']} cliniques, "
+                 f"{petit['med']} € et {grand['med']} €, écart médian {pr['ecart_med']} €)")
         ld = json.loads(_json_ld_brut(page) or '{}')
         balisees = [q['name'] for b in ld.get('@graph', []) if b.get('@type') == 'FAQPage' for q in b['mainEntity']]
         verifier(po['question'] in page and po['question'] in balisees,
@@ -1320,7 +1327,8 @@ def test_actes_nationaux(sortie: Path):
     """Les actes « national seulement » ont leur page nationale, et rien d'autre."""
     actes = json.loads((REP / 'data' / 'actes.json').read_text(encoding='utf-8'))
     nat = [a['id'] for a in actes if a.get('national_seul')]
-    verifier(set(nat) == {'vaccin-rage', 'passeport'}, "Deux actes nationaux : vaccin contre la rage, passeport")
+    verifier(set(nat) == {'vaccin-rage', 'passeport', 'test-fiv-felv'},
+             "Trois actes nationaux : vaccin contre la rage, passeport, test FIV et FeLV")
     for a in nat:
         page = sortie / 'tarifs' / a / 'index.html'
         verifier(page.exists() and len(list((sortie / 'tarifs' / a).iterdir())) == 1,
@@ -1332,7 +1340,7 @@ def test_actes_nationaux(sortie: Path):
         sm = (sortie / 'sitemaps' / f'{a}.xml').read_text(encoding='utf-8')
         verifier(sm.count('<url>') == 1, f"Sitemap de {a} : une seule adresse")
     accueil = (sortie / 'index.html').read_text(encoding='utf-8')
-    verifier('option value="passeport"' not in accueil and 'option value="vaccin-rage"' not in accueil,
+    verifier(all(f'option value="{a}"' not in accueil for a in nat),
              "Recherche par ville : les actes nationaux ne sont pas proposés")
 
 
@@ -1344,6 +1352,73 @@ def test_observatoire(sortie: Path):
     verifier('Seules ' in h and '% des cliniques référencées publient' in h, "Constat sur la part qui publie")
     verifier('id="departements"' in h and h.count('<th scope="row">') > 20, "Consultation par département : tableau fourni")
     verifier('(75)' in h, "Paris figure dans le tableau des départements")
+
+
+def test_mediane_poids(sortie: Path):
+    """
+    Fourchettes à virgule et prix « à partir de » bien lus ; grilles par poids
+    du chien ; pas de médiane sous 5 prix ; moitié centrale des prix nationaux.
+    """
+    sys.path.insert(0, str(REP / 'scripts'))
+    import collecte_tarifs as ct
+    import poids_chien as pc
+    from bs4 import BeautifulSoup
+    from regles_tarifs import comparable, fusionner_clinique
+    verifier(ct.extraire_prix('230,00 à 320,00 € TTC') == (230, 320, False)
+             and ct.extraire_prix('Entre 169 et 277€') == (169, 277, False)
+             and ct.extraire_prix('239.30 € -276.80 €') == (239, 276, False),
+             "Fourchettes à virgule ou « entre … et … » lues comme fourchettes")
+    verifier(ct.extraire_prix('À partir de 250€') == (250, None, True)
+             and ct.extraire_prix('< 10 kg : 280 €') == (280, None, False)
+             and ct.extraire_prix('12 € / 15 €') == (12, None, False),
+             "« À partir de » repéré ; seuil de poids et barre oblique ne font pas de fourchette")
+    verifier(not comparable({'acte_id': 'consultation', 'libelle_brut': 'Consultation', 'prix_bas': 40,
+                             'a_partir_de': True}),
+             "Un prix « à partir de » n'entre dans aucune comparaison")
+    grille = BeautifulSoup('<ul><li>Castration chat 85 €</li><li>Castration chien &lt; 20kg 205,00 €</li>'
+                           '<li>Castration chien &gt; 20kg 225 €</li><li>Ovariectomie chienne</li>'
+                           '<li>moins de 10 kg : 280 €</li><li>10 à 20 kg : 315 €</li><li>plus de 20 kg : 350 €</li>'
+                           '<li>Détartrage chien 120 € à 180 € selon le poids</li></ul>', 'lxml')
+    g = pc.tranches_page(grille)
+    verifier(g.get('castration-chien') == [[(0, 20, 205), (20, None, 225)]]
+             and g.get('sterilisation-chienne') == [[(0, 10, 280), (10, 20, 315), (20, None, 350)]]
+             and 'detartrage-chien' not in g,
+             "Grilles par poids : lignes répétées et liste de tranches lues ; fourchette sans tranche ignorée", str(g))
+    t = {'acte_id': 'castration-chien', 'libelle_brut': 'Castration chien < 20kg', 'prix_bas': 205,
+         'prix_haut': None, 'source_extraction': 'liste', 'date_releve': '2026-10-01', 'date_modif': '2026-10-01'}
+    n = dict(t, tranches=[[0, 20, 205], [20, None, 225]])
+    apres, _ = fusionner_clinique([t], [n], {}, '2026-11-11')
+    verifier(apres[0].get('tranches') == n['tranches'] and apres[0]['date_modif'] == '2026-10-01',
+             "Actualisation mensuelle : grille conservée, prix inchangé non daté comme modifié")
+    verifier(pc.prix_pour_poids(n, 7) == 205 and pc.prix_pour_poids(n, 47) == 225
+             and pc.prix_pour_poids(dict(t, libelle_brut='Castration chien', prix_haut=300), 47) == 300
+             and pc.prix_pour_poids(dict(t, libelle_brut='Castration chien', prix_haut=300), 17) is None
+             and pc.prix_pour_poids(dict(t, libelle_brut='Castration chien'), 47) == 205,
+             "Prix pour un poids : tranche, bornes de fourchette, prix unique")
+
+    import html as _h
+    paris = generer(sortie, 'castration-chien', 'paris')
+    verifier(paris.count('class="carte-poids"') >= 2 and 'Selon le poids : jusqu' in _h.unescape(paris),
+             "Fiches : grille par poids affichée (castration du chien à Paris)")
+    peu = generer(sortie, 'consultation', 'mende')
+    verifier('data-bloc-med hidden' in peu and 'data-sans-med>' in peu, "Mende, 1 prix : médiane masquée")
+    verifier('&amp;nbsp;' not in peu, "Bandeau : aucune entité échappée (« animal&nbsp;? »)")
+    desc = re.search(r'<meta name="description" content="([^"]*)"', peu)
+    verifier(desc and 'Prix médian' not in _h.unescape(desc.group(1)),
+             "Moins de 5 prix : pas de médiane dans la description")
+    beaucoup = generer(sortie, 'consultation', 'paris')
+    verifier('data-bloc-med hidden' not in beaucoup and 'data-bloc-med>' in beaucoup,
+             "Paris, plus de 5 prix : médiane affichée")
+    nat = _h.unescape((sortie / 'tarifs' / 'consultation' / 'index.html').read_text(encoding='utf-8'))
+    verifier(re.search(r'<div class="valeur">\d+ à \d+<small>€</small></div><div class="libelle">La moitié des cliniques', nat),
+             "Page nationale : moitié centrale des prix")
+    llms = (sortie / 'llms.txt').read_text(encoding='utf-8')
+    verifier('la moitié des cliniques entre' in llms, "llms.txt : moitié centrale des prix")
+    import statistiques
+    from regles_tarifs import quartiles
+    essai = [29, 35, 38, 40, 41, 43, 45, 48, 52, 60, 140]
+    verifier(quartiles(essai) == statistiques.quartiles(essai),
+             "Moitié centrale : même calcul en tête de page et dans « L'essentiel »")
 
 
 def test_facture(html: str):
@@ -1490,6 +1565,8 @@ def main():
         test_observatoire(sortie)
         print("\nFacture jointe")
         test_facture(html)
+        print("\nMédiane, moitié centrale et poids du chien")
+        test_mediane_poids(sortie)
         print("\nLien « Écrire »")
         test_courriels(sortie, html)
         print("\nAccessibilité")

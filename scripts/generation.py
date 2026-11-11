@@ -30,8 +30,9 @@ import sys
 sys.path.insert(0, str(Path(__file__).parent))
 from regles_tarifs import (ACTES_MENTION_ANESTHESIE, bilan_anesthesie, date_fr, mention_anesthesie,
                            hors_champ, medianes_par_acte, periode_fr, stats_acte,
-                           tarifs_affichables, tarifs_non_compares)
+                           tarifs_affichables, tarifs_non_compares, SEUIL_MEDIANE, motif_non_compare)
 import contributions
+import poids_chien
 import courriels
 import pages_garde
 from francais import a_lieu, de_lieu, un_une
@@ -154,7 +155,8 @@ def listes_france(actes: list[dict], cliniques: list[dict]) -> dict[str, tuple[s
                      'ty': (type_tarif(a['id'], t.get('libelle_brut', '')) or {}).get('nom'),
                      'an': mention_anesthesie(a['id'], t.get('libelle_brut', '')),
                      'r': date_fr(t['date_releve']), 'e': courriels.code(c),
-                     'u': c.get('url_tarifs', '') if str(c.get('url_tarifs', '')).startswith('http') else ''}
+                     'u': c.get('url_tarifs', '') if str(c.get('url_tarifs', '')).startswith('http') else '',
+                     'g': poids_chien.resume_tranches(t)}
             lignes.append({k: v for k, v in ligne.items() if v or k == 'p'})
         if lignes:
             lignes.sort(key=lambda x: (x['p'], x['n']))
@@ -212,7 +214,8 @@ def charger_donnees() -> tuple[list, list, list, list]:
         for t in tarifs_non_compares(c, aujourd):
             if c.get('lat'):
                 NON_COMPARES.setdefault(t['acte_id'], {}).setdefault(
-                    (c['lat'], c['lon']), {'prix': t['prix_bas'], 'libelle': t.get('libelle_brut', '')})
+                    (c['lat'], c['lon']), {'prix': t['prix_bas'], 'libelle': t.get('libelle_brut', ''),
+                                           'motif': motif_non_compare(t)})
     BILANS_ANESTHESIE.update({a: bilan_anesthesie(a, osm, aujourd) for a in ACTES_MENTION_ANESTHESIE})
 
     return villes, actes, cliniques, osm
@@ -264,6 +267,7 @@ def _index_tarifs(acte_id: str, cliniques_tarifs: list[dict]) -> list[dict]:
                     'lon':           c['lon'],
                     'prix_bas':      t['prix_bas'],
                     'prix_haut':     t.get('prix_haut'),
+                    'poids':         poids_chien.resume_tranches(t),
                     'date_releve':   t['date_releve'],
                     'date_modif':    t.get('date_modif', t['date_releve']),
                     # Preuve : la page de la clinique où le prix a été lu
@@ -366,6 +370,7 @@ def fusionner_cliniques_zone(
             fiche['nom']           = t['nom_source'] if générique else o['nom']
             fiche['prix_bas']      = t['prix_bas']
             fiche['prix_haut']     = t.get('prix_haut')
+            fiche['poids']         = t.get('poids', '')
             fiche['date_releve']   = t['date_releve']
             fiche['date_modif']    = t['date_modif']
             fiche['releve_fr']     = date_fr(t['date_releve'])
@@ -375,7 +380,7 @@ def fusionner_cliniques_zone(
             fiche['anesthesie']    = t.get('anesthesie')
             avec_tarif.append(fiche)
         else:
-            # Prix « hors anesthésie » : montré sur la fiche, mais la clinique
+            # Prix « hors anesthésie » ou « à partir de » : montré sur la fiche, mais la clinique
             # compte parmi les « sans prix » et n'entre dans aucun chiffre
             fiche['non_compare'] = NON_COMPARES.get(acte_id, {}).get((o['lat'], o['lon']))
             sans_tarif.append(fiche)
@@ -395,6 +400,7 @@ def fusionner_cliniques_zone(
             'distance_km':   round(distance_km(lat_v, lon_v, t['lat'], t['lon']), 1),
             'prix_bas':      t['prix_bas'],
             'prix_haut':     t.get('prix_haut'),
+            'poids':         t.get('poids', ''),
             'date_releve':   t['date_releve'],
             'date_modif':    t['date_modif'],
             'releve_fr':     date_fr(t['date_releve']),
@@ -516,8 +522,12 @@ def faq_locale(acte: dict, ville: dict, ctx: dict) -> list[tuple[str, str]]:
     if n:
         pmin, pmax, pmed = ctx['prix_min'], ctx['prix_max'], ctx['prix_median']
         if pmin == pmax:
-            chiffres = (f"Un seul tarif a pu être relevé autour {de_lieu(nom)} : "
-                        f"{pmin} €.")
+            chiffres = (f"{'Un seul tarif a pu être relevé' if n == 1 else f'Les {n} tarifs relevés sont identiques'} "
+                        f"autour {de_lieu(nom)} : {pmin} €.")
+        elif not ctx.get('mediane_ok'):
+            chiffres = (f"Les {n} tarifs relevés autour {de_lieu(nom)} vont de {pmin} € "
+                        f"à {pmax} €, dans un rayon de {rayon} km. Trop peu de prix "
+                        f"pour une médiane fiable : comparez les fiches une à une.")
         else:
             chiffres = (f"Les tarifs relevés autour {de_lieu(nom)} vont de {pmin} € "
                         f"à {pmax} €, pour une médiane de {pmed} €, sur "
@@ -676,6 +686,8 @@ def preparer_contexte(
         'prix_min':              min(prix) if prix else 0,
         'prix_max':              max(prix) if prix else 0,
         'prix_median':           mediane(prix),
+        # Sous SEUIL_MEDIANE prix dans le rayon : prix observés, pas de médiane
+        'mediane_ok':            len(prix) >= SEUIL_MEDIANE,
         'actes_connexes':        actes_connexes,
         'villes_proches':        villes_proches(ville, villes),
         'annee':                 aujourd_hui.year,
@@ -797,6 +809,7 @@ def main():
     env.filters['de_lieu'] = de_lieu
     env.filters['km'] = km_fr
     env.globals['affiliation'] = affiliation.charger()
+    env.globals['seuil_mediane'] = SEUIL_MEDIANE
     # Le type de page (ref_page, passé au rendu) précède l'emplacement dans la
     # référence de clic : « ville-bandeau », « nat-carte », « accueil-carte »…
     env.globals['lien_affiliation'] = pass_context(

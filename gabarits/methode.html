@@ -29,6 +29,17 @@
     d'après le libellé publié par la clinique (« Échographie abdominale », « Vaccin chat TCL »,
     « CHPPiL + rage »…). Un libellé imprécis ou qui mêle deux options n'est classé dans aucun
     type, et un type n'est affiché qu'à partir de 5 tarifs.</p>
+    <p id="mediane"><strong>Médiane et moitié centrale.</strong> La médiane sépare les prix en
+    deux moitiés : autant de cliniques moins chères que de cliniques plus chères. La « moitié
+    des cliniques » est la fourchette qui contient les prix du milieu, sans le quart le moins
+    cher ni le quart le plus cher. Les deux ne sont affichées qu'à partir de {{ seuil_mediane }} prix :
+    en dessous, nous montrons les prix relevés et leur nombre, sans médiane.</p>
+    <p id="poids"><strong>Le poids du chien.</strong> Castration, stérilisation et détartrage du
+    chien sont souvent facturés par tranche de poids. Quand la clinique publie sa grille, chaque
+    fiche l'affiche. Pour comparer, nous retenons deux chiens types, un petit chien de 7&nbsp;kg et un
+    très grand chien de 47&nbsp;kg, calculés sur les mêmes cliniques : prix de la tranche qui
+    contient ce poids, bas et haut de la fourchette publiée pour une chirurgie (« de 250 à 400&nbsp;€
+    selon le poids »), ou prix unique quand la clinique n'en affiche qu'un.</p>
 
     <h2 class="titre-section">3. La mise à jour des prix</h2>
     <p>Chaque mois, toutes les pages de tarifs connues sont relues automatiquement.
@@ -45,8 +56,9 @@
     </ul>
     <p>Un nouveau prix n'est ajouté automatiquement que s'il désigne sans ambiguïté un
     acte courant pour le chien ou le chat, et s'il reste compris entre 0,4 et 3 fois le prix
-    médian de cet acte. Les prix « à partir de » ne sont pas retenus : ce sont des
-    planchers, souvent pour le plus petit animal.</p>
+    médian de cet acte. Les prix « à partir de » ne sont pas comparés : ce sont des
+    planchers, souvent pour le plus petit animal. Ils restent affichés sur la fiche de la
+    clinique, avec la mention « prix plancher, non comparé ».</p>
 
     <h2 class="titre-section" id="declarations">4. Les prix déclarés par des visiteurs</h2>
     <p>Sur chaque fiche de clinique, le bouton «&nbsp;+ Mon prix&nbsp;» permet de déclarer le prix

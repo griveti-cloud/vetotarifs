@@ -28,6 +28,8 @@ from typing import Optional
 import requests
 from bs4 import BeautifulSoup
 
+import poids_chien
+
 # ── Configuration ──────────────────────────────────────────────────────────────
 
 REPERTOIRE_DONNEES = Path(__file__).parent.parent / 'data'
@@ -59,6 +61,9 @@ PATTERNS_ACTES: dict[str, list[str]] = {
     # Actes nationaux (pas de pages ville) : vaccin contre la rage seul, passeport seul
     'vaccin-rage':           [r'\brage\b', r'antirabique'],
     'passeport':             [r'passeport'],
+    # Dépistage du sida (FIV) et de la leucose (FeLV) du chat : national seulement
+    'test-fiv-felv':         [r'(?:test|d[ée]pistage|snap)\W.{0,25}(?:fiv|felv|leucose|sida)',
+                              r'(?:fiv|felv)\W.{0,12}(?:test|d[ée]pistage)'],
 }
 
 # Un libellé qui contient aussi l'un de ces mots est un forfait ou une autre
@@ -68,11 +73,24 @@ EXCLUSIONS_ACTES: dict[str, str] = {
                    r'lepto|chenil|\bkc\b|\+/-|\+ ?/|sans|hors|passeport|titrage|s[ée]rologie|certificat|chiot|chaton|'
                    r'primo|lapin|furet|myxo|rappel|consultation vaccinale\s*\(|\+|avec|en plus|\bctl\b|\bcrp\b',
     'passeport':   r'vaccin|rage|\bcrp\b|leucose|\btc\b|chppi|identif|puce|\+|certificat|titrage|s[ée]rologie|avec',
+    'test-fiv-felv': r'vaccin|castration|st[ée]ril|ovari|pack|forfait|\+|bilan|biochim|lapin|furet|chien\b|'
+                     r'coronavirus|pif\b|giardia|parvo',
 }
 
+# Montant, ou fourchette dont la borne haute est suivie de « € ». Les
+# décimales sont lues puis ignorées : « 230,00 à 320,00 € » donnait 230 € ferme,
+# la virgule coupant la fourchette.
+_NB = r'(\d{2,4})(?:[,.]\d{1,2})?'
 PATTERN_MONTANT = re.compile(
-    r'(\d{2,4})\s*[€]?\s*(?:[àa–\-]\s*(\d{2,4})\s*[€])?'
+    _NB + r'\s*(?:€|euros?\b)?\s*(?:ttc\s*)?(?:[àa–\-]\s*' + _NB + r'\s*(?:€|euros?\b))?', re.I
 )
+# « Entre 169 et 277 € »
+PATTERN_ENTRE = re.compile(
+    r'entre\s+' + _NB + r'\s*(?:€|euros?\b)?\s*(?:ttc\s*)?et\s+' + _NB + r'\s*(?:€|euros?\b)', re.I
+)
+# Prix plancher : « à partir de 250 € », « dès 250 € ». Affiché sur la fiche de
+# la clinique, jamais comparé (regles_tarifs.comparable).
+PATTERN_A_PARTIR = re.compile(r'(?:à|a)\s+partir\s+de|\bdès\b|\bminimum\b', re.I)
 
 # ── Journalisation ──────────────────────────────────────────────────────────────
 
@@ -116,17 +134,17 @@ PATTERN_POIDS = re.compile(r'[<>≤≥]\s*\d{1,3}\s*(kg|kilo)', re.I)
 PATTERN_NB_KG = re.compile(r'\d{1,3}\s*(kg|kilo)', re.I)
 
 
-def extraire_prix(texte: str) -> Optional[tuple[int, Optional[int]]]:
+def extraire_prix(texte: str) -> Optional[tuple[int, Optional[int], bool]]:
     """
     Extrait un prix ou une fourchette depuis un texte.
-    Retourne (prix_bas, prix_haut) ou None si aucun prix valide trouvé.
+    Retourne (prix_bas, prix_haut, à_partir_de) ou None si aucun prix valide.
     """
     # Neutraliser les seuils de poids avant de chercher un montant,
     # sans quoi « < 10 kg » serait interprété comme un tarif de 10 €.
     texte = PATTERN_POIDS.sub(' ', texte)
     texte = PATTERN_NB_KG.sub(' ', texte)
 
-    m = PATTERN_MONTANT.search(texte)
+    m = PATTERN_ENTRE.search(texte) or PATTERN_MONTANT.search(texte)
     if not m:
         return None
     prix_bas = int(m.group(1))
@@ -135,10 +153,10 @@ def extraire_prix(texte: str) -> Optional[tuple[int, Optional[int]]]:
     # Filtrage : prix hors plage réaliste → rejeté
     if not (10 <= prix_bas <= 3000):
         return None
-    if prix_haut and prix_haut < prix_bas:
-        return None
-
-    return prix_bas, prix_haut
+    if prix_haut is not None and prix_haut <= prix_bas:
+        prix_haut = None
+    a_partir_de = bool(PATTERN_A_PARTIR.search(texte[max(0, m.start() - 25):m.start()]))
+    return prix_bas, prix_haut, a_partir_de
 
 
 # ── Extraction principale ────────────────────────────────────────────────────────
@@ -171,6 +189,7 @@ def extraire_depuis_tableaux(soup: BeautifulSoup) -> list[dict]:
                 'prix_bas': prix[0],
                 'prix_haut': prix[1],
                 'source_extraction': 'tableau',
+                **({'a_partir_de': True} if prix[2] else {}),
             })
     return tarifs
 
@@ -207,6 +226,7 @@ def extraire_depuis_listes(soup: BeautifulSoup) -> list[dict]:
             'prix_bas': prix[0],
             'prix_haut': prix[1],
             'source_extraction': 'liste',
+            **({'a_partir_de': True} if prix[2] else {}),
         })
     return tarifs
 
@@ -273,6 +293,8 @@ def collecter_clinique(
         tarifs += extraire_depuis_listes(soup)
 
     tarifs = dedoublonner(tarifs)
+    # Grilles par poids du chien (castration, stérilisation, détartrage)
+    poids_chien.associer(tarifs, soup)
 
     logger.info(f"  ✓ {len(tarifs)} tarifs extraits")
 
