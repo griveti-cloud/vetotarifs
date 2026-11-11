@@ -749,3 +749,5 @@ body.avec-barre { padding-bottom:62px; }
 .outil-entree a { flex:1 1 220px; background:#fff; border:1px solid var(--bordure); border-radius:12px; padding:12px 14px; text-decoration:none; color:var(--texte); }
 .outil-entree a strong { display:block; font-family:'Fraunces',serif; color:var(--vert-fonce); margin-bottom:3px; }
 .outil-entree a span { font-size:.8rem; color:var(--texte-doux); }
+.encart-site { display:block; margin-top:3px; }
+.encart-site[hidden] { display:none; }

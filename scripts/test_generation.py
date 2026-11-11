@@ -1484,6 +1484,18 @@ def test_outil_devis(sortie: Path):
     mentions = (sortie / 'mentions-legales' / 'index.html').read_text(encoding='utf-8')
     verifier('Partager mes prix' in re.sub(r'\s+', ' ', _h.unescape(mentions)),
              "Mentions légales : traitement des devis et factures décrit")
+def test_encart_site(sortie: Path):
+    """L'encart « clinique la moins chère » donne le site de la clinique, et le suit quand le rayon change."""
+    page = generer(sortie, 'castration-chat', 'croissy-sur-seine')
+    m = re.search(r'<a class="encart-tel encart-site" id="enc-site"[^>]*href="([^"]*)"([^>]*)>', page)
+    nom = re.search(r'<div class="encart-nom" id="enc-nom">([^<]*)</div>', page)
+    fiche = re.search(r'data-nom="' + re.escape(nom.group(1)) + r'"[^>]*data-site="([^"]*)"', page) if nom else None
+    verifier(m and m.group(1).startswith('http') and 'hidden' not in m.group(2)
+             and fiche and fiche.group(1) == m.group(1),
+             f"Encart : site de la clinique la moins chère ({m.group(1) if m else 'absent'})")
+    js = (REP / 'static' / 'js' / 'liste.js').read_text(encoding='utf-8')
+    verifier("getElementById('enc-site')" in js and "FRANCE.site" in js and "'data-site'" in js,
+             "Encart : le site suit le rayon choisi et la France entière")
 
 
 def test_facture(html: str):
@@ -1634,6 +1646,8 @@ def main():
         test_mediane_poids(sortie)
         print("\nVérificateur de devis et partage de facture")
         test_outil_devis(sortie)
+        print("\nEncart de la clinique la moins chère")
+        test_encart_site(sortie)
         print("\nLien « Écrire »")
         test_courriels(sortie, html)
         print("\nAccessibilité")
