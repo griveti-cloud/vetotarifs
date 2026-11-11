@@ -129,6 +129,7 @@ def moins_cheres_france(acte_id: str, cliniques: list[dict], prix_min: int) -> l
         if t and t['prix_bas'] == prix_min:
             res.append({'nom': c['nom'], 'ville': c.get('ville', ''), 'lat': c['lat'], 'lon': c['lon'],
                         'tel': normaliser_tel(c.get('telephone', '')), 'prix': t['prix_bas'],
+                        'site': c.get('site', '') if str(c.get('site', '')).startswith('http') else '',
                         'type': (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('nom') or ''})
     return res
 
@@ -645,6 +646,7 @@ def preparer_contexte(
         france_json = json.dumps({
             'min': national['min'], 'med': national['med'], 'max': national['max'], 'n': national['n'],
             'nom': m['nom'], 'ville': m['ville'], 'tel': m['tel'], 'prix': m['prix'], 'type': m['type'],
+            'site': m.get('site', ''),
             'lat': m['lat'], 'lon': m['lon'],
             'dist': round(distance_km(ville['lat'], ville['lon'], m['lat'], m['lon']), 1),
         }, ensure_ascii=False, separators=(',', ':'))

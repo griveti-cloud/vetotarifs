@@ -78,7 +78,8 @@
     var d = distance(c.la, c.lo), tel = c.t || '';
     var carte = el('div', 'carte');
     var attrs = {'data-dist': d, 'data-prix': c.p, 'data-nom': c.n, 'data-ville': c.v || '',
-                 'data-lat': c.la, 'data-lon': c.lo, 'data-tel': tel, 'data-type': c.ty || ''};
+                 'data-lat': c.la, 'data-lon': c.lo, 'data-tel': tel, 'data-type': c.ty || '',
+                 'data-site': /^https?:\/\//.test(c.s || '') ? c.s : ''};
     for (var k in attrs) carte.setAttribute(k, attrs[k]);
     var g = el('div', 'carte-gauche'), nom = el('div', 'carte-nom');
     nom.appendChild(el('span', 'trophee'));
@@ -192,7 +193,7 @@
     return n % 2 ? s[(n - 1) / 2] : Math.floor((s[n / 2 - 1] + s[n / 2]) / 2);
   }
 
-  function majEncart(nom, prix, type, ville_, dist, tel, lat, lon) {
+  function majEncart(nom, prix, type, ville_, dist, tel, lat, lon, site) {
     ecrire('#enc-nom', nom);
     ecrire('#enc-montant', prix);
     // Type d'examen quand le libellé le précise (échographie cardiaque, de gestation…)
@@ -204,6 +205,12 @@
       lienTel.hidden = !tel;
       lienTel.href = 'tel:' + (tel || '').replace(/ /g, '');
       lienTel.textContent = '📞 ' + (tel || '');
+    }
+    var lienSite = document.getElementById('enc-site');
+    if (lienSite) {
+      var ok = /^https?:\/\//.test(site || '');
+      lienSite.hidden = !ok;
+      lienSite.href = ok ? site : '#';
     }
     var lien = document.getElementById('enc-cta');
     if (lien) lien.href = 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lon;
@@ -240,7 +247,7 @@
       ecrire('[data-stat="med"]', FRANCE.med);
       ecrire('[data-stat="max"]', FRANCE.max);
       if (enc) majEncart(FRANCE.nom, FRANCE.prix, FRANCE.type, FRANCE.ville, FRANCE.dist,
-                         FRANCE.tel, FRANCE.lat, FRANCE.lon);
+                         FRANCE.tel, FRANCE.lat, FRANCE.lon, FRANCE.site);
       return;
     }
     if (!prix.length) return;
@@ -257,7 +264,7 @@
     if (!enc || !moins) return;
     majEncart(moins.getAttribute('data-nom'), moins.getAttribute('data-prix'), moins.getAttribute('data-type'),
               moins.getAttribute('data-ville'), moins.getAttribute('data-dist'), moins.getAttribute('data-tel'),
-              moins.getAttribute('data-lat'), moins.getAttribute('data-lon'));
+              moins.getAttribute('data-lat'), moins.getAttribute('data-lon'), moins.getAttribute('data-site'));
   }
 
   function majCompteurs(dans) {

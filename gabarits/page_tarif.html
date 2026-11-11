@@ -85,6 +85,9 @@
           </div>
           <a class="encart-tel" id="enc-tel" href="tel:{{ m.telephone | replace(' ', '') if m }}"
              {%- if not (m and m.telephone) %} hidden{% endif %}>📞 {{ m.telephone if m }}</a>
+          {% set site_m = m.site if (m and (m.site or '').startswith('http')) else '' %}
+          <a class="encart-tel encart-site" id="enc-site" target="_blank" rel="noopener"
+             href="{{ site_m or '#' }}"{% if not site_m %} hidden{% endif %}>🌐 Site web</a>
         </div>
         <div class="encart-montant-bloc">
           <div class="encart-montant"><span id="enc-montant">{{ m.prix_bas if m }}</span><span>€</span></div>
@@ -171,7 +174,7 @@
          data-tri="{{ 'distance' if page_annuaire else 'prix' }}">
 
       {% for c in cliniques_avec_tarif %}
-      <div class="carte" data-dist="{{ c.distance_km }}" data-prix="{{ c.prix_bas }}" data-nom="{{ c.nom }}" data-ville="{{ c.ville }}" data-lat="{{ c.lat }}" data-lon="{{ c.lon }}" data-tel="{{ c.telephone }}" data-type="{{ c.type_nom or '' }}">
+      <div class="carte" data-dist="{{ c.distance_km }}" data-prix="{{ c.prix_bas }}" data-nom="{{ c.nom }}" data-ville="{{ c.ville }}" data-lat="{{ c.lat }}" data-lon="{{ c.lon }}" data-tel="{{ c.telephone }}" data-site="{{ c.site if (c.site or '').startswith('http') else '' }}" data-type="{{ c.type_nom or '' }}">
         <div class="carte-gauche">
           <div class="carte-nom"><span class="trophee"></span>{{ c.nom }}</div>
           {% if c.adresse or c.ville %}
