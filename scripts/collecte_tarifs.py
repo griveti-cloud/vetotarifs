@@ -104,12 +104,19 @@ logger = logging.getLogger(__name__)
 
 # ── Fonctions utilitaires ────────────────────────────────────────────────────────
 
+PATTERN_PORTEE = re.compile(r'\bport[ée]es?\b|par\s+(?:chiot|chaton)|/\s*(?:chiot|chaton)\b', re.I)
+
+
 def detecter_acte(libelle: str) -> Optional[str]:
     """
     Associe un libellé brut à un identifiant d'acte normalisé.
     Retourne None si aucun acte ne correspond.
     """
     libelle_norm = libelle.lower()
+    # Tarif de portée (« Portée chien + identification : (35 € + 32 €) / chiot ») :
+    # prix par petit d'une portée, souvent avec un vaccin, jamais un acte seul
+    if PATTERN_PORTEE.search(libelle_norm):
+        return None
     for acte_id, patterns in PATTERNS_ACTES.items():
         for pattern in patterns:
             if re.search(pattern, libelle_norm):

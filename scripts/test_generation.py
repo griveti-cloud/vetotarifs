@@ -1387,6 +1387,14 @@ def test_mediane_poids(sortie: Path):
              and ct.extraire_prix('< 10 kg : 280 €') == (280, None, False)
              and ct.extraire_prix('12 € / 15 €') == (12, None, False),
              "« À partir de » repéré ; seuil de poids et barre oblique ne font pas de fourchette")
+    verifier(ct.detecter_acte('Portée chien + identification (') is None
+             and ct.detecter_acte('Identification seule') == 'puce-electronique',
+             "Prix de portée (par chiot) rattaché à aucun acte ; identification seule reconnue")
+    import json as _j
+    raismes = [c for c in _j.loads((REP / 'data' / 'cliniques_france.json').read_text(encoding='utf-8'))
+               if c.get('place_id') == 'ChIJO2lEH5ruwkcR0vXR0mDCwLc']
+    puce = [t['prix_bas'] for c in raismes for t in c['tarifs'] if t.get('acte_id') == 'puce-electronique']
+    verifier(puce == [55], "Raismes (l'Étoile) : identification seule 55 €, pas le prix par chiot d'une portée", str(puce))
     verifier(not comparable({'acte_id': 'consultation', 'libelle_brut': 'Consultation', 'prix_bas': 40,
                              'a_partir_de': True}),
              "Un prix « à partir de » n'entre dans aucune comparaison")
