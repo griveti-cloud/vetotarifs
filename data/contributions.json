@@ -3,5 +3,6 @@
 {"date": "2026-10-01", "acte": "vaccination-chien", "prix": 60, "ville": "Beauvais", "annee": 2026},
 {"date": "2026-10-16", "acte": "consultation", "prix": 93, "ville": "", "annee": 2026, "page": "/tarifs/consultation/les-clayes-sous-bois/"},
 {"date": "2026-11-06", "acte": "castration-chat", "prix": 60, "ville": "Chatou", "annee": 2026, "page": "/tarifs/castration-chat/chatou/"},
-{"date": "2026-11-11", "acte": "consultation", "prix": 68, "ville": "", "annee": 2026, "page": "/tarifs/consultation/montrouge/", "clinique": "o5550842423"}
+{"date": "2026-11-11", "acte": "consultation", "prix": 68, "ville": "", "annee": 2026, "page": "/tarifs/consultation/montrouge/", "clinique": "o5550842423"},
+{"date": "2026-11-17", "acte": "vaccination-chien", "prix": 89, "ville": "Charnay-lès-Mâcon", "annee": 2026, "page": "/partager-ma-facture/", "clinique": "gChIJg3zULjlu80cR31Fus0KmrM0"}
 ]
