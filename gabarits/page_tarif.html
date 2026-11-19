@@ -195,7 +195,8 @@
           {% if c.poids %}<div class="carte-poids">Selon le poids : {{ c.poids }}</div>{% endif %}
           {% if c.type_nom %}<div class="carte-type">{{ c.type_nom }}</div>{% endif %}
           {{ anesthesie.mention(c.anesthesie) }}
-          {% if c.releve_fr %}<div class="carte-releve">Prix relevé le {{ c.releve_fr }}{% if c.url_tarifs %} sur <a href="{{ c.url_tarifs }}" target="_blank" rel="noopener nofollow">la page tarifs de la clinique</a>{% endif %}</div>{% endif %}
+          {% if c.releve_fr %}<div class="carte-releve{{ ' a-confirmer' if c.a_confirmer }}">Prix relevé le {{ c.releve_fr }}{% if c.url_tarifs %} sur <a href="{{ c.url_tarifs }}" target="_blank" rel="noopener nofollow">la page tarifs de la clinique</a>{% endif %}{% if c.a_confirmer %}, <strong>à confirmer</strong> : non revu depuis plus de six mois{% endif %}
+            <button type="button" class="lien-erreur" data-action="erreur" data-clinique="{{ c.nom }}" data-ville="{{ c.ville }}" data-prix="{{ c.prix_bas }}">Prix erroné ?</button></div>{% endif %}
           {{ declarations(c, acte) }}
         </div>
         <div class="carte-actions">
@@ -421,6 +422,42 @@
       <button type="submit" class="btn-submit">Envoyer →</button>
     </form>
     <p class="note">Votre prix sera affiché sur la fiche de cette clinique, comme prix déclaré par un visiteur du site, non vérifié. Votre courriel n'est jamais affiché ni conservé. Un prix trop éloigné des prix connus n'est pas publié : <a href="/methode/#declarations">règles</a>.</p>
+  </div>
+</div>
+
+<!-- ── MODAL PRIX ERRONÉ ── -->
+<div id="modal-erreur" class="modal-fond" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="erreur-titre">
+  <div class="modal-boite">
+    <button class="modal-fermer" data-action="fermer-modal" aria-label="Fermer">✕</button>
+    <h3 id="erreur-titre">Un prix erroné ?</h3>
+    <p class="soin-fixe">Soin : <strong>{{ acte.libelle_long }}</strong></p>
+    <p class="erreur-rappel" id="erreur-rappel"></p>
+    <form action="https://formspree.io/f/{{ formspree_contribution }}" method="POST">
+      <input type="hidden" name="type" value="prix-errone">
+      <input type="hidden" name="_subject" value="Prix erroné signalé sur VétoTarifs">
+      <input type="hidden" name="acte" value="{{ acte.id }}">
+      <input type="hidden" name="page" value="/tarifs/{{ acte.id }}/{{ ville.slug }}/">
+      <input type="hidden" name="clinique" id="erreur-clinique" value="">
+      <input type="hidden" name="ville_clinique" id="erreur-ville" value="">
+      <input type="hidden" name="prix_affiche" id="erreur-prix" value="">
+      <div class="piege" aria-hidden="true"><label>Laissez ce champ vide<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <label for="e-motif">Ce qui ne va pas</label>
+      <select id="e-motif" name="motif" required>
+        <option value="">Choisir</option>
+        <option>Le prix a changé</option>
+        <option>Ce prix concerne un autre soin</option>
+        <option>La clinique a fermé ou déménagé</option>
+        <option>Autre</option>
+      </select>
+      <label for="e-prix">Bon prix, si vous le connaissez (€)</label>
+      <input id="e-prix" type="number" name="prix_correct" min="1" max="5000">
+      <label for="e-precision">Précision (facultatif)</label>
+      <input id="e-precision" type="text" name="precision" maxlength="300">
+      <label for="e-email">Courriel, pour vous répondre (facultatif)</label>
+      <input id="e-email" type="email" name="email" autocomplete="email">
+      <button type="submit" class="btn-submit">Signaler →</button>
+    </form>
+    <p class="note">Chaque signalement est lu par une personne : le prix est revérifié sur le site de la clinique, puis corrigé ou retiré. Vous êtes vétérinaire ? <a href="/referencer-votre-clinique/">Corrigez votre clinique</a>.</p>
   </div>
 </div>
 

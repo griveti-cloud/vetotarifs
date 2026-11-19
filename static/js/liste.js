@@ -118,6 +118,20 @@
         src.rel = 'noopener nofollow';
         releve.appendChild(src);
       }
+      if (c.ac) {                                    // même mention que page_tarif.html
+        releve.className += ' a-confirmer';
+        releve.appendChild(document.createTextNode(', '));
+        releve.appendChild(el('strong', '', 'à confirmer'));
+        releve.appendChild(document.createTextNode(' : non revu depuis plus de six mois'));
+      }
+      releve.appendChild(document.createTextNode(' '));
+      var erreur = el('button', 'lien-erreur', 'Prix erroné ?');
+      erreur.type = 'button';
+      erreur.setAttribute('data-action', 'erreur');
+      erreur.setAttribute('data-clinique', c.n);
+      erreur.setAttribute('data-ville', c.v || '');
+      erreur.setAttribute('data-prix', c.p);
+      releve.appendChild(erreur);
       g.appendChild(releve);
     }
     var actions = el('div', 'carte-actions');
@@ -427,13 +441,33 @@
     var prix = document.getElementById('m-prix');
     if (prix) setTimeout(function () { prix.focus(); }, 30);
   }
+  // Signalement d'un prix erroné : la fiche concernée part avec le formulaire
+  function ouvrirErreur(b) {
+    var boite = document.getElementById('modal-erreur');
+    if (!boite) return;
+    var nom = b.getAttribute('data-clinique') || '', ville = b.getAttribute('data-ville') || '';
+    var prix = b.getAttribute('data-prix') || '';
+    var champs = {'erreur-clinique': nom, 'erreur-ville': ville, 'erreur-prix': prix};
+    for (var id in champs) {
+      var champ = document.getElementById(id);
+      if (champ) champ.value = champs[id];
+    }
+    var rappel = document.getElementById('erreur-rappel');
+    if (rappel) rappel.textContent = nom + (ville ? ' (' + ville + ')' : '') + ' : ' + prix + ' € affiché';
+    boite.setAttribute('aria-hidden', 'false');
+    var motif = document.getElementById('e-motif');
+    if (motif) setTimeout(function () { motif.focus(); }, 30);
+  }
   function fermerContrib() {
-    var boite = document.getElementById('modal');
-    if (boite) boite.setAttribute('aria-hidden', 'true');
+    document.querySelectorAll('.modal-fond').forEach(function (boite) {
+      boite.setAttribute('aria-hidden', 'true');
+    });
   }
   document.addEventListener('click', function (e) {
     var c = e.target.closest('[data-action="contrib"]');
     if (c) { ouvrirContrib(c.getAttribute('data-clinique'), c.getAttribute('data-cle')); return; }
+    var err = e.target.closest('[data-action="erreur"]');
+    if (err) { ouvrirErreur(err); return; }
     if (e.target.closest('[data-action="fermer-modal"]')) fermerContrib();
   });
   document.addEventListener('keydown', function (e) {

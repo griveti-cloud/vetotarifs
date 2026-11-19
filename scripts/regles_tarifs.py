@@ -27,6 +27,12 @@ MOIS_FR = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
 # affiché : il a pu changer sans que nous le sachions.
 JOURS_VALIDITE = 365
 
+# Relu chaque mois, un prix a d'ordinaire moins de deux mois. Au-delà de six
+# mois sans nouvelle lecture (site en panne, page déplacée), il reste affiché
+# jusqu'à JOURS_VALIDITE, mais avec la mention « à confirmer » : le visiteur
+# sait qu'il doit appeler la clinique avant de compter dessus.
+JOURS_A_CONFIRMER = 183
+
 # Variation admise d'un relevé à l'autre pour un même acte d'une même
 # clinique. Une revalorisation annuelle dépasse rarement quelques dizaines de
 # pour cent ; au-delà de +50 % ou de -33 %, l'écart vient plus probablement
@@ -267,6 +273,14 @@ def tarif_valide(t: dict, aujourd: date) -> bool:
     if not d:
         return False
     return date.fromisoformat(d) >= aujourd - timedelta(days=JOURS_VALIDITE)
+
+
+def a_confirmer(date_releve: Optional[str], aujourd: Optional[date] = None) -> bool:
+    """Vrai si le prix n'a pas été revu sur le site de la clinique depuis plus de six mois."""
+    if not date_releve:
+        return False
+    aujourd = aujourd or date.today()
+    return date.fromisoformat(date_releve[:10]) < aujourd - timedelta(days=JOURS_A_CONFIRMER)
 
 
 # Le comparateur porte sur les chiens et les chats. Un cabinet réservé aux

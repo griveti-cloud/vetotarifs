@@ -26,7 +26,7 @@ from jinja2 import Environment, FileSystemLoader, pass_context, select_autoescap
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from regles_tarifs import (ACTES_MENTION_ANESTHESIE, bilan_anesthesie, hors_champ, mention_anesthesie,
+from regles_tarifs import (ACTES_MENTION_ANESTHESIE, a_confirmer, bilan_anesthesie, hors_champ, mention_anesthesie,
                            periode_fr, premier_par_acte, stats_acte, tarifs_affichables, SEUIL_MEDIANE)
 import affiliation
 import budget as budget_vet
@@ -167,6 +167,7 @@ def detail_acte(acte_id: str, tarifs: list) -> dict:
                     'type':       (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('nom'),
                     'type_phrase': (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('phrase'),
                     'anesthesie': mention_anesthesie(acte_id, t.get('libelle_brut', '')),
+                    'a_confirmer': a_confirmer(t.get('date_releve'), AUJ),
                 })
                 break
     lignes.sort(key=lambda x: x['prix'])
@@ -471,8 +472,44 @@ def faq_nationale(acte: dict, st: dict, detail: dict) -> list[tuple[str, str]]:
     return faq
 
 
+# Chiffres de synthèse réutilisables avec citation (bloc _citer.html, mentions
+# légales #chiffres-de-synthese). La base clinique par clinique n'est pas concernée.
+LICENCE_SYNTHESE = 'https://creativecommons.org/licenses/by/4.0/'
+
+
+def jeu_de_donnees(nom: str, description: str, url: str, mesures: list[tuple],
+                   releves: list[str] | None, date_modif: str | None) -> dict:
+    """
+    Balisage schema.org Dataset des chiffres de synthèse (Google Dataset Search) :
+    licence, auteur, période couverte et valeurs publiées, en euros.
+    """
+    jeu = {
+        '@type': 'Dataset',
+        'name': nom,
+        'description': description,
+        'url': url,
+        'license': LICENCE_SYNTHESE,
+        'isAccessibleForFree': True,
+        'inLanguage': 'fr-FR',
+        'creator': {'@type': 'Organization', 'name': 'VétoTarifs', 'url': f'{DOMAINE}/'},
+        'spatialCoverage': {'@type': 'Place', 'name': 'France'},
+        'measurementTechnique': "Prix lus sur le site de chaque clinique, contrôlés par les règles "
+                                "publiées sur la page Notre méthode, revérifiés chaque mois",
+        # (nom, valeur, unité) ; unité None pour un comptage
+        'variableMeasured': [{'@type': 'PropertyValue', 'name': n, 'value': v, **({'unitText': u} if u else {})}
+                             for n, v, u in mesures],
+    }
+    dates = sorted(d[:10] for d in (releves or []) if d)
+    if dates:
+        jeu['temporalCoverage'] = f'{dates[0]}/{dates[-1]}'
+    if date_modif:
+        jeu['dateModified'] = date_modif
+    return jeu
+
+
 def donnees_structurees_nationales(acte: dict, st: dict, detail: dict,
-                                   annee: int, date_modif: str | None) -> dict:
+                                   annee: int, date_modif: str | None,
+                                   releves: list[str] | None = None) -> dict:
     """
     JSON-LD d'une page nationale. Construit en Python, pas dans le gabarit :
     écrit à la main, l'échappement HTML de Jinja transformait les apostrophes
@@ -499,6 +536,17 @@ def donnees_structurees_nationales(acte: dict, st: dict, detail: dict,
             ],
         },
     ]
+    if st.get('med_ok'):
+        graphe.append(jeu_de_donnees(
+            f"Prix {acte['libelle_national']} en France : tarifs publiés par les cliniques vétérinaires",
+            f"Prix {acte['libelle_national']} publiés par {st['n']} cliniques vétérinaires françaises "
+            f"sur leur propre site : prix le plus bas, premier quartile, médiane, troisième quartile "
+            f"et prix le plus haut, en euros, avec les médianes par région.",
+            f"{DOMAINE}/tarifs/{acte['id']}/",
+            [('Prix le plus bas', st['min'], 'EUR'), ('Premier quartile', st['q1'], 'EUR'),
+             ('Prix médian', st['med'], 'EUR'), ('Troisième quartile', st['q3'], 'EUR'),
+             ('Prix le plus haut', st['max'], 'EUR'), ('Nombre de cliniques', st['n'], None)],
+            releves, date_modif))
     faq = faq_nationale(acte, st, detail)
     if faq:
         graphe.append({
@@ -753,7 +801,7 @@ def main():
                              description=description_nationale(a, stats[a['id']], det.get('types'), det.get('poids'),
                                                                 det.get('accroche', ''), det.get('poids_ref')),
                              donnees_structurees=donnees_structurees_nationales(
-                                 a, stats[a['id']], det, annee_donnees, da['modif']),
+                                 a, stats[a['id']], det, annee_donnees, da['modif'], da['releves']),
                              faq=faq_nationale(a, stats[a['id']], det),
                              bilan_anesthesie=(bilan_anesthesie(a['id'], osm, AUJ)
                                                if a['id'] in ACTES_MENTION_ANESTHESIE else None),
@@ -793,7 +841,16 @@ def main():
          'inLanguage': 'fr-FR', **({'dateModified': modif_tout} if modif_tout else {})},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': f'{DOMAINE}/'},
-            {'@type': 'ListItem', 'position': 2, 'name': 'Baromètre des prix vétérinaires'}]}]}
+            {'@type': 'ListItem', 'position': 2, 'name': 'Baromètre des prix vétérinaires'}]},
+        jeu_de_donnees(
+            f"Baromètre des prix vétérinaires {annee_donnees} : France",
+            f"Prix médian de chaque acte vétérinaire courant pour le chien et le chat, d'après "
+            f"{nb_releves} prix publiés par {len(tarifs)} cliniques françaises sur leur propre site, "
+            f"avec les écarts entre régions et entre l'Île-de-France et le reste du pays.",
+            f"{DOMAINE}/{SLUG_BAROMETRE}/",
+            [(f"Prix médian : {l['acte']['libelle_long']}", l['med'], 'EUR')
+             for l in ctx_b.get('lignes_actes', []) if l['n'] >= SEUIL_MEDIANE],
+            releves, modif_tout)]}
     ecrire(f'{SLUG_BAROMETRE}/index.html',
            env.get_template('barometre.html').render(**ctx_b, **commun))
     print(f'  ✓ /{SLUG_BAROMETRE}/')
@@ -949,6 +1006,9 @@ def llms_txt(actes: list, stats: dict, commun: dict) -> str:
           "L. 342-2 ; voir https://vetotarifs.fr/mentions-legales/#base-de-donnees).",
           "Ce qui est encouragé : citer un prix, une fourchette ou une médiane avec « source : VétoTarifs »",
           "et un lien vers la page concernée. Les prix changent ; seul le lien reste juste.",
+          "Les chiffres de synthèse (médianes, fourchettes, nombres de cliniques, prix par région) des pages",
+          "nationales et du baromètre sont sous licence CC BY 4.0 : réutilisation libre, y compris commerciale,",
+          "avec citation et lien (https://vetotarifs.fr/mentions-legales/#chiffres-de-synthese).",
           "Recherche, presse, autre projet : contact@vetotarifs.fr.", ""]
     return '\n'.join(l)
 

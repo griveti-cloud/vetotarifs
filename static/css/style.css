@@ -186,6 +186,13 @@ h1 em { font-style:italic; font-weight:300; color:var(--vert-clair); }
 .badge-prix .fourchette { font-size:.72rem; color:var(--texte-doux); }
 /* Date du dernier relevé : la fraîcheur du prix, prix par prix */
 .carte-releve { font-size:.66rem; color:var(--texte-doux); margin-top:4px; }
+/* Prix non revu depuis plus de six mois (regles_tarifs.JOURS_A_CONFIRMER) */
+.carte-releve.a-confirmer, .carte-confirmer { color:#8a4b00; }
+.carte-confirmer { font-size:.7rem; margin-top:4px; }
+/* « Prix erroné ? » : discret, sous la date du relevé */
+.lien-erreur { background:none; border:none; padding:0 0 0 4px; font:inherit; color:var(--texte-doux); text-decoration:underline; cursor:pointer; }
+.lien-erreur:hover, .lien-erreur:focus-visible { color:var(--or-bouton); }
+.erreur-rappel { font-weight:500; color:var(--texte) !important; }
 .badge-vide { display:inline-flex; align-items:center; gap:4px; background:#f0f0f0; border:1px solid #ddd; color:var(--texte-doux); border-radius:6px; padding:3px 9px; font-size:.72rem; margin-top:6px; }
 
 .carte-actions { display:flex; flex-direction:column; gap:5px; align-items:flex-end; }
@@ -751,3 +758,8 @@ body.avec-barre { padding-bottom:62px; }
 .outil-entree a span { font-size:.8rem; color:var(--texte-doux); }
 .encart-site { display:block; margin-top:3px; }
 .encart-site[hidden] { display:none; }
+
+/* Bloc « Citer ces chiffres » (_citer.html) */
+.btn-copier { margin-top:8px; background:transparent; color:var(--vert-moyen); border:1px solid var(--vert-clair); border-radius:7px; padding:6px 12px; font-size:.78rem; cursor:pointer; font-family:inherit; }
+.btn-copier:hover { background:var(--vert-moyen); border-color:var(--vert-moyen); color:#fff; }
+.note-citer { font-size:.76rem; color:var(--texte-doux); margin-top:10px; line-height:1.55; }

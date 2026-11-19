@@ -1506,6 +1506,61 @@ def test_encart_site(sortie: Path):
              "Encart : le site suit le rayon choisi et la France entière")
 
 
+def test_citer_signaler(sortie: Path, html: str):
+    """Idées tirées des comparateurs britanniques (audit du 17/11/2026) :
+    chiffres citables sous licence, « Prix erroné ? » par fiche, prix anciens à confirmer."""
+    sys.path.insert(0, str(REP / 'scripts'))
+    from datetime import date
+    from regles_tarifs import a_confirmer, JOURS_A_CONFIRMER
+    auj = date(2026, 11, 19)
+    verifier(JOURS_A_CONFIRMER == 183 and not a_confirmer('2026-05-20', auj)
+             and a_confirmer('2026-05-19', auj) and not a_confirmer(None, auj)
+             and not a_confirmer('2026-11-02', auj),
+             "Fraîcheur : « à confirmer » au-delà de six mois, pas avant")
+    gab = (REP / 'gabarits' / 'page_tarif.html').read_text(encoding='utf-8')
+    js = (REP / 'static' / 'js' / 'liste.js').read_text(encoding='utf-8')
+    gen = (REP / 'scripts' / 'generation.py').read_text(encoding='utf-8')
+    verifier("c.a_confirmer" in gab and "if (c.ac)" in js and "'ac': a_confirmer(" in gen
+             and "fiche['a_confirmer']" in gen,
+             "Fraîcheur : mention sur les fiches de la page et sur la liste nationale")
+
+    # « Prix erroné ? » : un lien par fiche tarifée, une fenêtre, un envoi vers la boîte de contact
+    tarifees = len(re.findall(r'<div class="carte" data-dist=', html))
+    liens = len(re.findall(r'class="lien-erreur" data-action="erreur" data-clinique="[^"]+" data-ville="[^"]*" data-prix="\d+"', html))
+    verifier(tarifees > 0 and liens == tarifees, f"Prix erroné : un lien par fiche tarifée ({liens} sur {tarifees})")
+    modal = re.search(r'<div id="modal-erreur".*?</form>', html, re.S)
+    verifier(modal and 'action="https://formspree.io/f/' in modal.group(0) and 'name="_gotcha"' in modal.group(0)
+             and 'name="motif"' in modal.group(0) and 'id="erreur-clinique"' in modal.group(0),
+             "Prix erroné : formulaire complet, protégé contre les robots")
+    verifier("function ouvrirErreur" in js and "'data-action', 'erreur'" in js
+             and "querySelectorAll('.modal-fond')" in js,
+             "Prix erroné : aussi sur les fiches de la liste nationale, fermeture commune")
+
+    # Chiffres citables : bloc, licence, balisage Dataset, cohérence avec les mentions légales
+    nat = (sortie / 'tarifs' / 'castration-chat' / 'index.html').read_text(encoding='utf-8')
+    bloc = re.search(r'id="citer">.*?</p>\s*<p class="citation" id="texte-citation">(.*?)</p>', nat, re.S)
+    verifier(bloc and 'rel="license' in nat and 'CC BY 4.0' in nat
+             and 'https://vetotarifs.fr/tarifs/castration-chat/' in bloc.group(1)
+             and '/static/js/citer.js' in nat,
+             "Citer : bloc et licence sur la page nationale")
+    ld = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', nat, re.S)]
+    jeux = [n for d in ld for n in d.get('@graph', []) if n.get('@type') == 'Dataset']
+    verifier(len(jeux) == 1 and jeux[0].get('license', '').startswith('https://creativecommons.org/licenses/by/4.0')
+             and any(v['name'] == 'Prix médian' and v.get('unitText') == 'EUR' for v in jeux[0]['variableMeasured'])
+             and '/' in jeux[0].get('temporalCoverage', ''),
+             "Citer : balisage Dataset (licence, médiane en euros, période)")
+    baro = (sortie / 'barometre-prix-veterinaires' / 'index.html').read_text(encoding='utf-8')
+    verifier('id="texte-citation"' in baro and '"@type":"Dataset"' in baro.replace(' ', ''),
+             "Citer : baromètre (bloc et Dataset)")
+    mentions = (sortie / 'mentions-legales' / 'index.html').read_text(encoding='utf-8')
+    llms = (sortie / 'llms.txt').read_text(encoding='utf-8')
+    verifier('id="chiffres-de-synthese"' in mentions and 'CC BY 4.0' in llms,
+             "Citer : mentions légales et llms.txt annoncent la même licence")
+    css = (REP / 'static' / 'css' / 'style.css').read_text(encoding='utf-8')
+    verifier(all(s in css for s in ('.lien-erreur', '.btn-copier', '.a-confirmer', '.carte-confirmer')),
+             "Styles des trois ajouts présents")
+
+
 def test_facture(html: str):
     """Facture facultative : formulaire, réception bornée, lecture protégée, mention légale."""
     verifier('enctype="multipart/form-data"' in html and 'name="facture"' in html
@@ -1656,6 +1711,8 @@ def main():
         test_outil_devis(sortie)
         print("\nEncart de la clinique la moins chère")
         test_encart_site(sortie)
+        print("\nCiter les chiffres, signaler un prix, fraîcheur")
+        test_citer_signaler(sortie, html)
         print("\nLien « Écrire »")
         test_courriels(sortie, html)
         print("\nAccessibilité")

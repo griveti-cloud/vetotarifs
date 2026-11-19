@@ -5,6 +5,7 @@
 <script type="application/ld+json">{{ donnees_structurees | tojson }}</script>{% endblock %}
 {% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span>Baromètre des prix</div></div>{% endblock %}
 {% block contenu %}
+{% import '_citer.html' as citer with context %}
 <section class="heros"><div class="heros-centre">
   <h1>Baromètre des prix<br><em>vétérinaires {{ annee_donnees }}</em></h1>
   <p class="sous-titre">
@@ -202,13 +203,9 @@
       depuis un an est retiré. Les chiffres de cette page suivent automatiquement.</li>
     </ul>
 
-    <h2 class="titre-section">Reprendre ces chiffres</h2>
-    <p>Journalistes, associations, vétérinaires : ces chiffres peuvent être cités librement,
-    avec un lien vers cette page. Formulation suggérée :</p>
-    <p class="citation">« Source : baromètre des prix vétérinaires VétoTarifs, prix relevés
-    {{ periode_donnees }} », avec un lien vers {{ domaine }}/barometre-prix-veterinaires/</p>
-    <p>Pour une question sur la méthode ou un besoin de données plus détaillées :
-    <a href="mailto:contact@vetotarifs.fr">contact@vetotarifs.fr</a>.</p>
+    {{ citer.bloc("VétoTarifs, « Baromètre des prix vétérinaires " ~ annee_donnees ~ " », "
+                  ~ nb_releves ~ " prix publiés par " ~ nb_cliniques_tarifees ~ " cliniques, relevés "
+                  ~ periode_donnees ~ ", " ~ domaine ~ "/barometre-prix-veterinaires/", 'Reprendre ces chiffres') }}
   </div>
 
   <aside class="laterale">
