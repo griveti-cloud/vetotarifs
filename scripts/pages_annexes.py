@@ -695,6 +695,7 @@ PAGES_FIXES = [
     ('contact',                   'Contact',                   'contact.html',    True),
     ('mentions-legales',          'Mentions légales',          'mentions.html',   False),
     ('merci',                     'Merci',                     'merci.html',      False),
+    ('merci-signalement',         'Merci',                     'merci_erreur.html', False),
 ]
 
 # Outil de devis : (adresse, mode du gabarit outil_devis.html), tous au sitemap

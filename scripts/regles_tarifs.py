@@ -16,8 +16,11 @@ Trois responsabilités :
 """
 from __future__ import annotations
 
+import json
+import os
 import re
 from datetime import date, timedelta
+from pathlib import Path
 from typing import Optional
 
 MOIS_FR = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
@@ -353,6 +356,47 @@ def motif_non_compare(t: dict) -> str:
     return 'a_partir_de' if t.get('a_partir_de') else 'hors_anesthesie'
 
 
+# ── Prix signalés comme erronés ───────────────────────────────────────────────
+# Lien « Prix erroné ? » des fiches (functions/api/erreur.js, scripts/erreurs.py).
+# Un prix visé par un signalement en attente, ou retiré après vérification, est
+# masqué partout : fiche, médianes, classements, listes nationales. Le masque
+# porte sur le montant signalé : si la clinique change son prix, le nouveau
+# s'affiche sans attendre.
+FICHIER_ERREURS = Path(os.environ.get('VETO_ERREURS',
+                                      Path(__file__).resolve().parent.parent / 'data' / 'erreurs_signalees.json'))
+STATUTS_MASQUES = ('en_attente', 'retire')
+_masques: Optional[set] = None
+
+
+def cle_fiche(clinique: dict) -> str:
+    """Clé d'une fiche, identique à contributions.cle_clinique : « o » + OSM, sinon « g » + Google."""
+    return f"o{clinique['osm_id']}" if clinique.get('osm_id') else f"g{clinique.get('place_id')}"
+
+
+def charger_masques(chemin: Path = FICHIER_ERREURS) -> set[tuple[str, str, int]]:
+    """(clé de fiche, acte, prix) des prix masqués d'après les signalements."""
+    try:
+        liste = json.loads(Path(chemin).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return set()
+    return {(e['clinique'], e['acte'], e['prix']) for e in liste
+            if e.get('statut') in STATUTS_MASQUES and e.get('clinique') and e.get('acte')}
+
+
+def definir_masques(masques: Optional[set]) -> None:
+    """Remplace les masques (essais) ; None les relit dans le fichier au prochain appel."""
+    global _masques
+    _masques = masques
+
+
+def masque(clinique: dict, t: dict) -> bool:
+    """Vrai si ce prix de cette clinique est masqué par un signalement."""
+    global _masques
+    if _masques is None:
+        _masques = charger_masques()
+    return bool(_masques) and (cle_fiche(clinique), t.get('acte_id'), t.get('prix_bas')) in _masques
+
+
 def tarifs_affichables(clinique: dict, aujourd: date) -> list[dict]:
     """
     Prix d'une clinique encore assez récents pour être publiés et comparables :
@@ -360,14 +404,16 @@ def tarifs_affichables(clinique: dict, aujourd: date) -> list[dict]:
     """
     if hors_champ(clinique):
         return []
-    return [t for t in clinique.get('tarifs', []) if tarif_valide(t, aujourd) and comparable(t)]
+    return [t for t in clinique.get('tarifs', [])
+            if tarif_valide(t, aujourd) and comparable(t) and not masque(clinique, t)]
 
 
 def tarifs_non_compares(clinique: dict, aujourd: date) -> list[dict]:
     """Prix récents mais non comparables (hors anesthésie) : fiche de la clinique seulement."""
     if hors_champ(clinique):
         return []
-    return [t for t in clinique.get('tarifs', []) if tarif_valide(t, aujourd) and not comparable(t)]
+    return [t for t in clinique.get('tarifs', [])
+            if tarif_valide(t, aujourd) and not comparable(t) and not masque(clinique, t)]
 
 
 def bilan_anesthesie(acte_id: str, cliniques: list[dict], aujourd: date) -> dict:
@@ -377,7 +423,7 @@ def bilan_anesthesie(acte_id: str, cliniques: list[dict], aujourd: date) -> dict
         if hors_champ(c):
             continue
         t = next((t for t in c.get('tarifs', []) if t.get('acte_id') == acte_id
-                  and tarif_valide(t, aujourd)), None)
+                  and tarif_valide(t, aujourd) and not masque(c, t)), None)
         if t:
             n[anesthesie(acte_id, t.get('libelle_brut', ''))] += 1
     n['total'] = sum(n.values())
