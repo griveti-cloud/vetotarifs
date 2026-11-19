@@ -128,6 +128,7 @@
       var erreur = el('button', 'lien-erreur', 'Prix erroné ?');
       erreur.type = 'button';
       erreur.setAttribute('data-action', 'erreur');
+      erreur.setAttribute('data-cle', c.k || '');
       erreur.setAttribute('data-clinique', c.n);
       erreur.setAttribute('data-ville', c.v || '');
       erreur.setAttribute('data-prix', c.p);
@@ -447,7 +448,8 @@
     if (!boite) return;
     var nom = b.getAttribute('data-clinique') || '', ville = b.getAttribute('data-ville') || '';
     var prix = b.getAttribute('data-prix') || '';
-    var champs = {'erreur-clinique': nom, 'erreur-ville': ville, 'erreur-prix': prix};
+    var champs = {'erreur-cle': b.getAttribute('data-cle') || '', 'erreur-clinique': nom,
+                  'erreur-ville': ville, 'erreur-prix': prix};
     for (var id in champs) {
       var champ = document.getElementById(id);
       if (champ) champ.value = champs[id];

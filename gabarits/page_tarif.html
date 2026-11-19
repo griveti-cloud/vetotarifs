@@ -196,7 +196,7 @@
           {% if c.type_nom %}<div class="carte-type">{{ c.type_nom }}</div>{% endif %}
           {{ anesthesie.mention(c.anesthesie) }}
           {% if c.releve_fr %}<div class="carte-releve{{ ' a-confirmer' if c.a_confirmer }}">Prix relevé le {{ c.releve_fr }}{% if c.url_tarifs %} sur <a href="{{ c.url_tarifs }}" target="_blank" rel="noopener nofollow">la page tarifs de la clinique</a>{% endif %}{% if c.a_confirmer %}, <strong>à confirmer</strong> : non revu depuis plus de six mois{% endif %}
-            <button type="button" class="lien-erreur" data-action="erreur" data-clinique="{{ c.nom }}" data-ville="{{ c.ville }}" data-prix="{{ c.prix_bas }}">Prix erroné ?</button></div>{% endif %}
+            <button type="button" class="lien-erreur" data-action="erreur" data-cle="{{ c.cle }}" data-clinique="{{ c.nom }}" data-ville="{{ c.ville }}" data-prix="{{ c.prix_bas }}">Prix erroné ?</button></div>{% endif %}
           {{ declarations(c, acte) }}
         </div>
         <div class="carte-actions">
@@ -432,22 +432,20 @@
     <h3 id="erreur-titre">Un prix erroné ?</h3>
     <p class="soin-fixe">Soin : <strong>{{ acte.libelle_long }}</strong></p>
     <p class="erreur-rappel" id="erreur-rappel"></p>
-    <form action="https://formspree.io/f/{{ formspree_contribution }}" method="POST">
-      <input type="hidden" name="type" value="prix-errone">
-      <input type="hidden" name="_subject" value="Prix erroné signalé sur VétoTarifs">
+    <form action="/api/erreur" method="POST">
       <input type="hidden" name="acte" value="{{ acte.id }}">
-      <input type="hidden" name="page" value="/tarifs/{{ acte.id }}/{{ ville.slug }}/">
-      <input type="hidden" name="clinique" id="erreur-clinique" value="">
+      <input type="hidden" name="clinique" id="erreur-cle" value="">
+      <input type="hidden" name="nom_clinique" id="erreur-clinique" value="">
       <input type="hidden" name="ville_clinique" id="erreur-ville" value="">
-      <input type="hidden" name="prix_affiche" id="erreur-prix" value="">
-      <div class="piege" aria-hidden="true"><label>Laissez ce champ vide<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="prix" id="erreur-prix" value="">
+      <div class="piege" aria-hidden="true"><label>Laissez ce champ vide<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
       <label for="e-motif">Ce qui ne va pas</label>
       <select id="e-motif" name="motif" required>
         <option value="">Choisir</option>
-        <option>Le prix a changé</option>
-        <option>Ce prix concerne un autre soin</option>
-        <option>La clinique a fermé ou déménagé</option>
-        <option>Autre</option>
+        <option value="prix-change">Le prix a changé</option>
+        <option value="autre-soin">Ce prix concerne un autre soin</option>
+        <option value="fermee">La clinique a fermé ou déménagé</option>
+        <option value="autre">Autre</option>
       </select>
       <label for="e-prix">Bon prix, si vous le connaissez (€)</label>
       <input id="e-prix" type="number" name="prix_correct" min="1" max="5000">
@@ -457,7 +455,7 @@
       <input id="e-email" type="email" name="email" autocomplete="email">
       <button type="submit" class="btn-submit">Signaler →</button>
     </form>
-    <p class="note">Chaque signalement est lu par une personne : le prix est revérifié sur le site de la clinique, puis corrigé ou retiré. Vous êtes vétérinaire ? <a href="/referencer-votre-clinique/">Corrigez votre clinique</a>.</p>
+    <p class="note">Le prix est retiré de la fiche sous 48 heures, le temps de le revérifier sur le site de la clinique : il revient s'il y figure toujours, sinon il est corrigé ou supprimé. Votre courriel n'est jamais affiché ni conservé. <a href="/methode/#prix-errones">Règles</a>. Vous êtes vétérinaire ? <a href="/referencer-votre-clinique/">Corrigez votre clinique</a>.</p>
   </div>
 </div>
 

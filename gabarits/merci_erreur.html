@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titre %}Merci pour votre signalement | VétoTarifs{% endblock %}
+{% block description %}Votre signalement d'un prix erroné a bien été reçu.{% endblock %}
+{% block meta_extra %}<meta name="robots" content="noindex,follow">{% endblock %}
+{% block contenu %}
+<div class="conteneur conteneur-texte">
+  <div class="colonne-principale">
+    <h1 class="titre-page">Merci, votre signalement est bien reçu</h1>
+    <p class="chapeau">Un prix juste sert tous les propriétaires du secteur.</p>
+    <p>Les signalements sont traités chaque jour. Sous 48 heures, le prix signalé est retiré
+    de la fiche de la clinique, puis la page de tarifs de la clinique est relue :</p>
+    <ul class="liste-texte">
+      <li>si le prix y figure toujours à l'identique, il est remis en ligne, avec la date de
+      cette nouvelle lecture ;</li>
+      <li>s'il a changé, le nouveau prix le remplace ;</li>
+      <li>sinon, ou si le signalement porte sur un autre soin ou une clinique fermée, il reste
+      retiré jusqu'à une vérification à la main.</li>
+    </ul>
+    <p>Votre adresse électronique, si vous l'avez donnée, ne sert qu'à vous répondre : elle
+    n'est jamais affichée ni conservée. Les règles sont détaillées sur la page
+    <a href="/methode/#prix-errones">notre méthode</a>.</p>
+    <p><a href="/">Revenir à l'accueil</a> · <a href="/tarifs/">Voir tous les prix</a></p>
+  </div>
+</div>
+{% endblock %}

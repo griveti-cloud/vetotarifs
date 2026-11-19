@@ -140,6 +140,53 @@ def cibles_a_relever(cliniques: list, bruts: dict, pages: dict) -> list[dict]:
     return cibles
 
 
+def reverifier(cles_fiches: set[str], jour: str | None = None) -> dict[str, dict]:
+    """
+    Relit sans attendre le relevé mensuel la page de tarifs de quelques
+    cliniques : prix signalés comme erronés (scripts/erreurs.py). Mêmes règles
+    que le relevé mensuel (robots.txt, fusionner_clinique) ; écrit la base et
+    l'historique si un prix est confirmé ou change.
+
+    Retourne, par clé de fiche (« o » + OSM ou « g » + Google, comme
+    contributions.cle_clinique) : {'lue': bool, 'evenements': [...], 'motif': ...}.
+    """
+    if not cles_fiches:
+        return {}
+    jour = jour or date.today().isoformat()
+    cliniques, bruts, pages = charger()
+    fiche = lambda c: f"o{c['osm_id']}" if c.get('osm_id') else f"g{c.get('place_id')}"  # noqa: E731
+    visees = [c for c in cliniques if fiche(c) in cles_fiches]
+    cles_visees = {cle(c) for c in visees}
+    cibles = [x for x in cibles_a_relever(cliniques, bruts, pages) if x['cle'] in cles_visees]
+    with ThreadPoolExecutor(max_workers=FILS) as pool:
+        releves = dict(zip((x['cle'] for x in cibles), pool.map(relever, cibles)))
+    medianes = medianes_par_acte([c for c in cliniques if c.get('tarifs')])
+    resultats, historique, modifie = {}, [], False
+    for c in visees:
+        r = releves.get(cle(c))
+        if r is None:
+            resultats[fiche(c)] = {'lue': False, 'motif': 'aucune page de tarifs connue', 'evenements': []}
+            continue
+        avant = c.get('tarifs', [])
+        apres, evenements = fusionner_clinique(avant, r['tarifs'] if r['lue'] else None, medianes, jour)
+        resultats[fiche(c)] = {'lue': r['lue'], 'motif': r.get('motif', ''), 'evenements': evenements}
+        if apres != avant:
+            c['tarifs'] = apres
+            c['date_tarifs'] = max(t['date_releve'] for t in apres if t.get('date_releve'))
+            modifie = True
+        for e in evenements:
+            if e['type'] in ('modifié', 'ajouté'):
+                historique.append({'date': jour, 'cle': cle(c), 'acte': e['acte'], 'ancien': e.get('ancien'),
+                                   'nouveau': e.get('nouveau', e.get('prix'))})
+    if modifie:
+        ecrire_cliniques(cliniques)
+    if historique:
+        with open(HISTORIQUE, 'a', encoding='utf-8') as f:
+            for h in historique:
+                f.write(json.dumps(h, ensure_ascii=False) + '\n')
+    return resultats
+
+
 def ecrire_cliniques(cliniques: list) -> None:
     """Une clinique par ligne : les différences mensuelles restent lisibles."""
     CLINIQUES.write_text('[\n' + ',\n'.join(json.dumps(c, ensure_ascii=False) for c in cliniques)

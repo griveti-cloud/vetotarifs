@@ -1063,7 +1063,9 @@ def test_contributions(sortie: Path):
 
     # Une seule entrée : le bouton « + Mon prix » de la fiche, qui porte la clé
     t = (REP / 'gabarits' / 'page_tarif.html').read_text(encoding='utf-8')
-    verifier(t.count('action="/api/signalement"') == 1 and t.count('name="site_web"') == 1
+    # Deux formulaires depuis le 19/11 : « + Mon prix » et « Prix erroné ? », chacun avec son piège
+    verifier(t.count('action="/api/signalement"') == 1 and t.count('action="/api/erreur"') == 1
+             and t.count('name="site_web"') == t.count('<form') == 2
              and 'name="clinique"' in t, "Fiche : formulaire unique, clé de clinique et piège à robots")
     boutons = re.findall(r'<button[^>]*data-action="contrib"[^>]*>', t)
     verifier(len(boutons) == 2 and all('data-cle="{{ c.cle }}"' in b for b in boutons),
@@ -1526,13 +1528,14 @@ def test_citer_signaler(sortie: Path, html: str):
 
     # « Prix erroné ? » : un lien par fiche tarifée, une fenêtre, un envoi vers la boîte de contact
     tarifees = len(re.findall(r'<div class="carte" data-dist=', html))
-    liens = len(re.findall(r'class="lien-erreur" data-action="erreur" data-clinique="[^"]+" data-ville="[^"]*" data-prix="\d+"', html))
+    liens = len(re.findall(r'class="lien-erreur" data-action="erreur" data-cle="[og][^"]+" data-clinique="[^"]+" data-ville="[^"]*" data-prix="\d+"', html))
     verifier(tarifees > 0 and liens == tarifees, f"Prix erroné : un lien par fiche tarifée ({liens} sur {tarifees})")
     modal = re.search(r'<div id="modal-erreur".*?</form>', html, re.S)
-    verifier(modal and 'action="https://formspree.io/f/' in modal.group(0) and 'name="_gotcha"' in modal.group(0)
-             and 'name="motif"' in modal.group(0) and 'id="erreur-clinique"' in modal.group(0),
-             "Prix erroné : formulaire complet, protégé contre les robots")
-    verifier("function ouvrirErreur" in js and "'data-action', 'erreur'" in js
+    verifier(modal and 'action="/api/erreur"' in modal.group(0) and 'name="site_web"' in modal.group(0)
+             and 'name="motif"' in modal.group(0) and 'id="erreur-cle"' in modal.group(0)
+             and 'value="prix-change"' in modal.group(0),
+             "Prix erroné : formulaire complet, envoyé au site, protégé contre les robots")
+    verifier("function ouvrirErreur" in js and "'data-action', 'erreur'" in js and "'data-cle', c.k" in js
              and "querySelectorAll('.modal-fond')" in js,
              "Prix erroné : aussi sur les fiches de la liste nationale, fermeture commune")
 
@@ -1559,6 +1562,143 @@ def test_citer_signaler(sortie: Path, html: str):
     css = (REP / 'static' / 'css' / 'style.css').read_text(encoding='utf-8')
     verifier(all(s in css for s in ('.lien-erreur', '.btn-copier', '.a-confirmer', '.carte-confirmer')),
              "Styles des trois ajouts présents")
+
+
+def test_erreurs_signalees(sortie: Path, html: str):
+    """« Prix erroné ? » importé chaque jour : réception, masquage, relecture de la
+    page de la clinique, décisions à la main, garde-fou contre les avalanches."""
+    import os
+    import shutil
+    sys.path.insert(0, str(REP / 'scripts'))
+    from datetime import date
+    import erreurs
+    import regles_tarifs
+    auj = date(2026, 11, 19)
+
+    # 1. Réception (functions/api/erreur.js)
+    if shutil.which('node'):
+        with tempfile.TemporaryDirectory() as tmp:
+            module = Path(tmp) / 'erreur.mjs'
+            shutil.copy(REP / 'functions' / 'api' / 'erreur.js', module)
+            essai = (f"const m = await import({json.dumps(module.as_uri())});"
+                     "const d = new Date('2026-11-19T10:00:00Z');"
+                     "console.log(JSON.stringify(["
+                     "m.validerErreur({acte:'castration-chat',clinique:'o123456',prix:'60',motif:'prix-change',prix_correct:'75',email:'a@b.fr'}, d),"
+                     "m.validerErreur({acte:'castration-chat',clinique:'o123456',prix:'60',motif:'nimporte'}, d),"
+                     "m.validerErreur({acte:'castration-chat',clinique:'Clinique X',prix:'60',motif:'autre'}, d),"
+                     "m.validerErreur({acte:'castration-chat',clinique:'o123456',prix:'0',motif:'autre'}, d)]));")
+            r = subprocess.run(['node', '--input-type=module', '-e', essai], capture_output=True, text=True)
+            if r.returncode:
+                verifier(False, "Erreurs : fonction de réception exécutable", r.stderr[-300:])
+            else:
+                ok, motif, cle, prix = json.loads(r.stdout)
+                e = ok.get('erreur_prix', {})
+                verifier(e.get('prix') == 60 and e.get('prix_correct') == 75 and e.get('motif') == 'prix-change'
+                         and 'email' not in e and e.get('clinique') == 'o123456',
+                         "Erreurs : signalement valide accepté, sans adresse électronique")
+                verifier(motif.get('erreur') == 'motif' and cle.get('erreur') == 'clinique'
+                         and prix.get('erreur') == 'prix', "Erreurs : saisies invalides refusées")
+    export = (REP / 'functions' / 'api' / 'signalements.js').read_text(encoding='utf-8')
+    verifier("lister('e:')" in export and 'erreurs' in export, "Erreurs : exportées avec les prix déclarés")
+
+    # 2. Import : normalisation, clôture des signalements sans objet, décisions
+    cl = [{'osm_id': 1, 'nom': 'A', 'tarifs': [{'acte_id': 'castration-chat', 'prix_bas': 60,
+                                               'date_releve': '2026-11-02'}]}]
+    recus = [{'id': '2026-11-19-aaaa', 'date': '2026-11-19T10:00:00Z', 'acte': 'castration-chat',
+              'clinique': 'o1', 'prix': 60, 'motif': 'autre-soin'},
+             {'id': '2026-11-19-bbbb', 'date': '2026-11-19T10:05:00Z', 'acte': 'castration-chat',
+              'clinique': 'o1', 'prix': 45, 'motif': 'prix-change'},
+             {'id': '2026-11-19-cccc', 'date': '2026-11-19T10:06:00Z', 'acte': 'castration-chat',
+              'clinique': 'o1', 'prix': 60, 'motif': 'autre', 'essai': True},
+             {'id': '2026-11-19-aaaa', 'date': '2026-11-19T10:00:00Z', 'acte': 'castration-chat',
+              'clinique': 'o1', 'prix': 60, 'motif': 'autre-soin'}]
+    liste = erreurs.nouveaux(recus, [])
+    verifier([e['id'] for e in liste] == ['2026-11-19-aaaa', '2026-11-19-bbbb']
+             and all(e['statut'] == 'en_attente' for e in liste),
+             "Erreurs : doublons et essais écartés, nouveaux en attente")
+    erreurs.clore_obsoletes(liste, cl, auj)
+    verifier([e['statut'] for e in liste] == ['en_attente', 'corrige'],
+             "Erreurs : un montant qui n'est plus publié clôt le signalement")
+    erreurs.decider(liste, '2026-11-19-aaaa', 'retire', auj)
+    verifier(liste[0]['statut'] == 'retire' and liste[0]['par'] == 'main',
+             "Erreurs : décision à la main enregistrée")
+
+    # 3. Masquage : tout ce qui passe par tarifs_affichables
+    c = {'osm_id': 1, 'tarifs': [{'acte_id': 'castration-chat', 'prix_bas': 60, 'date_releve': '2026-11-02'},
+                                 {'acte_id': 'consultation', 'prix_bas': 45, 'date_releve': '2026-11-02'}]}
+    regles_tarifs.definir_masques({('o1', 'castration-chat', 60)})
+    vus = [t['acte_id'] for t in regles_tarifs.tarifs_affichables(c, auj)]
+    regles_tarifs.definir_masques({('o1', 'castration-chat', 70)})
+    vus_autre = [t['acte_id'] for t in regles_tarifs.tarifs_affichables(c, auj)]
+    regles_tarifs.definir_masques(None)
+    verifier(vus == ['consultation'] and vus_autre == ['castration-chat', 'consultation'],
+             "Masquage : seul le montant signalé disparaît")
+
+    # 4. Relecture de la page de la clinique, sans réseau (lecture simulée)
+    import actualiser_tarifs as at
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        (t / 'c.json').write_text(json.dumps([{'osm_id': 7, 'nom': 'B', 'ville': 'X', 'lat': 1, 'lon': 1,
+            'tarifs': [{'acte_id': 'castration-chat', 'prix_bas': 60, 'libelle_brut': 'Castration chat',
+                        'date_releve': '2026-10-02', 'date_modif': '2026-10-02'},
+                       {'acte_id': 'consultation', 'prix_bas': 45, 'libelle_brut': 'Consultation',
+                        'date_releve': '2026-10-02', 'date_modif': '2026-10-02'}]}]), encoding='utf-8')
+        (t / 'b.json').write_text('{}', encoding='utf-8')
+        (t / 'p.json').write_text(json.dumps({'7': {'url_tarifs': 'https://exemple.fr/tarifs'}}), encoding='utf-8')
+        sauve = (at.CLINIQUES, at.BRUTS, at.PAGES, at.HISTORIQUE, at.relever)
+        at.CLINIQUES, at.BRUTS, at.PAGES, at.HISTORIQUE = t / 'c.json', t / 'b.json', t / 'p.json', t / 'h.jsonl'
+        at.relever = lambda cible: {'lue': True, 'url': cible['url'], 'statut': 'ok', 'tarifs': [
+            {'acte_id': 'castration-chat', 'prix_bas': 60, 'libelle_brut': 'Castration chat'},
+            {'acte_id': 'consultation', 'prix_bas': 48, 'libelle_brut': 'Consultation'}]}
+        try:
+            res = at.reverifier({'o7'}, '2026-11-19')
+        finally:
+            at.CLINIQUES, at.BRUTS, at.PAGES, at.HISTORIQUE, at.relever = sauve
+        base = json.loads((t / 'c.json').read_text(encoding='utf-8'))[0]['tarifs']
+        sig = [{'id': 'x1', 'date': '2026-11-19', 'acte': 'castration-chat', 'clinique': 'o7', 'prix': 60,
+                'motif': 'prix-change', 'statut': 'en_attente'},
+               {'id': 'x2', 'date': '2026-11-19', 'acte': 'consultation', 'clinique': 'o7', 'prix': 45,
+                'motif': 'prix-change', 'statut': 'en_attente'},
+               {'id': 'x3', 'date': '2026-11-19', 'acte': 'consultation', 'clinique': 'o7', 'prix': 45,
+                'motif': 'autre-soin', 'statut': 'en_attente'}]
+        erreurs.appliquer_relecture(sig, res, auj)
+        verifier(res.get('o7', {}).get('lue') and base[0]['date_releve'] == '2026-11-19' and base[1]['prix_bas'] == 48,
+                 "Relecture : page relue, prix confirmé redaté, prix changé mis à jour")
+        verifier([s['statut'] for s in sig] == ['confirme', 'corrige', 'en_attente'],
+                 "Relecture : confirmé revient, changé corrigé, autre motif reste masqué")
+        verifier(erreurs.a_relire(sig) == set(), "Relecture : seuls les motifs « le prix a changé » sont relus")
+
+    # 5. Import complet hors ligne, et garde-fou contre les avalanches
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        fiche = re.search(r'data-cle="([og][^"]+)" data-clinique="[^"]+" data-ville="[^"]*" data-prix="(\d+)"', html)
+        un = {'id': '2026-11-19-dddd', 'date': '2026-11-19T10:00:00Z', 'acte': 'consultation',
+              'clinique': fiche.group(1), 'prix': int(fiche.group(2)), 'motif': 'autre-soin'}
+        (t / 'liste.json').write_text(json.dumps({'etat': 'ok', 'signalements': [], 'erreurs': [un]}), encoding='utf-8')
+        (t / 'trop.json').write_text(json.dumps({'etat': 'ok', 'signalements': [], 'erreurs': [
+            dict(un, id=f'2026-11-19-{i:04d}') for i in range(erreurs.SEUIL_AVALANCHE + 1)]}), encoding='utf-8')
+        shutil.copy(REP / 'data' / 'contributions.json', t / 'contrib.json')
+        env = dict(os.environ, VETO_ERREURS=str(t / 'err.json'), VETO_CONTRIBUTIONS=str(t / 'contrib.json'))
+        imp = [sys.executable, str(REP / 'scripts' / 'importer_contributions.py'), '--sans-relecture', '--fichier']
+        trop = subprocess.run(imp + [str(t / 'trop.json')], capture_output=True, text=True, env=env)
+        verifier(trop.returncode == 2 and not (t / 'err.json').exists(),
+                 "Garde-fou : une avalanche de signalements n'importe rien et fait échouer l'import")
+        r = subprocess.run(imp + [str(t / 'liste.json')], capture_output=True, text=True, env=env)
+        importes = json.loads((t / 'err.json').read_text(encoding='utf-8')) if (t / 'err.json').exists() else []
+        verifier(r.returncode == 0 and [e['statut'] for e in importes] == ['en_attente'],
+                 "Import : signalement ajouté, en attente", r.stderr[-300:])
+        # La page régénérée ne montre plus ce prix sur cette fiche
+        page = generer(t / 'site', 'consultation', 'viroflay', {'VETO_ERREURS': str(t / 'err.json')})
+        verifier(f'data-cle="{fiche.group(1)}" data-clinique' not in page or
+                 not re.search(rf'data-cle="{re.escape(fiche.group(1))}"[^>]*data-prix="{fiche.group(2)}"', page),
+                 "Masquage : le prix signalé disparaît de la page régénérée")
+
+    gab = (REP / 'gabarits' / 'merci_erreur.html').read_text(encoding='utf-8')
+    merci = (sortie / 'merci-signalement' / 'index.html')
+    verifier(merci.exists() and 'noindex' in gab, "Page de remerciement, hors index")
+    wf = (REP / '.github' / 'workflows' / 'signalements.yml').read_text(encoding='utf-8')
+    verifier('data/erreurs_signalees.json' in wf and 'data/cliniques_france.json' in wf,
+             "Flux quotidien : publie les signalements et la base relue")
 
 
 def test_facture(html: str):
@@ -1713,6 +1853,8 @@ def main():
         test_encart_site(sortie)
         print("\nCiter les chiffres, signaler un prix, fraîcheur")
         test_citer_signaler(sortie, html)
+        print("\nPrix signalés comme erronés")
+        test_erreurs_signalees(sortie, html)
         print("\nLien « Écrire »")
         test_courriels(sortie, html)
         print("\nAccessibilité")
