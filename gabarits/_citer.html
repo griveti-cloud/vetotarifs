@@ -1,0 +1,21 @@
+{#
+  Bloc « Citer ces chiffres » : pages nationales par acte et baromètre.
+  Les chiffres de synthèse sont sous licence CC BY 4.0 ; la liste des prix
+  clinique par clinique reste protégée (mentions légales, #base-de-donnees).
+  Le bouton de copie reste caché sans JavaScript (static/js/citer.js).
+#}
+{% macro bloc(citation, titre='Citer ces chiffres') %}
+<h2 class="titre-section" id="citer">{{ titre }}</h2>
+<p class="intro-section">Journalistes, associations, vétérinaires : les chiffres de synthèse de cette page
+  (médianes, fourchettes, nombres de cliniques, prix par région) sont libres de réutilisation,
+  y compris commerciale, à condition de citer VétoTarifs avec un lien vers cette page
+  (<a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="license noopener" target="_blank">licence CC BY 4.0</a>).
+  Formulation suggérée :</p>
+<p class="citation" id="texte-citation">{{ citation }}</p>
+<button type="button" class="btn-copier" data-copier="texte-citation" hidden>Copier la citation</button>
+<p class="note-citer">La liste des prix clinique par clinique n'est pas couverte par cette licence :
+  <a href="/mentions-legales/#base-de-donnees">conditions</a>. Calculs expliqués sur la page
+  <a href="/methode/">Notre méthode</a>. Données plus détaillées, question :
+  <a href="mailto:contact@vetotarifs.fr">contact@vetotarifs.fr</a>.</p>
+<script src="/static/js/citer.js?v={{ js_version }}" defer></script>
+{% endmacro %}

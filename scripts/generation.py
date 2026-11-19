@@ -28,7 +28,7 @@ from jinja2 import Environment, FileSystemLoader, pass_context, select_autoescap
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from regles_tarifs import (ACTES_MENTION_ANESTHESIE, bilan_anesthesie, date_fr, mention_anesthesie,
+from regles_tarifs import (ACTES_MENTION_ANESTHESIE, a_confirmer, bilan_anesthesie, date_fr, mention_anesthesie,
                            hors_champ, medianes_par_acte, periode_fr, stats_acte,
                            tarifs_affichables, tarifs_non_compares, SEUIL_MEDIANE, motif_non_compare)
 import contributions
@@ -156,7 +156,8 @@ def listes_france(actes: list[dict], cliniques: list[dict]) -> dict[str, tuple[s
                      'p': t['prix_bas'], 'ph': t.get('prix_haut'),
                      'ty': (type_tarif(a['id'], t.get('libelle_brut', '')) or {}).get('nom'),
                      'an': mention_anesthesie(a['id'], t.get('libelle_brut', '')),
-                     'r': date_fr(t['date_releve']), 'e': courriels.code(c),
+                     'r': date_fr(t['date_releve']), 'ac': a_confirmer(t['date_releve']),
+                     'e': courriels.code(c),
                      'u': c.get('url_tarifs', '') if str(c.get('url_tarifs', '')).startswith('http') else '',
                      'g': poids_chien.resume_tranches(t)}
             lignes.append({k: v for k, v in ligne.items() if v or k == 'p'})
@@ -376,6 +377,7 @@ def fusionner_cliniques_zone(
             fiche['date_releve']   = t['date_releve']
             fiche['date_modif']    = t['date_modif']
             fiche['releve_fr']     = date_fr(t['date_releve'])
+            fiche['a_confirmer']   = a_confirmer(t['date_releve'])
             fiche['url_tarifs']    = t.get('url_tarifs', '')
             fiche['type_nom']      = t.get('type_nom')
             fiche['type_phrase']   = t.get('type_phrase')
@@ -406,6 +408,7 @@ def fusionner_cliniques_zone(
             'date_releve':   t['date_releve'],
             'date_modif':    t['date_modif'],
             'releve_fr':     date_fr(t['date_releve']),
+            'a_confirmer':   a_confirmer(t['date_releve']),
             'url_tarifs':    t.get('url_tarifs', ''),
             'type_nom':      t.get('type_nom'),
             'type_phrase':   t.get('type_phrase'),
