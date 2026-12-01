@@ -11,9 +11,10 @@ Pour l'activer, renseigner dans data/affiliation.json :
     url        : lien de suivi fourni par le programme (https://…) ;
     url_chien, url_chat : liens vers les pages chien et chat du partenaire
                  (facultatifs), utilisés sur les pages d'actes propres à une espèce ;
-    url_jeune, actes_jeune : lien vers la page chiots et chatons du partenaire et
-                 actes où l'animal est souvent jeune (vaccins, puce, stérilisation) :
-                 la carte qui suit la liste des cliniques y renvoie ;
+    actes_jeune : actes où l'animal est souvent jeune (vaccins, puce, stérilisation) :
+                 le bandeau et la carte y parlent d'adoption ;
+    url_jeune  : page chiots et chatons du partenaire, s'il en a une (facultatif) :
+                 sur ces actes, le bandeau et la carte y renvoient ;
     remuneration : « devis » si le partenaire paie chaque demande de devis,
                    « contrat » s'il paie chaque contrat souscrit ;
     bouton     : texte du bouton (facultatif, « Demander un devis » par défaut) ;
@@ -29,6 +30,8 @@ Plusieurs partenaires : une liste « partenaires » de ces mêmes blocs, et au
 premier niveau « actes_exclus ». Le partenaire sans clé « actes » est celui par
 défaut (accueil, pages générales, actes non listés) ; chacun des autres prend les
 pages des actes de sa liste « actes » (pages ville et page nationale de l'acte).
+« inactifs » garde les partenaires mis de côté, ignorés à la construction :
+pour en réactiver un, le remettre dans « partenaires ».
 
 Cadre retenu (art. L511-1 et R511-3 du Code des assurances, page « Intermédiaires
 d'assurance » de l'ACPR) : un site qui se borne à mettre en relation n'a pas à
@@ -124,8 +127,12 @@ def espece(especes) -> str:
 
 
 def jeune(conf: dict, acte_id: str) -> bool:
-    """Vrai si la carte de cet acte doit renvoyer vers la page chiots et chatons."""
-    return bool(conf.get('liens', {}).get('jeune')) and acte_id in conf.get('actes_jeune', [])
+    """
+    Vrai si le bandeau et la carte de cet acte parlent d'adoption. Ils renvoient
+    alors à la page chiots et chatons du partenaire s'il en a une (url_jeune),
+    sinon à son devis habituel.
+    """
+    return acte_id in conf.get('actes_jeune', [])
 
 
 def reference(page: str | None, emplacement: str) -> str:

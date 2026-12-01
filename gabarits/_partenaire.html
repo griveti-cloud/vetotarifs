@@ -12,7 +12,7 @@
 
 {# Sous les prix, dans le bandeau de tête : le prix vu, puis la question.
    Sur les actes du jeune animal (vaccins, puce, stérilisations, castrations),
-   la question porte sur l'adoption et le lien mène à la page chiots et chatons :
+   la question porte sur l'adoption, et le lien mène à la page chiots et chatons du partenaire s'il en a une :
    c'est le seul moment où une assurance souscrite servira au visiteur. #}
 {% macro bandeau(especes, libelle='', prix=None, lieu='', acte_id='', mediane_ok=true) %}
 {% if affiliation %}
@@ -51,7 +51,8 @@
   {{ logo() }}
   {% if not titre and jeune_affiliation(acte_id) %}
   <div class="partenaire-titre">Vous venez d'adopter {{ petit }}&nbsp;?</div>
-  <p>{{ affiliation.partenaire }} a une page consacrée aux jeunes animaux, avec un devis en ligne selon la race, l'âge et le lieu de résidence.</p>
+  {% if affiliation.liens.jeune %}<p>{{ affiliation.partenaire }} a une page consacrée aux jeunes animaux, avec un devis en ligne{% if affiliation.criteres %} selon {{ affiliation.criteres }}{% endif %}.</p>
+  {% else %}<p>{{ affiliation.partenaire }} propose un devis en ligne.</p>{% endif %}
   <a class="partenaire-bouton" href="{{ lien_affiliation(especes, emplacement ~ '-jeune') }}" rel="sponsored noopener" target="_blank">Obtenir mon devis&nbsp;→</a>
   {% else %}
   <div class="partenaire-titre">{{ titre or ("Avant votre rendez-vous, le prix d'une assurance pour " ~ _animal(especes)) }}</div>

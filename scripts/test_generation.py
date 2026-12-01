@@ -604,8 +604,12 @@ def test_budget(sortie: Path):
     with tempfile.TemporaryDirectory() as autre:
         puce = generer(Path(autre), 'puce-electronique', 'chatou')
         urg = generer(Path(autre), 'consultation-urgence', 'chatou')
-    verifier('chiot-chaton' in puce and "Vous venez d'adopter" in puce,
-             "Puce, vaccins, stérilisation : carte vers la page chiots et chatons")
+    import affiliation as _af
+    _pp = _af.pour_acte(_af.charger(), 'puce-electronique') or {}
+    verifier(not _pp or ("Vous venez d'adopter" in puce
+                         and (not _pp['liens'].get('jeune') or 'chiot-chaton' in puce)),
+             "Puce, vaccins, stérilisation : carte sur l'adoption, vers la page chiots et chatons "
+             "du partenaire s'il en a une")
     accueil = (sortie / 'index.html').read_text(encoding='utf-8')
     menu = re.search(r'<nav aria-label="Navigation principale">(.*?)</nav>', accueil, re.S)
     verifier(menu and '/frais-veterinaires/' in menu.group(1) and '/guide-assurance-sante-animale/' in menu.group(1)
@@ -1022,9 +1026,11 @@ def test_affiliation(sortie: Path, html: str):
                      for p in actif.get('tous') or [actif] if p.get('logo')),
                  "Chaque page n'affiche que le logo de son propre partenaire")
         bj = [pl for pl in _emplacements_commerciaux(hj) if pl['classe'] == 'partenaire-bandeau']
+        cible = pj['liens'].get('jeune') or pj['liens'].get('chat') or pj['url']
         verifier(bj and 'adopter un chaton' in bj[0]['texte']
-                 and all('chiot-chaton' in href for href, _ in bj[0]['liens']),
-                 "Acte du jeune animal : bandeau de tête sur l'adoption, lien vers la page chiots et chatons")
+                 and all(_h.unescape(href).startswith(cible) for href, _ in bj[0]['liens']),
+                 "Acte du jeune animal : bandeau de tête sur l'adoption, lien vers la page chiots et "
+                 "chatons du partenaire s'il en a une, son devis sinon")
         hnu = (sortie / 'tarifs' / 'consultation-urgence' / 'index.html').read_text(encoding='utf-8')
         verifier(not _emplacements_commerciaux(hu) and not _emplacements_commerciaux(hnu),
                  "Urgence : aucun lien commercial (page ville et page nationale)")

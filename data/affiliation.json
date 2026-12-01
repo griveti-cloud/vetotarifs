@@ -7,8 +7,23 @@
       "bouton": "Demander un devis",
       "plateforme": "Addrevenue",
       "parametre_reference": "r",
-      "logo": "/static/partenaires/santevet.webp"
-    },
+      "logo": "/static/partenaires/santevet.webp",
+      "actes_jeune": [
+        "puce-electronique",
+        "vaccination-chien",
+        "vaccination-chat",
+        "castration-chien",
+        "castration-chat",
+        "sterilisation-chienne",
+        "sterilisation-chatte"
+      ]
+    }
+  ],
+  "actes_exclus": [
+    "consultation-urgence",
+    "garde-veterinaire"
+  ],
+  "inactifs": [
     {
       "partenaire": "Lassie",
       "actes": [
@@ -39,9 +54,5 @@
       ],
       "parametre_reference": "r"
     }
-  ],
-  "actes_exclus": [
-    "consultation-urgence",
-    "garde-veterinaire"
   ]
 }
