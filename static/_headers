@@ -19,6 +19,9 @@
 /static/icones/*
   Cache-Control: public, max-age=2592000
 
+/static/partenaires/*
+  Cache-Control: public, max-age=2592000
+
 /villes-index.json
   Cache-Control: public, max-age=86400
 

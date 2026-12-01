@@ -867,6 +867,14 @@ def test_affiliation(sortie: Path, html: str):
         verifier(all(all(n in t for n in noms) and "aucun lien d'affiliation" not in t
                      for t in textes.values()),
                  f"Mentions et « Qui sommes-nous » nomment chaque partenaire ({', '.join(noms)})")
+        logos = [p for p in actif.get('tous') or [actif] if p.get('logo')]
+        verifier(all((REP / p['logo'].lstrip('/')).is_file() for p in logos),
+                 "Logo de chaque partenaire présent dans static/partenaires/")
+        if af.pour_acte(actif, 'consultation').get('logo'):
+            lg = af.pour_acte(actif, 'consultation')['logo']
+            n = html.count(f'src="{lg}"')
+            verifier(n == 2, "Logo du partenaire sur la carte et le bloc latéral, nulle part ailleurs",
+                     f"{n} occurrences")
     with tempfile.TemporaryDirectory() as tmp:
         conf = Path(tmp) / 'affiliation.json'
         conf.write_text(json.dumps({'partenaire': 'Assureur Essai', 'url': 'http://exemple.fr/'}),
@@ -914,6 +922,9 @@ def test_affiliation(sortie: Path, html: str):
         except ValueError:
             arret = True
         verifier(arret, "Sans partenaire par défaut, la construction s'arrête")
+        verifier(af._partenaire({'partenaire': 'X', 'url': 'https://x.fr/',
+                                 'logo': 'https://autre.fr/logo.png'})['logo'] == '',
+                 "Logo accepté seulement depuis static/partenaires/ (aucune image extérieure)")
         conf.write_text(json.dumps({'partenaire': 'Assureur Essai', 'remuneration': 'contrat',
                                     'url': 'https://exemple.fr/suivi?id=1&c=2',
                                     'url_chat': 'https://exemple.fr/suivi?u=chats',
@@ -1006,6 +1017,10 @@ def test_affiliation(sortie: Path, html: str):
                                check=True, capture_output=True, env=env2)
             hj = (Path(tmp2) / 'tarifs' / 'castration-chat' / 'viroflay' / 'index.html').read_text(encoding='utf-8')
             hu = (Path(tmp2) / 'tarifs' / 'consultation-urgence' / 'viroflay' / 'index.html').read_text(encoding='utf-8')
+        pj = af.pour_acte(actif, 'castration-chat')
+        verifier(all((p['logo'] in hj) == (p['partenaire'] == pj['partenaire'])
+                     for p in actif.get('tous') or [actif] if p.get('logo')),
+                 "Chaque page n'affiche que le logo de son propre partenaire")
         bj = [pl for pl in _emplacements_commerciaux(hj) if pl['classe'] == 'partenaire-bandeau']
         verifier(bj and 'adopter un chaton' in bj[0]['texte']
                  and all('chiot-chaton' in href for href, _ in bj[0]['liens']),

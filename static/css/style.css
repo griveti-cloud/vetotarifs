@@ -624,6 +624,8 @@ select {
 .partenaire-carte .partenaire-mention { display:block; text-transform:uppercase; margin-bottom:6px; }
 .partenaire-titre { font-family:'Fraunces',serif; font-size:1.05rem; font-weight:600; color:var(--vert-fonce); margin-bottom:4px; line-height:1.3; }
 .partenaire-carte p { font-size:.8rem; color:var(--texte-doux); margin-bottom:12px; }
+.partenaire-logo { display:inline-block; background:#fff; border-radius:8px; padding:4px 8px; margin-bottom:8px; line-height:0; }
+.partenaire-logo img { width:110px; height:auto; }
 .partenaire-barre { position:fixed; left:0; right:0; bottom:0; z-index:900; display:flex; align-items:stretch; background:var(--vert-fonce); box-shadow:0 -4px 14px rgba(0,0,0,.18); }
 .partenaire-barre[hidden] { display:none; }
 .partenaire-barre-lien { flex:1; display:flex; flex-direction:column; gap:1px; padding:10px 14px; color:#fff; text-decoration:none; }

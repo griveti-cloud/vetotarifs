@@ -6,7 +6,8 @@
       "remuneration": "devis",
       "bouton": "Demander un devis",
       "plateforme": "Addrevenue",
-      "parametre_reference": "r"
+      "parametre_reference": "r",
+      "logo": "/static/partenaires/santevet.webp"
     },
     {
       "partenaire": "Lassie",

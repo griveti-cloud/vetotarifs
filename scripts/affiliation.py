@@ -21,6 +21,9 @@ Pour l'activer, renseigner dans data/affiliation.json :
                  dans les mentions légales) ;
     criteres   : ce dont dépend le tarif du partenaire, tel qu'il le dit (facultatif ;
                  sans lui, la carte dit seulement qu'un devis est proposé en ligne).
+    logo       : logo fourni par le programme, copié dans static/partenaires/
+                 (facultatif, « /static/partenaires/… », 220 pixels de large) ; il
+                 figure sur la carte et le bloc latéral, jamais sans « Lien commercial ».
 
 Plusieurs partenaires : une liste « partenaires » de ces mêmes blocs, et au
 premier niveau « actes_exclus ». Le partenaire sans clé « actes » est celui par
@@ -57,6 +60,7 @@ def _partenaire(c: dict) -> dict:
         'bouton': str(c.get('bouton') or 'Demander un devis').strip(),
         'plateforme': str(c.get('plateforme') or '').strip(),
         'criteres': str(c.get('criteres') or '').strip(),
+        'logo': logo if (logo := str(c.get('logo') or '').strip()).startswith('/static/partenaires/') else '',
         'parametre_reference': str(c.get('parametre_reference') or '').strip(),
         'liens': {e: str(c[f'url_{e}']).strip() for e in ('chien', 'chat', 'jeune')
                   if str(c.get(f'url_{e}') or '').startswith('https://')},
