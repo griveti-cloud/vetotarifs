@@ -7,6 +7,9 @@
 
 {% macro _animal(especes) %}votre {{ espece_affiliation(especes) or 'animal' }}{% endmacro %}
 
+{# Logo fourni par le programme du partenaire (affiliation.json, clé « logo ») #}
+{% macro logo() %}{% if affiliation.logo %}<span class="partenaire-logo"><img src="{{ affiliation.logo }}" alt="{{ affiliation.partenaire }}" width="110" height="48" loading="lazy"></span>{% endif %}{% endmacro %}
+
 {# Sous les prix, dans le bandeau de tête : le prix vu, puis la question.
    Sur les actes du jeune animal (vaccins, puce, stérilisations, castrations),
    la question porte sur l'adoption et le lien mène à la page chiots et chatons :
@@ -45,13 +48,16 @@
 {% set petit = 'un chiot' if esp == 'chien' else ('un chaton' if esp == 'chat' else 'un chiot ou un chaton') %}
 <aside class="partenaire-carte" aria-label="Lien commercial">
   <div class="partenaire-mention">Lien commercial · Assurance santé animale</div>
+  {{ logo() }}
   {% if not titre and jeune_affiliation(acte_id) %}
   <div class="partenaire-titre">Vous venez d'adopter {{ petit }}&nbsp;?</div>
   <p>{{ affiliation.partenaire }} a une page consacrée aux jeunes animaux, avec un devis en ligne selon la race, l'âge et le lieu de résidence.</p>
   <a class="partenaire-bouton" href="{{ lien_affiliation(especes, emplacement ~ '-jeune') }}" rel="sponsored noopener" target="_blank">Obtenir mon devis&nbsp;→</a>
   {% else %}
   <div class="partenaire-titre">{{ titre or ("Avant votre rendez-vous, le prix d'une assurance pour " ~ _animal(especes)) }}</div>
-  <p>{{ affiliation.partenaire }} calcule son tarif en ligne selon la race, l'âge et le lieu de résidence de l'animal.</p>
+  {# Les critères de tarif sont ceux que le partenaire annonce (affiliation.json) :
+     sans eux, la carte n'affirme rien de plus qu'un devis en ligne. #}
+  <p>{% if affiliation.criteres %}{{ affiliation.partenaire }} calcule son tarif en ligne selon {{ affiliation.criteres }}.{% else %}{{ affiliation.partenaire }} propose un devis en ligne.{% endif %}</p>
   <a class="partenaire-bouton" href="{{ lien_affiliation(especes, emplacement) }}" rel="sponsored noopener" target="_blank">Obtenir mon devis&nbsp;→</a>
   {% endif %}
 </aside>

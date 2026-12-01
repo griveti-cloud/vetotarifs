@@ -37,9 +37,16 @@
 
     <h2 class="titre-section">Comment le site est financé</h2>
     {% if affiliation %}
+    {% set parts = affiliation.tous or [affiliation] %}
+    {% if parts | length > 1 %}
+    <p>Par des liens commerciaux vers des assureurs santé animale
+    ({% for p in parts %}{{ p.partenaire }}{{ ' et ' if loop.revindex == 2 else (', ' if not loop.last else '') }}{% endfor %}),
+    signalés comme tels sur chaque page : VétoTarifs est rémunéré
+    {% for p in parts %}par {{ p.partenaire }} pour chaque {{ 'contrat souscrit' if p.remuneration == 'contrat' else 'demande de devis faite' }} depuis son lien{{ ', et ' if loop.revindex == 2 else (', ' if not loop.last else '') }}{% endfor %}.
+    Les cliniques{% else %}
     <p>Par un seul lien commercial, vers {{ affiliation.partenaire }} (assurance santé animale), signalé comme tel
     sur chaque page : VétoTarifs est rémunéré pour chaque {{ 'contrat souscrit' if affiliation.remuneration == 'contrat' else 'demande de devis faite' }}
-    depuis ce lien. Les cliniques, elles, ne paient rien et ne peuvent acheter aucune mise
+    depuis ce lien. Les cliniques{% endif %}, elles, ne paient rien et ne peuvent acheter aucune mise
     en avant : elles sont classées par prix ou par distance, rien d'autre. Le détail figure dans
     les <a href="/mentions-legales/">mentions légales</a>.</p>
     {% else %}
