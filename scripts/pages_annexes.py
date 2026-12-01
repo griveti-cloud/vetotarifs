@@ -714,12 +714,15 @@ def main():
     env.globals['affiliation'] = affiliation.charger()
     # Le type de page (ref_page, passé au rendu) précède l'emplacement dans la
     # référence de clic : « ville-bandeau », « nat-carte », « accueil-carte »…
+    # Le partenaire est celui de la page (variable « affiliation » du rendu) :
+    # les actes du jeune animal peuvent avoir le leur (affiliation.pour_acte).
     env.globals['lien_affiliation'] = pass_context(
         lambda ctx, especes, emplacement='': affiliation.lien(
-            env.globals['affiliation'], especes,
+            ctx.get('affiliation') or {}, especes,
             affiliation.reference(ctx.get('ref_page'), emplacement)))
     env.globals['espece_affiliation'] = affiliation.espece
-    env.globals['jeune_affiliation'] = lambda acte_id: affiliation.jeune(env.globals['affiliation'], acte_id)
+    env.globals['jeune_affiliation'] = pass_context(
+        lambda ctx, acte_id: affiliation.jeune(ctx.get('affiliation') or {}, acte_id))
     # Budget vétérinaire : cartes « Pour aller plus loin » et encart « coût d'un imprévu »
     b = budget_vet.budget(tarifs)
     env.globals['budget_resume'] = budget_vet.resume(b)
@@ -791,7 +794,7 @@ def main():
         prix_a = pa.get(a['id'], [])
         ecrire(f"tarifs/{a['id']}/index.html",
                gab_va.render(acte=a, ref_page='nat', villes=villes_liees or villes[:60], st=stats[a['id']],
-                             **({'affiliation': None} if affiliation.exclu(env.globals['affiliation'], a['id']) else {}),
+                             affiliation=affiliation.pour_acte(env.globals['affiliation'], a['id']),
                              detail=det,
                              periode_acte=periode_fr(da['releves']),
                              essentiel=essentiel_acte(a, stats[a['id']], prix_a,

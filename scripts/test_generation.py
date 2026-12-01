@@ -863,14 +863,57 @@ def test_affiliation(sortie: Path, html: str):
         lien = f'href="{_h.escape(actif["url"])}'
         verifier(lien in html and lien in accueil,
                  f"Lien {actif['partenaire']} présent sur les pages locales et l'accueil")
-        verifier(all(actif['partenaire'] in t and "aucun lien d'affiliation" not in t
+        noms = [p['partenaire'] for p in actif.get('tous') or [actif]]
+        verifier(all(all(n in t for n in noms) and "aucun lien d'affiliation" not in t
                      for t in textes.values()),
-                 "Mentions et « Qui sommes-nous » décrivent le partenariat en cours")
+                 f"Mentions et « Qui sommes-nous » nomment chaque partenaire ({', '.join(noms)})")
     with tempfile.TemporaryDirectory() as tmp:
         conf = Path(tmp) / 'affiliation.json'
         conf.write_text(json.dumps({'partenaire': 'Assureur Essai', 'url': 'http://exemple.fr/'}),
                         encoding='utf-8')
         verifier(af.charger(conf) == {}, "Lien non chiffré (http) refusé")
+        # Deux partenaires : le dédié prend les pages de ses actes, l'autre tout le reste
+        deux = {'partenaires': [
+            {'partenaire': 'Assureur Devis', 'url': 'https://devis.exemple.fr/t?a=1', 'remuneration': 'devis'},
+            {'partenaire': 'Assureur Contrat', 'url': 'https://contrat.exemple.fr/t?a=2',
+             'remuneration': 'contrat', 'actes': ['castration-chat']}],
+            'actes_exclus': ['consultation-urgence']}
+        conf.write_text(json.dumps(deux), encoding='utf-8')
+        c2 = af.charger(conf)
+        verifier(c2['partenaire'] == 'Assureur Devis'
+                 and af.pour_acte(c2, 'castration-chat')['partenaire'] == 'Assureur Contrat'
+                 and af.pour_acte(c2, 'consultation')['partenaire'] == 'Assureur Devis'
+                 and af.pour_acte(c2, 'consultation-urgence') is None
+                 and [p['partenaire'] for p in c2['tous']] == ['Assureur Devis', 'Assureur Contrat'],
+                 "Deux partenaires : le dédié sur ses actes, celui par défaut ailleurs, aucun en urgence")
+        env2 = dict(os.environ, VETO_SORTIE=str(Path(tmp) / 'deux'), VETO_AFFILIATION=str(conf))
+        for a_id in ('castration-chat', 'consultation'):
+            subprocess.run([sys.executable, str(REP / 'scripts' / 'generation.py'),
+                            '--acte', a_id, '--ville', 'viroflay'], check=True, capture_output=True, env=env2)
+        subprocess.run([sys.executable, str(REP / 'scripts' / 'pages_annexes.py')],
+                       check=True, capture_output=True, env=env2)
+        d2 = Path(tmp) / 'deux'
+        hotes = lambda g: {re.match(r'https://([^/]+)/', href).group(1)
+                           for pl in _emplacements_commerciaux((d2 / g / 'index.html').read_text(encoding='utf-8'))
+                           for href, _ in pl['liens']}
+        verifier(hotes('tarifs/castration-chat/viroflay') == {'contrat.exemple.fr'}
+                 and hotes('tarifs/castration-chat') == {'contrat.exemple.fr'}
+                 and hotes('tarifs/consultation/viroflay') == {'devis.exemple.fr'}
+                 and hotes('.') == {'devis.exemple.fr'},
+                 "Deux partenaires : pages ville et nationale de l'acte dédié vers le partenaire dédié, "
+                 "le reste vers celui par défaut")
+        m2 = (d2 / 'mentions-legales' / 'index.html').read_text(encoding='utf-8')
+        verifier('Assureur Devis' in m2 and 'Assureur Contrat' in m2 and 'contrat souscrit' in m2
+                 and 'demande de devis faite' in m2,
+                 "Deux partenaires : les mentions légales nomment chacun avec son mode de rémunération")
+        conf.write_text(json.dumps({'partenaires': [{'partenaire': 'X', 'url': 'https://x.fr/',
+                                                     'actes': ['consultation']}]}), encoding='utf-8')
+        try:
+            af.charger(conf)
+            arret = False
+        except ValueError:
+            arret = True
+        verifier(arret, "Sans partenaire par défaut, la construction s'arrête")
         conf.write_text(json.dumps({'partenaire': 'Assureur Essai', 'remuneration': 'contrat',
                                     'url': 'https://exemple.fr/suivi?id=1&c=2',
                                     'url_chat': 'https://exemple.fr/suivi?u=chats',

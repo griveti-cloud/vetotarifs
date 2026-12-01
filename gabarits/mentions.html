@@ -80,15 +80,20 @@
 
     <h2 class="titre-section">Liens d'affiliation</h2>
     {% if affiliation %}
-    <p>Le site contient un lien commercial vers {{ affiliation.partenaire }}, signalé sur chaque
-    page par la mention « Lien commercial ». VétoTarifs est rémunéré par
-    {{ affiliation.partenaire }} pour chaque {{ 'contrat souscrit' if affiliation.remuneration == 'contrat' else 'demande de devis faite' }}
-    depuis ce lien. Ce lien se borne à une mise en relation : VétoTarifs ne présente,
-    ne compare ni ne recommande aucun contrat d'assurance. Ce partenariat est sans effet sur
+    {% set parts = affiliation.tous or [affiliation] %}
+    {% set plusieurs = parts | length > 1 %}
+    {% set plateformes = parts | map(attribute='plateforme') | select | unique | list %}
+    <p>Le site contient {{ 'des liens commerciaux' if plusieurs else 'un lien commercial' }} vers
+    {% for p in parts %}{{ p.partenaire }}{{ ' et ' if loop.revindex == 2 else (', ' if not loop.last else '') }}{% endfor %},
+    {{ 'signalés' if plusieurs else 'signalé' }} sur chaque page par la mention « Lien commercial ».
+    VétoTarifs est rémunéré
+    {% for p in parts %}par {{ p.partenaire }} pour chaque {{ 'contrat souscrit' if p.remuneration == 'contrat' else 'demande de devis faite' }} depuis son lien{{ ', et ' if loop.revindex == 2 else (', ' if not loop.last else '') }}{% endfor %}.
+    {{ 'Ces liens se bornent' if plusieurs else 'Ce lien se borne' }} à une mise en relation : VétoTarifs ne présente,
+    ne compare ni ne recommande aucun contrat d'assurance. {{ 'Ces partenariats sont' if plusieurs else 'Ce partenariat est' }} sans effet sur
     les prix publiés, sur la sélection des cliniques et sur leur classement.</p>
-    <p>{% if affiliation.plateforme %}Le lien passe par la plateforme d'affiliation
-    {{ affiliation.plateforme }}, qui enregistre le clic pour attribuer la commission,
-    puis mène au site de {{ affiliation.partenaire }}. {% endif %}VétoTarifs ne dépose aucun
+    <p>{% if plateformes %}{{ 'Les liens passent' if plusieurs else 'Le lien passe' }} par la plateforme d'affiliation
+    {{ plateformes | join(' ou ') }}, qui enregistre le clic pour attribuer la commission,
+    puis {{ 'mènent au site du partenaire' if plusieurs else 'mène au site de ' ~ affiliation.partenaire }}. {% endif %}VétoTarifs ne dépose aucun
     cookie : seuls les sites visités après le clic peuvent le faire, selon leurs propres règles.</p>
     {% else %}
     <p>Le site n'exploite actuellement aucun lien d'affiliation. Si un lien commercial était

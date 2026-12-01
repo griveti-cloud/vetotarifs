@@ -754,8 +754,8 @@ def generer(
     for ville in villes_t:
         for acte in actes_t:
             ctx = preparer_contexte(acte, ville, cliniques, osm, actes, villes)
-            sans_offre = {'affiliation': None} if affiliation.exclu(env.globals['affiliation'], acte['id']) else {}
-            html = minifier(gabarit.render(**ctx, ref_page='ville', **sans_offre))
+            offre = affiliation.pour_acte(env.globals['affiliation'], acte['id'])
+            html = minifier(gabarit.render(**ctx, ref_page='ville', affiliation=offre))
 
             dossier = REP_SORTIE / 'tarifs' / acte['id'] / ville['slug']
             dossier.mkdir(parents=True, exist_ok=True)
@@ -818,12 +818,15 @@ def main():
     env.globals['seuil_mediane'] = SEUIL_MEDIANE
     # Le type de page (ref_page, passé au rendu) précède l'emplacement dans la
     # référence de clic : « ville-bandeau », « nat-carte », « accueil-carte »…
+    # Le partenaire est celui de la page (variable « affiliation » du rendu) :
+    # les actes du jeune animal peuvent avoir le leur (affiliation.pour_acte).
     env.globals['lien_affiliation'] = pass_context(
         lambda ctx, especes, emplacement='': affiliation.lien(
-            env.globals['affiliation'], especes,
+            ctx.get('affiliation') or {}, especes,
             affiliation.reference(ctx.get('ref_page'), emplacement)))
     env.globals['espece_affiliation'] = affiliation.espece
-    env.globals['jeune_affiliation'] = lambda acte_id: affiliation.jeune(env.globals['affiliation'], acte_id)
+    env.globals['jeune_affiliation'] = pass_context(
+        lambda ctx, acte_id: affiliation.jeune(ctx.get('affiliation') or {}, acte_id))
     _budget = budget.budget(cliniques)
     env.globals['imprevu'] = _budget['imprevu']
     env.globals['budget_resume'] = budget.resume(_budget)
