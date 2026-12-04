@@ -305,10 +305,12 @@ def test_titres_seo(sortie: Path):
     acc = (sortie / 'index.html').read_text(encoding='utf-8')
     d_acc = _h.unescape(re.search(r'<meta name="description" content="([^"]*)"', acc).group(1))
     site = [d for d in _json_ld_tous(acc) if d.get('@type') == 'WebSite']
-    verifier(re.search(r'de \d[\d\u202f\u00a0 ]* cliniques', t_acc) and 'clinique par clinique' in d_acc
-             and len(d_acc) <= 160,
-             f"Accueil : titre avec le nombre de cliniques, description « clinique par clinique » "
-             f"sous 160 caractères ({len(d_acc)})")
+    heros = re.search(r'<section class="heros">(.*?)</section>', acc, re.S).group(1)
+    verifier('par clinique' in t_acc and 'clinique par clinique' in d_acc and len(d_acc) <= 160
+             and not re.search(r'\d+ cliniques', t_acc + d_acc)
+             and len(re.findall(r'\d[\d\u00a0 ]* cliniques', _h.unescape(re.sub(r'<[^>]+>', '', heros)))) <= 1,
+             f"Accueil : « par clinique » dans le titre et la description ({len(d_acc)} caractères), "
+             f"sans nombre de cliniques tarifées à côté des cliniques référencées")
     verifier(len(site) == 1 and site[0]['name'] == 'VétoTarifs' and site[0]['url'] == 'https://vetotarifs.fr/',
              "Accueil : nom du site déclaré à Google (WebSite, « VétoTarifs »)")
     plan_echo = (sortie / 'sitemaps' / 'echographie.xml').read_text(encoding='utf-8')

@@ -1,10 +1,12 @@
 {% extends "base.html" %}
-{# Titre : le prix (levier de taux de clic constaté) et la preuve que les prix
-   viennent de cliniques nommées. Sur « prix vétérinaire », les autres résultats
-   (assureurs, magazines) donnent des moyennes nationales ; le nombre de
-   cliniques est ce qu'eux n'ont pas. Moins de 60 caractères (contrôlé). #}
-{% block titre %}{% set c = stats['consultation'] %}{% if c.n %}{% set n = nb_cliniques_tarifees|nombre %}{% set long = 'Prix vétérinaires de ' ~ n ~ ' cliniques : consultation ' ~ c.min ~ ' à ' ~ c.max ~ ' €' %}{# Au-delà de 60 caractères (1 000 cliniques, prix à 3 chiffres), forme courte : #}{{ long if long|length <= 60 else 'Prix vétérinaires de ' ~ n ~ ' cliniques : consultation dès ' ~ c.min ~ ' €' }}{% else %}VétoTarifs : comparez les prix des vétérinaires en France{% endif %}{% endblock %}
-{% block description %}{{ nb_releves|nombre }} prix relevés sur le site de {{ nb_cliniques_tarifees|nombre }} cliniques vétérinaires et relus chaque mois. Tapez votre ville et comparez les tarifs clinique par clinique.{% endblock %}
+{# Titre : le prix (levier de taux de clic constaté) et ce qui distingue le site.
+   Sur « prix vétérinaire », les autres résultats (assureurs, magazines) donnent
+   des moyennes nationales ; ici, chaque prix vient d'une clinique nommée.
+   Aucun nombre de cliniques dans le titre, la description ni l'accroche :
+   rapproché des cliniques référencées, il souligne la part sans prix
+   (choix de Gilles, 04/12/2026). Moins de 60 caractères (contrôlé). #}
+{% block titre %}{% set c = stats['consultation'] %}{% if c.n %}{% set long = 'Prix vétérinaires par clinique : consultation ' ~ c.min ~ ' à ' ~ c.max ~ ' €' %}{{ long if long|length <= 60 else 'Prix vétérinaires par clinique : consultation dès ' ~ c.min ~ ' €' }}{% else %}VétoTarifs : comparez les prix des vétérinaires en France{% endif %}{% endblock %}
+{% block description %}Les prix affichés sur le site des cliniques, relevés et relus chaque mois. Tapez votre ville et comparez les tarifs vétérinaires clinique par clinique.{% endblock %}
 {# Nom du site dans les résultats de Google : données WebSite sur l'accueil
    (documentation Google « Provide a site name to Google Search »). #}
 {% block meta_extra %}<link rel="canonical" href="{{ domaine }}/">
@@ -18,9 +20,9 @@
     <div class="etiquette-ville">🇫🇷 France entière</div>
     <h1>Combien coûte<br><em>votre vétérinaire ?</em></h1>
     <p class="sous-titre">
-      Les prix de <strong>{{ nb_cliniques_tarifees|nombre }} cliniques</strong>, relevés sur leur propre site
-      et comparés clinique par clinique, ville par ville.
-      {{ nb_cliniques|nombre }} cliniques référencées, avec adresse, téléphone et itinéraire.
+      Les prix relevés sur le site des cliniques, comparés <strong>clinique par clinique</strong>
+      près de chez vous. {{ nb_cliniques|nombre }} cliniques vétérinaires référencées partout en France,
+      avec adresse, téléphone et itinéraire.
     </p>
 
     {% include "_recherche.html" %}
