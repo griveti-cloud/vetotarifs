@@ -1,10 +1,17 @@
 {% extends "base.html" %}
-{# Titre avec un prix : levier de taux de clic constaté sur les pages ville et
-   nationales. L'accueil est en position 5 sur « tarif veterinaire » depuis
-   novembre 2026, sans prix dans son titre jusque-là. #}
-{% block titre %}{% set c = stats['consultation'] %}{% if c.n %}Prix et tarifs vétérinaires {{ annee_donnees }} : consultation {{ c.min }} à {{ c.max }} €{% else %}VétoTarifs : comparez les prix des vétérinaires en France{% endif %}{% endblock %}
-{% block description %}Les prix publiés par {{ nb_cliniques_tarifees|nombre }} cliniques vétérinaires, comparés ville par ville : consultation, vaccins, castration, stérilisation, détartrage, échographie.{% endblock %}
-{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/">{% endblock %}
+{# Titre choisi par Gilles le 04/12/2026 (option 1 sur 5) : un verbe et la
+   proximité annoncent un outil, quand les autres résultats sur « prix
+   vétérinaire » sont des articles à moyenne nationale. Le prix passe dans la
+   description, avec l'écart entre cliniques qui justifie de comparer.
+   Aucun nombre de cliniques : rapproché des cliniques référencées, il
+   soulignerait la part sans prix. Point de départ : 28 jours au 07/11,
+   2 175 affichages, 91 clics (4,18 %), position 13,7. #}
+{% block titre %}Comparez les prix vétérinaires autour de chez vous{% endblock %}
+{% block description %}{% set c = stats['consultation'] %}{% if c.n %}Une consultation coûte de {{ c.min }} à {{ c.max }} € selon la clinique. {% endif %}Tapez votre ville et comparez les prix des cliniques autour de vous, relevés sur leur site.{% endblock %}
+{# Nom du site dans les résultats de Google : données WebSite sur l'accueil
+   (documentation Google « Provide a site name to Google Search »). #}
+{% block meta_extra %}<link rel="canonical" href="{{ domaine }}/">
+<script type="application/ld+json">{{ {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'VétoTarifs', 'alternateName': ['Véto Tarifs', 'vetotarifs.fr'], 'url': domaine ~ '/'} | tojson }}</script>{% endblock %}
 
 {% block contenu %}
 {% import '_partenaire.html' as partenaire with context %}
@@ -14,6 +21,7 @@
     <div class="etiquette-ville">🇫🇷 France entière</div>
     <h1>Combien coûte<br><em>votre vétérinaire ?</em></h1>
     <p class="sous-titre">
+      <strong>Comparez les prix des cliniques autour de chez vous</strong>, relevés sur leur site.
       {{ nb_cliniques|nombre }} cliniques vétérinaires référencées partout en France,
       avec adresse, téléphone et itinéraire.
     </p>

@@ -217,6 +217,15 @@ def _texte_visible(html: str) -> str:
     return _h.unescape(re.sub(r'<[^>]+>', ' ', h))
 
 
+def _json_ld_tous(html: str) -> list:
+    """Tous les blocs JSON-LD d'une page, à plat (graphes dépliés)."""
+    blocs = []
+    for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+        d = json.loads(b)
+        blocs.extend(d.get('@graph', [d]) if isinstance(d, dict) else d)
+    return blocs
+
+
 def _json_ld(html: str):
     m = re.search(r'application/ld\+json[^>]*>(.*?)</script>', html, re.S)
     return json.loads(m.group(1)) if m else None
@@ -292,7 +301,19 @@ def test_titres_seo(sortie: Path):
             sans_prix.append(p.parent.name)
     verifier(not trop_longs, "Titres nationaux sous 60 caractères", str(trop_longs))
     t_acc = _h.unescape(re.search(r'<title>(.*?)</title>', (sortie / 'index.html').read_text(encoding='utf-8'), re.S).group(1))
-    verifier('€' in t_acc and len(t_acc) <= 60, f"Titre de l'accueil avec un prix, sous 60 caractères ({t_acc})")
+    verifier('prix vétérinaires' in t_acc and len(t_acc) <= 60,
+             f"Titre de l'accueil avec « prix vétérinaires », sous 60 caractères ({t_acc})")
+    acc = (sortie / 'index.html').read_text(encoding='utf-8')
+    d_acc = _h.unescape(re.search(r'<meta name="description" content="([^"]*)"', acc).group(1))
+    site = [d for d in _json_ld_tous(acc) if d.get('@type') == 'WebSite']
+    heros = re.search(r'<section class="heros">(.*?)</section>', acc, re.S).group(1)
+    verifier(re.search(r'de \d+ à \d+ € selon la clinique', d_acc) and 'autour de vous' in d_acc
+             and len(d_acc) <= 160 and not re.search(r'\d+ cliniques', t_acc + d_acc)
+             and len(re.findall(r'\d[\d\u00a0 ]* cliniques', _h.unescape(re.sub(r'<[^>]+>', '', heros)))) <= 1,
+             f"Accueil : écart de prix entre cliniques dans la description ({len(d_acc)} caractères), "
+             f"sans nombre de cliniques tarifées à côté des cliniques référencées")
+    verifier(len(site) == 1 and site[0]['name'] == 'VétoTarifs' and site[0]['url'] == 'https://vetotarifs.fr/',
+             "Accueil : nom du site déclaré à Google (WebSite, « VétoTarifs »)")
     plan_echo = (sortie / 'sitemaps' / 'echographie.xml').read_text(encoding='utf-8')
     verifier('/tarifs/echographie/angers/' in plan_echo,
              "Grandes villes au sitemap même sous le seuil (échographie à Angers)")
