@@ -301,15 +301,16 @@ def test_titres_seo(sortie: Path):
             sans_prix.append(p.parent.name)
     verifier(not trop_longs, "Titres nationaux sous 60 caractères", str(trop_longs))
     t_acc = _h.unescape(re.search(r'<title>(.*?)</title>', (sortie / 'index.html').read_text(encoding='utf-8'), re.S).group(1))
-    verifier('€' in t_acc and len(t_acc) <= 60, f"Titre de l'accueil avec un prix, sous 60 caractères ({t_acc})")
+    verifier('prix vétérinaires' in t_acc and len(t_acc) <= 60,
+             f"Titre de l'accueil avec « prix vétérinaires », sous 60 caractères ({t_acc})")
     acc = (sortie / 'index.html').read_text(encoding='utf-8')
     d_acc = _h.unescape(re.search(r'<meta name="description" content="([^"]*)"', acc).group(1))
     site = [d for d in _json_ld_tous(acc) if d.get('@type') == 'WebSite']
     heros = re.search(r'<section class="heros">(.*?)</section>', acc, re.S).group(1)
-    verifier('par clinique' in t_acc and 'clinique par clinique' in d_acc and len(d_acc) <= 160
-             and not re.search(r'\d+ cliniques', t_acc + d_acc)
+    verifier(re.search(r'de \d+ à \d+ € selon la clinique', d_acc) and 'autour de vous' in d_acc
+             and len(d_acc) <= 160 and not re.search(r'\d+ cliniques', t_acc + d_acc)
              and len(re.findall(r'\d[\d\u00a0 ]* cliniques', _h.unescape(re.sub(r'<[^>]+>', '', heros)))) <= 1,
-             f"Accueil : « par clinique » dans le titre et la description ({len(d_acc)} caractères), "
+             f"Accueil : écart de prix entre cliniques dans la description ({len(d_acc)} caractères), "
              f"sans nombre de cliniques tarifées à côté des cliniques référencées")
     verifier(len(site) == 1 and site[0]['name'] == 'VétoTarifs' and site[0]['url'] == 'https://vetotarifs.fr/',
              "Accueil : nom du site déclaré à Google (WebSite, « VétoTarifs »)")
