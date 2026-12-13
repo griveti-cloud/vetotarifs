@@ -122,7 +122,7 @@
         releve.className += ' a-confirmer';
         releve.appendChild(document.createTextNode(', '));
         releve.appendChild(el('strong', '', 'à confirmer'));
-        releve.appendChild(document.createTextNode(' : non revu depuis plus de six mois'));
+        releve.appendChild(document.createTextNode(' : non revu récemment sur le site de la clinique'));
       }
       releve.appendChild(document.createTextNode(' '));
       var erreur = el('button', 'lien-erreur', 'Prix erroné ?');

@@ -156,7 +156,7 @@
           </div>
           {% if c.type %}<div class="carte-type">{{ c.type }}</div>{% endif %}
           {{ anesthesie.mention(c.anesthesie) }}
-          {% if c.a_confirmer %}<div class="carte-confirmer"><strong>À confirmer</strong> : prix non revu depuis plus de six mois</div>{% endif %}
+          {% if c.a_confirmer %}<div class="carte-confirmer"><strong>À confirmer</strong> : prix non revu récemment sur le site de la clinique</div>{% endif %}
         </div>
         <div class="carte-actions">
           {% if c.telephone %}<a class="btn-appeler" href="tel:{{ c.telephone|replace(' ','') }}">📞 Appeler</a>{% endif %}

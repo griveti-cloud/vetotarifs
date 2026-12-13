@@ -7,9 +7,11 @@ sans intervention : lancé chaque mois par .github/workflows/actualisation-tarif
 Pour chaque clinique :
   - page lue, prix identique      → prix confirmé, date de relevé rafraîchie ;
   - page lue, variation crédible  → nouveau prix publié, historisé ;
-  - page lue, variation excessive → ancien prix conservé, écart signalé ;
-  - page illisible ou interdite   → rien ne change, ni prix ni date.
-Un prix jamais reconfirmé disparaît du site au bout d'un an (regles_tarifs.py).
+  - page lue, variation excessive → ancien prix conservé « à confirmer », écart signalé ;
+  - prix absent de la page        → ancien prix conservé « à confirmer » ;
+  - page illisible ou interdite   → prix et dates inchangés, mais « à confirmer ».
+Un prix non confirmé deux relevés de suite est retiré ; un prix jamais
+reconfirmé disparaît au bout d'un an (regles_tarifs.py, CLE_NON_RETROUVE).
 
 Garde-fous globaux : si trop peu de pages sont lues, ou si trop de prix
 changent d'un coup, rien n'est écrit et le programme sort en erreur (code 2).
