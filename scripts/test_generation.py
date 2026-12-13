@@ -297,7 +297,8 @@ def test_titres_seo(sortie: Path):
         titre = _h.unescape(t.group(1))
         if len(titre) > 60:
             trop_longs.append((p.parent.name, len(titre)))
-        if '€' not in titre and p.parent.name != 'garde-veterinaire':
+        if 'payer' not in titre and 'comparez' not in titre and 'ouverte' not in titre and '€' not in titre \
+                and p.parent.name != 'garde-veterinaire':
             sans_prix.append(p.parent.name)
     verifier(not trop_longs, "Titres nationaux sous 60 caractères", str(trop_longs))
     t_acc = _h.unescape(re.search(r'<title>(.*?)</title>', (sortie / 'index.html').read_text(encoding='utf-8'), re.S).group(1))
@@ -317,7 +318,7 @@ def test_titres_seo(sortie: Path):
     plan_echo = (sortie / 'sitemaps' / 'echographie.xml').read_text(encoding='utf-8')
     verifier('/tarifs/echographie/angers/' in plan_echo,
              "Grandes villes au sitemap même sous le seuil (échographie à Angers)")
-    verifier(not sans_prix, "Titres nationaux portant un prix", str(sans_prix))
+    verifier(not sans_prix, "Titres nationaux : promesse « où payer » (ou prix pour l'urgence)", str(sans_prix))
 
 
 def test_regles_tarifs():
@@ -680,10 +681,10 @@ def test_anesthesie(sortie: Path):
                 and anesthesie(acte, t.get('libelle_brut', '')) == 'exclue']
         verifier(not prix, f"Aucun prix « hors anesthésie » dans les chiffres de {acte}", str(prix))
         st = stats_acte(acte, tarifs)
-        titre = _h.unescape(re.search(r'<title>(.*?)</title>', (sortie / 'tarifs' / acte / 'index.html')
+        titre = _h.unescape(re.search(r'<meta name="description" content="([^"]*)"', (sortie / 'tarifs' / acte / 'index.html')
                                       .read_text(encoding='utf-8')).group(1))
         verifier(f"{st['min']} à" in titre and st['min'] not in (63, 104, 175),
-                 f"Titre national sans le prix hors anesthésie ({titre})")
+                 f"Description nationale sans le prix hors anesthésie ({titre})")
 
     with tempfile.TemporaryDirectory() as autre:
         html = _h.unescape(generer(Path(autre), 'detartrage-chat', 'montfermeil'))
