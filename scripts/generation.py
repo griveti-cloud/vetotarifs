@@ -218,7 +218,7 @@ def charger_donnees() -> tuple[list, list, list, list]:
             if c.get('lat'):
                 NON_COMPARES.setdefault(t['acte_id'], {}).setdefault(
                     (c['lat'], c['lon']), {'prix': t['prix_bas'], 'libelle': t.get('libelle_brut', ''),
-                                           'motif': motif_non_compare(t)})
+                                           'motif': motif_non_compare(t), 'libelle': (t.get('libelle_brut') or '')[:60]})
     BILANS_ANESTHESIE.update({a: bilan_anesthesie(a, osm, aujourd) for a in ACTES_MENTION_ANESTHESIE})
 
     return villes, actes, cliniques, osm

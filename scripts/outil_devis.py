@@ -24,6 +24,7 @@ import json
 
 import couverture_actes
 import poids_chien
+import types_actes
 from contributions import cle_clinique
 from regles_tarifs import stats_acte
 
@@ -42,6 +43,7 @@ def donnees_outil(actes: list[dict], tarifs: list) -> dict:
             continue
         texte = couverture_actes.TEXTES.get(a['id'], {})
         pr = poids_chien.stats_poids(a['id'], tarifs)
+        ty = types_actes.prix_par_type(a['id'], tarifs)
         out.append({
             'id': a['id'], 'libelle': a['libelle_long'], 'especes': a.get('especes', []),
             'n': st['n'], 'med': st['med'], 'q1': st['q1'], 'q3': st['q3'],
@@ -49,6 +51,8 @@ def donnees_outil(actes: list[dict], tarifs: list) -> dict:
             'exclut': texte.get('exclut', [])[:3], 'conseil': texte.get('conseil', ''),
             **({'poids': [{'kg': l['kg'], 'libelle': l['libelle'], 'med': l['med'],
                            'q1': l['q1'], 'q3': l['q3']} for l in pr['lignes']]} if pr else {}),
+            # Repères par type d'examen (échographie : abdominale, cardiaque…)
+            **({'types': [{'nom': t['nom'], 'med': t['med']} for t in ty['types']]} if ty else {}),
         })
     return {'actes': out}
 

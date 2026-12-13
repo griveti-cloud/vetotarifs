@@ -211,6 +211,15 @@
     if (r.max !== undefined && p > r.max) return { cls: 'tres-haut', texte: 'Plus cher que tous les prix relevés (jusqu\'à ' + euros(r.max) + ') : demandez le détail de cette ligne.' + detail };
     return { cls: 'haut', texte: 'Parmi les plus chers : plus que trois cliniques sur quatre.' + detail };
   }
+  var SEUIL_LOCAL = 8;
+  function verdictLocal(p, prix) {
+    var t = prix.slice().sort(function (a, b) { return a - b; }), n = t.length;
+    var q1 = t[Math.max(0, Math.floor((n + 1) / 4) - 1)], q3 = t[Math.min(n - 1, Math.floor(3 * (n + 1) / 4) - 1)];
+    var debut = 'Autour de votre clinique (' + n + ' cliniques à moins de ' + RAYON_KM + ' km, la moitié entre ' + euros(q1) + ' et ' + euros(q3) + ') : ';
+    if (p < q1) return { cls: 'bas', texte: debut + 'parmi les moins chers.' };
+    if (p <= q3) return { cls: 'moyen', texte: debut + 'dans les prix habituels.' };
+    return { cls: 'haut', texte: debut + 'parmi les plus chers ; demandez le détail.' };
+  }
   function listeFrance(id) {
     if (!listesFrance[id]) {
       listesFrance[id] = chargerJSON('/donnees/france-' + id + '.json').then(function (d) { return d.v; })
@@ -253,11 +262,32 @@
     } else {
       v = verdict(l.prix, ref.r);
     }
-    lignesComparees.push({ acte: l.acte, prix: Math.round(l.prix), cls: v.cls });
-    carte.appendChild(el('p', 'outil-verdict ' + v.cls, v.texte));
+    // Urgence : nuit, dimanche et jours fériés coûtent plus que la plupart des
+    // prix publiés ; on ne dit pas « plus cher que tous » (audit du 13/12/2026)
+    if (l.acte === 'consultation-urgence' && v.cls === 'tres-haut') {
+      v = { cls: 'haut', texte: 'Au-dessus des prix d\'urgence publiés (jusqu\'à ' + euros(ref.r.max) + '). Les tarifs de nuit, de dimanche et de jour férié sont souvent plus élevés : demandez la plage horaire facturée.' };
+    }
+    var ligneComp = { acte: l.acte, prix: Math.round(l.prix), cls: v.cls };
+    lignesComparees.push(ligneComp);
+    var pVerdict = el('p', 'outil-verdict ' + v.cls, v.texte);
+    carte.appendChild(pVerdict);
     if (ref.note) carte.appendChild(el('p', 'note', ref.note));
-    else if (!ref.intermediaire) carte.appendChild(el('p', 'note', 'En France, sur ' + a.n + ' cliniques qui publient ce prix.'));
+    else if (!ref.intermediaire) carte.appendChild(el('p', 'note', 'Repère national : sur ' + a.n + ' cliniques qui publient ce prix en France.' +
+                                                       (clinique ? '' : ' Choisissez votre clinique pour comparer aux cliniques proches.')));
+    if (a.types && a.types.length) {
+      carte.appendChild(el('p', 'note', 'Repères par type : ' + a.types.map(function (t) { return t.nom.toLowerCase() + ' ' + euros(t.med); }).join(', ') +
+                                        ' (médianes). Vérifiez le type indiqué sur le devis.'));
+    }
     return voisinage(l.acte, l.prix).then(function (vois) {
+      // Verdict local quand assez de cliniques proches publient ce prix
+      // (audit du 13/12/2026 : à Paris, 16 consultations sur 21 étaient
+      // « parmi les plus chères » face aux prix de toute la France)
+      if (vois && vois.prix.length >= SEUIL_LOCAL && !ref.intermediaire && !ref.note) {
+        var vl = verdictLocal(l.prix, vois.prix);
+        pVerdict.className = 'outil-verdict ' + vl.cls;
+        pVerdict.textContent = vl.texte + ' En France, ' + v.texte.charAt(0).toLowerCase() + v.texte.slice(1);
+        ligneComp.cls = vl.cls;
+      }
       if (vois && vois.propre) {
         var pr = vois.propre;
         var t = 'Cette clinique publie elle-même ' + euros(pr.p) + (pr.ph ? ' à ' + euros(pr.ph) : '') +

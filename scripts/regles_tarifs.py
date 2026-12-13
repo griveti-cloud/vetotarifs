@@ -376,20 +376,42 @@ def mention_anesthesie(acte_id: str, libelle: str) -> Optional[str]:
     return anesthesie(acte_id, libelle) if acte_id in ACTES_MENTION_ANESTHESIE else None
 
 
+# Examens d'une autre nature que l'acte comparé (audit du 13/12/2026) :
+# l'échographie de gestation (36 € au plus bas) tirait la fourchette de
+# l'échographie diagnostique ; un test de leucose seul n'est pas le test
+# combiné FIV et FeLV. Affichés sur la fiche, hors comparaison.
+_A_PART = {
+    'echographie': re.compile(r'gestation|gyn[ée]co', re.I),
+    'test-fiv-felv': None,   # voir examen_a_part : exige FIV ou sida
+}
+
+
+def examen_a_part(t: dict) -> bool:
+    """Vrai si le libellé décrit un examen différent de celui que l'acte compare."""
+    a, lib = t.get('acte_id', ''), t.get('libelle_brut', '') or ''
+    if a == 'test-fiv-felv':
+        return not re.search(r'fiv|sida', lib, re.I)
+    m = _A_PART.get(a)
+    # « Échographie abdominale (hors diagnostic de gestation) » reste comparée
+    return bool(m and m.search(lib)) and not re.search(r'abdo', lib, re.I)
+
+
 def comparable(t: dict) -> bool:
     """
     Faux pour un prix publié sans l'anesthésie que l'acte exige, et pour un
     prix plancher (« à partir de 250 € ») : le prix réel est inconnu, il
     tirerait la médiane et le classement vers le bas.
     """
-    if t.get('a_partir_de'):
+    if t.get('a_partir_de') or examen_a_part(t):
         return False
     return anesthesie(t.get('acte_id', ''), t.get('libelle_brut', '')) != 'exclue'
 
 
 def motif_non_compare(t: dict) -> str:
-    """'a_partir_de' ou 'hors_anesthesie' : la mention affichée sur la fiche."""
-    return 'a_partir_de' if t.get('a_partir_de') else 'hors_anesthesie'
+    """'a_partir_de', 'examen_a_part' ou 'hors_anesthesie' : la mention affichée sur la fiche."""
+    if t.get('a_partir_de'):
+        return 'a_partir_de'
+    return 'examen_a_part' if examen_a_part(t) else 'hors_anesthesie'
 
 
 # ── Prix signalés comme erronés ───────────────────────────────────────────────

@@ -769,3 +769,7 @@ body.avec-barre { padding-bottom:62px; }
 /* Urgence : message d'appel en tête (audit du 13/12/2026) */
 .alerte-urgence { background:#fff4ec; color:#6b2a0c; border:1px solid #e8a77f; border-radius:10px; padding:14px 16px; margin:16px 0; font-size:.95rem; line-height:1.5; }
 .alerte-urgence strong { color:#8a2f08; }
+
+/* Pages où la clinique tarifée la plus proche est loin (audit du 13/12/2026) */
+.alerte-loin { color:#f3f6f4; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.25); border-radius:10px; padding:14px 16px; margin:16px 0; font-size:.95rem; line-height:1.5; }
+.alerte-loin a { color:inherit; text-decoration:underline; }

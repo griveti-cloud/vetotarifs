@@ -21,6 +21,7 @@
   var PAR_PAGE = parseInt(racine.dataset.parPage, 10);
   var rayon = parseFloat(racine.dataset.rayon);
   var tri = racine.dataset.tri, filtre = 'tous', page = 0;
+  var DISTANCE_ENCART_MAX = 30;
   // La synthèse n'est réécrite qu'après un changement de rayon : au chargement,
   // elle est déjà juste, et la réécrire repeindrait l'élément principal (LCP).
   var modifie = false;
@@ -277,6 +278,8 @@
       return val(a, 'data-prix') - val(b, 'data-prix') || val(a, 'data-dist') - val(b, 'data-dist');
     })[0];
     if (!enc || !moins) return;
+    // Au-delà de 30 km, pas d'encart « la moins chère » (même borne que page_tarif.html)
+    if (!france && val(moins, 'data-dist') > DISTANCE_ENCART_MAX) { enc.hidden = true; return; }
     majEncart(moins.getAttribute('data-nom'), moins.getAttribute('data-prix'), moins.getAttribute('data-type'),
               moins.getAttribute('data-ville'), moins.getAttribute('data-dist'), moins.getAttribute('data-tel'),
               moins.getAttribute('data-lat'), moins.getAttribute('data-lon'), moins.getAttribute('data-site'));

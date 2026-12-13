@@ -83,7 +83,18 @@
       la liste ci-dessous est triée par distance. Les prix servent à préparer, pas à choisir dans l'urgence.
     </div>
     {% endif %}
-    {% if (clinique_moins_chere or france_json) and not urgence %}
+    {# Au-delà de 30 km, « la moins chère près de X » ne sert plus (audit du
+       13/12/2026 : Guéret, clinique à 74 km) : l'encart cède la place à une
+       explication. liste.js applique la même borne quand le rayon change. #}
+    {% set loin = clinique_moins_chere and clinique_moins_chere.distance_km > 30 %}
+    {% if loin and not urgence %}
+    <div class="alerte-loin" id="alerte-loin">
+      Peu de cliniques publient ce prix près {{ ville.nom | de_lieu }} : la plus proche qui l'affiche est
+      à {{ clinique_moins_chere.distance_km | km }} km. Les prix ci-dessous situent les tarifs de la région ;
+      appelez les cliniques proches pour connaître le leur, puis <a href="/partager-ma-facture/">partagez-le</a>.
+    </div>
+    {% endif %}
+    {% if (clinique_moins_chere or france_json) and not urgence and not loin %}
     {% set m = clinique_moins_chere %}
     <div class="encart-prix" id="encart"{% if not m %} hidden{% endif %}>
       <div class="encart-label" id="enc-label" data-local="🏆 Clinique la moins chère documentée près {{ ville.nom | de_lieu }}">🏆 Clinique la moins chère documentée près {{ ville.nom | de_lieu }}</div>
@@ -243,6 +254,8 @@
           {% if c.non_compare %}
           {% if c.non_compare.motif == 'a_partir_de' %}
           <div class="badge-vide">À partir de {{ c.non_compare.prix }}&nbsp;€ : prix plancher, non comparé</div>
+          {% elif c.non_compare.motif == 'examen_a_part' %}
+          <div class="badge-vide">{{ c.non_compare.prix }}&nbsp;€ ({{ c.non_compare.libelle }}) : examen différent, non comparé</div>
           {% else %}
           <div class="badge-vide">{{ c.non_compare.prix }}&nbsp;€ hors anesthésie : prix non comparé</div>
           {% endif %}
