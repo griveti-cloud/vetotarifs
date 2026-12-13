@@ -1674,6 +1674,17 @@ def test_corrections_audit(sortie: Path):
              "Prix non confirmé par sa source : « à confirmer », retiré au 2e relevé, rétabli s'il réapparaît")
     sus, _ = R.fusionner_clinique([dict(t, non_retrouve=1)], [dict(t, prix_bas=95)], m, '2027-01-02')
     verifier(sus[0].get(R.CLE_NON_RETROUVE) == 2, "Écart suspect répété : le compteur continue (retrait)")
+    verifier(R.examen_a_part({'acte_id': 'echographie', 'libelle_brut': 'Échographie de gestation'})
+             and not R.examen_a_part({'acte_id': 'echographie', 'libelle_brut': 'Echographie abdominale (hors diagnostic de gestation)'})
+             and R.examen_a_part({'acte_id': 'test-fiv-felv', 'libelle_brut': 'Test Leucose'})
+             and not R.examen_a_part({'acte_id': 'test-fiv-felv', 'libelle_brut': 'Test FIV/FelV'}),
+             "Échographie de gestation et test de leucose seul : hors comparaison")
+    with tempfile.TemporaryDirectory() as autre:
+        g = generer(Path(autre), 'consultation', 'gueret')
+    verifier('alerte-loin' in g and 'id="encart"' not in g, "Clinique tarifée la plus proche à plus de 30 km : explication, pas d'encart « la moins chère »")
+    js = (REP / 'static' / 'js' / 'devis.js').read_text(encoding='utf-8')
+    verifier('function verdictLocal' in js and 'SEUIL_LOCAL = 8' in js and "'consultation-urgence'" in js,
+             "Vérificateur : verdict local à partir de 8 cliniques proches, cas de l'urgence")
     with tempfile.TemporaryDirectory() as autre:
         urg = [generer(Path(autre), 'consultation-urgence', v) for v in ('paris', 'toulouse')]
     verifier(urg and all('id="encart"' not in h and 'alerte-urgence' in h and 'Clinique la moins chère' not in h for h in urg),
