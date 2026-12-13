@@ -765,3 +765,7 @@ body.avec-barre { padding-bottom:62px; }
 .btn-copier { margin-top:8px; background:transparent; color:var(--vert-moyen); border:1px solid var(--vert-clair); border-radius:7px; padding:6px 12px; font-size:.78rem; cursor:pointer; font-family:inherit; }
 .btn-copier:hover { background:var(--vert-moyen); border-color:var(--vert-moyen); color:#fff; }
 .note-citer { font-size:.76rem; color:var(--texte-doux); margin-top:10px; line-height:1.55; }
+
+/* Urgence : message d'appel en tête (audit du 13/12/2026) */
+.alerte-urgence { background:#fff4ec; color:#6b2a0c; border:1px solid #e8a77f; border-radius:10px; padding:14px 16px; margin:16px 0; font-size:.95rem; line-height:1.5; }
+.alerte-urgence strong { color:#8a2f08; }

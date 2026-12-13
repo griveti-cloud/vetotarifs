@@ -208,15 +208,21 @@ def fusionner_clinique(anciens: list[dict], extraits: Optional[list[dict]],
     """
     Fusionne les prix publiés d'une clinique avec un nouveau relevé.
 
-    `extraits` vaut None quand la page n'a pas pu être lue : rien ne change,
-    ni les prix ni leurs dates. Un prix n'est jamais supprimé ici ; seul son
-    âge, apprécié à la génération, le retire de l'affichage.
+    `extraits` vaut None quand la page n'a pas pu être lue : les prix et leurs
+    dates ne changent pas, mais ils sont marqués « non retrouvés », comme un prix
+    absent de la page ou contredit par un montant très différent (compteur
+    CLE_NON_RETROUVE, remis à zéro dès que la page confirme ou modifie le prix).
+    Un prix n'est jamais supprimé ici : son âge et ce compteur, appréciés à la
+    génération, le font passer « à confirmer » puis le retirent.
 
     Retourne (tarifs fusionnés, événements pour le rapport).
     """
     evenements: list[dict] = []
+    def non_retrouve(t: dict) -> dict:
+        return {**t, CLE_NON_RETROUVE: t.get(CLE_NON_RETROUVE, 0) + 1} if t.get('acte_id') else t
     if extraits is None:
-        return anciens, [{'type': 'injoignable'}]
+        # Page introuvable ou illisible : les prix ne sont pas confirmés
+        return [non_retrouve(t) for t in anciens], [{'type': 'injoignable'}]
 
     anciens_actes = premier_par_acte(anciens)
     nouveaux: dict[str, dict] = {}
@@ -237,8 +243,10 @@ def fusionner_clinique(anciens: list[dict], extraits: Optional[list[dict]],
         n = nouveaux.get(a)
         if n is None:
             evenements.append({'type': 'absent', 'acte': a, 'prix': t['prix_bas']})
-            resultat.append(t)
+            resultat.append(non_retrouve(t))
             continue
+        brut = t                                   # compteur conservé si l'écart est suspect
+        t = {k: v for k, v in t.items() if k != CLE_NON_RETROUVE}
         if _cle_prix(n) == _cle_prix(t):
             # Montant inchangé : la grille par poids suit la page si elle est lue
             garde = t if not n.get('tranches') else {**t, 'tranches': n['tranches']}
@@ -254,7 +262,7 @@ def fusionner_clinique(anciens: list[dict], extraits: Optional[list[dict]],
             evenements.append({'type': 'modifié', 'acte': a, 'ancien': t['prix_bas'],
                                'nouveau': n['prix_bas']})
         else:
-            resultat.append(t)
+            resultat.append(non_retrouve(brut))
             evenements.append({'type': 'écart suspect', 'acte': a, 'ancien': t['prix_bas'],
                                'nouveau': n['prix_bas']})
 
@@ -270,12 +278,25 @@ def fusionner_clinique(anciens: list[dict], extraits: Optional[list[dict]],
 
 # ── Validité et dates ─────────────────────────────────────────────────────────
 
+# Relevés mensuels consécutifs où la page de la clinique ne confirme plus un prix
+# (page introuvable, prix absent, ou montant très différent) : au premier, le
+# prix passe « à confirmer » ; au deuxième, il est retiré. Audit du 13/12/2026 :
+# des prix contredits par leur source restaient affichés jusqu'à six mois.
+CLE_NON_RETROUVE = 'non_retrouve'
+RELEVES_AVANT_RETRAIT = 2
+
+
 def tarif_valide(t: dict, aujourd: date) -> bool:
-    """Un prix reste affiché tant qu'il a été revu depuis moins d'un an."""
+    """Un prix reste affiché tant qu'il a été revu depuis moins d'un an et que sa source le confirme."""
     d = t.get('date_releve')
-    if not d:
+    if not d or t.get(CLE_NON_RETROUVE, 0) >= RELEVES_AVANT_RETRAIT:
         return False
     return date.fromisoformat(d) >= aujourd - timedelta(days=JOURS_VALIDITE)
+
+
+def a_confirmer_tarif(t: dict, aujourd: Optional[date] = None) -> bool:
+    """Vrai si le prix n'a pas été revu depuis six mois, ou si sa source ne l'a pas confirmé au dernier relevé."""
+    return bool(t.get(CLE_NON_RETROUVE)) or a_confirmer(t.get('date_releve'), aujourd)
 
 
 def a_confirmer(date_releve: Optional[str], aujourd: Optional[date] = None) -> bool:
@@ -291,6 +312,21 @@ def a_confirmer(date_releve: Optional[str], aujourd: Optional[date] = None) -> b
 # prix de France pour l'échographie du chien et du chat.
 _HORS_CHAMP = re.compile(r'v[ée]t[ée]rinaire [ée]quin|cabinet [ée]quin|clinique [ée]quine|'
                          r'v[ée]to?[ -]?[ée]quin|maveto-equine|veterinaire-equin', re.I)
+
+
+# Prix réservés aux NAC (lapins, furets, rongeurs…) : le site compare les prix
+# du chien et du chat. Audit du 13/12/2026 : 9 prix (« Consultation NAC »,
+# « Consultation lapin, lièvre », « Puce furet ») entraient dans les médianes,
+# dont un « meilleur prix » de consultation près de Lyon. Un libellé qui cite
+# aussi le chien ou le chat (« Consultation chien / chat / NAC ») reste comparé.
+_NAC = re.compile(r"\bnac\b|lapin|li[èe]vre|furet|rongeur|cochon d.inde|mammif[èe]re|oiseau|reptile|exotique", re.I)
+_CHIEN_CHAT = re.compile(r"chien|chat|chiot|chaton|canin|f[ée]lin", re.I)
+
+
+def reserve_nac(t: dict) -> bool:
+    """Vrai pour un prix réservé aux NAC : ni affiché ni compté."""
+    lib = t.get('libelle_brut', '') or ''
+    return bool(_NAC.search(lib)) and not _CHIEN_CHAT.search(lib)
 
 
 def hors_champ(clinique: dict) -> bool:
@@ -405,7 +441,7 @@ def tarifs_affichables(clinique: dict, aujourd: date) -> list[dict]:
     if hors_champ(clinique):
         return []
     return [t for t in clinique.get('tarifs', [])
-            if tarif_valide(t, aujourd) and comparable(t) and not masque(clinique, t)]
+            if tarif_valide(t, aujourd) and comparable(t) and not masque(clinique, t) and not reserve_nac(t)]
 
 
 def tarifs_non_compares(clinique: dict, aujourd: date) -> list[dict]:
@@ -413,7 +449,7 @@ def tarifs_non_compares(clinique: dict, aujourd: date) -> list[dict]:
     if hors_champ(clinique):
         return []
     return [t for t in clinique.get('tarifs', [])
-            if tarif_valide(t, aujourd) and not comparable(t) and not masque(clinique, t)]
+            if tarif_valide(t, aujourd) and not comparable(t) and not masque(clinique, t) and not reserve_nac(t)]
 
 
 def bilan_anesthesie(acte_id: str, cliniques: list[dict], aujourd: date) -> dict:

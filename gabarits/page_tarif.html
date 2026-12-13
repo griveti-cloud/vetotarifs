@@ -73,7 +73,17 @@
 
     {# Sans prix local, l'encart et les chiffres sont écrits masqués et vides :
        le cran « Toute la France » du curseur les remplit #}
-    {% if clinique_moins_chere or france_json %}
+    {# Urgence (audit du 13/12/2026) : pas d'encart « la moins chère ». Dans
+       l'urgence, on cherche une clinique joignable et proche ; la liste est
+       triée par distance et l'appel vient en premier. #}
+    {% set urgence = acte.id == 'consultation-urgence' %}
+    {% if urgence %}
+    <div class="alerte-urgence">
+      <strong>Urgence vitale ?</strong> Appelez la clinique la plus proche, sans attendre :
+      la liste ci-dessous est triée par distance. Les prix servent à préparer, pas à choisir dans l'urgence.
+    </div>
+    {% endif %}
+    {% if (clinique_moins_chere or france_json) and not urgence %}
     {% set m = clinique_moins_chere %}
     <div class="encart-prix" id="encart"{% if not m %} hidden{% endif %}>
       <div class="encart-label" id="enc-label" data-local="🏆 Clinique la moins chère documentée près {{ ville.nom | de_lieu }}">🏆 Clinique la moins chère documentée près {{ ville.nom | de_lieu }}</div>
@@ -100,6 +110,9 @@
       </a>
     </div>
 
+    {% endif %}
+    {% if clinique_moins_chere or france_json %}
+    {% set m = clinique_moins_chere %}
     <div class="chiffres" id="chiffres"{% if not m %} hidden{% endif %}>
       <div class="chiffre"><div class="valeur"><span data-stat="min">{{ prix_min if m }}</span><small>€</small></div><div class="libelle">Prix le plus bas</div></div>
       <div class="chiffre" data-bloc-med{% if not mediane_ok %} hidden{% endif %}><div class="valeur"><span data-stat="med">{{ prix_median if m }}</span><small>€</small></div><div class="libelle">Prix médian</div></div>
@@ -139,14 +152,14 @@
       <span id="titre-lieu" data-local=" près {{ ville.nom | de_lieu }}"> près {{ ville.nom | de_lieu }}</span>
     </h2>
     {# Dit ce que montre la liste : elle suit le curseur et le tri #}
-    <p class="liste-portee" id="liste-portee">Dans un rayon de {{ rayon_km }} km, classées par {{ 'distance' if page_annuaire else 'prix' }}.</p>
+    <p class="liste-portee" id="liste-portee">Dans un rayon de {{ rayon_km }} km, classées par {{ 'distance' if (page_annuaire or urgence) else 'prix' }}.</p>
 
     <div class="commandes">
       <div class="cmd-ligne">
         <span class="cmd-label">Trier par</span>
         <div class="puces" id="puces-tri" role="group" aria-label="Critère de tri">
-          <button class="puce{% if not page_annuaire %} on{% endif %}" data-tri="prix">Prix</button>
-          <button class="puce{% if page_annuaire %} on{% endif %}" data-tri="distance">Distance</button>
+          <button class="puce{% if not (page_annuaire or urgence) %} on{% endif %}" data-tri="prix">Prix</button>
+          <button class="puce{% if page_annuaire or urgence %} on{% endif %}" data-tri="distance">Distance</button>
         </div>
       </div>
     </div>
@@ -171,7 +184,7 @@
          data-france-url="{{ france_url }}"
          data-lat="{{ ville.lat }}" data-lon="{{ ville.lon }}"
          data-de-lieu="{{ ville.nom | de_lieu }}"
-         data-tri="{{ 'distance' if page_annuaire else 'prix' }}">
+         data-tri="{{ 'distance' if (page_annuaire or urgence) else 'prix' }}">
 
       {% for c in cliniques_avec_tarif %}
       <div class="carte" data-dist="{{ c.distance_km }}" data-prix="{{ c.prix_bas }}" data-nom="{{ c.nom }}" data-ville="{{ c.ville }}" data-lat="{{ c.lat }}" data-lon="{{ c.lon }}" data-tel="{{ c.telephone }}" data-site="{{ c.site if (c.site or '').startswith('http') else '' }}" data-type="{{ c.type_nom or '' }}">
@@ -195,7 +208,7 @@
           {% if c.poids %}<div class="carte-poids">Selon le poids : {{ c.poids }}</div>{% endif %}
           {% if c.type_nom %}<div class="carte-type">{{ c.type_nom }}</div>{% endif %}
           {{ anesthesie.mention(c.anesthesie) }}
-          {% if c.releve_fr %}<div class="carte-releve{{ ' a-confirmer' if c.a_confirmer }}">Prix relevé le {{ c.releve_fr }}{% if c.url_tarifs %} sur <a href="{{ c.url_tarifs }}" target="_blank" rel="noopener nofollow">la page tarifs de la clinique</a>{% endif %}{% if c.a_confirmer %}, <strong>à confirmer</strong> : non revu depuis plus de six mois{% endif %}
+          {% if c.releve_fr %}<div class="carte-releve{{ ' a-confirmer' if c.a_confirmer }}">Prix relevé le {{ c.releve_fr }}{% if c.url_tarifs %} sur <a href="{{ c.url_tarifs }}" target="_blank" rel="noopener nofollow">la page tarifs de la clinique</a>{% endif %}{% if c.a_confirmer %}, <strong>à confirmer</strong> : non revu récemment sur le site de la clinique{% endif %}
             <button type="button" class="lien-erreur" data-action="erreur" data-cle="{{ c.cle }}" data-clinique="{{ c.nom }}" data-ville="{{ c.ville }}" data-prix="{{ c.prix_bas }}">Prix erroné ?</button></div>{% endif %}
           {{ declarations(c, acte) }}
         </div>

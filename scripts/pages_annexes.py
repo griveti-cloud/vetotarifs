@@ -26,7 +26,7 @@ from jinja2 import Environment, FileSystemLoader, pass_context, select_autoescap
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from regles_tarifs import (ACTES_MENTION_ANESTHESIE, a_confirmer, bilan_anesthesie, hors_champ, mention_anesthesie,
+from regles_tarifs import (ACTES_MENTION_ANESTHESIE, a_confirmer, a_confirmer_tarif, bilan_anesthesie, hors_champ, mention_anesthesie,
                            periode_fr, premier_par_acte, stats_acte, tarifs_affichables, SEUIL_MEDIANE)
 import affiliation
 import budget as budget_vet
@@ -167,7 +167,7 @@ def detail_acte(acte_id: str, tarifs: list) -> dict:
                     'type':       (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('nom'),
                     'type_phrase': (type_tarif(acte_id, t.get('libelle_brut', '')) or {}).get('phrase'),
                     'anesthesie': mention_anesthesie(acte_id, t.get('libelle_brut', '')),
-                    'a_confirmer': a_confirmer(t.get('date_releve'), AUJ),
+                    'a_confirmer': a_confirmer_tarif(t, AUJ),
                 })
                 break
     lignes.sort(key=lambda x: x['prix'])

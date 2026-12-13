@@ -345,7 +345,8 @@ def test_regles_tarifs():
     lu = lambda prix: [{'libelle_brut': 'Consultation', 'acte_id': 'consultation',
                         'prix_bas': prix, 'prix_haut': None}]
     r, _ = fusionner_clinique(ancien, None, med, '2026-11-02')
-    verifier(r == ancien, "Page illisible : ni prix ni date ne changent")
+    verifier([{k: v for k, v in x.items() if k != 'non_retrouve'} for x in r] == ancien and r[0].get('non_retrouve') == 1,
+             "Page illisible : ni prix ni date ne changent, prix marqué non retrouvé")
     r, _ = fusionner_clinique(ancien, lu(40), med, '2026-11-02')
     verifier(r[0]['date_releve'] == '2026-11-02' and r[0]['date_modif'] == '2026-09-05',
              "Prix confirmé : date de relevé rafraîchie, date de modification conservée")
@@ -1608,7 +1609,7 @@ def test_citer_signaler(sortie: Path, html: str):
     gab = (REP / 'gabarits' / 'page_tarif.html').read_text(encoding='utf-8')
     js = (REP / 'static' / 'js' / 'liste.js').read_text(encoding='utf-8')
     gen = (REP / 'scripts' / 'generation.py').read_text(encoding='utf-8')
-    verifier("c.a_confirmer" in gab and "if (c.ac)" in js and "'ac': a_confirmer(" in gen
+    verifier("c.a_confirmer" in gab and "if (c.ac)" in js and "'ac': a_confirmer_tarif(" in gen
              and "fiche['a_confirmer']" in gen,
              "Fraîcheur : mention sur les fiches de la page et sur la liste nationale")
 
@@ -1648,6 +1649,35 @@ def test_citer_signaler(sortie: Path, html: str):
     css = (REP / 'static' / 'css' / 'style.css').read_text(encoding='utf-8')
     verifier(all(s in css for s in ('.lien-erreur', '.btn-copier', '.a-confirmer', '.carte-confirmer')),
              "Styles des trois ajouts présents")
+
+
+def test_corrections_audit(sortie: Path):
+    """Audit du 13/12/2026 : prix NAC, prix non confirmés par leur source, page d'urgence."""
+    import regles_tarifs as R
+    from datetime import date as _d
+    nac = ['CONSULTATION NAC', 'Consultation mammifères Pour Lapins, Furets, Cochons d’Inde, Petits rongeurs, etc.',
+           'Consultation Lapin, Lièvre', 'Consultation lapin ou rongeur', 'Puce électronique Furet taille Mini',
+           'Identification électronique : NAC', 'Consultation NAC']
+    mixtes = ['Consultation Chien / Chat / NAC', 'Consultation chien , chat , NAC',
+              'Identification électronique Chien, Chat ou Furet et enregistrement au fichier national I-Cad']
+    verifier(all(R.reserve_nac({'libelle_brut': l}) for l in nac) and not any(R.reserve_nac({'libelle_brut': l}) for l in mixtes),
+             "Prix réservés aux NAC exclus, libellés chien-chat-NAC conservés")
+    t = {'acte_id': 'consultation', 'prix_bas': 40, 'libelle_brut': 'Consultation', 'date_releve': '2026-12-01'}
+    m = {'consultation': 43}
+    r1, _ = R.fusionner_clinique([t], [], m, '2026-12-13')          # page lue, prix absent
+    r2, _ = R.fusionner_clinique(r1, None, m, '2027-01-02')         # page illisible le mois suivant
+    r3, _ = R.fusionner_clinique(r1, [dict(t)], m, '2027-01-02')    # prix retrouvé
+    aujourd = _d(2027, 1, 5)
+    verifier(R.a_confirmer_tarif(r1[0], aujourd) and R.tarif_valide(r1[0], aujourd)
+             and not R.tarif_valide(r2[0], aujourd)
+             and not R.a_confirmer_tarif(r3[0], aujourd) and R.CLE_NON_RETROUVE not in r3[0],
+             "Prix non confirmé par sa source : « à confirmer », retiré au 2e relevé, rétabli s'il réapparaît")
+    sus, _ = R.fusionner_clinique([dict(t, non_retrouve=1)], [dict(t, prix_bas=95)], m, '2027-01-02')
+    verifier(sus[0].get(R.CLE_NON_RETROUVE) == 2, "Écart suspect répété : le compteur continue (retrait)")
+    with tempfile.TemporaryDirectory() as autre:
+        urg = [generer(Path(autre), 'consultation-urgence', v) for v in ('paris', 'toulouse')]
+    verifier(urg and all('id="encart"' not in h and 'alerte-urgence' in h and 'Clinique la moins chère' not in h for h in urg),
+             f"Pages d'urgence : pas d'encart « la moins chère », appel en tête ({len(urg)} pages)")
 
 
 def test_erreurs_signalees(sortie: Path, html: str):
@@ -1941,6 +1971,7 @@ def main():
         test_citer_signaler(sortie, html)
         print("\nPrix signalés comme erronés")
         test_erreurs_signalees(sortie, html)
+        test_corrections_audit(sortie)
         print("\nLien « Écrire »")
         test_courriels(sortie, html)
         print("\nAccessibilité")
