@@ -221,12 +221,19 @@ def titre_national(acte: dict, st: dict, annee: int) -> str:
         # de trouver vite un praticien joignable.
         return (f"{acte.get('libelle_seo', acte['libelle'])} : "
                 f"trouver une clinique ouverte")
-    montant = (f"{st['min']} €" if st['min'] == st['max']
-               else f"{st['min']} à {st['max']} €")
+    # 13/12/2026, choix de Gilles : promesse « où payer le moins cher ? »
+    # plutôt que la fourchette. Avec la fourchette dans le titre (depuis
+    # octobre), ces pages restaient à 0,95 % de clics (9 522 affichages en
+    # 28 jours au 17/11). « Prix » reste en tête : c'est le mot des requêtes.
+    # Les prix passent dans la description. Mesure : écart de taux de clic
+    # avec les pages ville sur les mêmes semaines ; seuil 0,5 point.
+    if 'urgence' in acte['id']:
+        # Urgence : on ne choisit pas une clinique pour son prix. Fourchette.
+        return f"Prix {lib} : {st['min']} à {st['max']} €"
     essais = [
-        f"Prix {lib} : {montant} ({annee})",
-        f"Prix {lib} : {montant}",
-        f"Prix {lib} : dès {st['min']} €",
+        f"Prix {lib} : où payer le moins cher ?",
+        f"Prix {lib} : où payer moins cher ?",
+        f"Prix {lib} : comparez les cliniques",
         f"Prix {lib} {annee}",
     ]
     for e in essais:
@@ -244,40 +251,24 @@ def description_nationale(acte: dict, st: dict, types: dict | None = None,
         return (f"{lib[0].upper()}{lib[1:]} : cliniques joignables partout en France, "
                 f"avec téléphone, adresse et itinéraire. Trouvez la plus proche "
                 f"de chez vous.")
-    # Pas d'article devant le libellé : son genre n'est pas dérivable du
-    # libellé, et le mot-clé gagne à être en tête de description.
-    if poids_ref:
-        petit, grand = poids_ref['lignes']
-        d = (f"{lib[0].upper()}{lib[1:]} : médiane {petit['med']} € pour un petit chien, "
-             f"{grand['med']} € pour un très grand, sur {poids_ref['n']} cliniques. Prix par commune.")
-        if len(d) <= 165:
-            return d
-    if poids:
-        # Recherches « castration chien prix » : le prix d'un grand chien
-        # manque aux fourchettes qui ne retiennent que le prix bas.
-        d = (f"{lib[0].upper()}{lib[1:]} : de {st['min']} € à {st['max']} €, médiane "
-             f"{st['med']} €. Selon le poids : médiane {poids['med_bas']} € à "
-             f"{poids['med_haut']} €. Prix par commune.")
-        if len(d) <= 165:
-            return d
-    if accroche:
-        d = (f"{lib[0].upper()}{lib[1:]} : de {st['min']} € à {st['max']} €, médiane "
-             f"{st['med']} € sur {st['n']} cliniques. {accroche} Prix par commune.")
-        if len(d) <= 165:
-            return d
+    # 13/12/2026 : prix habituel, puis l'écart entre cliniques, qui donne une
+    # raison de cliquer ; aucun nombre de cliniques. La fourchette est
+    # nationale : « selon la clinique », jamais « près de chez vous ».
+    selon = "selon la clinique et le poids" if (poids or poids_ref) else "selon la clinique"
+    debut = (f"Prix habituel {st['med']} €, mais de {st['min']} à {st['max']} € {selon}."
+             if st['min'] != st['max'] else f"Prix relevé : {st['med']} €.")
     if types:
-        # Les médianes par type répondent aux recherches « échographie
-        # abdominale prix » mieux qu'une fourchette qui mêle tous les examens.
-        a, b = types['principaux']
-        d = (f"{lib[0].upper()}{lib[1:]} : de {st['min']} € à {st['max']} € sur "
-             f"{st['n']} cliniques. Médiane {a['med']} € pour {a['court']}, "
-             f"{b['med']} € pour {b['court']}. Moins chères et prix par commune.")
-        if len(d) <= 165:
-            return d
-    fin = ("Liste complète des cliniques qui publient ce prix, du moins cher au plus cher."
-           if acte.get('national_seul') else "Classement des moins chères et prix commune par commune.")
-    return (f"{lib[0].upper()}{lib[1:]} : de {st['min']} € à {st['max']} €, "
-            f"médiane {st['med']} € sur {st['n']} cliniques françaises. {fin}")
+        # Échographie : la médiane globale mêle abdominale et cardiaque ; on
+        # donne celle de l'examen le plus courant, et l'écart selon l'examen.
+        a = types['principaux'][0]
+        debut = (f"Prix habituel {a['med']} € pour {a['court']}, mais de {st['min']} à "
+                 f"{st['max']} € selon la clinique et l'examen.")
+    if 'urgence' in acte['id']:
+        return f"{debut} Tapez votre ville et trouvez une clinique ouverte autour de vous."
+    fin = ("Voyez la liste des cliniques, de la moins chère à la plus chère."
+           if acte.get('national_seul') else
+           "Tapez votre ville et trouvez les moins chères autour de vous.")
+    return f"{debut} {fin}"
 
 
 def contexte_index_actes(actes: list, stats: dict, nb_cliniques: int,
