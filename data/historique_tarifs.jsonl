@@ -236,3 +236,5 @@
 {"date": "2026-12-03", "cle": "ChIJxZscCZif8kcRwVoP9g4RPIs", "acte": "puce-electronique", "ancien": 62, "nouveau": 63}
 {"date": "2026-12-03", "cle": "ChIJxZscCZif8kcRwVoP9g4RPIs", "acte": "radio-veterinaire", "ancien": 63, "nouveau": 62}
 {"date": "2026-12-03", "cle": "ChIJxwTTb6KckUcR-ltLAzhvRMg", "acte": "passeport", "ancien": null, "nouveau": 18}
+{"date": "2026-12-13", "cle": "ChIJTWRnEPdusBIRpZ7xHM00_Ks", "acte": "castration-chien", "ancien": 155, "nouveau": 160}
+{"date": "2026-12-13", "cle": "ChIJTWRnEPdusBIRpZ7xHM00_Ks", "acte": "sterilisation-chienne", "ancien": 210, "nouveau": 225}

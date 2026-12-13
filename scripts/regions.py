@@ -37,3 +37,22 @@ def region(code_postal: str) -> str | None:
     if cp.startswith('97'):
         return OUTRE_MER.get(cp[:3])
     return _PAR_DEPT.get(cp[:2])
+
+
+def departement(code_postal: str) -> str | None:
+    """
+    Département déduit du code postal : « 69004 » → « 69 », « 20137 » → « 2A »,
+    « 20200 » → « 2B », « 97400 » → « 974 ». None si le code est invalide.
+
+    Le champ « departement » des fiches venait de la zone de téléchargement
+    OpenStreetMap (563 fiches fausses, dont Lyon en « 01 ») ou manquait
+    (2 084 fiches Google Places) : audit du 13/12/2026.
+    """
+    cp = (code_postal or '').strip().replace(' ', '')
+    if len(cp) != 5 or not cp.isdigit():
+        return None
+    if cp.startswith('97') or cp.startswith('98'):
+        return cp[:3]
+    if cp.startswith('20'):
+        return '2A' if cp < '20200' else '2B'
+    return cp[:2]
