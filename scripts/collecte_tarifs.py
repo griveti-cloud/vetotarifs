@@ -78,12 +78,13 @@ EXCLUSIONS_ACTES: dict[str, str] = {
 }
 
 # Montant, ou fourchette dont la borne haute est suivie de « € ». Les
-# décimales sont lues puis ignorées : « 230,00 à 320,00 € » donnait 230 € ferme,
-# la virgule coupant la fourchette.
+# décimales sont lues avec le montant (« 230,00 à 320,00 € » donnait 230 € ferme,
+# la virgule coupant la fourchette), puis arrondies dans extraire_prix.
 _NB = r'(\d{2,4})(?:[,.]\d{1,2})?'
 PATTERN_MONTANT = re.compile(
     _NB + r'\s*(?:€|euros?\b)?\s*(?:ttc\s*)?(?:[àa–\-]\s*' + _NB + r'\s*(?:€|euros?\b))?', re.I
 )
+_NB_DETAIL = re.compile(r'(\d{2,4})(?:[,.](\d{1,2}))?')
 # « Entre 169 et 277 € »
 PATTERN_ENTRE = re.compile(
     r'entre\s+' + _NB + r'\s*(?:€|euros?\b)?\s*(?:ttc\s*)?et\s+' + _NB + r'\s*(?:€|euros?\b)', re.I
@@ -131,6 +132,7 @@ def nettoyer_libelle(texte: str) -> str:
     """Nettoie un libellé brut : supprime ponctuation parasite, normalise espaces."""
     texte = re.sub(r'^[\s\-–:·•]+', '', texte)
     texte = re.sub(r'[\s\-–:]+$', '', texte)
+    texte = re.sub(r'\s+(?:entre|de|dès|à partir de)$', '', texte, flags=re.I)
     texte = re.sub(r'\s+', ' ', texte)
     return texte.strip()[:100]
 
@@ -141,6 +143,28 @@ PATTERN_POIDS = re.compile(r'[<>≤≥]\s*\d{1,3}\s*(kg|kilo)', re.I)
 PATTERN_NB_KG = re.compile(r'\d{1,3}\s*(kg|kilo)', re.I)
 
 
+def _premier_montant(texte: str):
+    """
+    Premier montant du texte (forme « entre X et Y » comprise), et le texte où
+    les seuils de poids sont masqués par des espaces de même longueur, pour que
+    la position du montant reste celle du texte d'origine.
+
+    « Castration chat 78 € … Castration chien Entre 160 et 220 € » donnait 160 €
+    au chat, la forme « entre » étant cherchée avant les montants simples
+    (audit du 13/12/2026).
+    """
+    blanc = lambda x: ' ' * len(x.group(0))
+    texte = PATTERN_NB_KG.sub(blanc, PATTERN_POIDS.sub(blanc, texte))
+    trouves = [x for x in (PATTERN_ENTRE.search(texte), PATTERN_MONTANT.search(texte)) if x]
+    return (min(trouves, key=lambda x: x.start()) if trouves else None), texte
+
+
+def debut_prix(texte: str) -> int:
+    """Position du premier montant (le libellé est ce qui précède), -1 sans montant."""
+    m, _ = _premier_montant(texte)
+    return m.start() if m else -1
+
+
 def extraire_prix(texte: str) -> Optional[tuple[int, Optional[int], bool]]:
     """
     Extrait un prix ou une fourchette depuis un texte.
@@ -148,14 +172,16 @@ def extraire_prix(texte: str) -> Optional[tuple[int, Optional[int], bool]]:
     """
     # Neutraliser les seuils de poids avant de chercher un montant,
     # sans quoi « < 10 kg » serait interprété comme un tarif de 10 €.
-    texte = PATTERN_POIDS.sub(' ', texte)
-    texte = PATTERN_NB_KG.sub(' ', texte)
-
-    m = PATTERN_ENTRE.search(texte) or PATTERN_MONTANT.search(texte)
+    m, texte = _premier_montant(texte)
     if not m:
         return None
-    prix_bas = int(m.group(1))
-    prix_haut = int(m.group(2)) if m.group(2) else None
+    # Centimes arrondis à l'euro le plus proche (69,60 € → 70 €), et non tronqués
+    valeurs = [round(int(e) + int((d or '0').ljust(2, '0')) / 100 + 1e-9)
+               for e, d in _NB_DETAIL.findall(m.group(0))]
+    if not valeurs:
+        return None
+    prix_bas = valeurs[0]
+    prix_haut = valeurs[1] if len(valeurs) > 1 and m.group(2) else None
 
     # Filtrage : prix hors plage réaliste → rejeté
     if not (10 <= prix_bas <= 3000):
@@ -220,7 +246,7 @@ def extraire_depuis_listes(soup: BeautifulSoup) -> list[dict]:
             continue
 
         # Extraire le libellé = tout ce qui précède le montant
-        idx_prix = texte.find(str(prix[0]))
+        idx_prix = debut_prix(texte)
         libelle_brut = texte[:idx_prix] if idx_prix > 0 else texte
         libelle = nettoyer_libelle(libelle_brut)
 

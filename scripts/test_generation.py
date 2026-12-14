@@ -1470,7 +1470,7 @@ def test_mediane_poids(sortie: Path):
     from regles_tarifs import comparable, fusionner_clinique
     verifier(ct.extraire_prix('230,00 à 320,00 € TTC') == (230, 320, False)
              and ct.extraire_prix('Entre 169 et 277€') == (169, 277, False)
-             and ct.extraire_prix('239.30 € -276.80 €') == (239, 276, False),
+             and ct.extraire_prix('239.30 € -276.80 €') == (239, 277, False),
              "Fourchettes à virgule ou « entre … et … » lues comme fourchettes")
     verifier(ct.extraire_prix('À partir de 250€') == (250, None, True)
              and ct.extraire_prix('< 10 kg : 280 €') == (280, None, False)
@@ -1674,6 +1674,19 @@ def test_corrections_audit(sortie: Path):
              "Prix non confirmé par sa source : « à confirmer », retiré au 2e relevé, rétabli s'il réapparaît")
     sus, _ = R.fusionner_clinique([dict(t, non_retrouve=1)], [dict(t, prix_bas=95)], m, '2027-01-02')
     verifier(sus[0].get(R.CLE_NON_RETROUVE) == 2, "Écart suspect répété : le compteur continue (retrait)")
+    import collecte_tarifs as ct
+    from regions import departement
+    verifier(ct.extraire_prix('Castration chat 78€ Ovariectomie Chatte 125€ Castration chien Entre 160 et 220€') == (78, None, False)
+             and ct.extraire_prix('Vaccin CHIEN CHPPiLR 69.6€') == (70, None, False)
+             and ct.extraire_prix('54,49 €') == (54, None, False)
+             and ct.debut_prix('Ovariectomie chienne < 10 kg : 340 €') == len('Ovariectomie chienne < 10 kg : '),
+             "Extraction : premier montant du texte, centimes arrondis, libellé conservé")
+    base = json.loads((REP / 'data' / 'cliniques_france.json').read_text(encoding='utf-8'))
+    faux = [(k.get('code_postal'), k.get('departement')) for k in base
+            if departement(k.get('code_postal')) and k.get('departement') != departement(k.get('code_postal'))]
+    verifier(departement('69004') == '69' and departement('20137') == '2A' and departement('20200') == '2B'
+             and departement('97400') == '974' and not faux,
+             "Département de chaque fiche conforme à son code postal", str(faux[:3]))
     verifier(R.examen_a_part({'acte_id': 'echographie', 'libelle_brut': 'Échographie de gestation'})
              and not R.examen_a_part({'acte_id': 'echographie', 'libelle_brut': 'Echographie abdominale (hors diagnostic de gestation)'})
              and R.examen_a_part({'acte_id': 'test-fiv-felv', 'libelle_brut': 'Test Leucose'})
