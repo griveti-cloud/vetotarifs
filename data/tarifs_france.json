@@ -31855,5 +31855,704 @@
   "nb_tarifs": 0,
   "tarifs": [],
   "date_collecte": "2026-12-03"
+ },
+ "ChIJiyHNwErID0gRrFswKd1I5WI": {
+  "nom": "Clinique Vétérinaire Vétoplo du Dr Véronique DESCARSIN",
+  "ville": "Ploërmel",
+  "code_postal": "56800",
+  "url_tarifs": "http://www.veterinaire-ploermel-vetoplo.fr/tarifs",
+  "statut": "ok",
+  "nb_tarifs": 10,
+  "tarifs": [
+   {
+    "libelle_brut": "Consultation de médecine générale",
+    "acte_id": "consultation",
+    "prix_bas": 45,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Vaccination chat - Typhus, Coryza, Leucose",
+    "acte_id": "vaccination-chat",
+    "prix_bas": 67,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Vaccination chien (CHPL multi)",
+    "acte_id": "vaccination-chien",
+    "prix_bas": 55,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Stérilisation de la chatte",
+    "acte_id": "sterilisation-chatte",
+    "prix_bas": 134,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Castration du chat",
+    "acte_id": "castration-chat",
+    "prix_bas": 75,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "150,00 €",
+    "acte_id": null,
+    "prix_bas": 150,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "150,00 €",
+    "acte_id": null,
+    "prix_bas": 150,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "100,00 €",
+    "acte_id": null,
+    "prix_bas": 100,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "100,00 €",
+    "acte_id": null,
+    "prix_bas": 100,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "103,00 €",
+    "acte_id": null,
+    "prix_bas": 103,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   }
+  ],
+  "date_collecte": "2026-12-20",
+  "lat": 47.935136799999995,
+  "lon": -2.4024957,
+  "telephone": "02 97 74 22 98"
+ },
+ "ChIJZ5kr7LTp5kcRrbPiIq7z18Y": {
+  "nom": "Clinique Vétérinaire Demi-Lune",
+  "ville": "Magny-en-Vexin",
+  "code_postal": "95420",
+  "url_tarifs": "http://www.veterinairedemilune.fr/honoraires",
+  "statut": "ok",
+  "nb_tarifs": 14,
+  "tarifs": [
+   {
+    "libelle_brut": "Consultation sur rendez-vous",
+    "acte_id": "consultation",
+    "prix_bas": 42,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Examen annuel de santé Chien Adulte (dont vaccination CHPPiL4R)",
+    "acte_id": "vaccination-chien",
+    "prix_bas": 68,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Examen annuel de santé Chat adulte (dont vaccin CTLR)",
+    "acte_id": "vaccination-chat",
+    "prix_bas": 74,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Identification par puce électronique",
+    "acte_id": "puce-electronique",
+    "prix_bas": 76,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Radiographie T1",
+    "acte_id": "radio-veterinaire",
+    "prix_bas": 50,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Echographie abdominale 1",
+    "acte_id": "echographie",
+    "prix_bas": 67,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Ovariectomie Chatte",
+    "acte_id": "sterilisation-chatte",
+    "prix_bas": 153,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Castration Chat",
+    "acte_id": "castration-chat",
+    "prix_bas": 78,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Ovariectomie Chienne",
+    "acte_id": "sterilisation-chienne",
+    "prix_bas": 306,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Vaccin Piroplasmose / maladie de Lyme",
+    "acte_id": null,
+    "prix_bas": 105,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Injection",
+    "acte_id": null,
+    "prix_bas": 17,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Bilan biochimique 7 paramètres",
+    "acte_id": null,
+    "prix_bas": 52,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Bilan biochimique 16 paramètres",
+    "acte_id": null,
+    "prix_bas": 83,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Hospitalisation par jour",
+    "acte_id": null,
+    "prix_bas": 25,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   }
+  ],
+  "date_collecte": "2026-12-20",
+  "lat": 49.1473186,
+  "lon": 1.786546,
+  "telephone": "01 34 67 00 58"
+ },
+ "ChIJOdTiF0OF9EcRMSlhovmnVFI": {
+  "nom": "Clinique Vétérinaire de Limas",
+  "ville": "Limas",
+  "code_postal": "69400",
+  "url_tarifs": "https://www.cliniquevetolimas.fr",
+  "statut": "ok",
+  "nb_tarifs": 16,
+  "tarifs": [
+   {
+    "libelle_brut": "Echographie",
+    "acte_id": "echographie",
+    "prix_bas": 46,
+    "prix_haut": null,
+    "source_extraction": "liste",
+    "a_partir_de": true
+   },
+   {
+    "libelle_brut": "Radiographie",
+    "acte_id": "radio-veterinaire",
+    "prix_bas": 58,
+    "prix_haut": null,
+    "source_extraction": "liste",
+    "a_partir_de": true
+   },
+   {
+    "libelle_brut": "Consultation chien / chat / lapin",
+    "acte_id": "consultation",
+    "prix_bas": 49,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Consultation vaccinale chat d'extérieur TCL ou TC",
+    "acte_id": "vaccination-chat",
+    "prix_bas": 91,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Consultation vaccinale rage (chien ou chat)",
+    "acte_id": "vaccin-rage",
+    "prix_bas": 60,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Bilan sanguin pré-anesthésique ou sénior (+ prise de sang",
+    "acte_id": "bilan-sanguin",
+    "prix_bas": 62,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Ovariectomie chienne (hors frais collerette et anti-douleurs)",
+    "acte_id": "sterilisation-chienne",
+    "prix_bas": 378,
+    "prix_haut": 499,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Castration chat",
+    "acte_id": "castration-chat",
+    "prix_bas": 94,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Castration chien (hors frais collerette et anti-douleurs)",
+    "acte_id": "castration-chien",
+    "prix_bas": 176,
+    "prix_haut": 247,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Ovariectomie chatte (hors frais collerette)",
+    "acte_id": "sterilisation-chatte",
+    "prix_bas": 163,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Pose de puce électronique",
+    "acte_id": "puce-electronique",
+    "prix_bas": 92,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "À partir",
+    "acte_id": null,
+    "prix_bas": 46,
+    "prix_haut": null,
+    "source_extraction": "liste",
+    "a_partir_de": true
+   },
+   {
+    "libelle_brut": "À partir",
+    "acte_id": null,
+    "prix_bas": 58,
+    "prix_haut": null,
+    "source_extraction": "liste",
+    "a_partir_de": true
+   },
+   {
+    "libelle_brut": "Surveillance sanitaire animal mordeur (3 visites)",
+    "acte_id": null,
+    "prix_bas": 148,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Consultation vaccinale toux de chenil intranasal",
+    "acte_id": null,
+    "prix_bas": 91,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Détartrage et polissage sous anesthésie générale",
+    "acte_id": null,
+    "prix_bas": 217,
+    "prix_haut": 373,
+    "source_extraction": "liste"
+   }
+  ],
+  "date_collecte": "2026-12-20",
+  "lat": 45.9673662,
+  "lon": 4.7160056,
+  "telephone": "04 74 68 02 71"
+ },
+ "ChIJrwOWOEWTBUgRqExpZ1VFFyY": {
+  "nom": "Clinique Vétérinaire Hermeland",
+  "ville": "Saint-Herblain",
+  "code_postal": "44800",
+  "url_tarifs": "https://cliniqueveterinairehermeland.com/services/",
+  "statut": "ok",
+  "nb_tarifs": 16,
+  "tarifs": [
+   {
+    "libelle_brut": "Consultation —",
+    "acte_id": "consultation",
+    "prix_bas": 42,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Castration chat (visite pré-opératoire incluse) —",
+    "acte_id": "castration-chat",
+    "prix_bas": 87,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Stérilisation chatte (visite pré-opératoire incluse) —",
+    "acte_id": "sterilisation-chatte",
+    "prix_bas": 157,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Castration chien —",
+    "acte_id": "castration-chien",
+    "prix_bas": 245,
+    "prix_haut": null,
+    "source_extraction": "liste",
+    "a_partir_de": true
+   },
+   {
+    "libelle_brut": "Stérilisation chienne —",
+    "acte_id": "sterilisation-chienne",
+    "prix_bas": 305,
+    "prix_haut": null,
+    "source_extraction": "liste",
+    "a_partir_de": true
+   },
+   {
+    "libelle_brut": "Puce électronique —",
+    "acte_id": "puce-electronique",
+    "prix_bas": 66,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Vaccins chat intérieur —",
+    "acte_id": "vaccination-chat",
+    "prix_bas": 59,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Vaccins chiens Vaccin CHPPIL —",
+    "acte_id": "vaccination-chien",
+    "prix_bas": 61,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Passeport européen —",
+    "acte_id": "passeport",
+    "prix_bas": 14,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Radiographies —",
+    "acte_id": "radio-veterinaire",
+    "prix_bas": 42,
+    "prix_haut": null,
+    "source_extraction": "liste",
+    "a_partir_de": true
+   },
+   {
+    "libelle_brut": "Échographie abdominale —",
+    "acte_id": "echographie",
+    "prix_bas": 85,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Castration NAC (visite pré-opératoire incluse) —",
+    "acte_id": null,
+    "prix_bas": 119,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Ovariohystérectomie NAC (visite pré-opératoire incluse) —",
+    "acte_id": null,
+    "prix_bas": 212,
+    "prix_haut": null,
+    "source_extraction": "liste",
+    "a_partir_de": true
+   },
+   {
+    "libelle_brut": "Vaccin CHPPIL + toux du chenil —",
+    "acte_id": null,
+    "prix_bas": 88,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Vaccin CHPPIL + toux du chenil + rage —",
+    "acte_id": null,
+    "prix_bas": 94,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "Vaccin CHPPIL + rage —",
+    "acte_id": null,
+    "prix_bas": 67,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   }
+  ],
+  "date_collecte": "2026-12-20",
+  "lat": 47.2130737,
+  "lon": -1.6554713,
+  "telephone": "02 40 86 65 96"
+ },
+ "ChIJqft233PryRIROL1sCOQ-HQc": {
+  "nom": "C'Mon Veto",
+  "ville": "Cabriès",
+  "code_postal": "13480",
+  "url_tarifs": "http://cmonveto.fr/tarifs",
+  "statut": "ok",
+  "nb_tarifs": 16,
+  "tarifs": [
+   {
+    "libelle_brut": "Consultation",
+    "acte_id": "consultation",
+    "prix_bas": 56,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Vaccination contre la Rage (Rabisin)",
+    "acte_id": "vaccin-rage",
+    "prix_bas": 74,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Tatouage (hors anesthésie)",
+    "acte_id": "puce-electronique",
+    "prix_bas": 58,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Dépistage des maladies virales FeLV / FIV (SNAP Combo Plus)",
+    "acte_id": "test-fiv-felv",
+    "prix_bas": 39,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Radiographie 2 incidences (face/profil)",
+    "acte_id": "radio-veterinaire",
+    "prix_bas": 71,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Examen échographique de gestation",
+    "acte_id": "echographie",
+    "prix_bas": 131,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Stérilisation de chienne de 10 à 25 kg (hors AB)",
+    "acte_id": "sterilisation-chienne",
+    "prix_bas": 337,
+    "prix_haut": null,
+    "source_extraction": "tableau",
+    "tranches": [
+     [
+      10,
+      25,
+      337
+     ],
+     [
+      25,
+      null,
+      393
+     ]
+    ]
+   },
+   {
+    "libelle_brut": "Ovariectomie de chatte (à partir de)",
+    "acte_id": "sterilisation-chatte",
+    "prix_bas": 148,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Castration de chat",
+    "acte_id": "castration-chat",
+    "prix_bas": 82,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Castration de chien (testicules en place, hors anesthésie)",
+    "acte_id": "castration-chien",
+    "prix_bas": 202,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Délivrance d’un passeport européen",
+    "acte_id": "passeport",
+    "prix_bas": 13,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Déplacement à domicile (forfait 15 km AR max)",
+    "acte_id": null,
+    "prix_bas": 67,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Physiothérapie : 5 séances",
+    "acte_id": null,
+    "prix_bas": 185,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Vaccination annuelle standard (Eurican DAPPi-L4)",
+    "acte_id": null,
+    "prix_bas": 78,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Vaccination annuelle standard avec Rage (Eurican DAPPi-L4, Rage monovalent)",
+    "acte_id": null,
+    "prix_bas": 88,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   },
+   {
+    "libelle_brut": "Vaccination contre la Leishmaniose (Letifend)",
+    "acte_id": null,
+    "prix_bas": 115,
+    "prix_haut": null,
+    "source_extraction": "tableau"
+   }
+  ],
+  "date_collecte": "2026-12-20",
+  "lat": 43.4206736,
+  "lon": 5.3594967,
+  "telephone": "04 42 02 08 80"
+ },
+ "ChIJR1Rq1n0EyRIRbOstS08wCz8": {
+  "nom": "Clinique Vétérinaire Vetwish Dr Bonnevial Ève , Dr Tessier Laura et Dr Gay Marie-Anne",
+  "ville": "Six-Fours-les-Plages",
+  "code_postal": "83140",
+  "url_tarifs": "https://vetwish.veterinaire.fr/tarifs",
+  "statut": "ok",
+  "nb_tarifs": 1,
+  "tarifs": [
+   {
+    "libelle_brut": "Consultation générale",
+    "acte_id": "consultation",
+    "prix_bas": 43,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   }
+  ],
+  "date_collecte": "2026-12-20",
+  "lat": 43.090250999999995,
+  "lon": 5.8500669,
+  "telephone": "04 94 10 91 44"
+ },
+ "ChIJVVX5AFOc8kcRBokMt5OsGHU": {
+  "nom": "Cabinet vétérinaire PRIMOVET Dijon Chenôve",
+  "ville": "Chenôve",
+  "code_postal": "21300",
+  "url_tarifs": "https://www.primovet.fr/consultations/",
+  "statut": "ok",
+  "nb_tarifs": 10,
+  "tarifs": [
+   {
+    "libelle_brut": "CONSULTATION DE MÉDECINE GÉNÉRALE",
+    "acte_id": "consultation",
+    "prix_bas": 35,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "VISITE ANNUELLE DE SANTÉ & VACCINATION CHIEN",
+    "acte_id": "vaccination-chien",
+    "prix_bas": 56,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "VISITE ANNUELLE DE SANTÉ & VACCINATION CHAT",
+    "acte_id": "vaccination-chat",
+    "prix_bas": 56,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "STÉRILISATION CHATTE (OVARIECTOMIE)",
+    "acte_id": "sterilisation-chatte",
+    "prix_bas": 132,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "IDENTIFICATION PAR PUCE ÉLECTRONIQUE",
+    "acte_id": "puce-electronique",
+    "prix_bas": 63,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "VISITE ANNUELLE DE SANTÉ & VACCINATION LAPIN",
+    "acte_id": null,
+    "prix_bas": 56,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "VISITE ANNUELLE DE SANTÉ & VACCINATION LAPIN",
+    "acte_id": null,
+    "prix_bas": 56,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "STÉRILISATION CHAT (CASTRATION)",
+    "acte_id": null,
+    "prix_bas": 69,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "STÉRILISATION CHAT (CASTRATION)",
+    "acte_id": null,
+    "prix_bas": 69,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   },
+   {
+    "libelle_brut": "CONSULTATION SPÉCIALISÉE D'OSTÉOPATHIE ANIMALE (CHIEN, CHATS ET NACS)",
+    "acte_id": null,
+    "prix_bas": 96,
+    "prix_haut": null,
+    "source_extraction": "liste"
+   }
+  ],
+  "date_collecte": "2026-12-20",
+  "lat": 47.298050599999996,
+  "lon": 5.014014899999999,
+  "telephone": "03 80 43 39 16"
  }
 }

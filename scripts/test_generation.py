@@ -1476,6 +1476,14 @@ def test_mediane_poids(sortie: Path):
              and ct.extraire_prix('< 10 kg : 280 €') == (280, None, False)
              and ct.extraire_prix('12 € / 15 €') == (12, None, False),
              "« À partir de » repéré ; seuil de poids et barre oblique ne font pas de fourchette")
+    verifier(ct.extraire_prix('Bilan sanguin (+ prise de sang : 23 € TTC) 62,4€') == (62, None, False)
+             and ct.extraire_prix('Castration chat (2 à 4 kg) 80 €') == (80, None, False)
+             and ct.extraire_prix('Forfait (inclus 23 €)') == (23, None, False)
+             and ct.detecter_acte('Consultation vaccinale rage (chien ou chat)') == 'vaccin-rage'
+             and ct.detecter_acte('Vaccination chien CHPPiL + rage') == 'vaccination-chien'
+             and ct.detecter_acte("Vaccination chat pour chat d'extérieur incluant Rage") == 'vaccination-chat'
+             and ct.detecter_acte('Vaccin chien sans rage') == 'vaccination-chien',
+             "Montant entre parenthèses du libellé ignoré s'il y a un prix après ; rage seule classée vaccin-rage")
     verifier(ct.detecter_acte('Portée chien + identification (') is None
              and ct.detecter_acte('Identification seule') == 'puce-electronique',
              "Prix de portée (par chiot) rattaché à aucun acte ; identification seule reconnue")

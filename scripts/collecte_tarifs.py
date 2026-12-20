@@ -72,6 +72,10 @@ EXCLUSIONS_ACTES: dict[str, str] = {
     'vaccin-rage': r'chppi|chpl|\bl4\b|\bl\b|typhus|coryza|leucose|felv|\btc\b|carr[ée]|h[ée]patite|parvo|'
                    r'lepto|chenil|\bkc\b|\+/-|\+ ?/|sans|hors|passeport|titrage|s[ée]rologie|certificat|chiot|chaton|'
                    r'primo|lapin|furet|myxo|rappel|consultation vaccinale\s*\(|\+|avec|en plus|\bctl\b|\bcrp\b',
+    # Rage seule (« Consultation vaccinale rage (chien ou chat) ») : vaccin-rage,
+    # pas le vaccin annuel (recherche du 20/12/2026).
+    'vaccination-chien': r'^(?!.*(?:sans|avec|\+|annuel|inclu|bilan|examen|chppi|chlppi|chpl|dappi|\bl4\b|carr[ée]|parvo|lepto|h[ée]patite|chenil|piro|leish)).*\brage\b',
+    'vaccination-chat':  r'^(?!.*(?:sans|avec|\+|annuel|inclu|int[ée]rieur|ext[ée]rieur|bilan|examen|typhus|thyphus|coryza|leucose|felv|ty-co|\btc|\btcl|\bctl|leucofeligen|chlamyd)).*\brage\b',
     'passeport':   r'vaccin|rage|\bcrp\b|leucose|\btc\b|chppi|identif|puce|\+|certificat|titrage|s[ée]rologie|avec',
     'test-fiv-felv': r'vaccin|castration|st[ée]ril|ovari|pack|forfait|\+|bilan|biochim|lapin|furet|chien\b|'
                      r'coronavirus|pif\b|giardia|parvo',
@@ -105,6 +109,7 @@ logger = logging.getLogger(__name__)
 
 # ── Fonctions utilitaires ────────────────────────────────────────────────────────
 
+PATTERN_PARENTHESE = re.compile(r'\([^()]*\d[^()]*\)')
 PATTERN_PORTEE = re.compile(r'\bport[ée]es?\b|par\s+(?:chiot|chaton)|/\s*(?:chiot|chaton)\b', re.I)
 
 
@@ -155,6 +160,14 @@ def _premier_montant(texte: str):
     """
     blanc = lambda x: ' ' * len(x.group(0))
     texte = PATTERN_NB_KG.sub(blanc, PATTERN_POIDS.sub(blanc, texte))
+    # Montant entre parenthèses dans le libellé, suivi du vrai prix :
+    # « Bilan sanguin (+ prise de sang : 23 € TTC) 62,4 € » donnait 23 €
+    # (recherche du 20/12/2026). La parenthèse n'est ignorée que si un
+    # montant reste hors parenthèses.
+    sans_parentheses = PATTERN_PARENTHESE.sub(blanc, texte)
+    if sans_parentheses != texte and (PATTERN_ENTRE.search(sans_parentheses)
+                                      or PATTERN_MONTANT.search(sans_parentheses)):
+        texte = sans_parentheses
     trouves = [x for x in (PATTERN_ENTRE.search(texte), PATTERN_MONTANT.search(texte)) if x]
     return (min(trouves, key=lambda x: x.start()) if trouves else None), texte
 

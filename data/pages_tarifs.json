@@ -4138,5 +4138,75 @@
   "telephone": "01 48 45 94 59",
   "url_tarifs": "https://www.maisondesurgences.com/tarif-veterinaire.php",
   "nb_montants": 1
+ },
+ "ChIJqft233PryRIROL1sCOQ-HQc": {
+  "nom": "C'Mon Veto",
+  "ville": "Cabriès",
+  "code_postal": "13480",
+  "lat": 43.4206736,
+  "lon": 5.3594967,
+  "telephone": "04 42 02 08 80",
+  "url_tarifs": "http://cmonveto.fr/tarifs",
+  "nb_montants": 267
+ },
+ "ChIJOdTiF0OF9EcRMSlhovmnVFI": {
+  "nom": "Clinique Vétérinaire de Limas",
+  "ville": "Limas",
+  "code_postal": "69400",
+  "lat": 45.9673662,
+  "lon": 4.7160056,
+  "telephone": "04 74 68 02 71",
+  "url_tarifs": "https://www.cliniquevetolimas.fr",
+  "nb_montants": 8
+ },
+ "ChIJZ5kr7LTp5kcRrbPiIq7z18Y": {
+  "nom": "Clinique Vétérinaire Demi-Lune",
+  "ville": "Magny-en-Vexin",
+  "code_postal": "95420",
+  "lat": 49.1473186,
+  "lon": 1.786546,
+  "telephone": "01 34 67 00 58",
+  "url_tarifs": "http://www.veterinairedemilune.fr/honoraires",
+  "nb_montants": 3
+ },
+ "ChIJR1Rq1n0EyRIRbOstS08wCz8": {
+  "nom": "Clinique Vétérinaire Vetwish Dr Bonnevial Ève , Dr Tessier Laura et Dr Gay Marie-Anne",
+  "ville": "Six-Fours-les-Plages",
+  "code_postal": "83140",
+  "lat": 43.090250999999995,
+  "lon": 5.8500669,
+  "telephone": "04 94 10 91 44",
+  "url_tarifs": "https://vetwish.veterinaire.fr/tarifs",
+  "nb_montants": 14
+ },
+ "ChIJiyHNwErID0gRrFswKd1I5WI": {
+  "nom": "Clinique Vétérinaire Vétoplo du Dr Véronique DESCARSIN",
+  "ville": "Ploërmel",
+  "code_postal": "56800",
+  "lat": 47.935136799999995,
+  "lon": -2.4024957,
+  "telephone": "02 97 74 22 98",
+  "url_tarifs": "http://www.veterinaire-ploermel-vetoplo.fr/tarifs",
+  "nb_montants": 39
+ },
+ "ChIJrwOWOEWTBUgRqExpZ1VFFyY": {
+  "nom": "Clinique Vétérinaire Hermeland",
+  "ville": "Saint-Herblain",
+  "code_postal": "44800",
+  "lat": 47.2130737,
+  "lon": -1.6554713,
+  "telephone": "02 40 86 65 96",
+  "url_tarifs": "https://cliniqueveterinairehermeland.com/services/",
+  "nb_montants": 32
+ },
+ "ChIJVVX5AFOc8kcRBokMt5OsGHU": {
+  "nom": "Cabinet vétérinaire PRIMOVET Dijon Chenôve",
+  "ville": "Chenôve",
+  "code_postal": "21300",
+  "lat": 47.298050599999996,
+  "lon": 5.014014899999999,
+  "telephone": "03 80 43 39 16",
+  "url_tarifs": "https://www.primovet.fr/consultations/",
+  "nb_montants": 8
  }
 }
