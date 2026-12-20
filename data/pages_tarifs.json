@@ -4138,5 +4138,325 @@
   "telephone": "01 48 45 94 59",
   "url_tarifs": "https://www.maisondesurgences.com/tarif-veterinaire.php",
   "nb_montants": 1
+ },
+ "ChIJqft233PryRIROL1sCOQ-HQc": {
+  "nom": "C'Mon Veto",
+  "ville": "Cabriès",
+  "code_postal": "13480",
+  "lat": 43.4206736,
+  "lon": 5.3594967,
+  "telephone": "04 42 02 08 80",
+  "url_tarifs": "http://cmonveto.fr/tarifs",
+  "nb_montants": 267
+ },
+ "ChIJOdTiF0OF9EcRMSlhovmnVFI": {
+  "nom": "Clinique Vétérinaire de Limas",
+  "ville": "Limas",
+  "code_postal": "69400",
+  "lat": 45.9673662,
+  "lon": 4.7160056,
+  "telephone": "04 74 68 02 71",
+  "url_tarifs": "https://www.cliniquevetolimas.fr",
+  "nb_montants": 8
+ },
+ "ChIJz0yq_v1zEEgRIkQoqCa9urE": {
+  "nom": "Dr. Dorange Bertrand Dr. Leprevost Agathe",
+  "ville": "Quiberon",
+  "code_postal": "56170",
+  "lat": 47.4904314,
+  "lon": -3.1214401,
+  "telephone": "02 97 30 44 15",
+  "url_tarifs": "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-de-la-presqu-ile-quiberon-qui//nos-tarifs",
+  "nb_montants": 5
+ },
+ "ChIJZ5kr7LTp5kcRrbPiIq7z18Y": {
+  "nom": "Clinique Vétérinaire Demi-Lune",
+  "ville": "Magny-en-Vexin",
+  "code_postal": "95420",
+  "lat": 49.1473186,
+  "lon": 1.786546,
+  "telephone": "01 34 67 00 58",
+  "url_tarifs": "http://www.veterinairedemilune.fr/honoraires",
+  "nb_montants": 3
+ },
+ "ChIJR1Rq1n0EyRIRbOstS08wCz8": {
+  "nom": "Clinique Vétérinaire Vetwish Dr Bonnevial Ève , Dr Tessier Laura et Dr Gay Marie-Anne",
+  "ville": "Six-Fours-les-Plages",
+  "code_postal": "83140",
+  "lat": 43.090250999999995,
+  "lon": 5.8500669,
+  "telephone": "04 94 10 91 44",
+  "url_tarifs": "https://vetwish.veterinaire.fr/tarifs",
+  "nb_montants": 14
+ },
+ "ChIJcRXJoslx_0cRsQbs6V0m4Fs": {
+  "nom": "Clinique vétérinaire Les Maurilloux - Trélissac - Sevetys",
+  "ville": "Trélissac",
+  "code_postal": "24750",
+  "lat": 45.190307999999995,
+  "lon": 0.74122,
+  "telephone": "05 53 09 28 28",
+  "url_tarifs": "https://sevetys.fr/cliniques-veterinaires/clinique-veterinaire-les-maurilloux-trelissac-tre//nos-tarifs",
+  "nb_montants": 5
+ },
+ "ChIJiyHNwErID0gRrFswKd1I5WI": {
+  "nom": "Clinique Vétérinaire Vétoplo du Dr Véronique DESCARSIN",
+  "ville": "Ploërmel",
+  "code_postal": "56800",
+  "lat": 47.935136799999995,
+  "lon": -2.4024957,
+  "telephone": "02 97 74 22 98",
+  "url_tarifs": "http://www.veterinaire-ploermel-vetoplo.fr/tarifs",
+  "nb_montants": 39
+ },
+ "ChIJFQQDdZzr9EcRUpnDwro22oE": {
+  "nom": "Clinique Vétérinaire Bellecour",
+  "ville": "Lyon",
+  "code_postal": "69002",
+  "lat": 45.7574952,
+  "lon": 4.8283692,
+  "telephone": "04 78 92 87 41",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJo0GJtx7r9EcRBKQItXDP1fg": {
+  "nom": "Docteur C. LONGY",
+  "ville": "Lyon",
+  "code_postal": "69004",
+  "lat": 45.7794009,
+  "lon": 4.8277276,
+  "telephone": "04 78 39 32 09",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJ2XTWgADt9EcRxn08zujPbHg": {
+  "nom": "Clinique vétérinaire d’Écully centre",
+  "ville": "Écully",
+  "code_postal": "69130",
+  "lat": 45.7776482,
+  "lon": 4.7734373,
+  "telephone": "04 78 33 17 96",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJhUQlpvGPi0cRDu2pRfprkeg": {
+  "nom": "Coudert Laurence",
+  "ville": "Annecy",
+  "code_postal": "74000",
+  "lat": 45.9048099,
+  "lon": 6.1296238,
+  "telephone": "04 50 52 75 44",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJLc8m48KX-EcR8xT1OS1ZE4o": {
+  "nom": "Cabinet vétérinaire du Dr Lambolez",
+  "ville": "Brive-la-Gaillarde",
+  "code_postal": "19100",
+  "lat": 45.1600222,
+  "lon": 1.5413974,
+  "telephone": "05 55 88 02 44",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJtS5cKwbYVA0RoCyfZhLX1I8": {
+  "nom": "Clinique vétérinaire — 83 Avenue de la République",
+  "ville": "Bordeaux",
+  "code_postal": "33200",
+  "lat": 44.8399632,
+  "lon": -0.6039097,
+  "telephone": "05 56 02 92 47",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJCRwSaNUqtRIRPJsBVcN6trg": {
+  "nom": "Goyon Marie-Christine",
+  "ville": "Le Cheylard",
+  "code_postal": "07160",
+  "lat": 44.9130287,
+  "lon": 4.4437592,
+  "telephone": "04 75 29 02 42",
+  "url_tarifs": "http://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJrwOWOEWTBUgRqExpZ1VFFyY": {
+  "nom": "Clinique Vétérinaire Hermeland",
+  "ville": "Saint-Herblain",
+  "code_postal": "44800",
+  "lat": 47.2130737,
+  "lon": -1.6554713,
+  "telephone": "02 40 86 65 96",
+  "url_tarifs": "https://cliniqueveterinairehermeland.com/services/",
+  "nb_montants": 32
+ },
+ "ChIJ96FWV5N65kcRvsXZYGaOCUs": {
+  "nom": "Clinique Vétérinaire Europa",
+  "ville": "Boulogne-Billancourt",
+  "code_postal": "92100",
+  "lat": 48.8325587,
+  "lon": 2.2535474,
+  "telephone": "01 46 08 18 95",
+  "url_tarifs": "https://www.argos-veterinaire.com/nos-cliniques-veterinaires-2/clinique/boulogne-europa-267",
+  "nb_montants": 5
+ },
+ "ChIJHyARI5Jv5kcRaZLlJweCTZs": {
+  "nom": "Cabinet vétérinaire — 183 Boulevard Pereire",
+  "ville": "Paris",
+  "code_postal": "75017",
+  "lat": 48.881992,
+  "lon": 2.292259,
+  "telephone": "01 42 67 82 84",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJGQktRf014EcRoP0Li3fE8I4": {
+  "nom": "Cabinet du pont de Normandie",
+  "ville": "Honfleur",
+  "code_postal": "14600",
+  "lat": 49.4165053,
+  "lon": 0.2635271,
+  "telephone": "02 31 65 60 25",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJc-iiPJDq9EcRwadkKVPpjM8": {
+  "nom": "Clinique Vétérinaire Docteur Vautier",
+  "ville": "Lyon",
+  "code_postal": "69003",
+  "lat": 45.7579172,
+  "lon": 4.8523906000000006,
+  "telephone": "04 78 94 94 95",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJJcnlaSnq9EcR0kOdqxEvSAo": {
+  "nom": "Cabinet vétérinaire des Pavillons Dr Forsans",
+  "ville": "Lyon",
+  "code_postal": "69007",
+  "lat": 45.7292081,
+  "lon": 4.8298324,
+  "telephone": "04 72 72 97 99",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJXVCA9OXPzRIRw_6REgeTJ8w": {
+  "nom": "Alpes-Maritimes",
+  "ville": "Nice",
+  "code_postal": "06100",
+  "lat": 43.7231405,
+  "lon": 7.2494828999999985,
+  "telephone": "04 93 51 29 32",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJ538sPFvFzRIRuLsj2yfQ9qo": {
+  "nom": "Thomazo Fabrice",
+  "ville": "Nice",
+  "code_postal": "06100",
+  "lat": 43.724895,
+  "lon": 7.274378399999999,
+  "telephone": "04 93 53 34 97",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJVVX5AFOc8kcRBokMt5OsGHU": {
+  "nom": "Cabinet vétérinaire PRIMOVET Dijon Chenôve",
+  "ville": "Chenôve",
+  "code_postal": "21300",
+  "lat": 47.298050599999996,
+  "lon": 5.014014899999999,
+  "telephone": "03 80 43 39 16",
+  "url_tarifs": "https://www.primovet.fr/consultations/",
+  "nb_montants": 8
+ },
+ "ChIJB4Ei0i7l5EcRTjVYOkye_cI": {
+  "nom": "Blain Dany",
+  "ville": "Orléans",
+  "code_postal": "45000",
+  "lat": 47.899404399999995,
+  "lon": 1.8928033,
+  "telephone": "02 38 42 02 91",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJxWb5WrCX-EcRbzOFb4F_x1U": {
+  "nom": "Clinique vétérinaire de malemort",
+  "ville": "Malemort",
+  "code_postal": "19360",
+  "lat": 45.1684148,
+  "lon": 1.5576832999999999,
+  "telephone": "05 55 92 05 02",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJJ_Fnns5e6EcR7KW1wMDwDwE": {
+  "nom": "Clinique Vétérinaire Univet St Jean des Vignes",
+  "ville": "Soissons",
+  "code_postal": "02200",
+  "lat": 49.371645699999995,
+  "lon": 3.3296023999999997,
+  "telephone": "03 59 61 08 00",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJ_w7le51M6EcR3BHB-epyQ0w": {
+  "nom": "Clinique Vétérinaire de l'Octroi",
+  "ville": "Laon",
+  "code_postal": "02000",
+  "lat": 49.552927,
+  "lon": 3.6068718000000004,
+  "telephone": "03 23 20 47 55",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJDxuZ9fEvw0cRaUCXFOGSCBY": {
+  "nom": "Cabinet vétérinaire des deux caps",
+  "ville": "Halluin",
+  "code_postal": "59250",
+  "lat": 50.786435999999995,
+  "lon": 3.1256489,
+  "telephone": "03 20 57 47 99",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJS-rpVALgtBIRWTMLpNo7pX4": {
+  "nom": "Cabinet vétérinaire KATOU",
+  "ville": "Aubenas",
+  "code_postal": "07200",
+  "lat": 44.6091823,
+  "lon": 4.3970604,
+  "telephone": "04 69 22 53 03",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJi_nFM_QftRIRnAqj0Ni00r8": {
+  "nom": "Clinique Vétérinaire de Boisvignal",
+  "ville": "Saint-Didier-sous-Aubenas",
+  "code_postal": "07200",
+  "lat": 44.618130199999996,
+  "lon": 4.4106343,
+  "telephone": "04 75 35 10 55",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
+ },
+ "ChIJ_7POoc6180cRSuU8xPh9qPY": {
+  "nom": "Clinique Vétérinaire les Alouettes",
+  "ville": "Montceau-les-Mines",
+  "code_postal": "71300",
+  "lat": 46.678045,
+  "lon": 4.3650269,
+  "telephone": "03 85 57 08 71",
+  "url_tarifs": "https://veterinairemontceau.fr/montceau/",
+  "nb_montants": 8
+ },
+ "ChIJ-S63nQI3_kcRkIUXD8vH5nE": {
+  "nom": "Cabinet veterinaire du Bois blanc",
+  "ville": "Mornac",
+  "code_postal": "16600",
+  "lat": 45.67799780000001,
+  "lon": 0.2714912,
+  "telephone": "05 45 97 53 06",
+  "url_tarifs": "https://vetissimo.fr/outils/cout-chien-par-an/",
+  "nb_montants": 19
  }
 }
