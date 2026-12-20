@@ -7,6 +7,7 @@
 {% block description %}{% if devis %}Comparez gratuitement chaque ligne de votre devis vétérinaire aux prix publiés par {{ nb_cliniques_tarifees }} cliniques : médiane, prix habituels, poids du chien, cliniques voisines.{% else %}Vous avez payé votre vétérinaire ? Comparez votre facture aux prix de {{ nb_cliniques_tarifees }} cliniques et partagez vos prix : aucun prix en ligne trouvé pour {{ 100 - part_tarifees }} % des cliniques.{% endif %}{% endblock %}
 {% block meta_extra %}<link rel="canonical" href="{{ domaine }}/{{ ref_page }}/">{% endblock %}
 {% block fil %}<div class="fil"><div class="fil-centre"><a href="/">Accueil</a><span>›</span>{{ 'Vérifier un devis' if devis else 'Partager ma facture' }}</div></div>{% endblock %}
+{% import '_partenaire.html' as partenaire with context %}
 {% block contenu %}
 <section class="heros"><div class="heros-centre">
   {% if devis %}
@@ -59,6 +60,10 @@
       <p class="note">Repères tirés des grilles que les cliniques publient sur leur site, pas une norme :
         les honoraires sont libres, et un prix plus élevé peut couvrir davantage (anesthésie, examens, suivi).
         Posez la question à votre vétérinaire. <a href="/methode/">Notre méthode</a></p>
+      {# Lien commercial après le résultat (20/12/2026) : c'est là que le visiteur
+         a un montant élevé sous les yeux. Le titre parle des prochains soins :
+         une assurance souscrite maintenant ne paierait pas un soin déjà prévu. #}
+      {% if devis %}{{ partenaire.carte([], "Pour les prochains soins : le prix d'une assurance pour votre animal", 'carte') }}{% endif %}
     </section>
 
     <section id="partage" class="outil-partage" hidden>

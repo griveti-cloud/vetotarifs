@@ -1542,6 +1542,12 @@ def test_outil_devis(sortie: Path):
         if not f.exists():
             return
     page = (sortie / 'verifier-mon-devis' / 'index.html').read_text(encoding='utf-8')
+    res = re.search(r'<section id="resultats".*?</section>', page, re.S)
+    pl = _emplacements_commerciaux(res.group(0)) if res else []
+    verifier(len(pl) == 1 and all('verifier-mon-devis-carte' in _h.unescape(h) for h, _ in pl[0]['liens'])
+             and 'prochains soins' in pl[0]['texte']
+             and 'addrevenue' not in (sortie / 'partager-ma-facture' / 'index.html').read_text(encoding='utf-8'),
+             "Vérificateur : un lien commercial sous le résultat (prochains soins), aucun sur « Partager ma facture »")
     verifier(all(f'/{s}/' in (sortie / 'sitemaps' / 'pages.xml').read_text(encoding='utf-8')
                  for s in ('verifier-mon-devis', 'partager-ma-facture')), "Outil de devis : les deux pages au plan du site")
     m = re.search(r'<script type="application/json" id="donnees-outil">(.*?)</script>', page, re.S)
