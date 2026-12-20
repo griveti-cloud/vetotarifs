@@ -1,11 +1,11 @@
 name: Recherche de nouvelles pages de tarifs
 
-# Branche de travail seulement : ne publie rien sur main. Les résultats sont
-# poussés sur la même branche, avec [CI Skip] pour éviter une prévisualisation.
+# Lancement à la main (onglet Actions), sur une branche de travail : ne publie
+# rien sur main. Les résultats sont poussés sur la branche choisie, avec
+# [CI Skip] pour éviter une prévisualisation, puis relus avant intégration.
+# Premier passage : 20/12/2026, 2 684 sites, 32 pages nouvelles, 7 retenues.
 on:
-  push:
-    branches: [recherche-tarifs]
-    paths: ['.github/workflows/recherche-tarifs.yml', 'scripts/recherche_nouvelles_pages.py']
+  workflow_dispatch:
 
 permissions:
   contents: write

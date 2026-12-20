@@ -37,7 +37,9 @@ ACTES = ('consultation', 'vaccination', 'vaccin', 'stérilisation', 'sterilisati
 URL_EXCLUES = ('shop', 'boutique', 'produit', 'aliment', 'croquette', 'pharmacie',
                'blog', 'actualite', 'actualité', 'article', 'conseil', 'race-de',
                'recrutement', 'emploi', 'panier', 'commande', 'compte', 'connexion',
-               'mentions', 'cgv', 'confidentialite', 'plan-du-site')
+               'mentions', 'cgv', 'confidentialite', 'plan-du-site',
+               # Outils de réseau (« coût d'un chien par an ») : estimations, pas une grille
+               '/outils/', 'cout-chien', 'cout-chat')
 
 # Adresses prometteuses, explorées en premier
 URL_PRIORITAIRES = ('tarif', 'honoraire', 'prix', 'prestation', 'service')
