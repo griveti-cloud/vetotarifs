@@ -85,7 +85,9 @@
     {% endif %}
     {# Au-delà de 30 km, « la moins chère près de X » ne sert plus (audit du
        13/12/2026 : Guéret, clinique à 74 km) : l'encart cède la place à une
-       explication. liste.js applique la même borne quand le rayon change. #}
+       explication. Il est tout de même écrit, masqué : si le visiteur change
+       le rayon, liste.js l'affiche (« dans un rayon de N km »), car c'est
+       alors lui qui demande les cliniques plus loin (Gilles, 21/12/2026). #}
     {% set loin = clinique_moins_chere and clinique_moins_chere.distance_km > 30 %}
     {% if loin and not urgence %}
     <div class="alerte-loin" id="alerte-loin">
@@ -94,9 +96,9 @@
       appelez les cliniques proches pour connaître le leur, puis <a href="/partager-ma-facture/">partagez-le</a>.
     </div>
     {% endif %}
-    {% if (clinique_moins_chere or france_json) and not urgence and not loin %}
+    {% if (clinique_moins_chere or france_json) and not urgence %}
     {% set m = clinique_moins_chere %}
-    <div class="encart-prix" id="encart"{% if not m %} hidden{% endif %}>
+    <div class="encart-prix" id="encart"{% if not m or loin %} hidden{% endif %}>
       <div class="encart-label" id="enc-label" data-local="🏆 Clinique la moins chère documentée près {{ ville.nom | de_lieu }}">🏆 Clinique la moins chère documentée près {{ ville.nom | de_lieu }}</div>
       <div class="encart-corps">
         <div class="encart-infos">
