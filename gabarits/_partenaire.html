@@ -71,8 +71,12 @@
 {% macro encart(especes) %}
 {% if affiliation %}
 <div class="partenaire-encart">
+  <div class="partenaire-encart-haut">
+    <span class="partenaire-encart-titre">Et pour les prochains soins de {{ _animal(especes) }}&nbsp;?</span>
+    {{ logo() }}
+  </div>
+  <a class="partenaire-encart-bouton" href="{{ lien_affiliation(especes, 'encart') }}" rel="sponsored noopener" target="_blank">Voir le prix d'une assurance chez {{ affiliation.partenaire }}&nbsp;→</a>
   <span class="partenaire-mention">Lien commercial</span>
-  <a href="{{ lien_affiliation(especes, 'encart') }}" rel="sponsored noopener" target="_blank">Pour les prochains soins, le prix d'une assurance chez {{ affiliation.partenaire }}&nbsp;→</a>
 </div>
 {% endif %}
 {% endmacro %}
