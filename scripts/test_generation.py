@@ -900,7 +900,7 @@ def test_affiliation(sortie: Path, html: str):
         if af.pour_acte(actif, 'consultation').get('logo'):
             lg = af.pour_acte(actif, 'consultation')['logo']
             n = html.count(f'src="{lg}"')
-            verifier(n == 2, "Logo du partenaire sur la carte et le bloc latéral, nulle part ailleurs",
+            verifier(n == 3, "Logo du partenaire sur la carte, le bloc latéral et l'encadré « la moins chère », nulle part ailleurs",
                      f"{n} occurrences")
     with tempfile.TemporaryDirectory() as tmp:
         conf = Path(tmp) / 'affiliation.json'
