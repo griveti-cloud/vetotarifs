@@ -966,8 +966,9 @@ def test_affiliation(sortie: Path, html: str):
         h = (site / 'tarifs' / 'consultation' / 'viroflay' / 'index.html').read_text(encoding='utf-8')
         places = _emplacements_commerciaux(h)
         verifier(sorted(p['classe'] for p in places) == ['bloc-affiliation', 'partenaire-bandeau',
-                                                          'partenaire-barre', 'partenaire-carte'],
-                 "Page locale : bandeau sous les prix, carte après la liste, barre mobile, bloc latéral",
+                                                          'partenaire-barre', 'partenaire-carte',
+                                                          'partenaire-encart'],
+                 "Page locale : lien dans l'encadré « la moins chère », bandeau sous les prix, carte après la liste, barre mobile, bloc latéral",
                  str([p['classe'] for p in places]))
         verifier(all('Lien commercial' in p['texte'] for p in places),
                  "Chaque emplacement porte la mention « Lien commercial »")
@@ -977,6 +978,10 @@ def test_affiliation(sortie: Path, html: str):
         verifier(any(href.endswith('ref=ville-bandeau') for href, _ in liens)
                  and any(href.endswith('ref=ville-barre') for href, _ in liens),
                  "Chaque emplacement est identifié dans la référence de clic")
+        enc = re.search(r'<div class="encart-prix" id="encart".*?</div>\s*<div class="chiffres"', h, re.S)
+        verifier(enc and 'partenaire-encart' in enc.group(0) and 'ref=ville-encart' in enc.group(0)
+                 and enc.group(0).index('enc-cta') < enc.group(0).index('partenaire-encart'),
+                 "Lien commercial dans l'encadré, sous « Voir l'itinéraire », référence ville-encart")
         verifier(any('contrat souscrit' in p['texte'] for p in places),
                  "Mode de rémunération indiqué")
         # Mise en relation seulement : ni garanties, ni remboursements, ni comparaison
@@ -1062,7 +1067,7 @@ def test_affiliation(sortie: Path, html: str):
 def _emplacements_commerciaux(html: str) -> list[dict]:
     """Emplacements du lien commercial : classe, texte visible, liens (adresse, rel)."""
     from html.parser import HTMLParser
-    classes = ('partenaire-bandeau', 'partenaire-carte', 'partenaire-barre', 'bloc-affiliation')
+    classes = ('partenaire-bandeau', 'partenaire-carte', 'partenaire-barre', 'bloc-affiliation', 'partenaire-encart')
 
     class Lecteur(HTMLParser):
         def __init__(self):
