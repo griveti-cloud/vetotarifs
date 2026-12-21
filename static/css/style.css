@@ -620,6 +620,18 @@ select {
 .partenaire-bouton { display:inline-block; background:var(--vert-fonce); color:#fff; text-decoration:none; font-weight:600; font-size:.84rem; padding:10px 16px; border-radius:8px; white-space:nowrap; }
 .partenaire-bouton:hover { opacity:.9; }
 .partenaire-mention { font-size:.66rem; color:var(--texte-doux); letter-spacing:.03em; }
+/* Lien commercial dans l'encadré « la moins chère » : carte claire et bouton plein,
+   pour trancher sur le fond vert (demande de Gilles, 21/12/2026). */
+.partenaire-encart { margin-top:16px; background:#fff4d6; border:2px solid #f2b544; border-radius:12px; padding:12px 14px 10px; color:var(--texte); animation:clin-oeil 1.6s ease-in-out .8s 2; }
+.partenaire-encart-haut { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.partenaire-encart-titre { font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem; line-height:1.3; color:var(--vert-fonce); }
+.partenaire-encart .partenaire-logo { margin:0; flex:0 0 auto; }
+.partenaire-encart .partenaire-logo img { width:84px; }
+.partenaire-encart-bouton { display:block; text-align:center; background:var(--vert-fonce); color:#fff; font-weight:700; font-size:.95rem; padding:13px 14px; border-radius:10px; text-decoration:none; box-shadow:0 3px 0 rgba(0,0,0,.18); }
+.partenaire-encart-bouton:hover { opacity:.92; }
+.partenaire-encart .partenaire-mention { display:block; text-align:center; margin-top:6px; color:#7a6a45; }
+@keyframes clin-oeil { 0%,100% { transform:scale(1); box-shadow:0 0 0 0 rgba(242,181,68,0); } 50% { transform:scale(1.02); box-shadow:0 0 0 6px rgba(242,181,68,.35); } }
+@media (prefers-reduced-motion: reduce) { .partenaire-encart { animation:none; } }
 .partenaire-carte { margin-top:18px; background:linear-gradient(135deg,#e8f5ee,#f0faf4); border:1px solid #b7dfc8; border-radius:12px; padding:16px 18px; }
 .partenaire-carte .partenaire-mention { display:block; text-transform:uppercase; margin-bottom:6px; }
 .partenaire-titre { font-family:'Fraunces',serif; font-size:1.05rem; font-weight:600; color:var(--vert-fonce); margin-bottom:4px; line-height:1.3; }
