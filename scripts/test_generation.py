@@ -1708,7 +1708,11 @@ def test_corrections_audit(sortie: Path):
              "Échographie de gestation et test de leucose seul : hors comparaison")
     with tempfile.TemporaryDirectory() as autre:
         g = generer(Path(autre), 'consultation', 'gueret')
-    verifier('alerte-loin' in g and 'id="encart"' not in g, "Clinique tarifée la plus proche à plus de 30 km : explication, pas d'encart « la moins chère »")
+    verifier('alerte-loin' in g and re.search(r'<div class="encart-prix" id="encart" hidden>', g),
+             "Clinique tarifée la plus proche à plus de 30 km : explication, encart masqué (affiché si le visiteur change le rayon)")
+    js_liste = (REP / 'static' / 'js' / 'liste.js').read_text(encoding='utf-8')
+    verifier('!rayonChoisi && val(moins' in js_liste and 'documentée dans un rayon de' in js_liste,
+             "Rayon changé par le visiteur : encart « la moins chère dans un rayon de N km », sans borne des 30 km")
     js = (REP / 'static' / 'js' / 'devis.js').read_text(encoding='utf-8')
     verifier('function verdictLocal' in js and 'SEUIL_LOCAL = 8' in js and "'consultation-urgence'" in js,
              "Vérificateur : verdict local à partir de 8 cliniques proches, cas de l'urgence")

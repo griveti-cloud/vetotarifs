@@ -25,6 +25,7 @@
   // La synthèse n'est réécrite qu'après un changement de rayon : au chargement,
   // elle est déjà juste, et la réécrire repeindrait l'élément principal (LCP).
   var modifie = false;
+  var rayonInitial = rayon;
 
   // Nombres exacts par rayon, calculés à la génération : la page ne contient
   // que les cliniques sans tarif les plus proches. Clé : rayon ; valeur :
@@ -255,9 +256,15 @@
     document.querySelectorAll('[data-sans-med]').forEach(function (e) { e.hidden = medLocale; });
     // La ligne « En France » ferait doublon avec la synthèse nationale
     document.querySelectorAll('[data-hors-france]').forEach(function (e) { e.hidden = france; });
+    // Rayon d'origine : « près de X ». Rayon choisi par le visiteur : on dit lequel.
+    var rayonChoisi = !france && rayon !== rayonInitial;
     var etiquette = document.getElementById('enc-label');
     if (etiquette) etiquette.textContent = france ? '🏆 Clinique la moins chère documentée en France'
-                                                  : etiquette.getAttribute('data-local');
+                                         : rayonChoisi ? '🏆 Clinique la moins chère documentée dans un rayon de ' + rayon + ' km'
+                                                       : etiquette.getAttribute('data-local');
+    var alerteLoin = document.getElementById('alerte-loin');
+    // Vue d'origine : l'explication écrite par page_tarif.html reste telle quelle
+    if (alerteLoin) alerteLoin.hidden = france || rayonChoisi;
     if (france) {
       ecrire('[data-stat="min"]', FRANCE.min);
       ecrire('[data-stat="med"]', FRANCE.med);
@@ -278,8 +285,14 @@
       return val(a, 'data-prix') - val(b, 'data-prix') || val(a, 'data-dist') - val(b, 'data-dist');
     })[0];
     if (!enc || !moins) return;
-    // Au-delà de 30 km, pas d'encart « la moins chère » (même borne que page_tarif.html)
-    if (!france && val(moins, 'data-dist') > DISTANCE_ENCART_MAX) { enc.hidden = true; return; }
+    // Au-delà de 30 km, pas d'encart « la moins chère » dans la vue d'origine
+    // (même borne que page_tarif.html). Si le visiteur a élargi ou réduit le
+    // rayon, il demande ces cliniques : l'encart s'affiche (21/12/2026, Chenôve
+    // à 80 km : l'encart disparaissait sans explication).
+    if (!france && !rayonChoisi && val(moins, 'data-dist') > DISTANCE_ENCART_MAX) {
+      enc.hidden = true;
+      return;
+    }
     majEncart(moins.getAttribute('data-nom'), moins.getAttribute('data-prix'), moins.getAttribute('data-type'),
               moins.getAttribute('data-ville'), moins.getAttribute('data-dist'), moins.getAttribute('data-tel'),
               moins.getAttribute('data-lat'), moins.getAttribute('data-lon'), moins.getAttribute('data-site'));
