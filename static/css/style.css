@@ -785,3 +785,24 @@ body.avec-barre { padding-bottom:62px; }
 /* Pages où la clinique tarifée la plus proche est loin (audit du 13/12/2026) */
 .alerte-loin { color:#f3f6f4; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.25); border-radius:10px; padding:14px 16px; margin:16px 0; font-size:.95rem; line-height:1.5; }
 .alerte-loin a { color:inherit; text-decoration:underline; }
+
+/* Téléphone : le bouton SantéVet de l'encadré doit tenir dans le premier écran
+   (Gilles, 21/12/2026 : il apparaissait sous la ligne de flottaison).
+   On resserre le haut de page sans rien retirer d'utile. */
+@media (max-width:560px) {
+  .heros { padding-top:16px; padding-bottom:22px; }
+  .heros .etiquette-ville { display:none; }      /* la ville est déjà dans le titre */
+  .curseur-rayon { margin-top:8px; }
+  .encart-prix { margin-top:12px; padding:12px 14px; }
+  .encart-label { margin-bottom:6px; }
+  .encart-corps { flex-direction:row; align-items:flex-start; gap:10px; margin-bottom:10px; }
+  .encart-montant-bloc { text-align:right; }
+  .encart-montant { font-size:2rem; }
+  .encart-tel { display:inline-block; margin-right:12px; }
+  .partenaire-encart { margin-top:12px; padding:10px 12px 8px; }
+  .partenaire-encart-haut { margin-bottom:8px; }
+  .partenaire-encart-titre { font-size:.95rem; }
+  .partenaire-encart .partenaire-logo { padding:3px 6px; }
+  .partenaire-encart .partenaire-logo img { width:64px; }
+  .partenaire-encart-bouton { padding:11px 12px; font-size:.9rem; }
+}
