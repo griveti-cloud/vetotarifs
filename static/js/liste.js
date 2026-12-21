@@ -1,3 +1,4 @@
+// Révision du 21/12/2026 : encart « la moins chère » selon le rayon choisi.
 // Arrivée depuis la recherche pour une commune sans page dédiée
 // (?depuis=Villiers-Saint-Frédéric&km=6) : on le dit avant la liste.
 (function () {
