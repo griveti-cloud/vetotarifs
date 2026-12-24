@@ -622,6 +622,23 @@ def donnees_structurees_locales(acte: dict, ville: dict, ctx: dict) -> dict:
     return {'@context': 'https://schema.org', '@graph': graphe}
 
 
+# Montant d'accroche du lien commercial de l'encadré (choix de Gilles, 24/12/2026) :
+# le prix le plus haut d'un acte de soin près de la ville, tiré de nos relevés.
+# Un acte de soin, pas une stérilisation : une assurance couvre rarement la
+# prévention, le chiffre laisserait croire à une prise en charge.
+ACTE_ACCROCHE = 'echographie'
+MIN_PRIX_ACCROCHE = 3   # sous 3 prix dans le rayon, le chiffre national
+
+
+def accroche_soin(ville: dict, cliniques: list[dict], osm: list[dict]) -> dict:
+    avec, _, rayon, _ = fusionner_cliniques_zone(ACTE_ACCROCHE, ville, cliniques, osm)
+    prix = [c['prix_bas'] for c in avec if c['distance_km'] <= rayon]
+    if len(prix) >= MIN_PRIX_ACCROCHE:
+        return {'prix': max(prix), 'lieu': f"Près de {ville['nom']}"}
+    nat = NATIONAL.get(ACTE_ACCROCHE)
+    return {'prix': nat['max'], 'lieu': 'En France'} if nat and nat.get('max') else {}
+
+
 def preparer_contexte(
     acte: dict, ville: dict,
     cliniques: list[dict], osm: list[dict],
@@ -752,10 +769,11 @@ def generer(
     villes_t = [v for v in villes_t if v.get('lat')]  # skip villes sans GPS
 
     for ville in villes_t:
+        accroche = accroche_soin(ville, cliniques, osm)
         for acte in actes_t:
             ctx = preparer_contexte(acte, ville, cliniques, osm, actes, villes)
             offre = affiliation.pour_acte(env.globals['affiliation'], acte['id'])
-            html = minifier(gabarit.render(**ctx, ref_page='ville', affiliation=offre))
+            html = minifier(gabarit.render(**ctx, ref_page='ville', affiliation=offre, accroche=accroche))
 
             dossier = REP_SORTIE / 'tarifs' / acte['id'] / ville['slug']
             dossier.mkdir(parents=True, exist_ok=True)

@@ -121,7 +121,7 @@
          href="{% if m %}https://www.google.com/maps/dir/?api=1&destination={{ m.lat }},{{ m.lon }}{% else %}#{% endif %}">
         Voir l'itinéraire →
       </a>
-      {{ partenaire.encart(acte.especes) }}
+      {{ partenaire.encart(acte.especes, accroche) }}
     </div>
 
     {% endif %}
