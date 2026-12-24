@@ -982,6 +982,8 @@ def test_affiliation(sortie: Path, html: str):
         verifier(enc and 'partenaire-encart' in enc.group(0) and 'ref=ville-encart' in enc.group(0)
                  and enc.group(0).index('enc-cta') < enc.group(0).index('partenaire-encart'),
                  "Lien commercial dans l'encadré, sous « Voir l'itinéraire », référence ville-encart")
+        verifier(enc and re.search(r"(Près de [^,<]+|En France), une échographie peut coûter jusqu'à <strong[^>]*>\d+&nbsp;€", enc.group(0)),
+                 "Accroche de l'encadré : prix le plus haut d'une échographie près de la ville (ou en France), tiré des relevés")
         verifier(any('contrat souscrit' in p['texte'] for p in places),
                  "Mode de rémunération indiqué")
         # Mise en relation seulement : ni garanties, ni remboursements, ni comparaison
