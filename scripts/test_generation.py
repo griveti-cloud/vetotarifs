@@ -831,8 +831,11 @@ def test_types_actes(sortie: Path):
                      for _, med, mn, mx, n in lignes),
              f"Page échographie : tableau par type ({len(lignes)} types, au moins {SEUIL_TYPE} tarifs chacun)")
     desc = _h.unescape(re.search(r'name="description" content="([^"]*)"', h).group(1))
-    verifier(len(desc) <= 165 and "l'abdominale" in desc,
-             f"Description avec les médianes par type ({len(desc)} caractères)")
+    # 28/12/2026 : plus de médiane dans les descriptions nationales (Google l'affiche
+    # déjà) ; la clinique la moins chère près de chez soi passe en tête.
+    verifier(len(desc) <= 160 and desc.startswith('Tapez votre ville : les cliniques les moins chères')
+             and "selon la clinique et l'examen" in desc and 'médian' not in desc,
+             f"Description de l'échographie : moins chères autour de soi, puis écart national selon l'examen ({len(desc)} caractères)")
     ld = _json_ld(h)
     faq = next(g for g in ld['@graph'] if g['@type'] == 'FAQPage')['mainEntity']
     visible = _texte_visible(h)

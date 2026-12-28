@@ -251,24 +251,25 @@ def description_nationale(acte: dict, st: dict, types: dict | None = None,
         return (f"{lib[0].upper()}{lib[1:]} : cliniques joignables partout en France, "
                 f"avec téléphone, adresse et itinéraire. Trouvez la plus proche "
                 f"de chez vous.")
-    # 13/12/2026 : prix habituel, puis l'écart entre cliniques, qui donne une
-    # raison de cliquer ; aucun nombre de cliniques. La fourchette est
-    # nationale : « selon la clinique », jamais « près de chez vous ».
+    # 28/12/2026 (suivi du 28/12) : la description met d'abord en avant ce que
+    # Google ne montre pas dans ses résultats, la clinique la moins chère près
+    # de chez soi ; la médiane, que Google affiche déjà (réponses IA, extraits),
+    # sort. La fourchette nationale reste, comme raison de comparer : « En
+    # France », jamais « près de chez vous ». Aucun nombre de cliniques.
+    # Avant (13/12) : « Prix habituel M €, mais de A à B € selon la clinique. »
     selon = "selon la clinique et le poids" if (poids or poids_ref) else "selon la clinique"
-    debut = (f"Prix habituel {st['med']} €, mais de {st['min']} à {st['max']} € {selon}."
-             if st['min'] != st['max'] else f"Prix relevé : {st['med']} €.")
     if types:
-        # Échographie : la médiane globale mêle abdominale et cardiaque ; on
-        # donne celle de l'examen le plus courant, et l'écart selon l'examen.
-        a = types['principaux'][0]
-        debut = (f"Prix habituel {a['med']} € pour {a['court']}, mais de {st['min']} à "
-                 f"{st['max']} € selon la clinique et l'examen.")
+        selon = ("selon la clinique et le vaccin" if acte['id'].startswith('vaccination')
+                 else "selon la clinique et l'examen")
+    ecart = (f"En France : de {st['min']} à {st['max']} € {selon}."
+             if st['min'] != st['max'] else f"En France : {st['med']} €.")
     if 'urgence' in acte['id']:
-        return f"{debut} Tapez votre ville et trouvez une clinique ouverte autour de vous."
-    fin = ("Voyez la liste des cliniques, de la moins chère à la plus chère."
-           if acte.get('national_seul') else
-           "Tapez votre ville et trouvez les moins chères autour de vous.")
-    return f"{debut} {fin}"
+        return f"{ecart} Tapez votre ville et trouvez une clinique ouverte autour de vous."
+    if acte.get('national_seul'):
+        return (f"Les cliniques classées de la moins chère à la plus chère, avec téléphone "
+                f"et itinéraire. {ecart}")
+    return (f"Tapez votre ville : les cliniques les moins chères autour de chez vous, avec "
+            f"prix et itinéraire. {ecart}")
 
 
 def contexte_index_actes(actes: list, stats: dict, nb_cliniques: int,
