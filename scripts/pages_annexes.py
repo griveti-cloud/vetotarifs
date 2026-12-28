@@ -362,6 +362,24 @@ def contexte_index_actes(actes: list, stats: dict, nb_cliniques: int,
                                     '@graph': graphe}}
 
 
+# Nom de l'acte dans la phrase-réponse en tête des pages nationales (28/12/2026) :
+# « En France, une stérilisation de la chienne coûte… », plus naturel que le
+# libellé court des titres (« stérilisation chienne »).
+PHRASE_ACTE = {
+    'castration-chien': 'castration du chien', 'sterilisation-chienne': 'stérilisation de la chienne',
+    'castration-chat': 'castration du chat', 'sterilisation-chatte': 'stérilisation de la chatte',
+    'vaccination-chien': 'vaccin annuel du chien', 'vaccination-chat': 'vaccin annuel du chat',
+    'detartrage-chien': 'détartrage du chien', 'detartrage-chat': 'détartrage du chat',
+    'puce-electronique': 'puce électronique (chien ou chat)', 'radio-veterinaire': 'radiographie (chien ou chat)',
+    'echographie': 'échographie (chien ou chat)', 'bilan-sanguin': 'bilan sanguin (chien ou chat)',
+}
+
+
+def phrase_acte(acte: dict) -> str:
+    nom = PHRASE_ACTE.get(acte['id'], acte.get('libelle_national', acte['libelle'].lower()))
+    return f"{un_une(nom)} {nom}"
+
+
 def faq_nationale(acte: dict, st: dict, detail: dict) -> list[tuple[str, str]]:
     """
     Questions-réponses d'une page nationale, en couples (question, réponse).
@@ -785,6 +803,7 @@ def main():
         prix_a = pa.get(a['id'], [])
         ecrire(f"tarifs/{a['id']}/index.html",
                gab_va.render(acte=a, ref_page='nat', villes=villes_liees or villes[:60], st=stats[a['id']],
+                             phrase_acte=phrase_acte(a),
                              affiliation=affiliation.pour_acte(env.globals['affiliation'], a['id']),
                              detail=det,
                              periode_acte=periode_fr(da['releves']),

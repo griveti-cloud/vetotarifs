@@ -13,8 +13,10 @@
 <section class="heros"><div class="heros-centre">
   <h1>Prix {{ acte.libelle_national }}<br><em>en France en {{ annee_donnees }}</em></h1>
   <p class="sous-titre">
-    {% if st.med_ok %}De <strong>{{ st.min }} €</strong> à <strong>{{ st.max }} €</strong>,
-    médiane <strong>{{ st.med }} €</strong> : relevés sur {{ st.n }} cliniques publiant leurs prix.
+    {# Phrase-réponse autonome et datée (28/12/2026) : reprise telle quelle par
+       les réponses IA de Google, qui citent une phrase plutôt qu'un tableau. #}
+    {% if st.med_ok %}En France, {{ phrase_acte }} coûte de <strong>{{ st.min }} €</strong> à <strong>{{ st.max }} €</strong>,
+    <strong>{{ st.med }} €</strong> en médiane : prix relevés sur {{ st.n }} cliniques publiant leurs tarifs{% if periode_acte %}, {{ periode_acte }}{% endif %}.
     {% elif st.n %}{{ st.n }} prix relevé{{ 's' if st.n > 1 }}{% if st.min != st.max %}, de <strong>{{ st.min }} €</strong> à <strong>{{ st.max }} €</strong>{% else %} : <strong>{{ st.min }} €</strong>{% endif %}.
     Pas encore de médiane : il en faut au moins {{ seuil_mediane }}.
     {% else %}Aucun tarif public relevé pour cet acte à ce jour.{% endif %}

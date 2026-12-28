@@ -302,8 +302,13 @@ def test_titres_seo(sortie: Path):
             sans_prix.append(p.parent.name)
     verifier(not trop_longs, "Titres nationaux sous 60 caractères", str(trop_longs))
     t_acc = _h.unescape(re.search(r'<title>(.*?)</title>', (sortie / 'index.html').read_text(encoding='utf-8'), re.S).group(1))
-    verifier('prix vétérinaires' in t_acc and len(t_acc) <= 60,
-             f"Titre de l'accueil avec « prix vétérinaires », sous 60 caractères ({t_acc})")
+    verifier(t_acc.startswith('Prix et tarifs vétérinaires') and len(t_acc) <= 60,
+             f"Titre de l'accueil avec « Prix et tarifs vétérinaires », sous 60 caractères ({t_acc})")
+    p_cons = _h.unescape(re.sub(r'<[^>]+>', '', (sortie / 'tarifs' / 'consultation' / 'index.html').read_text(encoding='utf-8')))
+    p_ster = _h.unescape(re.sub(r'<[^>]+>', '', (sortie / 'tarifs' / 'sterilisation-chienne' / 'index.html').read_text(encoding='utf-8')))
+    verifier(re.search(r"En France, une consultation vétérinaire coûte de \d+ € à \d+ €,\s+\d+ € en médiane : prix relevés sur \d+ cliniques publiant leurs tarifs, (en|entre) ", p_cons)
+             and 'En France, une stérilisation de la chienne coûte de' in p_ster,
+             "Pages nationales : phrase-réponse autonome et datée en tête (citable par les réponses IA)")
     acc = (sortie / 'index.html').read_text(encoding='utf-8')
     d_acc = _h.unescape(re.search(r'<meta name="description" content="([^"]*)"', acc).group(1))
     site = [d for d in _json_ld_tous(acc) if d.get('@type') == 'WebSite']

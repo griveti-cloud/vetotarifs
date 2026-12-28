@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{# Titre choisi par Gilles le 04/12/2026 (option 1 sur 5) : un verbe et la
-   proximité annoncent un outil, quand les autres résultats sur « prix
-   vétérinaire » sont des articles à moyenne nationale. Le prix passe dans la
-   description, avec l'écart entre cliniques qui justifie de comparer.
-   Aucun nombre de cliniques : rapproché des cliniques référencées, il
-   soulignerait la part sans prix. Point de départ : 28 jours au 07/11,
-   2 175 affichages, 91 clics (4,18 %), position 13,7. #}
-{% block titre %}Comparez les prix vétérinaires autour de chez vous{% endblock %}
+{# Titre du 28/12/2026 : retour à la formule « Prix et tarifs … consultation
+   min à max € », en place du 09/11 au 04/12. Le titre « Comparez les prix
+   vétérinaires autour de chez vous » (04/12, option 1) a coïncidé avec un recul
+   de « tarif veterinaire » (position 3,7 puis 9,0, taux de clic 7,8 puis
+   2,9 %) et de l'accueil (3,85 puis 3,20 %, à position meilleure) : suivi du
+   28/12. Sans l'année, pour ne pas vieillir au 1er janvier. Aucun nombre de
+   cliniques (choix de Gilles du 04/12). #}
+{% block titre %}{% set c = stats['consultation'] %}Prix et tarifs vétérinaires{% if c.n %} : consultation {{ c.min }} à {{ c.max }} €{% endif %}{% endblock %}
 {% block description %}{% set c = stats['consultation'] %}{% if c.n %}Une consultation coûte de {{ c.min }} à {{ c.max }} € selon la clinique. {% endif %}Tapez votre ville et comparez les prix des cliniques autour de vous, relevés sur leur site.{% endblock %}
 {# Nom du site dans les résultats de Google : données WebSite sur l'accueil
    (documentation Google « Provide a site name to Google Search »). #}
